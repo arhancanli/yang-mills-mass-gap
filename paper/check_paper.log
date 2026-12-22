@@ -1,0 +1,24 @@
+A t = 0.010990  90t = 0.98909  gamma = 0.01097
+A first k with P(L_(k-1)) <= 1/108: 8;  first k with D(L_k) < 2^-13: 10, D = 1.59e-05; 2431/2025 = 1.2005, 2000*2431/2025 = 2401
+A 2431/8192 = 0.2968, -log = 1.2149 (>= log 2 = 0.6931)
+B SU(2)     dim g   3 h 2   dim rho 2    T 1/2  C_A 8    C_0 2.6917  3/2 C_0 4.0376
+B SU(3)     dim g   8 h 3   dim rho 3    T 1/2  C_A 18   C_0 1.1963  3/2 C_0 1.7945
+B SU(4)     dim g  15 h 4   dim rho 4    T 1/2  C_A 32   C_0 0.6729  3/2 C_0 1.0094
+B SU(5)     dim g  24 h 5   dim rho 5    T 1/2  C_A 50   C_0 0.4307  3/2 C_0 0.6460
+B Sp(2)     dim g  10 h 3   dim rho 4    T 1/2  C_A 24   C_0 0.8972  3/2 C_0 1.3459
+B Sp(3)     dim g  21 h 4   dim rho 6    T 1/2  C_A 48   C_0 0.4486  3/2 C_0 0.6729
+B Spin(7)   dim g  21 h 5   dim rho 8    T 1    C_A 40   C_0 0.5383  3/2 C_0 0.8075
+B Spin(9)   dim g  36 h 7   dim rho 16   T 2    C_A 56   C_0 0.3845  3/2 C_0 0.5768
+B Spin(8)   dim g  28 h 6   dim rho 16   T 2    C_A 48   C_0 0.4486  3/2 C_0 0.6729
+B Spin(10)  dim g  45 h 8   dim rho 32   T 4    C_A 64   C_0 0.3365  3/2 C_0 0.5047
+B G2        dim g  14 h 4   dim rho 7    T 1    C_A 28   C_0 0.7691  3/2 C_0 1.1536
+B F4        dim g  52 h 9   dim rho 26   T 3    C_A 78   C_0 0.2761  3/2 C_0 0.4141
+B E6        dim g  78 h 12  dim rho 27   T 3    C_A 108  C_0 0.1994  3/2 C_0 0.2991
+B E7        dim g 133 h 18  dim rho 56   T 6    C_A 168  C_0 0.1282  3/2 C_0 0.1923
+B E8        dim g 248 h 30  dim rho 248  T 30   C_A 248  C_0 0.0868  3/2 C_0 0.1302
+C planted d=2 (wrong dimension): covariance by depth 6.40e-01 3.94e+00 2.61e+01 2.21e+02 1.97e+03  (grows by 9, no limit)
+C d=4 p=[1.1, -0.7, 0.4, 2.0] identity defect 4e-16  |A0(n+1)-A0(n)| 1.58e-02 8.09e-04 8.75e-05 9.69e-06  ratios 19.48 9.24 9.03
+C d=4 p=[0.02, 0.013, -0.01, 0.017] identity defect 4e-15  |A0(n+1)-A0(n)| 2.04e-08 2.27e-09 2.52e-10 2.80e-11  ratios 9.00 9.00 9.00
+C d=4 p=[3.0, 2.9, 2.8, -3.1] identity defect 3e-16  |A0(n+1)-A0(n)| 4.04e-01 1.52e-02 1.44e-03 1.58e-04  ratios 26.56 10.53 9.16
+C d=4 p=[3.141, 3.141, 3.141, 3.141] identity defect 4e-16  |A0(n+1)-A0(n)| 2.39e-01 9.52e-03 8.93e-04 9.74e-05  ratios 25.15 10.65 9.17
+C d=4 p=[3.0, 0.1, -0.2, 2.5] identity defect 3e-16  |A0(n+1)-A0(n)| 8.53e-02 4.05e-03 4.21e-04 4.64e-05  ratios 21.08 9.61 9.07

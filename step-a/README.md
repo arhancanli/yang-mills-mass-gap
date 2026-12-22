@@ -11,4 +11,4 @@ All files: Lean 4.33.1 with Mathlib; axioms `propext`, `Classical.choice`, `Quot
 
 What the Wilson theorem says: at one fixed coupling, on the cubic tori of side 2^k L the ratio of the second to the first transfer weight per lattice step is at most 2^(-1/L), uniformly in k.
 What it does not say: nothing about other box shapes, an infinite-volume Hamiltonian, different couplings or the continuum; and not that any box passes the test at weak coupling (it does pass at very strong coupling).
-The idea of the one-box test is not new: see OpenAI's paper on the two-dimensional O(4) model, and an unrefereed preprint, preprints.org 202611.1282.
+The one-box test is not new: see OpenAI's paper on the two-dimensional O(4) model, and Bhattacharjee et al., preprints.org 202611.1282 v4 (8 December 2026, not peer reviewed), which has it in four dimensions on the same pair of tori with threshold 1/4097.

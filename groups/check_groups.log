@@ -1,0 +1,40 @@
+S1 2D SU(N): P_N at T with q=exp(-T/2); c2 normalised so that c2(fund)=1-1/N^2
+  N= 2 weights     15 cut e^{-T c/2} at T=1: 9.4e-14  P: 1.1520 0.7652 0.5391 0.3845 0.2739 0.1939 0.0953
+  N= 3 weights    124 cut e^{-T c/2} at T=1: 1.4e-11  P: 2.1127 1.3306 0.8838 0.5912 0.3933 0.2595 0.1106
+  N= 4 weights    445 cut e^{-T c/2} at T=1: 4.1e-08  P: 2.9224 1.7471 1.0970 0.6923 0.4350 0.2718 0.1049
+  N= 5 weights   1033 cut e^{-T c/2} at T=1: 2.3e-06  P: 3.6103 2.0516 1.2224 0.7340 0.4412 0.2654 0.0967
+  N= 6 weights   1753 cut e^{-T c/2} at T=1: 2.8e-05  P: 4.1958 2.2710 1.2904 0.7441 0.4333 0.2546 0.0901
+  N= 8 weights   2014 cut e^{-T c/2} at T=1: 7.1e-04  P: 5.0552 2.5317 1.3314 0.7271 0.4096 0.2365 0.0827
+  N=10 weights   1509 cut e^{-T c/2} at T=1: 3.2e-03  P: 5.4303 2.6403 1.3172 0.7008 0.3915 0.2260 0.0794
+  N=oo                                          P: 6.6454 2.4038 1.1643 0.6294 0.3584 0.2097 0.0746
+  smallest area T with P <= 0.2306 (2D threshold of TARGET): {2: 5.5, 3: 6.281, 4: 6.347, 6: 6.188, 8: 6.047} oo: 5.821
+S2 uniform bound: c2 >= k/2, k=|alpha|+|beta| gives h_N(T) <= -2 log phi(e^{-T/4}) : T=6:0.6358 T=8:0.3335 T=12:0.1074 T=16:0.0377 T=20:0.0136
+S3 2D O(N), N=oo, weight exp(N*bb*sum s.s'): p0(n)=2 f(n,2n)-f(2n,2n), F=N f
+  bb=0.3 m=0.7746 : n=4 mn=3.10 p0=1.626e-01; n=8 mn=6.20 p0=1.056e-02; n=16 mn=12.39 p0=3.371e-05; n=32 mn=24.79 p0=2.588e-10; n=64 mn=49.57 p0=0.000e+00; n=128 mn=99.15 p0=0.000e+00
+  bb=0.5 m=0.2399 : n=4 mn=0.96 p0=6.355e-01; n=8 mn=1.92 p0=3.294e-01; n=16 mn=3.84 p0=7.194e-02; n=32 mn=7.68 p0=2.198e-03; n=64 mn=15.35 p0=1.437e-06; n=128 mn=30.70 p0=7.276e-12
+S4 h(1;4,w')<=4h(1;2,w')
+  4D free scalar: largest h(1;4)/h(1;2) = 2.0000, largest p(1;4)/h(1;2) = 3.9997 (<=4 required; constant 3 in place of 4 is violated: True)
+S5 groups
+  SU(2)    dim   3 rank 1 h^v  2 |centre| 2  components  1  sum(rank+1)= 2 ok  coefficient of log(beta) in P: max(dim/2,3r/2)=1.5
+  SU(3)    dim   8 rank 2 h^v  3 |centre| 3  components  1  sum(rank+1)= 3 ok  coefficient of log(beta) in P: max(dim/2,3r/2)=4.0
+  Sp(2)    dim  10 rank 2 h^v  3 |centre| 2  components  1  sum(rank+1)= 3 ok  coefficient of log(beta) in P: max(dim/2,3r/2)=5.0
+  G2       dim  14 rank 2 h^v  4 |centre| 1  components  2  sum(rank+1)= 4 ok  coefficient of log(beta) in P: max(dim/2,3r/2)=7.0
+  Spin(7)  dim  21 rank 3 h^v  5 |centre| 2  components  2  sum(rank+1)= 5 ok  coefficient of log(beta) in P: max(dim/2,3r/2)=10.5
+  F4       dim  52 rank 4 h^v  9 |centre| 1  components  4  sum(rank+1)= 9 ok  coefficient of log(beta) in P: max(dim/2,3r/2)=26.0
+  E6       dim  78 rank 6 h^v 12 |centre| 3  components  4  sum(rank+1)=12 ok  coefficient of log(beta) in P: max(dim/2,3r/2)=39.0
+  E7       dim 133 rank 7 h^v 18 |centre| 2  components  6  sum(rank+1)=18 ok  coefficient of log(beta) in P: max(dim/2,3r/2)=66.5
+  E8       dim 248 rank 8 h^v 30 |centre| 1  components 12  sum(rank+1)=30 ok  coefficient of log(beta) in P: max(dim/2,3r/2)=124.0
+  sum 1/n^4 = 16.53 (16.53); G2 rank-zero triple (Z2^3, 14=7*2): one-loop energy above the trivial component, times side = 25.1
+S6 (2+chi)^P: coefficients of chi_j are nonnegative integers and sum d_j m_j = 4^P
+  P=1 min mult 1  dimension 4 = 4^P: True  odd (faithful) part present: True
+  P=3 min mult 1  dimension 64 = 4^P: True  odd (faithful) part present: True
+  P=8 min mult 1  dimension 65536 = 4^P: True  odd (faithful) part present: True
+  P=20 min mult 1  dimension 1099511627776 = 4^P: True  odd (faithful) part present: True
+S7 one site, four matrices: beta<S>, S=sum_p (1-Re tr U_p/N); prediction 3 dim/2 - dim/2 = dim if dim>3r (points), 3 dim/2 - 3r/2 if only generic flat fields count
+  SU(2) beta=1e+02 acc 0.38 beta<S>=2.883(0.007)  dim/2 rule: 3.0, generic flat (3r/2): 3.0
+  SU(2) beta=1e+04 acc 0.32 beta<S>=2.876(0.009)  dim/2 rule: 3.0, generic flat (3r/2): 3.0
+  SU(3) beta=1e+02 acc 0.24 beta<S>=8.258(0.021)  dim/2 rule: 8.0, generic flat (3r/2): 9.0
+  SU(3) beta=1e+03 acc 0.24 beta<S>=8.049(0.028)  dim/2 rule: 8.0, generic flat (3r/2): 9.0
+  SU(3) beta=1e+04 acc 0.22 beta<S>=8.006(0.019)  dim/2 rule: 8.0, generic flat (3r/2): 9.0
+S8 theta=pi, SU(N), twist 1: some e with 2e=1 mod N: {2: False, 3: True, 4: False, 5: True, 6: False, 7: True, 8: False, 9: True}
+time 67 s

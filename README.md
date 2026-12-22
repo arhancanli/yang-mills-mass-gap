@@ -4,7 +4,9 @@ Work in progress, started 22 December 2026.
 
 **Where it stands: the mass gap is NOT proved.** The problem is reduced to one open statement. Start with `EXPERT_SUMMARY.md`, then `REDUCTION.md`.
 
-Everything about the continuum is relative to the construction in OpenAI, "Continuum Yang-Mills theory" (15 November 2026). The proofs were written with AI systems and read by internal AI referees only. No outside mathematician has checked them. No claim of novelty is made: an unrefereed preprint (preprints.org 202611.1282) appears to contain a similar one-box reduction, and we have not been able to read it.
+Everything about the continuum is relative to the construction in OpenAI, "Continuum Yang-Mills theory" (15 November 2026). The proofs were written with AI systems and read by internal AI referees only. No outside mathematician has checked them. 
+
+**Prior art.** D. Bhattacharjee, U. Bhattacharya, J. M. Lockwood, T. Romanov, I. J. Sessford, S. Singha Roy, "Proof of the Yang-Mills Mass Gap from a Finite-Volume Bound", preprints.org 202611.1282 v4 (8 December 2026, not peer reviewed), already contains the one-box reduction for SU(2) on the same pair of tori (threshold 1/4097), the passage to the continuum under an existence hypothesis, and the implication from zero-free regions to the gap, for every compact simple group. Its inequality is also open at weak coupling. We worked without access to it and read it on 22 December 2026, after our own versions were written. Those parts of this repository are therefore not new. A detailed comparison is in preparation; until then no claim of novelty is made for any part.
 
 ## Status
 
