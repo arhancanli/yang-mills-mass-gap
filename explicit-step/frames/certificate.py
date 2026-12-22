@@ -3,18 +3,18 @@
 import numpy as np, time
 from cell import *
 t0 = time.time(); PLANES = ((1,0),(2,0),(3,0),(2,1),(3,1),(3,2))
-def q(j, b, th, planes=PLANES, ys=(5.6,6.2,7.), **kw):
+def q(j, b, th, planes=PLANES, ys=(5.6,6.2,7.,7.6), **kw):
     w = 0
     for (e,m) in planes:
         r = np.inf
-        for y in ys:
+        for y in (ys if j < 3 or ys[0] > 10 else ys[2:]):  
             try: r = min(r, total(j,e,m,b,th,round(y/np.sqrt(b),6),**kw)[0])
             except AssertionError: pass
             CACHE.clear()
         w = max(w, r)
     return w*(1+1e-6)
 import json, sys
-T = json.load(open('table.json'))
+T = json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'table.json')))
 print('one block plaquette, worst of the six planes, q <= 4e-4 wanted')
 for j, th, b in T['single']:
     pl = PLANES if j < 3 else ((1,0),(3,0),(3,2)); v = q(j,b,th,pl); print('  j=%d th=%.2f b=%-9d q = %.2e  %s' % (j,th,b,v,'ok' if v <= 4e-4 else 'FAILED'), flush=True); assert v <= 4e-4

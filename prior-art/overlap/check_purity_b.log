@@ -1,0 +1,21 @@
+1. recursion: L, a, (closing size, certified gap*L)
+   1 0.030 (64, 0.05559413627245589)
+   2 0.044 (140, 0.0508255397665002)
+   3 0.049 (155, 0.0688986265985108)
+   4 0.052 (290, 0.04917859968282005)
+   5 0.052 (149, 0.11942132833838458)
+   9 0.052 (153, 0.2098914249895228)
+   17 0.052 (239, 0.2531136057397691)
+   33 0.052 (429, 0.27442821915879223)
+   63 0.052 (790, 0.2845990544961965)
+   64 0.055 (1212, 0.18848581337927262)
+   4 0.060 None
+   256 0.0595 not closed by size 5000, r=0.03696
+   256 0.058 (10866, 0.08412247865170192)
+   continuum: R*=0.0306422105 p*=0.0594257220; rates at p=.058, 1/46, 2^-13: 0.03535 1.30844 6.70195
+2. random spectra: 49104 cases; violations of the time lemma 0 (max 1.1e-10), of the loss lemma 0 (max 2.8e-16); planted sharper versions violated 24025, 21189 times
+3. 2D Ising, exact transfer spectra: 18 side extensions, violations 0, largest ratio true/bound 0.9980; planted (40% of the allowed growth) violated 18
+4. 4D massive lattice scalar, three sides and the time step: 36 checks, violations 0, largest ratio 0.9982
+   scalar with P(64)=.055: mass*64 = 5.872, true gap*64 = 5.870, certified 0.03
+RESULT B OK
+$P -I check_purity_b.py  8.62s user 0.56s system 19% cpu 47.732 total

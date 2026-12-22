@@ -24,3 +24,4 @@ C. 2 complete steps, Nt=4 Nq=8: 01: -1.14243  02: -1.14330  03: -1.14398  classi
 C. 2 complete steps, Nt=4 Nq=8: 12: -1.14094  13: -1.14161  classical 1.10075, value at p=0 -3.3e-02  universal per step -0.25751  195 s
 E. Nt=2 Nq= 8: one step -0.75871, two steps -1.11680, difference -0.35809 (p=0: -3.6e-01)  12 s
 E. Nt=2 Nq=16: one step -0.69770, two steps -1.01640, difference -0.31869 (p=0: -3.6e-01)  20 s
+E. Nt=3 Nq= 8: one step -0.79923, two steps -1.15426, difference -0.35503 (p=0: 1.2e-01)  90 s

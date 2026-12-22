@@ -119,3 +119,12 @@ Referee first: Theorem 3, step 2 (which plaquettes contain exactly one link of t
 
 check.py (about 40 s, log check.log, RESULT OK): Theorem 1 by exact traces for S3 on tori n x 2 x 1 (largest quotient 0.94); monotone ratios; the scaling identity by Monte Carlo on 6^4 at b = 24 (3877.7 against 3870.0, error 10.9; b s-bar = 0.757); |F - Sig| <= e_2 on 2 x 10^5 random plaquettes; rectangles; lattice sums against enumeration; the table of section 4 in ball arithmetic; strong-coupling numbers.
 Planted and refused: constant from the trivial representation only; cutting without positive type; e_2/4; divergence 2 cos(theta); 1 - W(k) <= k^(1/2) s-bar; the constant 21 at b = 10^9; cube <= u^6. Nothing running, nothing committed.
+
+## Revision 1 (22 Dec 2026, coordinator, after referee1/REPORT.md). This replaces the earlier text where they differ.
+Referee 1 (internal AI, own programs): no error in any proof (Theorem 1, Corollaries 1, 2, 4, Theorem 3, Theorem 3' as a list of changes, Propositions 2 and 5, P <= 48 T^3 log(1/zeta(b))). Exact texts R1 to R9 are in the report. Corrections:
+1. **"Uniformly in the volume" (section 0) needs the condition n >= (b/log b)^(1/3)**, as stated in Theorem 3. For fixed n, b s-bar tends to 3/4 - 1/(4n^4).
+2. **Credit.** S. Chatterjee's theorem on the leading term of the Yang-Mills free energy (read as restated in arXiv 2511.07297v2) covers U(N) in every d >= 2 with error o(1); by convexity J = o(1/b) for U(N) is already his. The comparison value 5/(4b) is only our own earlier bound. What we did not find elsewhere in two searches: SU(2), an explicit rate, finite tori, numbers.
+3. The table labelled CERTIFIED: two columns were rounded inwards (b J at 10^9: 0.3723, not 0.37), torus sizes were missing, and the sentence that covers all b >= 10^8 is supplied in the report.
+4. For (E) and (G) the figure e^(-10.7 b) is a one-loop estimate, not an exact reason. For (G) the referee proves instead that "no large plaquette in the box" has probability tending to 0 for thresholds below 1.79, given that box size.
+5. For (K) the reason given does not prove that the tool cannot work; (K) stays open. The Ising argument (d >= 5) excludes only bounds uniform in the coupling.
+6. The T = 2 box test passes by this bound only for b < 0.0213. Section 6 mixes proofs with finite-group examples; the report labels each row.

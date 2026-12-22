@@ -1,26 +1,2 @@
 1. The inequality |2 Vec V^(1/2)| <= |Psi| + sum R c^2, one and two complete steps, on 8^4
    steps 1: largest ratio (|2 Vec V^(1/2)| - |Psi|)/sum R c^2 = 0.0667; [planted] without the quadratic term: refused; [planted] R/500: refused
-   steps 2: largest ratio (|2 Vec V^(1/2)| - |Psi|)/sum R c^2 = 0.0456; [planted] without the quadratic term: refused; [planted] R/500: refused
-2. Heat bath on 8^4 against the free second order: b^2 E|Q|^2 (three components), Q = 2 Vec V^(1/2) - Psi; and b^2 (E|V|^2 - E|Psi|^2)
-   b= 40 steps 1 plane (1, 0): averaged frames 0.828 +- 0.006; thin 2.10 +- 0.01; b x variance per colour 0.2391; b^2 (E|V|^2 - E|Psi_av|^2) = 0.87 +- 0.03
-   b= 40 steps 1 plane (3, 0): averaged frames 0.865 +- 0.005; thin 2.45 +- 0.02; b x variance per colour 0.2401; b^2 (E|V|^2 - E|Psi_av|^2) = 0.82 +- 0.03
-   b= 40 steps 1 plane (3, 2): averaged frames 0.924 +- 0.005; thin 2.53 +- 0.02; b x variance per colour 0.2403; b^2 (E|V|^2 - E|Psi_av|^2) = 0.81 +- 0.04
-   b= 40 steps 2 plane (1, 0): averaged frames 0.907 +- 0.019; thin 5.07 +- 0.12; b x variance per colour 0.1436; b^2 (E|V|^2 - E|Psi_av|^2) = 0.65 +- 0.09
-   b= 40 steps 2 plane (3, 0): averaged frames 0.979 +- 0.023; thin 5.50 +- 0.13; b x variance per colour 0.1403; b^2 (E|V|^2 - E|Psi_av|^2) = 0.34 +- 0.08
-   b= 40 steps 2 plane (3, 2): averaged frames 1.059 +- 0.023; thin 5.52 +- 0.13; b x variance per colour 0.1389; b^2 (E|V|^2 - E|Psi_av|^2) = 0.32 +- 0.07
-   b=400 steps 1 plane (1, 0): averaged frames 0.793 +- 0.007; thin 2.04 +- 0.02; b x variance per colour 0.2326; b^2 (E|V|^2 - E|Psi_av|^2) = 0.84 +- 0.11
-   b=400 steps 1 plane (3, 0): averaged frames 0.853 +- 0.007; thin 2.45 +- 0.02; b x variance per colour 0.2359; b^2 (E|V|^2 - E|Psi_av|^2) = 0.95 +- 0.11
-   b=400 steps 1 plane (3, 2): averaged frames 0.895 +- 0.007; thin 2.48 +- 0.02; b x variance per colour 0.2326; b^2 (E|V|^2 - E|Psi_av|^2) = 0.85 +- 0.10
-   b=400 steps 2 plane (1, 0): averaged frames 0.843 +- 0.022; thin 5.05 +- 0.16; b x variance per colour 0.1277; b^2 (E|V|^2 - E|Psi_av|^2) = -0.01 +- 0.30
-   b=400 steps 2 plane (3, 0): averaged frames 0.979 +- 0.026; thin 5.65 +- 0.16; b x variance per colour 0.1307; b^2 (E|V|^2 - E|Psi_av|^2) = 0.57 +- 0.27
-   b=400 steps 2 plane (3, 2): averaged frames 0.999 +- 0.022; thin 5.44 +- 0.16; b x variance per colour 0.1240; b^2 (E|V|^2 - E|Psi_av|^2) = 0.45 +- 0.23
-   time 290 s
-3. Frame lemma in a finite model: G = quaternion group, slice = 2 links (link 1 is the frame of link 2), random potentials, 3 time steps, trace
-   largest E prod (T/K) = 0.833968 (bound 1); [planted] frame map that does not preserve the measure: 1.000, NOT refused
-4. Two dimensions, SU(2), exact: E S(lam |Psi|) <= exp(lam^2 n/(2b)) for n independent plaquettes, and what happens after j steps
-   b= 50 n=16 lam=5.3: log E = 4.3539, bound 4.5000; [planted] 0.9 of the bound: refused
-   b=400 n=16 lam=20.0: log E = 7.9651, bound 8.0000; [planted] 0.9 of the bound: refused
-   b=400 n=64 lam=10.0: log E = 7.9688, bound 8.0000; [planted] 0.9 of the bound: refused
-   2D, b = 400, P(angle >= 0.25) after j = 0..5 steps: 0.000, 0.099, 0.663, 0.938, 0.989, 0.996; Haar value 0.997
-5. U(1): the frames are trivial and the block angle is the linear flux; largest |angle V - Psi| after two steps on smooth random fields: 3.1e-17
-time 293 s, RESULT OK

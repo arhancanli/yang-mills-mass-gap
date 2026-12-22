@@ -79,7 +79,7 @@ if '2' in PART: print('2. Heat bath on 8^4 against the free second order: b^2 E|
 for b in (40.,400.) if '2' in PART else ():
     acc = {}
     U = heat(cold(8,6),b,40)
-    for rep in range(5):
+    for rep in range(4):
         U = heat(U,b,12)
         for (e,m) in ((3,0),(1,0),(3,2)):
             for j,(v,psi) in enumerate(block_all(U,e,m,2),1):

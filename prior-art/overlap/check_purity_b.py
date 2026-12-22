@@ -9,9 +9,9 @@ def inv_up(y):                       # z with phi(z)>=y: a guess, then phi itsel
     q=(2*(-y).exp()-1).sqrt(); z=(1-q)/(1+q)+100*E
     assert phi(z)-E>=y; return z
 def C(b): return (1+b)/(1-b)*((1+b*b)*(1+b).ln()/b-b*b.ln())
-def run(L,a):
+def run(L,a,smax=5000):
     r=inv_up(Q(a)); s=L; b=Q("0.02"); c=3*C(b)+E
-    while s<5000:
+    while s<smax:
         if r>Q("0.25"): return None
         if r<Q("1e-3") and r*(c/s).exp()+E<b:
             m=-r.ln()-c*(1+ONE/s)-E
@@ -23,8 +23,9 @@ def run(L,a):
             if y>Q("0.6"): return None
             r=inv_up(y)
         r=(u*r.ln()).exp()+E; s+=1
+    return 'not closed by size %d, r=%.5f'%(smax,r)
 print("1. recursion: L, a, (closing size, certified gap*L)")
-for L,a in [(1,"0.030"),(2,"0.044"),(3,"0.049"),(4,"0.052"),(5,"0.052"),(9,"0.052"),(17,"0.052"),(33,"0.052"),(63,"0.052"),(64,"0.055"),(256,"0.058"),(4,"0.060"),(256,"0.0595")]: print("  ",L,a,run(L,a))
+for L,a in [(1,"0.030"),(2,"0.044"),(3,"0.049"),(4,"0.052"),(5,"0.052"),(9,"0.052"),(17,"0.052"),(33,"0.052"),(63,"0.052"),(64,"0.055"),(4,"0.060"),(256,"0.0595")]: print("  ",L,a,run(L,a))
 f=lambda r:2*np.log1p(r)-np.log1p(r*r)
 def inv(y): q=np.sqrt(np.maximum(2*np.exp(-y)-1,0)); return (1-q)/(1+q)
 rng=np.random.default_rng(5); v1=v2=w1=w2=n=0; g1=g2=-9.
@@ -37,6 +38,14 @@ for _ in range(60000):
     if r1>=.25 or r1<1e-3 or ru<1e-7: continue
     n+=1; d=np.log(ru)-u*np.log(r1); g1=max(g1,d); v1+=d>1e-7; w1+=d>-.02*u*abs(np.log(r1))
     l=u*np.log1p((x**2).sum())-np.log1p((x**(2*u)).sum()); R=u*np.log1p(r1**2)-np.log1p(r1**(2*u)); g2=max(g2,l-R); v2+=l-R>1e-12; w2+=l>.97*R+1e-15
+print("   256 0.058",run(256,"0.058",60000))
+F=lambda R:-R.ln()-3*C(R)
+lo,hi=Q("0.02"),Q("0.04")
+for _ in range(100):
+    m=(lo+hi)/2
+    if F(m)>0: lo=m
+    else: hi=m
+print("   continuum: R*=%.10f p*=%.10f; rates at p=.058, 1/46, 2^-13: %.5f %.5f %.5f"%(lo,phi(lo),F(inv_up(Q("0.058"))),F(inv_up(ONE/46)),F(inv_up(ONE/8192))))
 print("2. random spectra: %d cases; violations of the time lemma %d (max %.1e), of the loss lemma %d (max %.1e); planted sharper versions violated %d, %d times"%(n,v1,g1,v2,g2,w1,w2))
 def U(v,r): return inv(2*v*np.log1p(r)-np.log1p(r**(2*v)))
 def ising(K,b):

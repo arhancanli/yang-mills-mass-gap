@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "./explicit-step/frames/certificate.py", line 4, in <module>
+    from cell import *
+ModuleNotFoundError: No module named 'cell'
