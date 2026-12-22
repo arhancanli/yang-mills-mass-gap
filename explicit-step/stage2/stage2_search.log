@@ -1,0 +1,16 @@
+A. smallest horizontal eigenvalue of S found at S = h (Theorem A gives lower bounds)
+   d=4 h=0.5: 4.6907  h=1: 4.0681  h=2: 2.7639  h=3: 1.8118  h=4: 0.8377
+   d=3 h=0.5: 2.6907  h=1: 2.0681  h=2: 0.7639
+   d=2 h=0.25: 1.1790  h=0.5: 0.7818  h=0.75: 0.4591
+B1. joint form: smallest stage-2 constant over all values of the plaquettes with G_c = h (Bianchi identities ignored)
+   G_c <= 0.10: 3.5250   (largest s in S4, in S3; share of S4: 0.007 0.001 0.079)
+   G_c <= 0.25: 3.1839   (largest s in S4, in S3; share of S4: 0.033 0.007 0.21)
+   G_c <= 0.50: 2.4238   (largest s in S4, in S3; share of S4: 0.482 0.0 0.499)
+   G_c <= 0.80: 1.3567   (largest s in S4, in S3; share of S4: 0.783 0.0 0.8)
+   G_c <= 1.00: 0.5649   (largest s in S4, in S3; share of S4: 0.983 0.0 1.0)
+B2. coupling lemma as proposed in STEP.md, at b = infinity: walls with m(W) = h, 2 x smallest eigenvalue of Hess m(W)
+   m(W)=0.05 : 2 min eig Hess m <= -0.3440 46s
+   m(W)=0.20 : 2 min eig Hess m <= -0.8852 53s
+   m(W)=0.25 : 2 min eig Hess m <= -1.0491 59s
+   m(W)=0.50 : 2 min eig Hess m <= -1.8573 66s
+   m(W)=1.00 : 2 min eig Hess m <= -3.6653 74s

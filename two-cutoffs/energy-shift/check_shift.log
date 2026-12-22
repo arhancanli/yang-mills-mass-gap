@@ -1,0 +1,17 @@
+PASS T1a: Theorem 1 on 100 cases, violations 0
+PASS T1b: Lemma 2 (finite-size change of a bounded density), violations 0
+   one phase M,D_N,D_K,E,E/(dl^2 M^2): [(3.0, 0.234, 0.1561, 0.2873, 1.1491), (4.0, 0.0757, 0.062, 0.1858, 1.3214), (5.0, 0.0237, 0.0213, 0.1247, 1.385)]
+   two phases M,D_N,D_K,E,E/(dl^2 M^2): [(3.0, 2.0811, 0.1975, 0.5015, 2.0061), (4.0, 2.0796, 0.1967, 0.5012, 3.5643), (5.0, 2.0795, 0.1966, 0.501, 5.5672)]
+PASS T1c planted: E <= (chi/2) dl^2 M^2, chi/2=1.428 from the series: largest value 1.385 in one phase (holds), 5.567 with two phases and growing like M^2 (must fail)
+PASS T2a: Theorem 3 on 3180 levels, largest (shift of root)/(dl sqrt(c Vol)) = 0.423
+PASS T2b planted: "shift of the gap <= C dl Delta(0)" would need C=6.1e+04; "shift <= 2 c dl^2 Vol" (no root of Delta) is exceeded by the factor 6506.3
+   L=8: (g, V, c, gap at dl, gap at 0) [(0.4, 'z', 29965.541, 0.3131, 0.0003), (0.8, 'z', 129.933, 0.2867, 0.0481), (1.0, 'z', 24.674, 0.3159, 0.197), (1.5, 'z', 2.468, 1.0309, 1.0194), (3.0, 'z', 0.364, 4.001, 4.0002)]
+PASS T3a: massless field, a^2=1/M^2, term sum_mu (d_mu^2 phi)^2: change of D ~ M^p, local p = [-4.74 -4.38 -4.17 -4.09] (a^2/M^2 predicts -4)
+PASS T3a planted: the volume law M^4 a^2 (p=+2) is excluded: no volume factor for free fields. The term (Lap phi)^2 vanishes on shell: change only 7e-12 at M=24
+PASS T3b: massless field plus dl phi^2/2: D_K=0.05 at dl ~ M^s, local s = [-2.248 -2.053 -2.013], so X=dl^(-1/2) (value 2), while D_N at dl=1e-9 is 138.1
+PASS T3b planted: X=dl^(-1/4) (value 3/2) is excluded here
+PASS T4: E <= (2/3) dl^2 b^2/rho on 48 cases, largest ratio 0.375
+PASS T4 planted: E <= C dl^3: ratio grows by 10.1 when dl falls by 10
+PASS T5: frozen model: D_K reaches 2^-14 at M=dl^-0.2500 (value 1+2*0.2500=1.500); D_N=15 log 2 at field 0
+PASS T5 planted: "D_N <= 3 D_K + C M^4 dl^2" needs C growing from 1.7e+04 to 1.7e+10
+RESULT OK time 30s

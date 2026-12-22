@@ -1,0 +1,21 @@
+# matrix_primal.py (lower side: sampled minima, not certified) and matrix_dual.py (upper side: trial forms). mu fit = value on the constraint fields, pool = all candidates, untouched = fresh fields.
+n=1 g^2=1e+06 class R deg 2 local - params 3 rails 1 | no weights 2.000 | mu fit 2.995 pool 2.997 untouched 2.997 (1e-3: 2.997) [0s]
+n=1 g^2=2 class R deg 6 local - params 15 rails 1 | no weights 2.001 | mu fit 3.422 pool 3.423 untouched 3.423 (1e-3: 3.423) [0s]
+n=2 g^2=1e+06 class R deg 2 local - params 31 rails 2 | no weights 1.707 | mu fit 2.632 pool 2.630 untouched 2.625 (1e-3: 2.629) [9s]
+n=2 g^2=1e+06 class R deg 4 local - params 99 rails 2 | no weights 1.707 | mu fit 2.868 pool 2.866 untouched 2.865 (1e-3: 2.867) [20s]
+n=2 g^2=1e+06 class R deg 6 local - params 232 rails 2 | no weights 1.702 | mu fit 2.919 pool 2.916 untouched 2.911 (1e-3: 2.914) [20s]
+n=2 g^2=1e+06 class Rp deg 4 local - params 99 rails 2 | no weights 1.707 | mu fit 2.882 pool 2.879 untouched 2.878 (1e-3: 2.880) [22s]
+n=2 g^2=1e+06 class R trial degree 2 K 30 gamma 0.000 | start 3.826 | upper bound fit 2.9894, fresh 2.9890 (finer quadrature) [3s]
+n=2 g^2=1e+06 class Rp trial degree 1 K 12 gamma 0.000 | start 4.266 | upper bound fit 3.0000, fresh 3.0000 (finer quadrature) [4s]
+n=4 g^2=1e+06 class R deg 1 local 1 params 23 rails 1 | no weights 1.577 | mu fit 1.931 pool 1.896 untouched -0.254 (1e-3: 0.388) [5s]
+n=4 g^2=1e+06 class R deg 2 local 1 params 52 rails 1 | no weights 1.588 | mu fit 2.008 pool 1.974 untouched -0.619 (1e-3: -0.052) [29s]
+n=3 g^2=1e+06 class R deg 2 local 1 params 35 rails 1 | no weights 1.610 | mu fit 2.143 pool 2.131 untouched 2.113 (1e-3: 2.114) [9s]
+n=3 g^2=1e+06 class R trial degree 1 K 28 gamma 0.104 | start 4.182 | upper bound fit 2.9484, fresh 2.9308 +- 0.0071 [10s]
+n=4 g^2=1e+06 class R trial degree 0 K 11 gamma 0.670 | start 3.973 | upper bound fit 2.8067, fresh 2.7856 +- 0.0038 [3s]
+n=6 g^2=1e+06 class R trial degree 0 K 11 gamma 1.203 | start 3.496 | upper bound fit 2.5672, fresh 2.5898 +- 0.0073 [4s]
+# the two n=4 runs above use the singular term t(1-t^2)^-2 grad t^3, which is not admissible for n > 2 (U_p = 1 is then a regular field): they fail on untouched fields and are not used. Runs with rails 0:
+n=4 g^2=1e+06 class R deg 1 local 1 params 21 rails 0 | no weights 1.577 | mu fit 1.917 pool 1.876 untouched 1.875 (1e-3: 1.877) [5s]
+n=4 g^2=1e+06 class R deg 2 local 1 params 50 rails 0 | no weights 1.588 | mu fit 2.019 pool 1.992 untouched 1.982 (1e-3: 1.984) [21s]
+n=3 g^2=1e+06 class R deg 2 local 1 params 33 rails 0 | no weights 1.610 | mu fit 2.135 pool 2.129 untouched 2.097 (1e-3: 2.100) [15s]
+n=3 g^2=1e+06 class R deg 3 local - params 258 rails 0 | no weights 1.609 | mu fit 2.425 pool 2.401 untouched 2.322 (1e-3: 2.339) [23s]
+# finite coupling (true gaps from ../weights_num.log: n=2 3.354, 6.120 at g^2 = 2, 1; n=3 3.319 at g^2 = 2)

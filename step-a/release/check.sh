@@ -30,6 +30,7 @@ command -v lake > /dev/null || fail "lake not found; install elan first"
 
 VERSION=$(lake env lean --version 2>> $LOG) || fail "Lean does not start"
 say "$(date '+%Y-%m-%d %H:%M %z')  $VERSION"
+say "Mathlib $(sed -n 's/^rev = "\(.*\)"$/\1/p' lakefile.toml)"
 case $VERSION in *"version 4.33.1,"*) ;; *) fail "this is not Lean 4.33.1" ;; esac
 
 FILES=$(find LatticeGap.lean LatticeGap -name '*.lean' | LC_ALL=C sort)
@@ -45,8 +46,12 @@ BAD=$(grep -nwE "$WORDS" $FILES)
 ok "words    $COUNT source files"
 
 if [ $CACHE -eq 1 ]; then
-  lake exe cache get >> $LOG 2>&1 || fail "lake exe cache get (see check.log)"
-  ok "cache    compiled Mathlib"
+  # a single failed download makes the command fail; the next try fetches only what is missing
+  for try in 1 2 3 4; do
+    [ $try -le 3 ] || fail "lake exe cache get (see check.log)"
+    lake exe cache get >> $LOG 2>&1 && break
+  done
+  ok "cache    compiled Mathlib, try $try"
 else
   say "--   cache    skipped (--no-cache)"
 fi

@@ -24,5 +24,6 @@ def box(dims,per=False):
 def mean(V,L,fr,reps): r=np.array([sample(V,L,fr) for _ in range(reps)]); v=r[:,0]/r[0,1]; return v.mean(),v.std()/np.sqrt(reps),int(r[0,1])
 if __name__=='__main__':
     for n,reps in ((3,3000),(4,1500),(6,600),(10,200),(16,60)): m=mean(*row(n),set(),reps); print(f'row of {n}: trace bound {m[0]:.3f} +- {m[1]:.3f}, dim h {m[2]}',flush=True)
+    V,L,fr=box((4,4,4),1); m=mean(V,L,{0},4); print(f'torus (4, 4, 4), gauge transformations 1 at one site: trace bound {m[0]:.3f} +- {m[1]:.3f} (proved pointwise bound 1.895)',flush=True)
     for d,per,full,reps in (((3,3),0,1,400),((5,5),0,1,60),((9,9),0,1,8),((3,3),1,1,300),((6,6),1,1,20),((2,2,2),0,1,800),((3,3,3),0,1,30),((4,4,4),0,1,5),((3,3,3),1,1,15),((4,4,4),1,1,4),((4,4,4),0,0,8),((5,5,5),0,0,3)):
         V,L,fr=box(d,per); m=mean(V,L,set() if full else fr,reps); print(f'{"torus" if per else "box"} {d} sites, {"all" if full else "interior"} gauge transformations: trace bound {m[0]:.3f} +- {m[1]:.3f}, dim h {m[2]} [{time.time()-t0:.0f}s]',flush=True)
