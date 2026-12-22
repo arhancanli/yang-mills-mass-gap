@@ -17,7 +17,7 @@ Credit: the method (criterion on one box, slices, K^(1/2) W K^(1/2) with a spin 
 | version 1 | 0.00085 | 0.0079 | 0.0158 | 0.0317 | 0.0425 | 0.0693 | 0.102 | - | 0.210 |
 | now (first program, rounded up) | 0.00023 | 0.0023 | 0.0045 | 0.0089 | 0.0117 | 0.0183 | 0.0250 | 0.0354 | 0.0427 |
 
-Cost: 3 seconds of processor time for the certificate, 35 seconds for the second program, under 200 MB.
+Cost: 3 seconds of processor time for each list of cells in the first program, 60 seconds for the second program (both lists and the planted errors), under 200 MB.
 
 ## 1. What is new, in one paragraph (intuition)
 
@@ -181,4 +181,5 @@ After referee1/REPORT.md, items 1 to 8. No threshold and no cell changed.
 3. Section 0, item 3: new text of the comparison.
 4. Reasons added in sections 3 (two parallel strings across a string; signs in the lower bound of W_0p), 4 (partition of the block; c^T J c in twisted classes) and 5 (states with E = 6). They change no number.
 5. Rounding: 0.04439 in section 0; the second row of the table there is rounded up. Section 7: what the tests cover; new planted errors for the new bound, also in the first program.
-6. Not repeated: the referee's own tests. series_gap.py, cells080.py and planted.py in referee1/ patch lines of the programs as they were before this revision and stop at an assertion with the revised ones; their logs belong to the version before.
+6. The referee's programs planted.py and compare2.py run on the revised programs without a failure. series_gap.py and cells080.py replace lines that are now changed, so they stop at an assertion; their logs belong to the version before. The logs in referee1/ are unchanged.
+7. gap2.py prints the gaps to the nearest digit; the text uses values rounded down (0.0123, 0.517).

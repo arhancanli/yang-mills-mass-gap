@@ -1,6 +1,6 @@
 #!/bin/sh
-# Runs the second version (Revision 1). PYTHON must have python-flint, mpmath, numpy. About 4 minutes of processor time; with the argument mc also the
-# Monte Carlo tests (evidence, about 6 minutes of processor time). Compiled programs live in a temporary folder and are removed.
+# Runs the second version (Revision 1). PYTHON must have python-flint, mpmath, numpy. About 3 minutes of processor time; with the argument mc also the
+# Monte Carlo tests (evidence, about 4 minutes of processor time). Compiled programs live in a temporary folder and are removed.
 # Stops with an error if a cell is not below its threshold or if a planted wrong input is accepted.
 set -e
 cd "$(dirname "$0")"; PYTHON=${PYTHON:-python3}; export PYTHONDONTWRITEBYTECODE=1; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT

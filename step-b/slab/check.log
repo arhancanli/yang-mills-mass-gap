@@ -16,3 +16,12 @@ reused   Limit sha256=56788ad4e34ca10d
 reused   Hilbert sha256=6214871cfec15687
 build    Box exit=0 time=221s sha256=632d487ce1b1dca7
 build    Join exit=0 time=250s sha256=ed4dec69b9e22846
+build    SlabOp.lean exit=0 time=185s sha256=d20388f28aa6702c
+'QV.Continuum.Slab.Op_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Slab.Op_hs' depends on axioms: [propext, Classical.choice, Quot.sound]
+build    SlabSpec.lean exit=0 time=186s sha256=43c5a9fb49537207
+'QV.Continuum.Slab.exists_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+build    SlabGeom.lean exit=0 time=187s sha256=f999d8c931ef2c7a
+'QV.Continuum.Slab.W_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Slab.integral_pick4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Slab.inv_mp' depends on axioms: [propext, Classical.choice, Quot.sound]

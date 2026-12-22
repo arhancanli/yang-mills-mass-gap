@@ -56,7 +56,7 @@ def shifted(x, z=None, k=4):
     c = top(L22-sq(a)); j = rt(J); l = a+c/a+sq(rt(u**8*sq(V1)*(16*tr(lambda n: f2[n], 1, q2)+240*tr(lambda n: sq(f1[n]), 2, q2)))+rt(j*K.nn(c-16*u**4*sq(V1))))/sq(a)+c*J/(sq(a)*(a-j)); T = top(l**4+sq(J+sq(c)/sq(a)))
     return bot(256*(lg(i4)+24*lg(n2))-256*(lg(i3)+6*lg(n3))-64*(lg(ring(q2, q3, q3))+4*lg(n2)+16*lg(n3))-16*(lg(L23)+32*lg(n2)+32*lg(n3))-4*(lg(T)+192*lg(n2))-1536*lg(ser(x)[1]))
 def main():
-    d, thr = sys.argv[1], iv.mpf(sys.argv[2]); plant = sys.argv[-1] == 'plant'; nodes = [a for a in sys.argv[3:] if a != 'plant']; two = lambda b: ('%.6f' % (2*float(b))).rstrip('0'); F = {}
+    d, thr = sys.argv[1], iv.mpf(sys.argv[2]); plant = sys.argv[-1] == 'plant'; nodes = [a for a in sys.argv[3:] if a != 'plant']; two = lambda b: ('%.6f' % (2*float(b))).rstrip('0').replace('.', '.0' if 2*float(b) == int(2*float(b)) else '.'); F = {}
     zs = sorted((float(j['b']), j['b'], j['val']+j['err']) for j in (json.load(open(os.path.join(d, f))) for f in os.listdir(d) if f.startswith('z442_')))
     def z(y): return next((ball(v, 0) for t, s, v in zs if iv.mpf(s).a >= y.b), I(100))
     for b in nodes:

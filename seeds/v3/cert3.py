@@ -16,7 +16,7 @@ class Data:
         s.R = json.load(open(os.path.join(d, 'sums_%s.json' % b))); s.R2 = json.load(open(os.path.join(d, 'sums_%s.json' % two(b)))); assert s.R['b'] == b
         for m in itertools.product((0, 1), repeat=3):
             for E in range(4, s.R['EC']+1, 2): assert s.R['col'][mk(m)+'_%d' % E][3] == COUNT[E]
-def two(b): return ('%.6f' % (2*float(b))).rstrip('0')
+def two(b): return ('%.6f' % (2*float(b))).rstrip('0').replace('.', '.0' if 2*float(b) == int(2*float(b)) else '.')
 def upper(d, b, detail=False, corr=None):
     D = Data(d, b); R, R2 = D.R, D.R2; bb = A(b); q, c0 = U(bb); u = q[1]; pre = (U(2*bb)[1]/c0**2)**24; du = u*(1/bb-u+q[2]/q[1]); EC = min(R['EC'], ECMAX); ncut = A(R['ncut'])
     Z2 = R2['Z']['000']; C2 = cert2.Corr(2*bb); G = cert2.mn(pre*pm(Z2[0], Z2[1]+Z2[0]*R2['ncut']), pre*C2.zu)                       # int W^2; for twisted W it is not larger (SEEDS2, section 4)
