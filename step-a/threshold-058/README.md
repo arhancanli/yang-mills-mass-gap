@@ -40,7 +40,7 @@ The method is SYLforge's (see Credit). Let r be the ratio of a two-level system 
 2. **One longer side** (`grow`): at time s a side 2s becomes 2s+1 or 2s+2, and r becomes any R with (1+1/s) phi(r) + r^2 (1/s + 1 - r^(2/s)) <= phi(R). Only one section enters: the same box, read in the direction of the side that grows.
 3. **From s to s+1** (`inv_succ`): three longer sides, then one unit of time.
 4. **Large s** (`closed`): r <= exp(-(m s + 3C(1 + 1/s))) is kept for ever, with 3C = 3.4855 for the threshold 0.058.
-5. **Small s** (`Rows.lean`, `RowsData.lean`): the recursion is run with exact rational upper bounds, 839 rows at most. Lean checks each row in its kernel (`decide +kernel`; no compiled code is trusted). `gen_rows.py` writes the table and is not trusted.
+5. **Small s** (`Rows.lean`, `RowsData.lean`): the recursion is run with exact rational upper bounds, 817 rows in all. Lean checks each row in its kernel (`decide +kernel`; no compiled code is trusted). `gen_rows.py` writes the table and is not trusted.
 
 Two places differ from the text we followed. Step 1 there takes a derivative in the time and uses convexity. Here it is one line of algebra: if b_i <= t a_i for all i, then the sum of b_i b_j over i != j is at most t^2 times that of a_i a_j. The loss in step 2 is bounded by r^2 (1/s + 1 - r^(2/s)) in place of the exact two-level value; the difference has order r^4.
 

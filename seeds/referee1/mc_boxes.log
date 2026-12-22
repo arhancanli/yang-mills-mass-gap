@@ -5,3 +5,5 @@ b=0.77 slab222  0.004257 +- 0.000164
 $PY -I run_mc.py 0.77 1 z222 z2222 z4222 slab222  97.36s user 4.08s system 29% cpu 5:49.71 total
 b=0.77 tw1      0.010467 +- 0.000172
 b=0.77 tw3      0.020927 +- 0.000233
+b=0.77 tw7      0.030766 +- 0.000255
+$PY -I run_mc.py 0.77 1 tw1 tw3 tw7  99.05s user 3.90s system 26% cpu 6:27.73 total

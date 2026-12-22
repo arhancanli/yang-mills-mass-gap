@@ -1,0 +1,34 @@
+1. counts: {'m': {'n1': 36.0, 'n2': 136.0, 'n3': 528.0, 'row': 45.52, 'g2': 12.25, 'odd1': 4.0, 'odd2': 2.45, 'even': 128.0, 'plaq': 10.0}, 'e': {'n1': 12.0, 'n2': 24.0, 'n3': 48.0, 'row': 6.93, 'g2': 3.46, 'odd1': 12.0, 'odd2': 3.46, 'even': 0.0, 'plaq': 6.0}} N4 544 N3 of the odd part 8 half fourth order without pins 264.0 partners 26 l2 7.071
+  ok   counts of the document (136, 24, 528, 48, 544, 8, 264, 26, 45.52, sqrt 150)
+2. flat resolvent: sum of norms 0.7061, with weight e^(0.2 d) 1.1191
+  ok   0.7062 and 1.1194
+  ok   [planted, refused] 0.70
+   transport error / delta: 40.920, weighted 83.914
+  ok   40.93 and 83.95
+  ok   [planted, refused] 40.0
+  ok   Theorem 2, delta 0.001: Lambda 2.550, |xi*| <= 1.473 delta, inverse 0.7367
+  ok   Theorem 2, delta 0.002: Lambda 2.541, |xi*| <= 1.542 delta, inverse 0.7708
+  ok   Theorem 2, delta 0.005: Lambda 2.511, |xi*| <= 1.814 delta, inverse 0.9070
+  ok   Theorem 2, delta 0.009: Lambda 2.058, |xi*| <= 2.932 delta, inverse 1.4660
+  ok   [planted, refused] delta = 0.012
+3. caps.  main = everything except the boundary term; bd = boundary term as the document bounds it (no decay in the distance of j and k); bd* = repaired, with decay, cut 0.9 r
+  delta 0.0050 b 5e+04: b M1 4.06, b M2 1.195, flux 1.1e-04; E1 110.0 66.2; E2 12494 13608 19852; with e^(-0.2 d): 61378 89937 164170, of this boundary 6574 13199 25921; repaired 54804 76740 138251 (boundary 2)
+  ok   table row reproduced (upper bounds, boundary term as in the document)
+  ok   the same row holds with the repaired boundary term
+  delta 0.0050 b 1e+05: b M1 3.80, b M2 1.195, flux 3.4e-16; E1 108.6 63.0; E2 10169 9523 12998; with e^(-0.2 d): 48274 63962 113216, of this boundary 0 0 0; repaired 48274 63962 113216 (boundary 1e-16)
+  ok   table row reproduced (upper bounds, boundary term as in the document)
+  ok   the same row holds with the repaired boundary term
+  delta 0.0050 b 1e+06: b M1 3.38, b M2 1.195, flux 1.5e-254; E1 106.3 57.7; E2 8998 7756 10461; with e^(-0.2 d): 38918 46139 79415, of this boundary 0 0 0; repaired 38918 46139 79415 (boundary 0)
+  ok   table row reproduced (upper bounds, boundary term as in the document)
+  ok   the same row holds with the repaired boundary term
+  delta 0.0020 b 1e+05: b M1 1.43, b M2 1.181, flux 2.5e-31; E1 93.5 33.2; E2 5158 4761 7069; with e^(-0.2 d): 16004 18716 33522, of this boundary 0 0 0; repaired 16004 18716 33522 (boundary 6e-35)
+  ok   table row reproduced (upper bounds, boundary term as in the document)
+  ok   the same row holds with the repaired boundary term
+  delta 0.0005 b 1e+08: b M1 0.21, b M2 1.174, flux 0.0e+00; E1 87.4 17.9; E2 3279 2598 4995; with e^(-0.2 d): 8454 8069 18297, of this boundary 0 0 0; repaired 8454 8069 18297 (boundary 0)
+  ok   table row reproduced (upper bounds, boundary term as in the document)
+  ok   the same row holds with the repaired boundary term
+   distance at which the undecayed boundary term exceeds the cap e^(-0.2 d) E2 (mm): {'5e+04': 18.4, '1e+05': 146.2}
+  ok   [planted, refused] b = 5000
+   local classical part 10.87 (11); Theorem 4 constant 1.636e+05 (1.7e5)
+   6 P(c > delta/2.02) at b = 3.7e6: 0.0067; P(t > 0.04) at 4e4, 1e5: 9.7e-53 1.8e-135; P(t > 0.005) at 2e5: 0.0035
+RESULT OK 12 s

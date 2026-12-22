@@ -167,3 +167,7 @@ Referee 1 (internal AI, own program on exact 2D SU(2) and 3D Z_2): no error in T
 4. **Answer 5:** 1.6 is the angle whose expected number in the box is 0.002; the typical largest angle is about 1.3. The conclusion on rare bad blocks stands for another reason (R4 in the report).
 5. **Number of steps.** 37 counts from b = 12, a threshold that KERNEL.md, Revision 1, withdrew. From b = 25 it is 87, from b = 665 about 2570. "A lattice gap for b <= b_0" does not follow from pieces other than 1 alone.
 6. **Missing from the list of section 6:** existence of a quasilocal block action near almost all fields; the base box and the first steps; the tilted variance bound.
+
+## Revision 2 (23 Dec 2026, coordinator, after remainder/REMAINDER.md; numerical evidence, one author, not refereed)
+The test named in section 6, piece 1, was made. At b = 2.3, after ONE sub-step with the hard midpoint kernel, the remainder per block site is at least 0.18 with 43 local terms (limit 0.01; Theorem 1 needs 1e-5 to 1e-6); typical fields fail too, and no b up to 40 was found where the plan works as stated. **So the plan, in the form "blocked action = short list of local terms plus a remainder small on all fields", fails.**
+What is left open: for one long-distance observable 16 terms act like a shift of b by -0.011(12), against a tolerance of about 0.04. So box numbers may be far less sensitive than the sup norm; there is no method to use this (it needs the open response bound).

@@ -222,7 +222,7 @@ theorem concl_of_inv {c m : ℝ} (hL : 1 ≤ L) {s0 : ℕ} (hs0 : L ≤ s0) (hm 
     have e1 : 0 ≤ c * (1 / (n : ℝ)) := by positivity
     have e2 : 0 ≤ m * (n : ℝ) := by positivity
     have h1 := tail_le hn1 (fun j => by have := w1 j; omega) (exp_pos _).le
-      (exp_lt_one (by linarith)) (h n hn w w1 w2)
+      (lt_of_lt_of_eq (exp_lt_exp.mpr (show _ < (0 : ℝ) by linarith)) exp_zero) (h n hn w w1 w2)
     refine h1.trans ?_
     rw [le_div_iff₀ (by norm_num)]
     calc _ ≤ exp (-(m * n + c * (1 + 1 / n))) * exp c :=

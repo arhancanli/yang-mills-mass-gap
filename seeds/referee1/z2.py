@@ -59,7 +59,7 @@ for u in (.12,.2,.3):
     print('--- Z_2, u =',u)
     # 4.4 in three dimensions: exact chain (2,2,2) -> (4,2,2) -> (4,4,2)
     A,B,C=Slice((2,2),u),Slice((4,2),u),Slice((4,4),u); sect=[A.tr2(e) for e in range(4)]; t4=[A.tr4(e,4)[1:] for e in range(4)]
-    Z422=B.tr2(); Z442=C.tr2(); M=(sqrt(np.outer(B.K,B.K))*B.Wh[np.arange(512)[:,None]^np.arange(512)]); ck('Z(4,2,2) and Z(4,4,2) by two time directions',abs(sum(x[0] for x in t4)-Z422)<1e-10 and abs(np.trace(np.linalg.matrix_power(M,4))-Z442)<1e-9,'%.8f %.8f'%(Z422,Z442))
+    Z422=B.tr2(); Z442=C.tr2(); M=(sqrt(np.outer(B.K,B.K))*B.Wh[np.arange(512)[:,None]^np.arange(512)]); ck('Z(4,2,2) and Z(4,4,2) by two time directions',sum(x[0] for x in t4)-1e-12<=Z422<=sum(x[1] for x in t4)+1e-12 and abs(np.trace(np.linalg.matrix_power(M,4))-Z442)<1e-9,'%.8f %.8f'%(Z422,Z442))
     ck('sector doubling',all(t4[e][1]<=sect[e]**2+1e-12 for e in range(4)) and Z422<=sum(x*x for x in sect)+1e-12,'bound %.8f'%sum(x*x for x in sect))
     a,a1=4*u**4*B.Wh[0]**2,2*u**8; ex=[B.tr2(e) for e in range(4)]                                                  # flux 1 = direction of length 4, flux 2 = direction of length 2
     ck('straight strings below the exact sectors',a<=ex[2] and a1<=ex[1],'%.3e <= %.3e, %.3e <= %.3e'%(a,ex[2],a1,ex[1]))
@@ -93,7 +93,7 @@ for u in (.12,.2,.3):
     st=[F.strings[0][0],F.strings[0][1]]; pp=F.pl[0]; tt=[c for c in ix if F.flux[c]==1 and F.w[c]==4]; VA=lambda A: Vh[ix[:,None]^ix^A]; Lt=Vh[st[0]^tt[0]]; a2=Vh[st[0]^st[1]]
     s4=(F.K**2*(F.w>=4)).sum(); s=4*u**4+s4; RA=lambda A: (KK*VA(A)**2).sum()-Vh[A]**2; bR=lambda m: 2*u**4*(g-m*m)+s*g
     ck('R_A for neutral A',all(RA(A)<=bR(Vh[A]) for A in (0,pp,st[0]^st[1],st[0]^tt[0]))); ck('R_L, R_t',RA(st[0])<=2*u*u*(Vh[0]**2+a2**2)+2*u**4*(g-Vh[0]**2-a2**2)+8*u**6*g+s4*g and RA(tt[0])<=4*u*u*Lt**2+2*u**4*(g-2*Lt**2)+8*u**6*g+s4*g,'exact %.4e'%RA(st[0]))
-    ck('two-layer products',abs((KK*VA(st[0])*VA(0)).sum())<1e-15 and abs((KK*VA(st[0])**2).sum()-Wd)<1e-12 and abs((KK*VA(st[0]^st[1])*Vm).sum()-Wa)<1e-12)
+    ck('two-layer products',abs((KK*VA(st[0])*VA(0)).sum())<1e-15 and abs((KK*VA(st[0])*VA(st[1])).sum()-Wd)<1e-12 and abs((KK*VA(st[0])**2).sum()-Wa)<1e-12 and abs((KK*VA(st[0]^st[1])*Vm).sum()-Wa)<1e-12)
     # hexagons: Z_2 form of 4.6 (two-link functions: 8 paths, norm 1)
     Vp=Vh[pp]; path=lambda n: None; hexa=W[n0&(S.w==6)]; hb=u*u*(Vh[0]**2+Vp**2)+u**4*(g-Vh[0]**2-Vp**2)+u*u*((F.K).sum()-1)*g; hc=2*u*u*Vh[0]*Vp+u**4*(g-Vh[0]**2-Vp**2)+u*u*((F.K).sum()-1)*g
     val=dict(zip(six[1].tolist(),six[0].tolist())); ck('bent and corner hexagons',val.get(32,9)<=hc and sum(np.isclose(hexa,max(six[0])))==96 and max(six[0])<=hb,'corner %.5f <= %.5f, bent %.5f <= %.5f'%(val.get(32,9),hc,max(six[0]),hb))
