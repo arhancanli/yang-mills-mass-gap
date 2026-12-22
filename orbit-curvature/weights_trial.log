@@ -1,0 +1,14 @@
+# weights_trial.py: upper bounds for mu from trial fields. Lines without mix= are single fields (mix=1).
+   gradient check 1.0123364738743566e-08
+n=2 dt=2 g^2=      4 gap 3.0232 | E(grad t_1) 2.615 | min E: fit 2.551 independent 2.557 (next starts 2.568 2.568) | non-gradient share 0.00 | share per link [0.   0.24 0.   0.24 0.   0.26 0.24] [34s]
+n=2 dt=2 g^2=      2 gap 3.3549 | E(grad t_1) 3.160 | min E: fit 2.929 independent 2.940 (next starts 2.964 2.964) | non-gradient share 0.01 | share per link [0.01 0.24 0.01 0.24 0.01 0.24 0.24] [62s]
+n=2 dt=2 g^2=      1 gap 6.1330 | E(grad t_1) 6.359 | min E: fit 5.535 independent 5.539 (next starts 5.535 5.535) | non-gradient share 0.00 | share per link [0.16 0.16 0.16 0.16 0.16 0.04 0.16] [130s]
+   gradient check 1.1572848962409128e-10
+n=3 dt=1 g^2=  1e+06 gap 3.0000 | E(grad t_1) 2.242 | min E: fit 2.129 independent 2.101 (next starts 2.248 2.248) | non-gradient share 0.00 | share per link [0.   0.25 0.   0.   0.25 0.   0.   0.25 0.25 0.  ] [62s]
+n=3 dt=1 g^2=      2 gap 3.3157 | E(grad t_1) 2.747 | min E: fit 2.503 independent 2.458 (next starts 2.503 2.503) | non-gradient share 0.01 | share per link [0.02 0.24 0.02 0.02 0.24 0.02 0.02 0.2  0.2  0.02] [118s]
+   gradient check 4.519385929427266e-10
+n=2 mix=3 dt=2 g^2=  1e+06 gap 3.0000 | E(grad t_1) 2.569 | min E: fit 2.386 independent 2.379 (other start 2.390) | non-gradient share 0.05 | share per link [0.12 0.12 0.12 0.12 0.12 0.29 0.12] [70s]
+   gradient check 4.268630735572042e-10
+n=2 mix=3 dt=1 g^2=      2 gap 3.3549 | E(grad t_1) 3.160 | min E: fit 2.837 independent 2.832 (other start 2.837) | non-gradient share 0.01 | share per link [0.1  0.17 0.1  0.17 0.1  0.19 0.17] [42s]
+   gradient check 1.094161982085117e-10
+n=3 mix=3 dt=1 g^2=  1e+06 gap 3.0000 | E(grad t_1) 2.242 | min E: fit 1.998 independent 1.985 (other start 2.000) | non-gradient share 0.07 | share per link [0.   0.2  0.05 0.   0.2  0.05 0.   0.2  0.25 0.05] [112s]

@@ -105,26 +105,40 @@ def odd(coef):       # bounds for sum_k coef(k) E|s|^(2k+1), coef >= 0
     return t/PI[1],t/PI[0]
 def dat(m,c,n2,top):
     r=sq_up(n2-m[0]**2); return rnd(m[1],1),r,max(rnd(max(abs(c[0]),abs(c[1]))/3,1),r/5),rnd(max(top-m[0],m[1]),1)
-M=2000; rt=[F(isqrt((M*M-k*k)<<80),M<<40) for k in range(M+1)]        # lower bounds for sqrt(1-(k/M)^2)
-def csh(x):
-    z=x*x; t=F(1); a=F(0)
-    for i in range(10): a+=t; t=rnd(t*z/((2*i+1)*(2*i+2)),1)
-    return rnd(a,0)-F(1,2**140),rnd(a,1)+F(1,10**20)
+def up(x): return rnd(x,1)
+def dn(x): return rnd(x,0)
+def fint(b):
+    """bounds for int |f_i| and int |f_i| 4 s^2 at coupling b, from the moments J_n = int_0^a s^(2n) sqrt(1-s^2) ds, a = the zero of f_i up to 2^-60"""
+    c=c0(b); f=lambda s:(sum((b*s)**(2*n)/factorial(2*n) for n in range(14)))
+    lo,hi=F(0),F(1)
+    for _ in range(60):
+        m=(lo+hi)/2
+        if f(m)<c[0]: lo=m
+        else: hi=m
+    a=lo; r=1-a*a; q1=sq_up(r); q0=q1-F(1,2**198)                                 # q0 <= sqrt(1-a^2) <= q1
+    t=a; asn=F(0)
+    for n in range(100): asn+=up(t/(2*n+1)); t=up(t*a*a*F(2*n+1,2*n+2))
+    asn=(dn(asn-F(1,2**140)),up(asn+F(1,2**140)))
+    J=[((a*q0+asn[0])/2,(a*q1+asn[1])/2)]
+    for n in range(1,17): J.append((dn((-a**(2*n-1)*r*q1+(2*n-1)*J[-1][0])/(2*n+2)),up((-a**(2*n-1)*r*q0+(2*n-1)*J[-1][1])/(2*n+2))))
+    C=[b**(2*n)/factorial(2*n) for n in range(15)]; tail=F(1,10**25)
+    def part(k):    # - int_0^a f_i s^(2k) sqrt(1-s^2) ds
+        return J[k][0]-(sum(C[n]*J[n+k][1] for n in range(15))+tail)/c[0], J[k][1]-sum(C[n]*J[n+k][0] for n in range(15))/c[1]
+    p0,p1=part(0),part(1); d=F(1,2**50)                                             # d covers the error in the zero
+    m=(8*p0[0]/PI[1]-d,8*p0[1]/PI[0]+d)
+    ev=[F(1,4)]                                                                    # E s^(2n+2)
+    for n in range(1,16): ev.append(ev[-1]*F(2*n+1,2*n+4))
+    tot=(4*sum(C[n]*ev[n] for n in range(15))/c[1]-1,4*(sum(C[n]*ev[n] for n in range(15))+tail)/c[0]-1)   # int f_i 4 s^2
+    w=(tot[0]+32*p1[0]/PI[1]-d,tot[1]+32*p1[1]/PI[0]+d)
+    return (dn(m[0]),up(m[1])),(dn(w[0]-m[1]),up(w[1]-m[0]))
 def data(ba,bz):   # data valid for every b in [ba,bz]
     ca,cz=c0(ba),c0(bz)
     mh=(odd(lambda k:ba**(2*k+1)/factorial(2*k+1))[0]/ca[1],(odd(lambda k:bz**(2*k+1)/factorial(2*k+1))[1]+F(1,10**30))/cz[0])
     sh=(odd(lambda k:4*ba**(2*k+1)/factorial(2*k+1)*F(2*k+2,2*k+5))[0]/ca[1],(odd(lambda k:4*bz**(2*k+1)/factorial(2*k+1)*F(2*k+2,2*k+5))[1]+F(1,10**30))/cz[0])     # E g_h 4 s^2
     c1h=(sh[0]-mh[1],sh[1]-mh[0])
-    ch=[]
-    for k in range(M+1):
-        ch.append((rnd(csh(ba*F(k,M))[0]/cz[1]-1,0),rnd(csh(bz*F(k,M))[1]/ca[0]-1,1)))
-    lo=hi=clo=chi=F(0)
-    for k in range(M):   # cell [k/M,(k+1)/M]; f_i increasing in |s|; both signs of s give the factor 2
-        x,y=ch[k][0],ch[k+1][1]; gl=F(0) if x<0<y else min(abs(x),abs(y)); gu=max(abs(x),abs(y))
-        wl=2*rt[k+1]/M*2/PI[1]; wu=2*(rt[k]+F(1,1<<39))/M*2/PI[0]; lo+=gl*wl; hi+=gu*wu
-        e0,e1=4*F(k,M)**2-1,4*F(k+1,M)**2-1
-        clo+=min(e0*gl*wl,e0*gu*wu); chi+=max(e1*gl*wl,e1*gu*wu)
-    mi,c1i=(rnd(lo,0),rnd(hi,1)),(rnd(clo,0),rnd(chi,1))
+    (mz,cz1)=fint(bz); (ma,_)=fint(ba) if ba!=bz else (mz,cz1)
+    dif=(ex(bz)[1]+ex(-bz)[1])/2/ca[0]-(ex(ba)[0]+ex(-ba)[0])/2/cz[1] if ba!=bz else F(0)
+    mi=(ma[0],mz[1]); c1i=(cz1[0]-dif,cz1[1]+dif)
     nh=(c0(2*bz)[1]-1)/2/cz[0]**2; ni=(c0(2*bz)[1]+1)/(2*cz[0]**2)-1; e1,e2=ex(bz),ex(-bz)
     DH=dat(mh,c1h,nh,(e1[1]-e2[0])/2/cz[0]); DI=dat(mi,c1i,ni,max((e1[1]+e2[1])/2/cz[0]-1,1-1/cz[1]))
     return DH,DI,mi
@@ -161,9 +175,14 @@ def star(ty,DH,DI):
         for e in on: w*=D[e][1]
         t+=w
     return t
+PAIR=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]; REPS=set()
+def perms(l): return [[]] if not l else [[x]+r for x in l for r in perms([y for y in l if y!=x])]
+for n in range(1,3**6):      # classes of assignments under permutations of the four links
+    ty=[n//3**k%3 for k in range(6)]
+    REPS.add(max(tuple(ty[PAIR.index((min(g[a],g[b_]),max(g[a],g[b_])))] for a,b_ in PAIR) for g in perms([0,1,2,3])))
 def allok(DH,DI):
-    for n in range(1,3**6):
-        ty=[n//3**k%3 for k in range(6)]
+    DH,DI=[tuple(rnd(x,1,80) for x in D) for D in (DH,DI)]
+    for ty in REPS:
         if star(ty,DH,DI)>kh**ty.count(1)*ki**ty.count(2): return False
     return True
 DH,DI,mi=data(b,b); ck("C4 star inequality, 728 types",allok(DH,DI),"full star %.8f < %.8f; m_i in [%.8f, %.8f]"%(float(star([1]*6,DH,DI)),float(kh**6),float(mi[0]),float(mi[1])))

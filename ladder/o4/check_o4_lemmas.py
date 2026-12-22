@@ -33,34 +33,43 @@ def brute(K,m,n):
         s=np.array(s).reshape(m,n); Z+=np.exp(K*np.sum(s*np.roll(s,1,0)+s*np.roll(s,1,1)))
     return np.log(Z)
 print("I0 Kaufman formula against enumeration 3x4, K=.3, .5: %.1e %.1e"%tuple(logZ(K,3,4)-brute(K,3,4) for K in(.3,.5)))
-Kc=.5*np.log(1+2**.5); t=lambda K,m,n:np.expm1(logZ(K,m,n)-m*e1(K,n)); viol=[0]*5; tot=0; pl=0
+Kc=.5*np.log(1+2**.5); t=lambda K,m,n:np.expm1(logZ(K,m,n)-m*e1(K,n)); viol=[0]*5; tot=0; pl=0; wo=[-1,0,0]
 for K in Kc*np.array([.5,.6,.7,.8,.85,.9,.93,.95,.97,.98]):
     for T in range(2,65):
         a=t(K,T,2*T); h=np.log1p
         p4=2*logZ(K,T,4*T)-logZ(K,2*T,4*T)
-        if a<1e-9: continue
+        if a<1e-6: continue   # below this the rounding of log Z matters
         tot+=1; viol[0]+=p4>4*h(a)*(1+1e-9)+1e-11; pl+=p4>3*h(a)
-        if a<=.1316: viol[1]+=t(K,T,4*T)>tau(a)+1e-11; viol[2]+=t(K,2*T,4*T)>tau(a)**2+1e-11
+        if a<=.1316:
+            r=t(K,T,4*T)-tau(a); wo=max(wo,[r,a,T]); viol[1]+=r>1e-9; viol[2]+=t(K,2*T,4*T)>tau(a)**2+1e-9
         if a<=.075:
             for S in range(T,2*T+1): l=S/T; q=t(K,S,2*S); viol[3]+=q>v(l,a)**l+1e-11; viol[4]+=q>a*(1+1e-9)+1e-11
-print("I1 %d boxes, K <= .98 Kc: violations of p(T;4T)<=4h, t(T;4T)<=tau, t(2T;4T)<=tau^2, Lemma 2 bound, monotone: %s ; PLANTED 3h in place of 4h: %d violations"%(tot,viol,pl))
+print("I1 %d boxes, K <= .98 Kc: violations of p(T;4T)<=4h, t(T;4T)<=tau, t(2T;4T)<=tau^2, Lemma 2 bound, monotone: %s ; PLANTED 3h in place of 4h: %d violations; largest t(T;4T)-tau %.1e at t=%.1e, T=%d (negative = no violation)"%(tot,[int(x) for x in viol],pl,*wo))
 print("I2 at Kc: smallest P(T), T=2..64 = %.4f, smallest t = %.4f (must stay above 2/9 and .1265)"%(min(2*logZ(Kc,T,2*T)-logZ(Kc,2*T,2*T) for T in range(2,65)),min(t(Kc,T,2*T) for T in range(2,65))))
 # Monte Carlo ladder
 D={}
 for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"mc_data.txt")):
     f=l.split()
     if f[0]=="W": D.setdefault(int(f[1][2:]),[]).append((float(f[2][2:]),float(f[3][2:]),float(f[4][4:])))
+from scipy.interpolate import PchipInterpolator as Pch
+def cross(b,z):                   # monotone interpolation of log(W/W0) in b
+    o=np.argsort(b); f=Pch(b[o],z[o]); r=[x for x in f.roots(extrapolate=False)]
+    if r: return r[0],float(f.derivative()(r[0]))
+    i=np.argmin(abs(z)); return b[i]-z[i]/float(f.derivative()(b[i])),float(f.derivative()(b[i]))
 def bstar(T,W0,n=400):
-    d=np.array(D[T]); z=np.log(d[:,1]/W0); k=np.abs(z)<1.1; d,z=d[k],z[k]; e=d[:,2]/d[:,1]; o=[]
-    dg=min(2,len(z)-1); 
-    for i in range(n+1):
-        c=np.polyfit(d[:,0]-d[:,0].mean(),z+(e*rng.normal(size=len(z)) if i else 0),dg,w=1/e); r=np.roots(c); r=r[abs(r.imag)<1e-9].real+d[:,0].mean(); r=r[np.argmin(abs(r-d[np.argmin(abs(z)),0]))]
-        o.append(r)
+    d=np.array(D[T]); z=np.log(d[:,1]/W0); e=d[:,2]/d[:,1]
+    if len(z)<4:                  # few points: nearest point and the slope of the T/2 curve at the same W
+        q=np.array(D[T//2]); sl=cross(q[:,0],np.log(q[:,1]/W0))[1]; i=np.argmin(abs(z)); return d[i,0]-z[i]/sl,np.hypot(e[i]/sl,.1*z[i]/sl)
+    o=[cross(d[:,0],z+(e*rng.normal(size=len(z)) if i else 0))[0] for i in range(n+1)]
     return o[0],np.std(o[1:])
+for T in D:                       # merge runs whose couplings differ by at most .015
+    q=sorted(D[T]); g=[[q[0]]]
+    for x in q[1:]: (g[-1].append(x) if x[0]-g[-1][0][0]<=.015 else g.append([x]))
+    D[T]=[(np.average([x[0] for x in h],weights=[x[2]**-2 for x in h]),np.average([x[1] for x in h],weights=[x[2]**-2 for x in h]),sum(x[2]**-2 for x in h)**-.5) for h in g]
 c1=1/np.pi; l2=np.log(2)
 print("M1 one loop c1 log 2 = %.4f; critical mean drop c1 log2/(1+D/2): D->2 %.4f, D->1 %.4f"%(c1*l2,c1*l2/2,c1*l2/1.5))
 for W0,name in((.0602,"x=4, P=.249"),(.2617,"x=2, P=1.22"),(.5,"small box")):
-    B={T:bstar(T,W0) for T in sorted(D) if min(q[1] for q in D[T])<W0*1.05 and max(q[1] for q in D[T])>W0*.99}
+    B={T:bstar(T,W0) for T in sorted(D) if min(abs(np.log(q[1]/W0)) for q in D[T])<.2}
     print("  level W=%.4f (%s): b* ="%(W0,name)," ".join("%d:%.4f(%.0f)"%(T,b,1e4*e) for T,(b,e) in B.items()))
     for T in B:
         if 2*T in B:

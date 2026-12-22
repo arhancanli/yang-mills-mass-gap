@@ -42,3 +42,5 @@ YMLadder exit=0 time=598s sha256=07c2dca1f2bd88db
 'QV.LatticeGauge.chain_iff_box' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QV.LatticeGauge.SU2Transport_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QV.LatticeGauge.SU2_gap_of_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Planted: errors before=0 in planted_rate=1 in planted_size=2
+RESULT OK: all files compile; 29 theorems use propext, Classical.choice, Quot.sound only; both planted variants rejected

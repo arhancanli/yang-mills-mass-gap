@@ -1,0 +1,13 @@
+ok   C1 lambda_max(tau1) <= lambda_hi 1.137899497493
+ok   C2 touching probability bound <= h [0.034150552 +/- 3.76e-10]
+ok   C3 1-n pi^2 >= (1-pi)^(n pi), n=1..5 
+ok   C4 sup norms <= 1 and star inequality for all 728 types full star [0.00015741752 +/- 1.03e-12] < [0.00015795659 +/- 2.25e-12]
+ok   C9a sup norms of f_h, f_i at 0.23 <= kappa_h, kappa_i 
+ok   C9b star inequality on [0.23, b] 14 intervals
+ok   C5 x0*C <= tau*(1+Y) [0.28943924 +/- 3.96e-9]
+ok   C6 zeta0*C <= Y [0.037458306 +/- 3.98e-10]
+ok   C7 2*S <= A [0.073711321 +/- 3.65e-10]
+ok   C8 |D(T;b)| <= 1/46 [1.8034e-8 +/- 9.39e-14]
+star data (m,rho,sig,sup) half: ['0.2152514', '0.1361877', '0.04391512', '0.3053657'] integer: ['0.02692164', '0.01840849', '0.003681697', '0.07181653'] C 1.1985046
+RESULT PASS b = 103/200
+$PY -I code/cert_a.py params.json  0.13s user 0.08s system 22% cpu 0.932 total

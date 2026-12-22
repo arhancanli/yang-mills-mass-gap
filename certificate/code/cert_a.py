@@ -52,24 +52,31 @@ def Bd(a,dg,D):
                 x,y=[e for e in a if e!=hub and v in E6[e]]; val*=mn([D[x][1]*D[y][2],D[x][2]*D[y][1]])
         return val
     return prod(D[e][1] for e in a)
-def star(b):      # b may be a ball: then the statement holds for every coupling in it
-    cc=c0(b); pi_=arb.pi()
-    def integ(f,lo,hi): return acb.integral(lambda z,_:f(z),acb(lo),acb(hi),rel_tol=arb(2)**-40,abs_tol=arb(2)**-40).real*2/pi_
-    def moments(f,cut):   # f even in s; f>=0 on (0,cut), f<=0 on (cut,pi/2)
-        out=[]
-        for e in (lambda c:acb(1),lambda c:4*c*c-1):
-            F_=lambda z:f(z.cos())*z.sin()**2*e(z.cos())
-            out.append(2*(integ(F_,arb(0),cut)-(integ(F_,cut,pi_/2) if cut is not HALF else 0)))
-        return out
-    HALF=pi_/2
-    mh,c1h=moments(lambda c:(acb(b)*c).sinh()/acb(cc),HALF)
-    cut=((cc.acosh())/b).acos(); mi,c1i=moments(lambda c:(acb(b)*c).cosh()/acb(cc)-1,cut)
-    n2h=(c0(2*b)-1)/2/cc**2; n2i=(c0(2*b)+1)/(2*cc**2)-1
-    def mx(x,y): return x.max(y)
-    def dat(m,c1,n2,top): r=(n2-m*m).sqrt(); return m,r,mx(abs(c1)/3,r/5),mx(top-m,m)
-    DH=dat(mh,c1h,n2h,b.sinh()/cc); DI=dat(mi,c1i,n2i,mx(b.cosh()/cc-1,1-1/cc))
+import math
+CLS={}
+for ty in itertools.product((0,1,2),repeat=6):      # one representative per class under permutations of the four links
+    key=min(tuple(ty[E6.index(tuple(sorted((q_[a],q_[b_]))))] for a,b_ in E6) for q_ in itertools.permutations(range(4)))
+    CLS.setdefault(key,0); CLS[key]+=1
+def star(ba,bz):      # valid for every coupling in [ba,bz]: monotone quantities at the end points, the first moment of |f_i| chi_1 with a ball
+    pi_=arb.pi(); HALF=pi_/2; tol=arb(2)**-50
+    def integ(f,lo,hi): return acb.integral(lambda z,_:f(z),acb(lo),acb(hi),rel_tol=tol,abs_tol=tol).real*4/pi_
+    ca,cz=c0(ba),c0(bz); up=lambda x:arb(x.upper()); dn=lambda x:arb(x.lower())
+    gh=lambda b,c,w:integ(lambda z:(acb(b)*z.cos()).sinh()/acb(c)*z.sin()**2*w(z.cos()),arb(0),HALF)
+    one_=lambda c:acb(1); four=lambda c:4*c*c
+    mh0,mh1=dn(gh(ba,ca,one_)),up(gh(bz,cz,one_)); s0,s1=dn(gh(ba,ca,four)),up(gh(bz,cz,four))
+    def fi(b,c,w):
+        cut=(c.acosh()/b).acos(); F_=lambda z:((acb(b)*z.cos()).cosh()/acb(c)-1)*z.sin()**2*w(z.cos())
+        return integ(F_,arb(0),cut)-integ(F_,cut,HALF)
+    mi0,mi1=dn(fi(ba,ca,one_)),up(fi(bz,cz,one_))
+    if ba is bz: c1i=fi(bz,cz,lambda c:4*c*c-1)
+    else:       # |f_i(b)| and |f_i(bz)| differ pointwise by at most sup |f_i(b)-f_i(bz)| <= (cosh bz/ca - 1) - (cosh ba/cz - 1); int |chi_1| <= 1
+        c1i=abs(fi(bz,cz,lambda c:4*c*c-1))+(bz.cosh()/ca-ba.cosh()/cz)
+    n2h=(c0(2*bz)-1)/2/cz**2; n2i=(c0(2*bz)+1)/(2*cz**2)-1
+    mx=lambda x,y:x.max(y)
+    def dat(m0,m1,c1,n2,top): r=up((n2-m0*m0).sqrt()); return m1,r,up(mx(c1/3,r/5)),up(mx(top-m0,m1))
+    DH=dat(mh0,mh1,mx(abs(s1-mh0),abs(s0-mh1)),n2h,bz.sinh()/cz); DI=dat(mi0,mi1,abs(c1i),n2i,mx(bz.cosh()/cz-1,1-1/cz))
     good=True; full=None
-    for ty in itertools.product((0,1,2),repeat=6):
+    for ty in CLS:
         D={e:(DH if t==1 else DI) for e,t in enumerate(ty) if t}
         if not D: continue
         tot=prod(D[e][0] for e in D)
@@ -77,23 +84,18 @@ def star(b):      # b may be a ball: then the statement holds for every coupling
             if all(e in D for e in a): tot+=prod(D[e][0] for e in D if e not in a)*Bd(a,dg,D)
         good&=bool(tot<=kh**ty.count(1)*ki**ty.count(2))
         if ty==(1,)*6: full=tot
-    return good and bool(b.sinh()/cc<1 and b.cosh()/cc-1<1),full,DH,DI
-good,full,DH,DI=star(b)
+    return good and bool(bz.sinh()/cz<1 and bz.cosh()/cz-1<1),full,DH,DI
+good,full,DH,DI=star(b,b)
 ck("C4 sup norms <= 1 and star inequality for all 728 types",good,"full star %s < %s"%(full.str(8),(kh**6).str(8)))
 # C9: the same kappa for every smaller coupling: sup norms up to b0 = 0.23, balls from b0 to b
 b0=A_("23/100"); ck("C9a sup norms of f_h, f_i at 0.23 <= kappa_h, kappa_i",b0.sinh()<kh and b0.cosh()-1<ki)
-def scan(b1,b2,depth=0):
-    m=(b1+b2)/2; r=(b2-b1)/2
-    x=arb(fmpq(m.numerator,m.denominator),0)+arb(0,1)*arb(fmpq(r.numerator,r.denominator))
-    try: g=star(x)[0]
-    except Exception: g=False
-    if g: return 1
-    if depth>9: return -10**6
-    return scan(b1,m,depth+1)+scan(m,b2,depth+1)
 if "noscan" not in sys.argv:
-    prec=ctx.prec; ctx.prec=64; n=0; bb=F(P["b"]); lo=F(23,100)
-    while lo<bb: hi=min(bb,lo+F(1,50)); n+=scan(lo,hi); lo=hi
-    ctx.prec=prec; ck("C9b star inequality on [0.23, b]",n>0,"%d balls"%n)
+    prec=ctx.prec; ctx.prec=80; n=0; z=F(P["b"]); step=F(1,2000); fine=True
+    while z>F(23,100) and fine:
+        a=max(F(23,100),z-step)
+        if star(arb(fmpq(a.numerator,a.denominator)),arb(fmpq(z.numerator,z.denominator)))[0]: n+=1; z=a; step*=2
+        else: step/=2; fine=step>F(1,10**6)
+    ctx.prec=prec; ck("C9b star inequality on [0.23, b]",fine,"%d intervals"%n)
 q=(1-1/L)**2; x0=kh**q*(A+d).exp(); y0=ki**q*(A+d).exp()
 ck("C5 x0*C <= tau*(1+Y)",x0*C4<tau*(1+Y),(x0*C4/(1+Y)).str(8)); ck("C6 zeta0*C <= Y",y0*C4<Y,(y0*C4).str(8))
 S=h+15*pi**2*(3*h+125*pi**3); ck("C7 2*S <= A",2*S<A,(2*S).str(8))

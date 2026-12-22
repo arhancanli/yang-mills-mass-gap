@@ -1,0 +1,31 @@
+# weights_num.py: sampled constraints. mu = least value on the constraint fields, pool = on all candidate fields, valid = on untouched fields (minimum; 1e-3 quantile).
+n=1 links 4 loops 1 | gradient test 5.1e-07 Hessian formula 2.1e-07 blocks 0.0 | Laplacian of single loops 0.0
+n=1 deg=8 g^2=  1e+06 residual 6e-12 gap 3.0000,8.000 | no weights 2.000 | range 0: mu 2.999 pool 2.999 valid 2.999 (1e-3: 2.999) [1s]
+n=1 deg=8 g^2=      8 residual 3e-17 gap 3.0018,8.002 | no weights 2.000 | range 0: mu 3.001 pool 3.001 valid 3.001 (1e-3: 3.001) [2s]
+n=1 deg=8 g^2=      4 residual 3e-13 gap 3.0290,8.024 | no weights 2.000 | range 0: mu 3.028 pool 3.028 valid 3.028 (1e-3: 3.028) [2s]
+n=1 deg=8 g^2=      2 residual 2e-10 gap 3.4263,8.371 | no weights 2.001 | range 0: mu 3.426 pool 3.426 valid 3.426 (1e-3: 3.426) [2s]
+n=1 deg=8 g^2=      1 residual 7e-07 gap 6.5376,12.161 | no weights 2.042 | range 0: mu 6.537 pool 6.537 valid 6.537 (1e-3: 6.537) [2s]
+n=1 deg=8 g^2=    0.5 residual 1e-02 gap 14.6539,28.068 | no weights 2.164 | range 0: mu 14.635 pool 14.635 valid 14.635 (1e-3: 14.635) [3s]
+n=2 links 7 loops 3 | gradient test 4.3e-07 Hessian formula 1.0e-07 blocks 0.0 | Laplacian of single loops 0.0
+n=2 deg=5 g^2=  1e+06 residual 8e-12 gap 3.0000,3.000 | no weights 1.636 | range 0: mu 2.082 pool 2.080 valid 2.076 (1e-3: 2.080) | range 1: mu 2.149 pool 2.146 valid 2.133 (1e-3: 2.144) [59s]
+n=2 deg=5 g^2=      2 residual 9e-09 gap 3.3543,3.427 | no weights 1.232 | range 0: mu 2.316 pool 2.311 valid 2.312 (1e-3: 2.313) | range 1: mu 2.568 pool 2.560 valid 2.550 (1e-3: 2.560) [118s]
+n=2 links 7 loops 3 | gradient test 4.3e-07 Hessian formula 1.0e-07 blocks 0.0 | Laplacian of single loops 0.0
+n=2 deg=3 g^2=  1e+06 residual 8e-12 gap 3.0000,3.000 | no weights 1.636 | range 1: mu 2.058 pool 2.056 valid 2.055 (1e-3: 2.056) [36s]
+n=2 links 7 loops 3 | gradient test 4.3e-07 Hessian formula 1.0e-07 blocks 0.0 | Laplacian of single loops 0.0
+n=2 deg=7 g^2=  1e+06 residual 8e-12 gap 3.0000,3.000 | no weights 1.636 | range 1: mu 2.183 pool 2.177 valid 2.165 (1e-3: 2.173) [58s]
+n=2 links 7 loops 3 | gradient test 4.3e-07 Hessian formula 1.0e-07 blocks 0.0 | Laplacian of single loops 0.0
+n=2 deg=5 g^2=      1 residual 1e-03 gap 6.1199,6.550 | no weights -4.035 | range 0: mu 3.935 pool 3.902 valid 3.888 (1e-3: 3.922) | range 1: mu 4.849 pool 4.845 valid 4.812 (1e-3: 4.847) [59s]
+   links [0, 2, 4] own plaquettes [0]: std of log w 0.262, relative part beyond distance 0,1,..: 0.426 0.000
+   links [1, 3, 6] own plaquettes [1]: std of log w 0.263, relative part beyond distance 0,1,..: 0.419 0.000
+   links [5] own plaquettes [0, 1]: std of log w 0.363, relative part beyond distance 0,1,..: 0.000 0.000
+n=3 links 10 loops 7 | gradient test 3.1e-06 Hessian formula 8.9e-06 blocks 0.0 | Laplacian of single loops 0.0
+n=3 deg=3 g^2=  1e+06 residual 1e-11 gap 3.0000,3.000 | no weights 1.376 | range 0: mu 1.476 pool 1.476 valid 1.434 (1e-3: 1.461) | range 1: mu 1.497 pool 1.490 valid 1.427 (1e-3: 1.470) [137s]
+n=3 links 10 loops 7 | gradient test 3.1e-06 Hessian formula 8.9e-06 blocks 0.0 | Laplacian of single loops 0.0
+n=3 deg=3 g^2=      2 residual 5e-05 gap 3.3194,3.388 | no weights 0.068 | range 0: mu 1.702 pool 1.689 valid 1.619 (1e-3: 1.682) | range 1: mu 1.862 pool 1.796 valid 1.788 (1e-3: 1.827) [143s]
+n=3 links 10 loops 7 | gradient test 3.1e-06 Hessian formula 8.9e-06 blocks 0.0 | Laplacian of single loops 0.0
+n=3 deg=3 g^2=      2 residual 5e-05 gap 3.3194,3.388 | no weights 0.068 | range 2: mu 1.851 pool -50.098 valid 0.797 (1e-3: 1.798) [73s]
+   links [0, 3, 6] own plaquettes [0]: std of log w 0.200, relative part beyond distance 0,1,..: 0.329 0.180 0.000
+   links [1, 4] own plaquettes [1]: std of log w 0.182, relative part beyond distance 0,1,..: 0.145 0.000 0.000
+   links [2, 5, 9] own plaquettes [2]: std of log w 0.197, relative part beyond distance 0,1,..: 0.334 0.238 0.000
+   links [7] own plaquettes [0, 1]: std of log w 0.209, relative part beyond distance 0,1,..: 0.166 0.000 0.000
+   links [8] own plaquettes [1, 2]: std of log w 0.212, relative part beyond distance 0,1,..: 0.176 0.000 0.000
