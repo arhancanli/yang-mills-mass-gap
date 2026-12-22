@@ -162,15 +162,16 @@ def threshold(e, s=2, K=400):
     e = (t-c*K/(K-1))/K; return e if e.a < best.a else best
 if __name__ == '__main__':
     T = Table(); bad = []; x4 = lambda k: I(k)/10000
-    cells = [(round(float(l[1:7])*1e4), round(float(l[9:15])*1e4)) for l in open(os.path.join(HERE, 'cover.log')) if l[0] == '[']
-    END, THR = 7700, '0.0445'
-    ok = cells[0][0] == 0 and cells[-1][1] == END and all(a[1] == b[0] for a, b in zip(cells, cells[1:])); print('cells join up:', ok); bad += [not ok]
-    worst = 0
-    for a, b in cells:
-        p = upper(x4(b), T); p = None if p is None else 2*p-(lower(x4(a)) if a else 0); good = p is not None and p.b < I(THR).a; bad += [not good]; worst = max(worst, float(p.b))
-    print('largest cell bound %.6f < %s:' % (worst, THR), not any(bad))
+    for name, END, THR in (('cover_075.log', 7500, '0.0330'), ('cover.log', 7700, '0.0445')):
+        cells = [(round(float(l[1:7])*1e4), round(float(l[9:15])*1e4)) for l in open(os.path.join(HERE, name)) if l[0] == '[']
+        ok = cells[0][0] == 0 and cells[-1][1] == END and all(a[1] == b[0] for a, b in zip(cells, cells[1:])); bad += [not ok]
+        worst = 0
+        for a, b in cells:
+            p = upper(x4(b), T); p = None if p is None else 2*p-(lower(x4(a)) if a else 0); good = p is not None and p.b < I(THR).a; bad += [not good]; worst = max(worst, float(p.b))
+        print('%s: %d cells join up: %s; largest cell bound for b <= %.2f: %.6f < %s: %s' % (name, len(cells), ok, END/1e4, worst, THR, not any(bad)))
     p = 2*upper(x4(7700), T)-lower(x4(7700)); print('P(2;0.77) <= %.6f' % float(p.b))
-    g = threshold(THR); print('threshold', THR, 'propagates:', g is not None, ' gap > %.5f' % float(g.a)); bad += [g is None]
+    for e in ('0.0330', '0.044423', THR):
+        g = threshold(e); print('threshold', e, 'propagates:', g is not None, ' gap > %.5f' % float(g.a)); bad += [g is None]
     # must-fail inputs
     F = []
     F += [('b = 0.78 at threshold 0.0445', not (2*upper(x4(7800), T)-lower(x4(7800))).b < I(THR).a)]

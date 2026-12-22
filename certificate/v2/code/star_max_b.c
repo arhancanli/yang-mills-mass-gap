@@ -7,7 +7,7 @@
 static double T[4096];static int D[81][4],HM[81],AM[81];
 static int canon(int x){int d[4];for(int i=0;i<4;i++)d[i]=D[x][i]; /* corner (1s,2u) at position s+2u; group: s flip, u flip, swap */
  for(int a=0;a<2;a++)for(int b=0;b<2;b++)for(int w=0;w<2;w++){int y=0,p=1;for(int k=0;k<4;k++,p*=3){int s=k&1,u=k>>1;if(w){int q=s;s=u;u=q;}s^=a;u^=b;y+=p*d[s+2*u];}if(y<x)return 0;}return 1;}
-int main(){double lt,lp,aH,aX,be,P,lr,eta;if(scanf("%lf%lf%lf%lf%lf%lf%lf%lf",&lt,&lp,&aH,&aX,&be,&P,&lr,&eta)!=8)return 1;for(int i=0;i<4096;i++)if(scanf("%lf",T+i)!=1)return 1;
+int main(){double lt,lp,ld,aH,aD,aX,be,P,lr,eta;if(scanf("%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf",&lt,&lp,&ld,&aH,&aD,&aX,&be,&P,&lr,&eta)!=10)return 1;for(int i=0;i<4096;i++)if(scanf("%lf",T+i)!=1)return 1;
  for(int x=0;x<81;x++){int y=x;HM[x]=AM[x]=0;for(int i=0;i<4;i++){D[x][i]=y%3;y/=3;if(D[x][i])AM[x]|=1<<i;if(D[x][i]==1)HM[x]|=1<<i;}}
  static int L2[2][81],n2[2];static int Lm[2][16][81],nm[2][16];for(int x=0;x<81;x++){int p=__builtin_popcount(HM[x])&1;L2[p][n2[p]++]=x;Lm[p][HM[x]][nm[p][HM[x]]++]=x;}
  double best=-1e9;long cnt=0;double tab[9][5];
@@ -26,5 +26,10 @@ int main(){double lt,lp,aH,aX,be,P,lr,eta;if(scanf("%lf%lf%lf%lf%lf%lf%lf%lf",&l
     for(int s=0;s<2;s++)for(int u=0;u<2;u++){SET(s,2+u,D[a][s+2*u]);SET(4+s,6+u,D[c][s+2*u]);}
     for(int l=0;l<4;l++)for(int r=0;r<4;r++)SET(l,4+r,D[w[l]][r]);
     N=NH+NI;double S=0;for(int s=0;s<16;s++){int l1=s&1,l2=2+(s>>1&1),l3=4+(s>>2&1),l4=6+(s>>3&1);S+=T[lab[l1][l2]+4*lab[l1][l3]+16*lab[l1][l4]+64*lab[l2][l3]+256*lab[l2][l4]+1024*lab[l3][l4]];}
-    double A=S*eta/16-(NH*lt+NI*lp)/4+tab[d][op]+aH*mm+aX*(d*(d-1)/2-op-N-mm);A*=4./N;cnt++;if(A>best)best=A;}}}}}
+    cnt++;double A0=S*eta/16-(NH*lt+NI*lp)/4+tab[d][op]+aX*(d*(d-1)/2-op-N-mm);
+    if(4*(A0+mm*(aD>aH?aD:aH)+NI*(lp-ld)/4)<=best*N)continue;   /* cannot raise the maximum */
+    int adj[8]={0};for(int x=0;x<8;x++)adj[x]=1<<x;for(int x=0;x<8;x++)for(int y=x+1;y<8;y++)if(x/2!=y/2&&lab[x][y]==1){adj[x]|=1<<y;adj[y]|=1<<x;}
+    for(int r=0;r<3;r++)for(int x=0;x<8;x++){int u=0;for(int y=0;y<8;y++)if(adj[x]>>y&1)u|=adj[y];adj[x]=u;}
+    for(int x=0;x<8;x++)for(int y=x+1;y<8;y++)if(x/2!=y/2){if(lab[x][y]==3)A0+=(adj[x]>>y&1)?aH:aD;if(lab[x][y]==2&&(HF>>x&1)&&(HF>>y&1))A0+=(lp-ld)/4;}
+    A0*=4./N;if(A0>best)best=A0;}}}}}
  printf("LOGRHO %.12f types %ld\n",best,cnt);}

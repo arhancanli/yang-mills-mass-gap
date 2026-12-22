@@ -1,10 +1,11 @@
-b=71/100: FAIL E8b site inequality for all closed site types max 0.004418570583 < -0.02846 RESULT REJECT b = 71/100 T = 131072 
-pi=0.068: FAIL E8b site inequality for all closed site types max -0.004589964906 < -0.0284 RESULT REJECT b = 69/100 T = 131072 
-rho=0.9800 rplus=1.0276: FAIL E5 contraction q < 1 cubes 0.019315741, q = 1.2465715 RESULT REJECT b = 69/100 T = 131072 
-P=0.01220 skip_site=1: FAIL E2 P <= Pbar difference 0.00073129714 < 0.00072799081, log R = 0.0085931968 RESULT REJECT b = 69/100 T = 131072 
-psi1=0.002143 skip_site=1: FAIL E1 free energy of the helical torus at t1 <= psi1 0.002143040500 RESULT REJECT b = 69/100 T = 131072 
-rplus=1.0252 skip_site=1: FAIL E4 rplus - 1 >= rho^10 S_n S 0.043230115 S_n 0.033616042, 0.025305168 < 0.0 RESULT REJECT b = 69/100 T = 131072 
-wH=0.140 skip_site=1: FAIL E3 local costs alpha_H 0.011217646 alpha_X 0.028845376 beta 0.0028650747 RESULT REJECT b = 69/100 T = 131072 
-nu=0.0009 skip_site=1: FAIL E6 |D(T;b)| <= bound 0.00035128 < 1/1000000 RESULT REJECT b = 69/100 T = 131072 
-T=65536 skip_site=1: FAIL E2 P <= Pbar difference 0.00075174374 < 0.00073330384, log R = 0.0085931968 FAIL E6 |D(T;b)| <= bound 5.3615e+6 < 1/1000000 RESULT REJECT b = 69/100 T = 65536 
-plant=1 skip_site=1: FAIL E1 free energy of the helical torus at t1 <= psi1 0.013292441219 RESULT REJECT b = 69/100 T = 131072 
+b=7/10: FAIL E8b site inequality for all closed site types max 0.007529265145 < -0.02261 RESULT REJECT b = 7/10 T = 131072 
+pi_d=0.041: FAIL E8b site inequality for all closed site types max 0.110191169395 < -0.02261 RESULT REJECT b = 137/200 T = 131072 
+pi=0.058: FAIL E8b site inequality for all closed site types max 0.013422362007 < -0.02261 RESULT REJECT b = 137/200 T = 131072 
+rho=0.9850 rplus=1.0235: FAIL E5 contraction q < 1 cubes 0.017624840, q = 1.3539425 RESULT REJECT b = 137/200 T = 131072 
+P=0.01150 skip_site=1: FAIL E2 P <= Pbar difference 0.00079934595 < 0.00079733295, log R = 0.0081848541 RESULT REJECT b = 137/200 T = 131072 
+psi1=0.002143 skip_site=1: FAIL E1 free energy of the helical torus at t1 <= psi1 0.002143040500 RESULT REJECT b = 137/200 T = 131072 
+rplus=1.0216 skip_site=1: FAIL E4 rplus - 1 >= rho^10 S_n S 0.038529988 S_n 0.027197517, 0.021706280 < 0.0 RESULT REJECT b = 137/200 T = 131072 
+wH=0.13 skip_site=1: RESULT PASS b = 137/200 T = 131072 
+nu=0.0009 skip_site=1: FAIL E6 |D(T;b)| <= bound 0.00037392 < 1/1000000 RESULT REJECT b = 137/200 T = 131072 
+T=65536 skip_site=1: FAIL E2 P <= Pbar difference 0.00081978424 < 0.00080418295, log R = 0.0081848541 FAIL E6 |D(T;b)| <= bound 5.7279e+6 < 1/1000000 RESULT REJECT b = 137/200 T = 65536 
+plant=1 skip_site=1: FAIL E1 free energy of the helical torus at t1 <= psi1 0.013292441219 RESULT REJECT b = 137/200 T = 131072 

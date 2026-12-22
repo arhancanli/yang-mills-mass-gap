@@ -14,8 +14,19 @@ for n,p,m in S:
     print('%-10s'%n,*['%6d'%(2*math.ceil(float((log(m/mpf('0.005'))+p*log(c0(2*b)/c0(b)**2))/log(1/u(b)))/2)) for b in bs])
 print('u         ',*['%6.3f'%float(u(b)) for b in bs]); print('480 u^8   ',*['%6.4f'%float(480*u(b)**8) for b in bs])
 print('gap bounds on every slice with sides >= 4 from the certified P(2;b):')
-for b,e in (('0.5','0.00085'),('0.65','0.007898'),('0.70','0.01575'),('0.72','0.020767'),('0.75','0.03169'),('0.77','0.042478'),('(0,0.77]','0.044423')):
+for b,e in (('0.5','0.00085'),('0.65','0.007898'),('0.70','0.01575'),('0.72','0.020767'),('0.75','0.03169'),('(0,0.75]','0.0330'),('0.77','0.042478'),('(0,0.77]','0.044423')):
     ok,g=run(arb(e),2); print(' b =',b,' P <=',e,' gap >',g.lower().str(4,radius=False))
+# link-disjoint sets of k plaquettes on the 3^3 torus: a lower count of the spin networks with E = 4k (sampling)
+import itertools
+P=[]
+for x in itertools.product(range(3),repeat=3):
+    for m in range(3):
+        for n in range(m):
+            sh=lambda v,a: tuple((v[i]+(i==a))%3 for i in range(3))
+            P.append({(x,m),(x,n),(sh(x,m),n),(sh(x,n),m)})
+random.seed(2)
+for k in (2,3,4,5,6,7):
+    N=100000; h=sum(len(set().union(*[P[i] for i in random.sample(range(81),k)]))==4*k for _ in range(N)); print(' 3^3 slice: disjoint plaquette sets with E = %d: about %.1e'%(4*k,h/N*math.comb(81,k)))
 # numerical test of the two lemmas on random spectra
 random.seed(1); d=lambda r: 2*math.log(1+r)-math.log(1+r*r); bad=0; tight=0
 for _ in range(200000):

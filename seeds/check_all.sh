@@ -13,5 +13,7 @@ for js, tx in (('shells2.json', 'enum2.txt'), ('shells.json', 'enum3.txt')):
     assert a == b; print('tables agree:', js, len(a), 'classes')
 P
 "$PYTHON" -I threshold.py > threshold.log; "$PYTHON" -I cert.py cover 0.77 0.0445 > cover.log; tail -1 cover.log
+"$PYTHON" -I cert.py cover 0.75 0.0330 > cover_075.log; tail -1 cover_075.log
 "$PYTHON" -I cert.py 0.5 0.65 0.7 0.75 0.77 0.78 > cert.log
+"$PYTHON" -I cutoff.py > cutoff.log
 "$PYTHON" -I check.py > check.log; grep -c rejected check.log; tail -1 check.log

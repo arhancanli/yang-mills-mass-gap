@@ -1,0 +1,23 @@
+1a. the two rows of Theorem 1: four conditions, margins (monotone in L, so the first L is the worst)
+   L>=256: ['2.981e-05', '8.509e-04', '1.901e-04', '2.796e-04'] True
+   L>=64: ['1.334e-05', '1.115e-03', '1.186e-04', '5.185e-04'] True
+1b. table 1.3, every L = 1..300: failures [] ; certified gap*L reached (value, L): {'0.030': ('0.0554', 1), '0.044': ('0.0502', 2), '0.049': ('0.0681', 3), '0.052': ('0.0490', 4), '0.055': ('0.0359', 64), '0.058': ('0.0162', 256)}
+    closes at once (excited weight falls from the first step on) for L >= 34; first step does NOT lower the bound at L = [1, 2, 3, 4, 5] ; largest r for L<64: 0.0282
+    P<=0.030, gap*L>=0.055, every L = 1..300: failures [] ; first step does not lower the bound at [1]
+    P<=0.058 below L = 256: fails to close only for L <= 16; for every L = 17..255 it closes, gap*L >= 0.01: True; closing time at most 1427
+1c. planted thresholds, None = rejected: {(1, '0.035'): None, (2, '0.050'): None, (3, '0.053'): None, (4, '0.060'): None, (64, '0.0594'): None, (256, '0.0600'): None, (300, '0.0595'): None}
+1d. large L: R*=0.030642210 p*=0.059425722  information p*/2=0.029713  total variation 1-exp(-p*/4)=0.014747 (1/68=0.014706, 1/70=0.014286)
+    gap*R_0 at p = {'0.058': '0.0353', '0.055': '0.1118', '0.05': '0.2462', '0.04': '0.5484', '0.03': '0.9171', '1/46': '1.3084', '2^-13': '6.7019'} planted p=0.0595: -0.0018, 0.060: -0.0141
+    -4 log(69/70)=0.057555  -4 log(67/68)=0.059260  exp(-0.0145)=0.985605  30 exp(-12.5)=1.1180e-04  2^-13=1.2207e-04  1/6912=1.4468e-04
+1e. largest threshold that the recursion closes (float scan): {1: 0.0305, 2: 0.0446, 3: 0.05, 4: 0.0526, 8: 0.0563, 16: 0.058, 32: 0.0587, 64: 0.0591, 100: 0.0592, 128: 0.0592, 160: 0.0592, 200: 0.0592, 256: 0.0592, 1000: 0.059}
+    [11 s]
+2a. time lemma, max over 1..6 excited levels of 1 - log r(un)/(u log r(n)); must be <= 0: ['9.1e-11', '2.8e-15', '-2.1e-12', '-1.7e-11', '-6.8e-08', '-9.6e-08']  planted exponent 1.02u: 0.020
+2b. loss lemma r<=1/4, max of loss/bound - 1; must be <= 0: ['3.0e-13', '-4.4e-16', '-1.6e-11', '-1.5e-09', '-6.0e-08', '-3.9e-09']  planted factor 0.99: 0.010
+    same with the tail sum S<=1/4 in place of r (all that the proof uses): 0.0e+00
+    planted: the same for S up to 0.95 is FALSE, excess 0.206 at levels [0.479 0.47  0.   ] v=1.003
+2c. U_v(r) <= r exp((v-1)C(r)) on 120000 points with U<=1/4: largest ratio of exponents 0.999947; planted C*0.97 violated 4299 times
+3a. Potts tori: 16 checks of the side step and of the time step, violations 0, largest true/bound 0.9965; anisotropic couplings (setting violated): 3 of 4 break the bound
+3b. P/2 <= -log p_1 <= -2 log BC <= I <= entropy of p <= 2 log Z(L/2)-log Z(L), and BC >= 1-TV: 30 tori, violations 0 (least entropy/I 1.242)
+4.  levels 1, 0.3, -0.3: P(3) = -1.46e-03 (negative: step 1 is not available at odd times), P(4) = 3.20e-02
+    recursion with even times only (s -> s+2) at 2t equals the recursion at t: True
+RESULT OK [45 s]

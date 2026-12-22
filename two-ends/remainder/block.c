@@ -5,6 +5,8 @@
         chain at FIXED block field, two halves A and B separated by gap sweeps.
    block C terms.tab L . . . b kr ntherm ncfg nsep nstep noiseeach nbin seed : nstep sub-steps, directions 0,1,2,3 in turn (no G; Schwinger-Dyson only)
    block H terms.tab l0 l1 l2 l3 coeffile ntherm ntraj nlf eps nbin seed : hybrid Monte Carlo for the list exp(sum k_i O_i) on a block lattice
+   block L terms.tab l0 l1 l2 l3 b kE kM nsample nsw seed : hard sub-step; one block link moved to a fresh draw (plaquette action kE, kM): exact change
+        of log(block density), by integrating the exact gradient along the geodesic, and the changes of all O_i
    block S terms.tab l0 l1 l2 l3 kr nsw fieldfile seed : A(V;b) = -log(block density) at given fields, by integrating <S> over b */
 #include <stdio.h>
 #include <stdlib.h>
@@ -133,5 +135,17 @@ int main(int c,char**v){rd(v[2]);int l[4];for(int d=0;d<4;d++)l[d]=atoi(v[3+d]);
           for(int i=0;i<nsw;i++){flu(&F,&B,&Wb,u,b,kr*b,0);double s=act_S(&F);if(kr>0)for(int q=0;q<nl;q++)s+=kr*(1-mm(cj(Wb.U[q]),B.U[q]).w);bs[i*10/nsw]+=s/B.V/(nsw/10);}
           for(int q=0;q<10;q++)ms+=bs[q]/10;for(int q=0;q<10;q++)vs+=(bs[q]-ms)*(bs[q]-ms)/90;sm+=h*Y[j]*ms;er+=h*h*Y[j]*Y[j]*vs;}I[k]=sm;E[k]=er;}
       double a=0,e=0;for(int k=0;k<5;k++){a+=I[k];e+=E[k];printf(" %.6f %.6f",a,sqrt(e));}printf("\n");fflush(stdout);}
+    printf("RESULT\n");}
+  if(v[1][0]=='L'){double b=atof(v[7]),kE=atof(v[8]),kM=atof(v[9]);int ns=atoi(v[10]),nsw=atoi(v[11]);Lat T=mk(l),F=mk(l);int bl[4]={l[0]/2,l[1],l[2],l[3]};Lat B=mk(bl);int nl=4*B.V;Q*u=malloc(nl*sizeof(Q));prep(&B);V3*G=malloc((size_t)NT*nl*sizeof(V3)),*GA=malloc(nl*sizeof(V3));double O2[MT];
+    static const double x5[5]={0.046910077030668,0.230765344947158,0.5,0.769234655052842,0.953089922969332},w5[5]={0.118463442528095,0.239314335249683,0.284444444444444,0.239314335249683,0.118463442528095};
+    STEP=1.5/sqrt(1+10*b);for(int i=0;i<200;i++){hb(&T,b);ovr(&T);}
+    for(int is=0;is<ns;is++){for(int i=0;i<10;i++){hb(&T,b);ovr(&T);}sub(&T,0,&B,u);for(int y=0;y<B.V;y++)for(int m=0;m<4;m++)put(&F,&B,u,y,m);compute(&B,O,Lp,G);
+      int y=(int)(R()*B.V),m=is%4,li=4*y+m;Q t={0,0,0,0},t0=B.U[li];for(int n=0;n<4;n++)if(n!=m){double k=(m==0||n==0)?kE:kM;int yd=B.f[4*y+m],q=B.g[4*y+n];
+        t=add(t,sc(k,mm(mm(B.U[4*yd+n],cj(B.U[4*B.f[4*y+n]+m])),cj(B.U[4*y+n]))));t=add(t,sc(k,mm(mm(cj(B.U[4*B.f[4*q+m]+n]),cj(B.U[4*q+m])),B.U[4*q+n])));}
+      Q t1=hbq(t),dq=mm(cj(t0),t1);double s=sqrt(dq.x*dq.x+dq.y*dq.y+dq.z*dq.z),a=atan2(s,dq.w);V3 X={a*dq.x/s,a*dq.y/s,a*dq.z/s};double I=0,E=0; /* geodesic t0 exp(tau X) */
+      for(int j=0;j<5;j++){B.U[li]=mm(t0,ex((V3){x5[j]*X.x,x5[j]*X.y,x5[j]*X.z}));put(&F,&B,u,y,m);for(int i=0;i<40;i++)flu(&F,&B,&B,u,b,0,0);double bs[10]={0},ms=0,vs=0;
+        for(int k=0;k<10;k++){memset(GA,0,nl*sizeof(V3));for(int i=0;i<nsw/10;i++)flu(&F,&B,&B,u,b,0,GA);bs[k]=(GA[li].x*X.x+GA[li].y*X.y+GA[li].z*X.z)/(nsw/10);ms+=bs[k]/10;}
+        for(int k=0;k<10;k++)vs+=(bs[k]-ms)*(bs[k]-ms)/90;I+=w5[j]*ms;E+=w5[j]*w5[j]*vs;}
+      B.U[li]=t1;compute(&B,O2,Lp,G);printf("L %d %.4f %.6f %.6f",m,a,I,sqrt(E));for(int i=0;i<NT;i++)printf(" %.9g",O2[i]-O[i]);printf("\n");fflush(stdout);}
     printf("RESULT\n");}
   return 0;}

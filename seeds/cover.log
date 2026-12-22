@@ -14,4 +14,3 @@
 [0.7676, 0.7694] P <= 0.044423
 [0.7694, 0.7700] P <= 0.043259
 RESULT cover: 15 cells, every b in (0, 0.77], P(2;b) <= 0.0444229 < 0.0445
-$PY -I cert.py cover 0.77 0.0445  2.99s user 0.19s system 22% cpu 14.323 total

@@ -10,7 +10,7 @@ for s in sys.argv[3:]:
     if k=="plant": plant=int(v)
     else: P[k]=v
 def A_(s): f=F(str(s)); return arb(fmpq(f.numerator,f.denominator))
-b,t,t1,psi1,Pb,pi,wH,rho,rp,nu=[A_(P[k]) for k in ("b","t","t1","psi1","P","pi","wH","rho","rplus","nu")]; T=int(P["T"]); L=arb(T); G=P["g"][3]
+b,t,t1,psi1,Pb,pi,pid,wH,rho,rp,nu=[A_(P[k]) for k in ("b","t","t1","psi1","P","pi","pi_d","wH","rho","rplus","nu")]; T=int(P["T"]); L=arb(T); G=P["g"][3]
 R=[]
 def ck(n,ok,val=""): R.append(bool(ok)); print(("ok   " if ok else "FAIL ")+n,val,flush=True)
 s_=lambda x:x.str(8,radius=False)
@@ -32,9 +32,10 @@ ck("E2 P <= Pbar",Y<arb(1)/4 and D<Pb*(q_**k-1)/k,"difference %s < %s, log R = %
 # E3
 h=3*Pb; ell=-(1-pi).log(); be=1-(1-pi)**5; x=[None]+[be**j+h*(1-be**j) for j in (1,2,3)]
 mx=lambda *a:max(a,key=lambda z:float(z.mid()))
-bb=ell*mx(x[3]/2,x[2]/4); aH=wH*ell; aX=ell*mx(arb(1)/2-wH,arb(1)/4,(1-wH)/3)
-bb,aH,aX=[arb(z.upper()) for z in (bb,aH,aX)]
-ck("E3 local costs",all(z+bb>=(ell*x[1]/2).lower() and z+2*bb>=(ell*x[2]).lower() for z in (aH,aX)) and aX+aH>=(ell/2).lower() and 3*aX+aH>=ell.lower() and 4*aX>=ell.lower() and 2*bb>=(ell*x[3]).lower() and 4*bb>=(ell*x[2]).lower(),"alpha_H %s alpha_X %s beta %s"%(s_(aH),s_(aX),s_(bb)))
+ed=-(1-pid).log(); bb=arb((ell*mx(x[3]/2,x[2]/4)).upper()); aH=arb((wH*ell).upper())
+aX=arb(mx(ell/2-aH,ell/4,(ell-aH)/3,aH).upper()); aD=arb(mx(ed/2-aH,ed/4,(ed-aH)/3,aH).upper()); g=lambda u,v:bool(u>=v.lower())
+ck("E3 local costs",bool(pid<=pi) and aX>=aH and aD>=aH and g(2*(aH+bb),ell*x[1]) and g(aH+2*bb,ell*x[2]) and g(4*bb,ell*x[2]) and g(2*bb,ell*x[3]) and g(2*aX+2*aH,ell) and g(3*aX+aH,ell) and g(4*aX,ell)
+   and g(2*aD+2*aH,ed) and g(3*aD+aH,ed) and g(4*aD,ed),"alpha_H %s alpha_D %s alpha_X %s beta %s"%(s_(aH),s_(aD),s_(aX),s_(bb)))
 # E4-E7
 S=h+15*pi**2*x[3]; Sn=S-12*t**6*(1-25*Pb-48*pi*x[3])
 ck("E4 rplus - 1 >= rho^10 S_n",rp-1>rho**10*Sn,"S %s S_n %s, %s < %s"%(s_(S),s_(Sn),s_(rho**10*Sn),s_(rp-1)))
@@ -129,7 +130,7 @@ for n in range(4096):
         val[key]=fup(tot.log())
     tab.append(val[key])
 if P.get("skip_site")!="1":
-    inp=[fdn(t.log()),fdn(pi.log()),fup(aH),fup(aX),fup(bb),fup(Pb),fup(rp.log()),fdn((1-1/L)**4)]+tab
+    inp=[fdn(t.log()),fdn(pi.log()),fdn(pid.log()),fup(aH),fup(aD),fup(aX),fup(bb),fup(Pb),fup(rp.log()),fdn((1-1/L)**4)]+tab
     o=subprocess.run([BIN+"/star_max_a"],input=" ".join(map(repr,inp)),capture_output=True,text=True).stdout.split()
     lim=rho.log()-38*b.cosh().log()/L
     ck("E8b site inequality for all closed site types",A_(o[1])+A_("1/1000000000")<lim,"max %s < %s (%s types)"%(o[1],s_(lim),o[3]))

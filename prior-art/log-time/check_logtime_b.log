@@ -1,0 +1,9 @@
+ok   B1 massive scalar, direct sums  0.344581, 2.32942e-04
+ok   B2 massless scalar, E s^3/P^3 -> pi^2/48  0.20549 against 0.20562
+ok   B3 Jensen step  0 of 6000 fail; planted: V not symmetric 1099, k = 3 421 of 3000 fail
+ok   B3 planted variants fail  
+ok   B4 column bound and interpolation  0 of 6000 fail; planted p(I) instead of sqrt p(I): 1171 fail
+ok   B5 forest bound (16 C_f^2 M k)^k  largest ratio 2.5e-03
+ok   B6 exchange inequalities, 2D Ising  0 of 560 fail, largest ratio 0.734; planted constants fail 560 times
+ok   B7 exchange inequalities, 4D scalar  largest ratio 0.417; planted factor 0.8: 26 fail
+RESULT OK

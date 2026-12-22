@@ -1,0 +1,28 @@
+smallest even E+2 with mult * u^(E+2) * rho^Np <= 0.005
+slice        0.65   0.77   0.90   1.00   1.10   1.20   1.30   1.50   1.90   2.00
+3D 2x2          4      6      6      6      6      8      8      8     12     12
+3D 3x3          6      6      6      8      8      8     10     10     14     16
+3D 4x4          6      6      8      8     10     10     12     14     20     22
+4D 1^3          6      6      6      8      8      8      8     10     12     14
+4D 2^3          8      8     10     10     12     14     16     18     28     30
+4D 2x2x3        8     10     12     12     14     16     18     24     36     40
+4D 3^3         10     14     16     20     24     28     32     42     68     76
+4D 4^3         16     22     30     38     46     54     64     88    146    164
+u           0.160  0.188  0.218  0.240  0.262  0.283  0.304  0.344  0.417  0.433
+480 u^8    0.0002 0.0007 0.0024 0.0053 0.0107 0.0200 0.0353 0.0944 0.4351 0.5945
+gap bounds on every slice with sides >= 4 from the certified P(2;b):
+ b = 0.5  P <= 0.00085  gap > 0.3309
+ b = 0.65  P <= 0.007898  gap > 0.3309
+ b = 0.70  P <= 0.01575  gap > 0.3309
+ b = 0.72  P <= 0.020767  gap > 0.3309
+ b = 0.75  P <= 0.03169  gap > 0.2932
+ b = (0,0.75]  P <= 0.0330  gap > 0.2667
+ b = 0.77  P <= 0.042478  gap > 0.07040
+ b = (0,0.77]  P <= 0.044423  gap > 0.01119
+ 3^3 slice: disjoint plaquette sets with E = 8: about 2.8e+03
+ 3^3 slice: disjoint plaquette sets with E = 12: about 5.2e+04
+ 3^3 slice: disjoint plaquette sets with E = 16: about 5.9e+05
+ 3^3 slice: disjoint plaquette sets with E = 20: about 4.3e+06
+ 3^3 slice: disjoint plaquette sets with E = 24: about 2.1e+07
+ 3^3 slice: disjoint plaquette sets with E = 28: about 6.7e+07
+random spectra violating the time step or the transverse step: 0

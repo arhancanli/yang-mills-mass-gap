@@ -81,7 +81,7 @@ def data(ba,bz):   # data valid for every b in [ba,bz]
     return DH,DI,DM
 R=[]
 def ck(n,ok,val=""): R.append(bool(ok)); print(("ok   " if ok else "FAIL ")+n,val,flush=True)
-b,t,t1,psi1,Pb,pi,wH,rho,rp,nu=[F(str(P[k])) for k in ("b","t","t1","psi1","P","pi","wH","rho","rplus","nu")]; T=int(P["T"]); G=P["g"][3]
+b,t,t1,psi1,Pb,pi,pid,wH,rho,rp,nu=[F(str(P[k])) for k in ("b","t","t1","psi1","P","pi","pi_d","wH","rho","rplus","nu")]; T=int(P["T"]); G=P["g"][3]
 f8=lambda z:"%.8g"%float(z)
 cache=os.path.join(BIN,"psi_b.json"); C=json.load(open(cache)) if os.path.exists(cache) else {}
 key="%s %s plant%d"%(P["g"],P["t1"],plant)
@@ -122,8 +122,11 @@ D=psi1+(2*G+1)*ln(F(2))[1]/(6*T)-(1-F(4,T))**4*ln(RR)[0]/6
 q_=t1/t; Y=Pb*q_**5; k=(1-Y)*(5-20*Y); rhs=Pb*(ex(k*ln(q_)[0])[0]-1)/k
 ck("E2",Y<F(1,4) and D<rhs,"%s < %s (%d cubes, %d plaquettes)"%(f8(D),f8(rhs),m_+4,np_))
 h=3*Pb; l0,l1=(-ln(1-pi)[1],-ln(1-pi)[0]); be=1-(1-pi)**5; x1,x2,x3=[be**j+h*(1-be**j) for j in (1,2,3)]
-wb=max(x3/2,x2/4); wX=max(F(1,2)-wH,F(1,4),(1-wH)/3)   # in units of -log(1-pi)
-need=[wH+wb>=x1/2,wX+wb>=x1/2,wH+2*wb>=x2,wX+2*wb>=x2,wH+wX>=F(1,2),3*wX+wH>=1,4*wX>=1,2*wb>=x3,4*wb>=x2]; ck("E3",all(need))
+d0,d1=-ln(1-pid)[1],-ln(1-pid)[0]
+kB=max(x3/2,x2/4)*l1; kH=wH*l1; kX=max(l1/2-kH,l1/4,(l1-kH)/3,kH); kD=max(d1/2-kH,d1/4,(d1-kH)/3,kH)
+def covered(open_costs,total): return sum(open_costs)>=total      # every kind of plaquette pays at least its cost
+kinds=[([kH,kH,kB,kB],l0*x1),([kH,kB,kB],l0*x2),([kB]*4,l0*x2),([kB,kB],l0*x3),([kX,kX,kH,kH],l0),([kX]*3+[kH],l0),([kX]*4,l0),([kD,kD,kH,kH],d0),([kD]*3+[kH],d0),([kD]*4,d0)]
+ck("E3",pid<=pi and kH<=min(kX,kD) and all(covered(*k_) for k_ in kinds),"H %s D %s X %s beta %s"%tuple(map(f8,(kH,kD,kX,kB))))
 S=h+15*pi**2*x3; Sn=S-12*t**6*(1-25*Pb-48*pi*x3); ck("E4",rp-1>rho**10*Sn,"%s < %s"%(f8(rho**10*Sn),f8(rp-1)))
 en=ex(nu/4)[1]; r1=up(rho*en); Zc=sum((n+1)**2*((b/2)**n/factorial(n+1))**6 for n in range(1,12))+F(1,10**30)
 pw=r1**10; top=F(0)
@@ -203,7 +206,7 @@ for n in range(4096):
     if rep not in memo: memo[rep]=fu(ln(up(site(rep)))[1])
     tab.append(memo[rep])
 if P.get("skip_site")!="1":
-    inp=[fd(ln(t)[0]),fd(ln(pi)[0]),fu(wH*l1),fu(wX*l1),fu(wb*l1),fu(Pb),fu(ln(rp)[1]),fd((1-F(1,T))**4)]+tab
+    inp=[fd(ln(t)[0]),fd(ln(pi)[0]),fd(ln(pid)[0]),fu(kH),fu(kD),fu(kX),fu(kB),fu(Pb),fu(ln(rp)[1]),fd((1-F(1,T))**4)]+tab
     o=subprocess.run([BIN+"/star_max_b"],input=" ".join(map(repr,inp)),capture_output=True,text=True).stdout.split()
     lim=ln(rho)[0]-38*ln((ex(b)[1]+ex(-b)[1])/2)[1]/T
     ck("E8b",F(o[1])+F(1,10**9)<lim,"max %s < %.9f (%s types)"%(o[1],float(lim),o[3]))

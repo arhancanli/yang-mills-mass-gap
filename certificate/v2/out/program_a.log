@@ -1,33 +1,33 @@
 ok   E1 free energy of the helical torus at t1 <= psi1 0.002143040500
-ok   E2 P <= Pbar difference 0.00073129714 < 0.00073330384, log R = 0.0085931968
-ok   E3 local costs alpha_H 0.011417961 alpha_X 0.028645061 beta 0.0028650747
-ok   E4 rplus - 1 >= rho^10 S_n S 0.043230115 S_n 0.033616042, 0.025305168 < 0.025400000
-ok   E5 contraction q < 1 cubes 0.018825303, q = 0.88518674
-ok   E6 |D(T;b)| <= bound 5.0402e-7 < 1/1000000
+ok   E2 P <= Pbar difference 0.00079934595 < 0.00080418295, log R = 0.0081848541
+ok   E3 local costs alpha_H 0.012565944 alpha_D 0.013291274 alpha_X 0.021359390 beta 0.0019603457
+ok   E4 rplus - 1 >= rho^10 S_n S 0.038529988 S_n 0.027197517, 0.021706280 < 0.021800000
+ok   E5 contraction q < 1 cubes 0.017276740, q = 0.90455074
+ok   E6 |D(T;b)| <= bound 5.3846e-7 < 1/1000000
 ok   E7 closed sets of at most 9 plaquettes through a plaquette: the four cubes [6, 6, 6, 6], 11648 nodes
 ok   E8a data at the top interval dominate all smaller couplings 102 intervals
-ok   E8b site inequality for all closed site types max -0.032728714066 < -0.028463621 (22607659 types)
-data (mean, rho, sigma, sup): h ['0.28496843', '0.18268935', '0.059071998', '0.41850095'] i ['0.047641727', '0.032774350', '0.0065750866', '0.12863387'] m ['1.0000000', '0.057798871', '0.019265361', '0.17629193']
-RESULT PASS b = 69/100 T = 131072
+ok   E8b site inequality for all closed site types max -0.027273080568 < -0.022615687 (22607659 types)
+data (mean, rho, sigma, sup): h ['0.28301285', '0.18136436', '0.058637847', '0.41517240'] i ['0.046975466', '0.032311593', '0.0064821995', '0.12678671'] m ['1.0000000', '0.056987852', '0.018995060', '0.17377826']
+RESULT PASS b = 137/200 T = 131072
 ok   E1 free energy of the helical torus at t1 <= psi1 0.003248106470
-ok   E2 P <= Pbar difference 0.0036300204 < 0.0036380244, log R = 0.0055360293
-ok   E3 local costs alpha_H 0.0095906876 alpha_X 0.021347014 beta 0.0018878644
-ok   E4 rplus - 1 >= rho^10 S_n S 0.046285160 S_n 0.039321817, 0.025336869 < 0.025600000
-ok   E5 contraction q < 1 cubes 0.011573400, q = 0.84309753
-ok   E6 |D(T;b)| <= bound 0.0032083 < 1/100
+ok   E2 P <= Pbar difference 0.0035365552 < 0.0035494067, log R = 0.0061023717
+ok   E3 local costs alpha_H 0.011204180 alpha_D 0.011503752 alpha_X 0.018034285 beta 0.0018483636
+ok   E4 rplus - 1 >= rho^10 S_n S 0.050759291 S_n 0.043721083, 0.028024679 < 0.028400000
+ok   E5 contraction q < 1 cubes 0.011958305, q = 0.92234685
+ok   E6 |D(T;b)| <= bound 0.0071286 < 1/100
 ok   E7 closed sets of at most 9 plaquettes through a plaquette: the four cubes [6, 6, 6, 6], 11648 nodes
 ok   E8a data at the top interval dominate all smaller couplings 98 intervals
-ok   E8b site inequality for all closed site types max -0.054550294329 < -0.047413516 (22607659 types)
+ok   E8b site inequality for all closed site types max -0.050722952200 < -0.047936118 (22607659 types)
 data (mean, rho, sigma, sup): h ['0.26135332', '0.16679354', '0.053870516', '0.37896272'] i ['0.039928920', '0.027425691', '0.0055020840', '0.10733682'] m ['1.0000000', '0.048415140', '0.016137837', '0.14727934']
 RESULT PASS b = 63/100 T = 2048
-ok   E1 free energy of the helical torus at t1 <= psi1 0.002622701088
-ok   E2 P <= Pbar difference 0.0022385155 < 0.0022568940, log R = 0.0062216184
-ok   E3 local costs alpha_H 0.0099687107 alpha_X 0.024170710 beta 0.0021251632
-ok   E4 rplus - 1 >= rho^10 S_n S 0.043067385 S_n 0.035107620, 0.024585244 < 0.025200000
-ok   E5 contraction q < 1 cubes 0.014161422, q = 0.85160895
-ok   E6 |D(T;b)| <= bound 0.0022971 < 1/100
+ok   E1 free energy of the helical torus at t1 <= psi1 0.003248106470
+ok   E2 P <= Pbar difference 0.0027334940 < 0.0027446233, log R = 0.0070083561
+ok   E3 local costs alpha_H 0.011970837 alpha_D 0.011970837 alpha_X 0.018913676 beta 0.0019230828
+ok   E4 rplus - 1 >= rho^10 S_n S 0.047691214 S_n 0.039292434, 0.027288534 < 0.027600000
+ok   E5 contraction q < 1 cubes 0.013909936, q = 0.92587668
+ok   E6 |D(T;b)| <= bound 0.0051044 < 1/100
 ok   E7 closed sets of at most 9 plaquettes through a plaquette: the four cubes [6, 6, 6, 6], 11648 nodes
 ok   E8a data at the top interval dominate all smaller couplings 99 intervals
-ok   E8b site inequality for all closed site types max -0.040152939333 < -0.037489401 (22607659 types)
-data (mean, rho, sigma, sup): h ['0.27123175', '0.17341575', '0.056035611', '0.39533110'] i ['0.043067302', '0.029599896', '0.0059380951', '0.11598000'] m ['1.0000000', '0.052232155', '0.017410035', '0.15906200']
-RESULT PASS b = 131/200 T = 4096
+ok   E8b site inequality for all closed site types max -0.043173125590 < -0.038292164 (22607659 types)
+data (mean, rho, sigma, sup): h ['0.26926043', '0.17209120', '0.055602345', '0.39204553'] i ['0.042430957', '0.029158807', '0.0058496226', '0.11422498'] m ['1.0000000', '0.051458067', '0.017152036', '0.15667041']
+RESULT PASS b = 13/20 T = 4096
