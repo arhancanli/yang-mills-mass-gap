@@ -1,0 +1,19 @@
+== delivered check.sh
+as wanted  wanted=OK got=OK exit=0  clean :: RESULT OK: all files compile; 29 theorems use propext, Classical.choice, Quot.sound only; both planted variants rejected
+as wanted  wanted=FAIL got=FAIL exit=1  planted_true_1 :: RESULT FAIL: planted variants
+as wanted  wanted=FAIL got=FAIL exit=1  planted_true_2 :: RESULT FAIL: planted variants
+as wanted  wanted=FAIL got=FAIL exit=1  control_broken :: RESULT FAIL: planted variants
+as wanted  wanted=FAIL got=FAIL exit=1  error_new :: RESULT FAIL: LadderBox
+as wanted  wanted=FAIL got=FAIL exit=1  error_old :: RESULT FAIL: YMThreshold
+as wanted  wanted=FAIL got=FAIL exit=1  missing :: RESULT FAIL: Reorder
+as wanted  wanted=FAIL got=FAIL exit=1  sorry :: RESULT FAIL: forbidden word: ladder/YMLadder.lean:31
+NOT WANTED wanted=FAIL got=OK exit=0  hidden_sorry_unused :: RESULT OK: all files compile; 29 theorems use propext, Classical.choice, Quot.sound only; both planted variants rejected
+NOT WANTED wanted=FAIL got=OK exit=0  no_print :: RESULT OK: all files compile; 28 theorems use propext, Classical.choice, Quot.sound only; both planted variants rejected
+NOT WANTED wanted=FAIL got=OK exit=0  planted_typo :: RESULT OK: all files compile; 29 theorems use propext, Classical.choice, Quot.sound only; both planted variants rejected
+== check_proposed.sh
+as wanted  wanted=OK got=OK exit=0  clean :: RESULT OK: all files compile; 29 theorems use propext, Classical.choice, Quot.sound only; both planted variants rejected
+as wanted  wanted=FAIL got=FAIL exit=1  hidden_sorry_unused :: RESULT FAIL: forbidden word: ladder/YMLadder.lean:31
+as wanted  wanted=FAIL got=FAIL exit=1  no_print :: RESULT FAIL: axioms of LatticeGauge.gap_of_transport
+as wanted  wanted=FAIL got=FAIL exit=1  planted_typo :: RESULT FAIL: Planted.lean is rejected for a wrong reason
+as wanted  wanted=FAIL got=FAIL exit=1  planted_true_1 :: RESULT FAIL: planted variants
+as wanted  wanted=FAIL got=FAIL exit=1  error_new :: RESULT FAIL: LadderBox

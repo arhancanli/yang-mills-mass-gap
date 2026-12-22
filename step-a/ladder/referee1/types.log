@@ -1,0 +1,195 @@
+def QV.Ladder.RangeTransport : (ℕ → ℝ → ℝ) → ℝ → ℝ → ℕ → Prop :=
+fun P κ b0 T0 =>
+  ∀ (j : ℕ) (b : ℝ),
+    b0 ≤ b →
+      (∀ b' ∈ Set.Icc 0 b, P (2 ^ j * T0) b' ≤ 1 / 46) →
+        ∀ b' ∈ Set.Ioc b (b + κ * Real.log 2), P (2 ^ (j + 1) * T0) b' ≤ 1 / 46
+def QV.Ladder.OrbitTransport : (ℕ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℕ → Prop :=
+fun P κ B M T0 =>
+  ∀ (j : ℕ) (b : ℝ),
+    B - κ * Real.log 2 < b →
+      b ≤ B + ↑j * (κ * Real.log 2) →
+        b + κ * Real.log 2 ≤ M → P (2 ^ j * T0) b ≤ 1 / 46 → P (2 ^ (j + 1) * T0) (b + κ * Real.log 2) ≤ 1 / 46
+def QV.Ladder.Chain : (ℕ → ℝ → ℝ) → ℝ → ℕ → ℕ → ℝ → Prop :=
+fun P b0 T0 n b =>
+  ∃ c, c 0 ∈ Set.Icc 0 b0 ∧ c n = b ∧ ∀ j < n, P (2 ^ j * T0) (c j) ≤ 1 / 46 → P (2 ^ (j + 1) * T0) (c (j + 1)) ≤ 1 / 46
+def QV.Ladder.FreeDoubling : (ℕ → ℝ → ℝ) → Prop :=
+fun P => ∀ (T : ℕ) (b : ℝ), 1 ≤ T → 0 ≤ b → P T b ≤ 1 / 46 → P (2 * T) b ≤ 1 / 46
+def QV.Ladder.boxSize : ℝ → ℕ → ℝ → ℕ :=
+fun κ T0 b => 2 ^ ⌈b / (κ * Real.log 2)⌉₊ * T0
+def QV.LatticeGauge.boxNumber.{u_1} : {G : Type u_1} →
+  [inst : Group G] →
+    [inst_1 : MeasurableSpace G] →
+      {N : ℕ} → (G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)) → MeasureTheory.Measure G → ℕ → ℝ → ℝ :=
+fun {G} [Group G] [MeasurableSpace G] {N} ρ dU T b =>
+  2 * Real.log (Z ρ dU b ![T, 2 * T, 2 * T, 2 * T]) - Real.log (Z ρ dU b ![2 * T, 2 * T, 2 * T, 2 * T])
+@gap_of_transport : ∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [IsTopologicalGroup G]
+  [CompactSpace G] [SecondCountableTopology G] [inst_5 : MeasurableSpace G] [BorelSpace G] {N : ℕ}
+  {ρ : G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)} {dU : MeasureTheory.Measure G} [MeasureTheory.IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant],
+  Continuous ⇑ρ →
+    ∀ {κ : ℝ},
+      0 < κ →
+        ∀ {T0 : ℕ},
+          1 ≤ T0 →
+            RangeTransport (boxNumber ρ dU) κ (1 / (8832 * ↑T0 ^ 4)) T0 →
+              ∀ {b : ℝ},
+                0 ≤ b →
+                  ↑(boxSize κ T0 b) ≤ 2 * ↑T0 * Real.exp (b / κ) ∧
+                    boxNumber ρ dU (boxSize κ T0 b) b ≤ 1 / 46 ∧
+                      ∀ (w : Fin 3 → ℕ),
+                        (∀ (j : Fin 3), 2 * boxSize κ T0 b ≤ w j) →
+                          (∀ (i j : Fin 3), w i ≤ 2 * w j) →
+                            ∀ (x : ℕ → ℝ),
+                              IsTransferWeights ρ dU b w x →
+                                ∀ (i : ℕ), 1 ≤ i → x i ≤ Real.exp (-(109e-4 / (2 * ↑T0) * Real.exp (-(b / κ)))) * x 0
+@tail_of_transport : ∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [IsTopologicalGroup G]
+  [CompactSpace G] [SecondCountableTopology G] [inst_5 : MeasurableSpace G] [BorelSpace G] {N : ℕ}
+  {ρ : G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)} {dU : MeasureTheory.Measure G} [MeasureTheory.IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant],
+  Continuous ⇑ρ →
+    ∀ {κ : ℝ},
+      0 < κ →
+        ∀ {T0 : ℕ},
+          1 ≤ T0 →
+            RangeTransport (boxNumber ρ dU) κ (1 / (8832 * ↑T0 ^ 4)) T0 →
+              ∀ {b : ℝ},
+                0 ≤ b →
+                  ∀ (k : ℕ) {x : ℕ → ℝ},
+                    IsTransferWeights ρ dU b (fun x => 2 ^ (k + 1) * boxSize κ T0 b) x →
+                      ∀ {S : ℕ},
+                        2 ^ k * boxSize κ T0 b ≤ S →
+                          (Summable fun i => (x (i + 1) / x 0) ^ S) ∧
+                            ∑' (i : ℕ), (x (i + 1) / x 0) ^ S ≤ 0.9891 ^ 2 ^ k / 90
+@gap_on_orbits : ∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
+  [SecondCountableTopology G] [inst_5 : MeasurableSpace G] [BorelSpace G] {N : ℕ}
+  {ρ : G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)} {dU : MeasureTheory.Measure G} [MeasureTheory.IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant],
+  Continuous ⇑ρ →
+    ∀ {κ : ℝ},
+      0 < κ →
+        ∀ {T0 : ℕ},
+          1 ≤ T0 →
+            Transport (boxNumber ρ dU) κ 0 T0 →
+              ∀ {c : ℝ},
+                c ∈ Set.Icc 0 (1 / (8832 * ↑T0 ^ 4)) →
+                  ∀ (n : ℕ) {b : ℝ},
+                    b = c + ↑n * (κ * Real.log 2) →
+                      ↑(2 ^ n * T0) ≤ ↑T0 * Real.exp (b / κ) ∧
+                        boxNumber ρ dU (2 ^ n * T0) b ≤ 1 / 46 ∧
+                          ∀ (w : Fin 3 → ℕ),
+                            (∀ (j : Fin 3), 2 * (2 ^ n * T0) ≤ w j) →
+                              (∀ (i j : Fin 3), w i ≤ 2 * w j) →
+                                ∀ (x : ℕ → ℝ),
+                                  IsTransferWeights ρ dU b w x →
+                                    ∀ (i : ℕ), 1 ≤ i → x i ≤ Real.exp (-(109e-4 / ↑T0 * Real.exp (-(b / κ)))) * x 0
+@gap_of_orbit_transport : ∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [IsTopologicalGroup G]
+  [CompactSpace G] [SecondCountableTopology G] [inst_5 : MeasurableSpace G] [BorelSpace G] {N : ℕ}
+  {ρ : G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)} {dU : MeasureTheory.Measure G} [MeasureTheory.IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant],
+  Continuous ⇑ρ →
+    ∀ {κ B M : ℝ},
+      0 < κ →
+        ∀ {T0 : ℕ},
+          1 ≤ T0 →
+            κ * Real.log 2 ≤ B →
+              (∀ b ∈ Set.Icc 0 B, boxNumber ρ dU T0 b ≤ 1 / 46) →
+                OrbitTransport (boxNumber ρ dU) κ B M T0 →
+                  ∀ {b : ℝ},
+                    0 ≤ b →
+                      b ≤ M →
+                        ↑(boxSize κ T0 b) ≤ 2 * ↑T0 * Real.exp (b / κ) ∧
+                          boxNumber ρ dU (boxSize κ T0 b) b ≤ 1 / 46 ∧
+                            ∀ (w : Fin 3 → ℕ),
+                              (∀ (j : Fin 3), 2 * boxSize κ T0 b ≤ w j) →
+                                (∀ (i j : Fin 3), w i ≤ 2 * w j) →
+                                  ∀ (x : ℕ → ℝ),
+                                    IsTransferWeights ρ dU b w x →
+                                      ∀ (i : ℕ),
+                                        1 ≤ i → x i ≤ Real.exp (-(109e-4 / (2 * ↑T0) * Real.exp (-(b / κ)))) * x 0
+@orbit_transport_iff_ranges : ∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [IsTopologicalGroup G]
+  [CompactSpace G] [SecondCountableTopology G] [inst_5 : MeasurableSpace G] [BorelSpace G] {N : ℕ}
+  {ρ : G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)} {dU : MeasureTheory.Measure G} [MeasureTheory.IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant],
+  Continuous ⇑ρ →
+    ∀ {κ B M : ℝ},
+      0 ≤ κ →
+        ∀ {T0 : ℕ},
+          1 ≤ T0 →
+            κ * Real.log 2 ≤ B →
+              (∀ b ∈ Set.Icc 0 B, boxNumber ρ dU T0 b ≤ 1 / 46) →
+                (OrbitTransport (boxNumber ρ dU) κ B M T0 ↔
+                  ∀ (j : ℕ),
+                    ∀ b ∈ Set.Icc 0 (min (B + ↑j * (κ * Real.log 2)) M), boxNumber ρ dU (2 ^ j * T0) b ≤ 1 / 46)
+@gap_of_chains : ∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
+  [SecondCountableTopology G] [inst_5 : MeasurableSpace G] [BorelSpace G] {N : ℕ}
+  {ρ : G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)} {dU : MeasureTheory.Measure G} [MeasureTheory.IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant],
+  Continuous ⇑ρ →
+    ∀ {κ : ℝ},
+      0 < κ →
+        ∀ (c : ℕ) {T0 : ℕ},
+          1 ≤ T0 →
+            (∀ (b : ℝ),
+                0 ≤ b → ∃ n, ↑n ≤ b / (κ * Real.log 2) + ↑c ∧ Chain (boxNumber ρ dU) (1 / (8832 * ↑T0 ^ 4)) T0 n b) →
+              ∀ {b : ℝ},
+                0 ≤ b →
+                  ∃ T,
+                    1 ≤ T ∧
+                      ↑T ≤ 2 ^ c * ↑T0 * Real.exp (b / κ) ∧
+                        boxNumber ρ dU T b ≤ 1 / 46 ∧
+                          ∀ (w : Fin 3 → ℕ),
+                            (∀ (j : Fin 3), 2 * T ≤ w j) →
+                              (∀ (i j : Fin 3), w i ≤ 2 * w j) →
+                                ∀ (x : ℕ → ℝ),
+                                  IsTransferWeights ρ dU b w x →
+                                    ∀ (i : ℕ),
+                                      1 ≤ i → x i ≤ Real.exp (-(109e-4 / (2 ^ c * ↑T0) * Real.exp (-(b / κ)))) * x 0
+@chain_iff_box : ∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
+  [SecondCountableTopology G] [inst_5 : MeasurableSpace G] [BorelSpace G] {N : ℕ}
+  {ρ : G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)} {dU : MeasureTheory.Measure G} [MeasureTheory.IsProbabilityMeasure dU],
+  Continuous ⇑ρ →
+    ∀ {T0 n : ℕ},
+      1 ≤ T0 →
+        1 ≤ n → ∀ {b : ℝ}, Chain (boxNumber ρ dU) (1 / (8832 * ↑T0 ^ 4)) T0 n b ↔ boxNumber ρ dU (2 ^ n * T0) b ≤ 1 / 46
+@transport_zero : ∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [IsTopologicalGroup G]
+  [CompactSpace G] [SecondCountableTopology G] [inst_5 : MeasurableSpace G] [BorelSpace G] {N : ℕ}
+  {ρ : G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)} {dU : MeasureTheory.Measure G} [MeasureTheory.IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant], Continuous ⇑ρ → ∀ {T0 : ℕ}, 1 ≤ T0 → Transport (boxNumber ρ dU) 0 0 T0
+@boxNumber_small : ∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [IsTopologicalGroup G]
+  [CompactSpace G] [SecondCountableTopology G] [inst_5 : MeasurableSpace G] [BorelSpace G] {N : ℕ}
+  {ρ : G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)} {dU : MeasureTheory.Measure G} [MeasureTheory.IsProbabilityMeasure dU],
+  Continuous ⇑ρ → ∀ {T : ℕ}, 1 ≤ T → ∀ b ∈ Set.Icc 0 (1 / (8832 * ↑T ^ 4)), boxNumber ρ dU T b ≤ 1 / 46
+@window_too_short : ∀ {T0 : ℕ}, 1 ≤ T0 → 1 / (8832 * ↑T0 ^ 4) < 17 / 100 ∧ 17 / 100 < 1 / 4.03 * Real.log 2
+def QV.LatticeGauge.SU2Transport : ℝ → ℕ → Prop :=
+fun κ T0 => RangeTransport (boxNumber (SU.incl 2) (SU.haar 2)) κ (1 / (8832 * ↑T0 ^ 4)) T0
+@SU2_gap_of_transport : ∀ {κ : ℝ},
+  0 < κ →
+    ∀ {T0 : ℕ},
+      1 ≤ T0 →
+        SU2Transport κ T0 →
+          ∀ {b : ℝ},
+            0 ≤ b →
+              ∃ T,
+                1 ≤ T ∧
+                  ↑T ≤ 2 * ↑T0 * Real.exp (b / κ) ∧
+                    ∀ (w : Fin 3 → ℕ),
+                      (∀ (j : Fin 3), 2 * T ≤ w j) →
+                        (∀ (i j : Fin 3), w i ≤ 2 * w j) →
+                          ∃ x,
+                            IsTransferWeights (SU.incl 2) (SU.haar 2) b w x ∧
+                              ∀ (i : ℕ), 1 ≤ i → x i ≤ Real.exp (-(109e-4 / (2 * ↑T0) * Real.exp (-(b / κ)))) * x 0
+@point_base_insufficient : ∀ {κ ε : ℝ},
+  0 ≤ ε →
+    ε < κ * Real.log 2 →
+      ∃ F,
+        (∀ (T0 : ℕ), 1 ≤ T0 → Transport (fun T b => (F b).P T) κ 0 T0) ∧
+          (∀ (T : ℕ) (b : ℝ), 1 ≤ T → b ∈ Set.Icc 0 ε → (F b).P T ≤ 1 / 46) ∧ ∃ b, 0 ≤ b ∧ ∀ (T : ℕ), 1 / 46 < (F b).P T
+@run_rangeTransport : ∀ {κ κ' : ℝ},
+  0 < κ' → κ ≤ κ' → ∀ {b0 : ℝ}, 0 ≤ b0 → ∀ (T0 : ℕ), RangeTransport (fun T b => (run κ' b).P T) κ b0 T0
+@run_not_rangeTransport : ∀ {κ κ' : ℝ},
+  0 < κ' → κ' < κ → ∀ (b0 : ℝ) {T0 : ℕ}, 1 ≤ T0 → ¬RangeTransport (fun T b => (run κ' b).P T) κ b0 T0
+@passes_of_transport : ∀ {P : ℕ → ℝ → ℝ} {κ b0 b : ℝ} {T0 : ℕ},
+  0 < κ →
+    (∀ b ∈ Set.Icc b0 (b0 + κ * Real.log 2), P T0 b ≤ 1 / 46) →
+      Transport P κ b0 T0 → b0 ≤ b → ∃ n, P (2 ^ n * T0) b ≤ 1 / 46 ∧ ↑(2 ^ n * T0) ≤ ↑T0 * Real.exp ((b - b0) / κ)

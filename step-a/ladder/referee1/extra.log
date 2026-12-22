@@ -1,0 +1,11 @@
+exit=0, Lean 4.33.1. Ladder, LadderBox, YMLadder compiled from the present files; the older parts are compiled copies of the same day.
+'QV.Ladder.Referee.range_vacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Ladder.Referee.range_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Ladder.Referee.range_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Ladder.Referee.rate_lt_of_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Ladder.Referee.not_range_of_no_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Ladder.Referee.orbit_of_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Ladder.Referee.orbit_of_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Ladder.Referee.conclusion_without_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.Referee.range_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.Referee.variant_of_form3' depends on axioms: [propext, Classical.choice, Quot.sound]

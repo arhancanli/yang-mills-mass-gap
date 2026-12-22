@@ -1,0 +1,18 @@
+A. Z_2, exact on 2^24 fields; closed loops: 131072 = 2^17: True
+   b= 0.00011  P(1;b)=0.000000  bound 192b=   0.0217  passes=True
+   b= 0.05000  P(1;b)=0.060965  bound 192b=   9.6000  passes=False
+   b= 0.10000  P(1;b)=0.256040  bound 192b=  19.2000  passes=False
+   b= 0.20000  P(1;b)=1.220799  bound 192b=  38.4000  passes=False
+   b= 0.50000  P(1;b)=4.075795  bound 192b=  96.0000  passes=False
+   b= 1.00000  P(1;b)=2.110186  bound 192b= 192.0000  passes=False
+   b= 2.00000  P(1;b)=2.079451  bound 192b= 384.0000  passes=False
+   b= 4.00000  P(1;b)=2.079442  bound 192b= 768.0000  passes=False
+   b*(1) in [0.0293,0.0303];  limit b -> infinity: 3 log 2 = 2.079442 (flat fields, any size)   [99s]
+B. SU(2): 24 u^2 = 1/46 at b = 0.1205 (EVIDENCE: b*(1) = 0.119); proved base range at T0=1: 0.000113
+C. SU(2): C0 = 2.6917; form 3 needs kappa > 2/(3 C0) = 0.24767, d > 0.17167; largest rate allowed by Corollary 2: 1/C0 = 0.3715, d = 0.2575
+   T0=1: increments 1->2 1.161, 2->4 0.800, 4->8 0.291, 8->16 0.226, 16->32 0.240; smallest 0.226, so data allow kappa up to about 0.326
+   T0=3: increments 3->6 0.357, 6->12 0.249, 12->24 0.223; smallest 0.223, so data allow kappa up to about 0.322
+   T0=5: increments 5->10 0.268, 10->20 0.220; smallest 0.220, so data allow kappa up to about 0.317
+D. 192*46 = 8832; exp(-0.01095) = 0.989110 >= 0.9891; kappa = 1/4.03: d = 0.17200; 0.172/log 2 = 0.24814 > 0.24767; (3/2)C0*0.172/log 2 - 1 = 0.0019
+   size bound T(b) <= 2 T0 exp(b/kappa) and rate, 4820 cases, violations: 0
+E. two phases with free energy difference r per box: max over r of 2 log(1+e^-r) - log(1+e^-2r) = 0.693147 = log 2, at r = 0   [99s]
