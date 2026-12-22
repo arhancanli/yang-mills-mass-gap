@@ -1,12 +1,12 @@
 # Referee 1: report on TWO_ENDS.md
 
-22 Dec 2026. Internal AI referee; no human has read this. Read: TWO_ENDS.md, check.py, check.log; KERNEL.md with Revision 1; PAPER.md sections 3, 7 and 6.4; TWO_CUTOFFS.md Corollary B with Revision 1; the quoted places of EVIDENCE, ENERGY, STEP, LADDER and the watch file. Own program: ref_check.py, log ref_check.log (14 s, floating point, RESULT OK, ten planted wrong statements caught). check.py was run again: same output as check.log, line by line.
+22 Dec 2026. Internal AI referee; no human has read this. Read: TWO_ENDS.md, check.py, check.log; KERNEL.md with Revision 1; PAPER.md sections 3, 7 and 6.4; TWO_CUTOFFS.md Corollary B with Revision 1; the quoted places of EVIDENCE, ENERGY, STEP, LADDER and the watch file. Own program: ref_check.py, log ref_check.log (15 s, floating point, RESULT OK, ten planted wrong statements caught). check.py was run again: same output as check.log, line by line.
 
 ## 1. Verdict
 
 - **Theorems 1, 2, 3 and J are correct as stated.** No false step found. Proofs were redone by hand (section 2).
 - **No theorem is empty, but one clause lets the hypothesis swallow the conclusion** (R1), and the tolerance of Theorem 3 cannot be used in Theorem J as printed (R2).
-- **Wrong are three claims outside the theorems:** the gain of device 1, which is Answer 6 (R3); the reading of the angle column, which is Answer 5 (R4); the wrapping terms and with them "T = 5 or 6" (R5).
+- **Wrong are three claims outside the theorems:** the gain of device 1, which is Answer 6 (R3); the reading of the angle column, which is Answer 5 (R4); the wrapping terms, whose own number at T = 5 is above the whole margin (R5, with a repair).
 - The count 37 is a correct subtraction from a starting point that has no support (R6). The list of missing pieces lacks two entries and has two false sentences (R7).
 
 ## 2. What was certified
@@ -51,7 +51,7 @@ Write the same condition under the column "eps, Thm 3" of section 4.
 **R3. Device 1 is over-stated (Answer 6; section 5, device 1; piece 5).** Theorem 3 has two losses, the first-order response and the second-order term a_s^2/2. Device 1 improves the first only.
 - With C <= V eps^2 chi and nothing else, a_s^2/2 <= 1/92 still forces eps <= 3.6e-5 at T = 4: a gain of at most 1.9, not 20.
 - The value 4e-4 needs in addition the bound of section 3 on the variance under **all tilts**. The tilted laws are not the positive fine theory, so "It uses only the positive fine theory" is wrong for this half.
-- With both, and with the full statement P/V in first order, the second-order term gives eps <= 2.3e-3 chi^(-1/2) at T = 4 and 1.0e-3 chi^(-1/2) at T = 6, not 10^-2. So "up to four orders of magnitude" is at most three, and at chi = 10 about 2.7.
+- With both, and with the full statement P/V in first order, the second-order term gives eps <= 2.3e-3 chi^(-1/2) at T = 4 and 1.0e-3 chi^(-1/2) at T = 6, not 10^-2. So "up to four orders of magnitude" is at most 3.2, and at chi = 10 about 2.7.
 - For the route named there (a side 2T as time): if correlations fall by the factor 0.011 over the side 2T, as a box number of 1/46 suggests, the sum gives chi of about 105 at T = 4 and 355 at T = 6. The tolerance is then 5.3e-5 and 1.1e-5, a gain of about 3 (ESTIMATE).
 - "const eps P/V" with one constant for all boxes at one coupling is false in general: in 2D SU(2) the ratio grows like V (b = 2.6: 1.08, 1.63, 2.18 for n = 2, 3, 4). At P = 1/46 it stays below 1 there (0.90, 0.37, 0.18, 0.09 for T = 2, 4, 8, 16). So the statement should be asked at P of about 1/46 only.
 
@@ -77,15 +77,19 @@ In "Bad blocks" replace "In the Gaussian estimate the box contains angles of 1.6
 
 **R5. Wrapping terms: prefactor one was put in without saying so (section 4).** The numbers 55, 39, 23 and 0.10, 0.014, 0.002 are 32 T^4 e^(-mu T) with E = 1.
 - By these numbers T = 5 already fails: 0.014 is above the whole margin 1/92 = 0.0109.
-- The table from which mu is taken (KERNEL, linear.log, part B) also gives the prefactor. Recomputed here with another method: same rates 1.27 and 2.83, and shell(r) = 508 e^(-2.83 r) with noise kappa/b = 8 (Frobenius norm, link variables, units of b), not e^(-2.83 r).
-- In gauge-invariant form, linear theory: a single plane wave of the block field with all block plaquettes at most 1, at b_0 = 2.2, already gives |W_2| = 0.23, 0.034, 0.0041, 0.00045 at T = 4, 5, 6, 7. This is a lower bound for omega_2. Doubling it for the half box, 2 omega_1 + omega_2 is about 0.07 at T = 5 and 0.008 at T = 6; with angles up to 1.6 about 0.17 and 0.021. The margin is 0.011.
+- The table from which mu is taken (KERNEL, linear.log, part B) also gives the prefactor. Recomputed here with another method: the same rates (1.27 and 2.83), and shell(r) = 508 e^(-2.83 r) with noise kappa/b = 8 (Frobenius norm, link variables, units of b), not e^(-2.83 r).
+- Two different sizes must be told apart. All values are linear theory, noise kappa/b = 8, b_0 = 2.2:
 
-So without carrying wrapping terms explicitly, T = 5 is excluded, T = 6 fails or uses most of the margin, and T = 7 (b_0 about 2.32) is the first size with room. Replace the item "Wrapping terms" by:
-> "- **Wrapping terms.** In the linear theory with noise kappa/b = 8 (mu = 2.83) one plane wave with block plaquettes up to 1 at b_0 = 2.2 gives |W_2| = 0.23, 0.034, 0.004, 0.0005 at T = 4, 5, 6, 7 (referee1, CHECKED, a lower bound for omega_2; the half box adds about as much, and angles up to 1.6 a factor 2.6). The margin is 0.011. For hard midpoints (mu = 1.25) it is above 200 at all these T. So noise, or a similar kernel, is necessary, and T = 7 is the first box at which wrapping terms could be left out. At T = 5 or 6 they must be carried explicitly in H_j, as a list fixed in advance. At T = 2 the blocked action is in effect one function of 1024 links."
+| T | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|
+| document (E = 1), 2 omega_1 + omega_2 | 0.10 | 0.014 | 0.002 | 0.0002 |
+| abs(W_2) on one plane wave with all block plaquettes <= 1 (lower bound for a sup over such fields) | 0.23 | 0.034 | 0.0041 | 0.00045 |
+| typical W_2 under the Gaussian block law, mean and standard deviation | 0.0033, 0.0020 | 0.00007, 0.00014 | 1e-6, 1e-5 | 2e-8, 7e-7 |
 
-In Answer 4 replace the last sentence by:
-> "The least bad place is **T = 5 to 7, b_0 from 2.2 to 2.3**, with wrapping terms carried explicitly at T = 5 and 6: 40000 to 154000 links, tolerance 1.4e-7 to 5e-7 per site for general terms and 2e-6 to 8e-6 for short ones, all fields."
+As a sup over all fields with plaquettes up to 1 (the half box adds about as much, angles up to 1.6 a factor 2.6), T = 5 is excluded and T = 6 uses most or all of the margin. This sup is not needed: the exceptional fields are very rare, and Omega_j may be defined by W_j itself. Replace the item "Wrapping terms" by:
+> "- **Wrapping terms.** Take Omega_j = {abs(W_j) <= omega_j} in (A3); a sup over all fields is not affordable at T <= 6. In the linear theory with noise kappa/b = 8 (mu = 2.83), W_2 is typically 0.003, 0.0001, 0.00001 at T = 4, 5, 6 (referee1, CHECKED). Single plane waves with block plaquettes up to 1 give 0.23, 0.034, 0.004 at b_0 = 2.2; the margin is 0.011. For hard midpoints the typical value is still about 0.4 at T = 6. So noise, or a similar kernel, is a necessity at small T, and T = 5 is the smallest box at which locality gives room. The price is a bound on the probability of abs(W_1) > omega_1 in the exact measure (A4) and of abs(W_2) > omega_2 in the reference law (A5). At T = 2 the blocked action is in effect one function of 1024 links."
 
+Add to (A3): "Omega_j may be the set where this holds." The choice T = 5 or 6 of Answer 4 can then stand; add there "(with wrapping terms bounded in probability, not in sup norm)".
 Also "For b_0 <= 2.3 the box has T <= 6" should read "For b_0 <= 2.25".
 
 **R6. The count of about 37 steps.** log2 of T*(12)/6 is 37.1: correct. But 12 is the coupling of a test (6 of 8 fields on 4^4), and KERNEL, Revision 1, item 1 withdrew every threshold drawn from it. "b from about 12 (at best)" brings it back. The count depends on the start:
@@ -117,4 +121,4 @@ In section 4, "End B, accuracy": 8 steps above T = 4 end at b = 4.2, 10 steps at
 8. The threshold of "passes" for one orientation of B_1 is enough. If the order of the sub-steps breaks the symmetry of the axes, End A may use the most favourable short direction.
 
 ## 4. Not checked
-Theorem 3.0, Lemma 3.1, the construction text and the preprints (quoted); EVIDENCE beyond the numbers used; Theorem A of ENERGY (refereed there; only its numbers were recomputed); the Monte Carlo data. All statements on wrapping terms and block angles are linear theory used far outside its range at b_0 of about 2. Theorem 1 and Theorem 3 were tested in two dimensions only, where nothing wraps.
+Theorem 3.0, Lemma 3.1, the construction text and the preprints (quoted); EVIDENCE beyond the numbers used; Theorem A of ENERGY (refereed there; only its numbers were recomputed); the Monte Carlo data. All statements on wrapping terms and Gaussian block angles are linear theory, used far outside its range at b_0 of about 2. Theorem 1 and Theorem 3 were tested in two dimensions only, where nothing wraps.

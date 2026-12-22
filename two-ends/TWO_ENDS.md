@@ -158,3 +158,12 @@ Weak points, in order: (a) Theorem 2 is applied to block functions through their
 
 ## 8. Files
 check.py, check.log (reads ../evidence/run_a.log for two fits). Python with numpy, scipy, python-flint. Nothing running, nothing committed.
+
+## Revision 1 (22 Dec 2026, coordinator, after referee1/REPORT.md). This replaces the earlier text where they differ.
+Referee 1 (internal AI, own program on exact 2D SU(2) and 3D Z_2): no error in Theorems 1, 2, 3 and J, the tolerances 2.1e-5, 4.2e-6, 1.3e-6, 1.8e-5, X(b), 0.1717, and form (c) for b >= b_*. Exact texts are in the report. Corrections:
+1. **Hypotheses.** They are not shown to be satisfiable. Wrapping terms must be limited, otherwise hypothesis (A) becomes the conclusion: define Omega_j by |W_j| and use the clause supplied in the report. With the prefactor 1 used silently in the text, T = 5 would give 0.014, more than the whole margin 0.0109; the typical value at T = 5 is about 1e-4 in the linear theory.
+2. **Theorem 3's tolerance does not fit Theorem J as printed:** it needs a base box and End B at every K. Use Theorem J' of the report. Theorem 2 needs F real, not K >= 0.
+3. **Answer 6 (device 1)** alone gains at most a factor 1.9, not up to four orders of magnitude. The rest needs a variance bound under all tilts, which positivity does not give.
+4. **Answer 5:** 1.6 is the angle whose expected number in the box is 0.002; the typical largest angle is about 1.3. The conclusion on rare bad blocks stands for another reason (R4 in the report).
+5. **Number of steps.** 37 counts from b = 12, a threshold that KERNEL.md, Revision 1, withdrew. From b = 25 it is 87, from b = 665 about 2570. "A lattice gap for b <= b_0" does not follow from pieces other than 1 alone.
+6. **Missing from the list of section 6:** existence of a quasilocal block action near almost all fields; the base box and the first steps; the tilted variance bound.

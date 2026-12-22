@@ -1,0 +1,64 @@
+== A. tolerances, solved from the inequalities
+ok    [A] th=0.0217 P_H=0.0109: Thm 1 2.12e-05 4.19e-06 1.33e-06 2.62e-07 | a_s=0.0762, Thm 3 1.86e-05 3.67e-06
+ok    [A] th=0.0217 P_H=0.0022: Thm 1 3.82e-05 7.55e-06 2.39e-06 4.72e-07 | a_s=0.1192, Thm 3 2.91e-05 5.75e-06
+ok    [A] th=0.0580 P_H=0.0217: Thm 1 7.08e-05 1.40e-05 4.43e-06 8.74e-07 | a_s=0.1478, Thm 3 3.61e-05 7.13e-06
+ok    PLANT caught: [A] a_s could be 2 per cent larger
+ok    [A] 192 e^(512 gamma) = 52255 < 72030; log2/4.0376 = 0.17167
+      second-order term alone (16 T^4 chi eps^2/2 <= 1/92), T=4, chi=1,2,10: 2.3e-03 1.6e-03 7.3e-04   <- cap for device 1, document says about 1e-2
+      second-order term alone (16 T^4 chi eps^2/2 <= 1/92), T=6, chi=1,2,10: 1.0e-03 7.2e-04 3.2e-04   <- cap for device 1, document says about 1e-2
+      device 1 with C <= V eps^2 chi only (no bound on tilted variances): even with first-order term 0, T=4: eps <= 3.6e-05, gain over Theorem 3 at most 1.93
+ok    [A] T=4, both chi bounds: eps = 5.4e-04, 3.8e-04, 1.7e-04
+      estimate of the route named in device 1: T=4: chi about 105, eps 5.3e-05, gain over Theorem 3: 2.8
+      estimate of the route named in device 1: T=6: chi about 355, eps 1.1e-05, gain over Theorem 3: 2.9
+== B. 2D SU(2), exact: torus Z(A) = sum_d beta_d^A; Wilson and K-fold decimated plaquette weights
+ok    [B] Theorem 2, rows of w plaquettes, 55 boxes, extremal f: largest ratio 1 + -1.3e-06
+ok    PLANT caught: [B] e^(P/4) in place of e^(P/2): 39 violations
+ok    [B] P(block, T) = P(fine, 2^K T): largest difference 0.0e+00
+ok    [B] Theorems 1 and 3 with the exact block density, H = Wilson at couplings at and below the best b_0: 308 cases, largest (P-P_H)/bound 0.017 and 0.000
+ok    [B] Theorem 3 inequality with adversarial e at P = 1/46, T = 2, 4, 6: largest ratio 0.047
+ok    PLANT caught: [B] the first-order term of Theorem 3 can be dropped: 11 violations
+ok    PLANT caught: [B] Theorem 1 with half the loss (16 T^4 eps in 4D) if the errors on the two boxes may differ
+ok    [B] every passing fine box has x_2/x_1 <= e^(-0.0109/L) (sides L x 2L)
+ok    PLANT caught: [B] "block law exactly Wilson at b_0 (=0), local normalised kernel => P = P_H": P_fine = 0.343, P_H = 0
+ok    [B] identity: with equal laws, 2 c_1 - c_2 = P_fine - P_H (0.3431); so "one v" is then the same as P_fine = P_H
+      response per plaquette against P/V (V = w = 2n, |f| <= 1): ratio = |delta| V/P
+        fixed b = 1.0: n=2: 3.27
+        fixed b = 2.6: n=2: 1.08  n=3: 1.63  n=4: 2.18
+        fixed b = 6.0: n=2: 0.36  n=3: 0.57  n=4: 0.76  n=6: 1.15
+ok    PLANT caught: [B] |delta| <= const P/V with one constant for all boxes at one fixed b
+        at P = 1/46: T=2 b=3.0: ratio 0.90, C/(V eps^2)=0.0089  T=4 b=11.1: ratio 0.37, C/(V eps^2)=0.0008  T=8 b=43.1: ratio 0.18, C/(V eps^2)=0.0001  T=16 b=170.7: ratio 0.09, C/(V eps^2)=0.0000
+== C. 3D Z_2 gauge theory, slices 2 x 2 (256 states) and 3 x 1 (64 states), time links kept, short side n = 2, arbitrary F of all links of a slab
+ok    [C] Theorem 2, 48 cases, P from 1.24e-02 to 2.21: largest ratio 0.998810
+ok    PLANT caught: [C] e^(P/4) in place of e^(P/2): 5 violations
+ok    PLANT caught: [C] positivity of the transfer operator is needed for even n: smallest/largest eigenvalue -0.96 at time coupling -1, theorem still holds
+ok    PLANT caught: [C] complex F with a reflection that does not conjugate: right side negative, left side positive
+== D. fine time extent of block links, nested midpoints, any place of the time direction in the order
+ok    [D] spatial block link < 1 block time, time link < 2 block times, 10 steps, 4 orders (largest 1.999)
+ok    PLANT caught: [D] time link < 1.5 block times
+== E. meeting table, own evaluation (EVIDENCE sizes up to 2.837, then d log T/db = 1/(c1 + c2/b))
+   b0      T*      links   eps1     eps3   ThmA(1)  Gauss(1) | angle with expected number 0.002 and 1 in the 48T^4 plaquettes; expected number above 1.6 | steps 665, 6400
+   1.00         2  1.0e+03  2.1e-05  3.0e-04  1.0e+00  9.3e-02 |  2.12  1.57   7.2e-01 |   2579  24850
+   1.28         2  1.0e+03  2.1e-05  3.0e-04  1.0e+00  4.2e-02 |  1.87  1.38   8.1e-02 |   2578  24849
+   1.90         3  5.2e+03  4.2e-06  5.8e-05  1.0e+00  6.8e-03 |  1.62  1.25   3.0e-03 |   2575  24847
+   2.08         4  1.6e+04  1.3e-06  1.8e-05  1.0e+00  4.0e-03 |  1.61  1.27   2.3e-03 |   2574  24846
+   2.25         6  8.3e+04  2.6e-07  3.7e-06  1.0e+00  2.4e-03 |  1.62  1.31   3.0e-03 |   2574  24846
+   2.44        10  6.4e+05  3.4e-08  4.7e-07  1.0e+00  1.3e-03 |  1.64  1.37   5.0e-03 |   2573  24845
+   2.83        32  6.7e+07  3.2e-10  4.5e-09  1.0e+00  4.1e-04 |  1.68  1.46   2.3e-02 |   2572  24843
+   4.00       638  1.1e+13  2.1e-15  2.9e-14  9.2e-01  1.1e-05 |  1.72  1.57   2.9e-01 |   2567  24839
+   6.00  1.18e+05  1.2e+22  1.8e-24  2.5e-23  6.5e-01  2.3e-08 |  1.75  1.66   3.1e+01 |   2559  24831
+  10.00  4.52e+09  2.7e+40  8.1e-43  1.1e-41  2.2e-01  7.8e-14 |  1.78  1.72   4.8e+05 |   2544  24816
+  12.00  9.12e+11  4.4e+49  4.9e-52  6.8e-51  1.1e-01  1.4e-16 |  1.79  1.74   6.5e+07 |   2536  24808
+  20.00  1.66e+21  4.8e+86  4.5e-89  6.3e-88  6.0e-03  1.3e-27 |  1.80  1.78   2.8e+16 |   2505  24777
+  doublings: 12 -> 2.25: 37.1, 12 -> 1.28: 38.7, 12 -> 8: 15.3; other starts to 2.25: 4: 7, 6: 14, 8: 22, 14: 45, 20: 68, 25: 87, 50: 184, 147: 560, 665: 2571
+  8 and 10 doublings above T = 4: b = 4.18, 4.72; above T = 6: 4.34, 4.87
+  Wilson plaquette with mean 0.53 (b about 2.08), one-plaquette law: share with angle >= 1.6 is 0.08
+== F. wrapping terms: linear fixed-point action computed anew (16^4 momenta), hard and with noise kappa/b = 8
+  hard       shell sums r=0..6: 6.1e+01 2.8e+02 1.1e+02 3.4e+01 9.5e+00 2.5e+00 6.8e-01  rate 1.27, so shell(r) = 1492 e^(-1.27 r)
+      document 32T^4 e^(-mu T), T=4,5,6,7: 5.2e+01 3.6e+01 2.1e+01 1.1e+01  | with the shell sums: 7.7e+04 5.1e+04 2.8e+04 1.6e+04
+      |W_2| reached by one plane wave with block plaquettes <= 1 at b_0 = 2.2: 2.6e+03 1.4e+03 5.9e+02 2.4e+02   (total margin 1.1e-2)
+      typical W_2 under the Gaussian block law (three colours, any b_0), mean +- sd: -1.9e+00 +- 2.8e+00, 6.1e-01 +- 1.0e+00, -3.3e-01 +- 3.8e-01, 1.8e-01 +- 1.4e-01
+  kappa/b=8  shell sums r=0..6: 7.8e+00 2.2e+01 1.7e+00 1.1e-01 6.1e-03 3.5e-04 2.1e-05  rate 2.83, so shell(r) = 508 e^(-2.83 r)
+      document 32T^4 e^(-mu T), T=4,5,6,7: 9.9e-02 1.4e-02 1.7e-03 1.9e-04  | with the shell sums: 5.0e+01 7.1e+00 8.5e-01 9.6e-02
+      |W_2| reached by one plane wave with block plaquettes <= 1 at b_0 = 2.2: 2.3e-01 3.4e-02 4.1e-03 4.5e-04   (total margin 1.1e-2)
+      typical W_2 under the Gaussian block law (three colours, any b_0), mean +- sd: 3.3e-03 +- 2.0e-03, 7.1e-05 +- 1.4e-04, 1.3e-06 +- 1.0e-05, 2.2e-08 +- 7.2e-07
+RESULT OK   15 s

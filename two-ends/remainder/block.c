@@ -41,12 +41,12 @@ static double i21(double k){ /* I2/I1 = mean of Re g under exp(k Re g) */
   if(k<30){double r=0;for(int n=60;n>=2;n--)r=1/(2.*n/k+r);return r;}
   double i=1/(8*k),a=1-3*i-7.5*i*i-52.5*i*i*i,b=1-15*i+52.5*i*i+157.5*i*i*i;return b/a;}
 /* ---------------- local terms ---------------- */
-#define MT 64
-#define ML 400
-static int NT,NW,ND;static char nm[MT][24];static struct{int n,s[8],np,t[5];} W[ML];static struct{int t,a,oa[4],b,ob[4];} D[ML];
+#define MT 80
+#define ML 900
+static int NT,NW,ND;static char nm[MT][24];static struct{int n,s[8],np,t[5];} W[ML];static struct{int t,a,oa[4],b,ob[4],p,q;} D[ML];
 static void rd(const char*fn){FILE*f=fopen(fn,"r");char c[8];if(!f||fscanf(f," N %d",&NT)!=1)exit(1);for(int i=0;i<NT;i++)fscanf(f,"%23s",nm[i]);
   while(fscanf(f,"%7s",c)==1&&c[0]!='E'){if(c[0]=='W'){fscanf(f,"%d",&W[NW].n);for(int i=0;i<W[NW].n;i++)fscanf(f,"%d",&W[NW].s[i]);fscanf(f,"%d",&W[NW].np);for(int i=0;i<W[NW].np;i++)fscanf(f,"%d",&W[NW].t[i]);NW++;}
-    else{fscanf(f,"%d %d",&D[ND].t,&D[ND].a);for(int i=0;i<4;i++)fscanf(f,"%d",&D[ND].oa[i]);fscanf(f,"%d",&D[ND].b);for(int i=0;i<4;i++)fscanf(f,"%d",&D[ND].ob[i]);ND++;}}fclose(f);}
+    else{fscanf(f,"%d %d",&D[ND].t,&D[ND].a);for(int i=0;i<4;i++)fscanf(f,"%d",&D[ND].oa[i]);fscanf(f,"%d",&D[ND].b);for(int i=0;i<4;i++)fscanf(f,"%d",&D[ND].ob[i]);fscanf(f,"%d %d",&D[ND].p,&D[ND].q);ND++;}}fclose(f);}
 static int shf(Lat*A,int s,int*o){for(int d=0;d<4;d++){for(int k=0;k<o[d];k++)s=A->f[4*s+d];for(int k=0;k>o[d];k--)s=A->g[4*s+d];}return s;}
 static double *pw;static V3*pg;static int*pk;static int*oA,*oB;static int act[MT];
 static void prep(Lat*B){pw=malloc(6*B->V*sizeof(double));pg=malloc(24*B->V*sizeof(V3));pk=malloc(24*B->V*sizeof(int));oA=malloc(ND*B->V*sizeof(int));oB=malloc(ND*B->V*sizeof(int));
@@ -60,8 +60,9 @@ static void compute(Lat*B,double*O,double*Lap,V3*G){int nl=4*B->V;memset(G,0,NT*
   for(int v=0;v<NW;v++){int any=v<6;for(int j=0;j<W[v].np;j++)any|=act[W[v].t[j]];if(!any)continue;int n=W[v].n;
     for(int s=0;s<B->V;s++){V3 g0[8];int l0[8];V3*g=g0;int*lk=l0;if(v<6){g=pg+24*s+4*v;lk=pk+24*s+4*v;}double w=walk(B,s,n,W[v].s,g,lk);if(v<6)pw[6*s+v]=w;
       double p=1,pm=0;for(int j=0;j<W[v].np;j++){int k=j+1;double pw1=p;/* w^(k-1) */p*=w;int t=W[v].t[j];if(act[t]){O[t]+=p;Lap[t]+=n*(k*(k-1)*pm*(1-w*w)-3.*k*p);V3*T=G+(size_t)t*nl;for(int i=0;i<n;i++)ad(T+lk[i],k*pw1,g[i]);}pm=pw1;}}}
-  for(int k=0;k<ND;k++){int t=D[k].t;if(!act[t])continue;V3*T=G+(size_t)t*nl;for(int s=0;s<B->V;s++){int a=6*oA[k*B->V+s]+D[k].a,b=6*oB[k*B->V+s]+D[k].b;double wa=pw[a],wb=pw[b];V3*ga=pg+4*a,*gb=pg+4*b;int*la=pk+4*a,*lb=pk+4*b;
-      O[t]+=wa*wb;Lap[t]-=24*wa*wb;for(int i=0;i<4;i++){ad(T+la[i],wb,ga[i]);ad(T+lb[i],wa,gb[i]);for(int j=0;j<4;j++)if(la[i]==lb[j])Lap[t]+=2*(ga[i].x*gb[j].x+ga[i].y*gb[j].y+ga[i].z*gb[j].z);}}}}
+  for(int k=0;k<ND;k++){int t=D[k].t;if(!act[t])continue;V3*T=G+(size_t)t*nl;for(int s=0;s<B->V;s++){int a=6*oA[k*B->V+s]+D[k].a,b=6*oB[k*B->V+s]+D[k].b;double wa=pw[a],wb=pw[b];V3*ga=pg+4*a,*gb=pg+4*b;int*la=pk+4*a,*lb=pk+4*b;int p=D[k].p,q=D[k].q; /* powers 1 or 2 */
+      double fa=p==1?wa:wa*wa,fb=q==1?wb:wb*wb,da=p==1?1:2*wa,db=q==1?1:2*wb,La=p==1?-12*wa:8*(1-wa*wa)-24*wa*wa,Lb=q==1?-12*wb:8*(1-wb*wb)-24*wb*wb;
+      O[t]+=fa*fb;Lap[t]+=La*fb+Lb*fa;for(int i=0;i<4;i++){ad(T+la[i],da*fb,ga[i]);ad(T+lb[i],db*fa,gb[i]);for(int j=0;j<4;j++)if(la[i]==lb[j])Lap[t]+=2*da*db*(ga[i].x*gb[j].x+ga[i].y*gb[j].y+ga[i].z*gb[j].z);}}}}
 static double dot(const V3*a,const V3*b,int n){double s=0;const double*x=(const double*)a,*y=(const double*)b;for(int i=0;i<3*n;i++)s+=x[i]*y[i];return s;}
 /* ---------------- midpoint sub-step in direction e ---------------- */
 static void sub(Lat*A,int e,Lat*B,Q*uu){for(int y=0;y<B->V;y++){int r=y,x=0,st=1;for(int d=0;d<4;d++){int c=r%B->l[d];r/=B->l[d];x+=st*(d==e?2*c:c);st*=A->l[d];}
