@@ -119,13 +119,13 @@ def comb(U, o):                                                     # comb gauge
                 new = [slice(None)] * m + [2 + s * c] + [2] * (3 - m); old = [slice(None)] * m + [2 + s * (c - 1)] + [2] * (3 - m)
                 L = U[m][tuple([slice(0, 5)] * m + ([1 + c] if s == 1 else [2 - c]) + [2] * (3 - m))]
                 g[tuple(new)] = qm(qc(L) if s == 1 else L, g[tuple(old)])  # path from the point to the base
-    G = np.zeros((n,) * 4 + (4,)); G[..., 0] = 1; G[:5, :5, :5, :5] = g; G = np.where(True, G, G)
+    G = np.zeros((n,) * 4 + (4,)); G[..., 0] = 1; G[:5, :5, :5, :5] = g
     return np.stack([qm(qm(qc(G), U[m]), sh(G, m)) for m in range(4)])
 I1 = []; I2 = []; sb = []; rec = {1: [], 2: [], 3: []}
 for sw_ in range(260):
     heat(U)
     if sw_ < 60 or sw_ % 5: continue
-    pp = [qm(U[m], 0 * U[m]) for m in range(0)]; tot = 0
+    tot = 0
     for m in range(4):
         for v in range(m): tot += 1 - qm(qm(U[m], sh(U[v], m)), qm(qc(sh(U[m], v)), qc(U[v])))[..., 0].mean()
     sb.append(tot / 6)

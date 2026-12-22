@@ -58,22 +58,22 @@ class Chain:
         T=sp.csr_matrix((0.5j*cab*ss*ep[A].conj()*ea[B],(s.id[A],s.id[B])),shape=(s.n,s.n))
         X=T@Gk; Y=T.conj().T@Gkp             # tr T* G' T G = tr (T* G')(T G)
         return tad,-(Y*X.T).sum().real,neu
-    def shift(s,cases,N,p0=0.3,verbose=False,ks=None):
-        """cases = list of (m,q): polarisation m, momentum along q. Subtracts the value at p = 0 (finite-size mass term)."""
-        d=s.d; qs=sorted({q for _,q in cases}); pv={q:p0*np.eye(d)[q] for q in qs}; z=np.zeros(d)
-        bg={c:s.background(c[0],pv[c[1]]) for c in cases}; b0={m:s.background(m,z) for m in {c[0] for c in cases}}
-        acc={c:np.zeros(3) for c in cases}; ac0={m:np.zeros(3) for m in b0}
-        grid=[2*np.pi*(np.array(t)+0.5)/N for t in itertools.product(range(N),repeat=d)]
-        sel=range(len(grid)) if ks is None else ks
-        for i in sel:
-            k=grid[i]; Gk=s.G(k)
-            for m in b0: ac0[m]+=s.gam(b0[m],z,k,Gk,Gk)
-            for q in qs:
-                Gp=s.G(k+pv[q])
-                for c in cases:
-                    if c[1]==q: acc[c]+=s.gam(bg[c],pv[q],k,Gk,Gp)
-        out={}
-        for c in cases:
-            nk=len(sel); x,Th,_=bg[c]; cl=(s.w*abs(Th)**2).sum()/4; g=acc[c].sum()/nk+0.5*(abs(x)**2).sum(); g0=ac0[c[0]].sum()/nk+0.5*(abs(b0[c[0]][0])**2).sum()
-            geo=(2-2*np.cos(p0))/4; out[c]=((g-g0)/geo, cl/geo, g0)     # (additive shift of the coefficient of |F|^2/2, classical coefficient, value at p=0)
+    def shift(s,pols,q,Nt,Nq,sym=True):
+        """Momentum p = 2 pi/Nq along q, polarisations pols; loop momenta (n+1/2) 2 pi/N, N = Nq along q and Nt across.  The value at p = 0
+        (finite-size mass term, 0 in infinite volume) is subtracted.  sym: k_r -> -k_r for r != q (exact because p is on the grid; tested).
+        Returns {m: (additive shift of the coefficient of |F|^2/2, classical coefficient, value at p = 0)}"""
+        d=s.d; p0=2*np.pi/Nq; p=p0*np.eye(d)[q]; z=np.zeros(d); bg={m:s.background(m,p) for m in pols}; b0={m:s.background(m,z) for m in pols}
+        acc={m:np.zeros(3) for m in pols}; ac0={m:np.zeros(3) for m in pols}; half=[(2*np.pi*(n+.5)/Nt,1.) for n in range(Nt)]
+        if sym: half=[(k,1. if abs(k-np.pi)<1e-9 else 2.) for k,_ in half if k<np.pi+1e-9]
+        oth=[r for r in range(d) if r!=q]; tot=0
+        for tr in itertools.product(half,repeat=d-1):
+            W=np.prod([t[1] for t in tr]); k=np.zeros(d); k[oth]=[t[0] for t in tr]; Gs=[]
+            for n in range(Nq): k[q]=p0*(n+.5); Gs.append(s.G(k))
+            for n in range(Nq):
+                k[q]=p0*(n+.5); tot+=W
+                for m in pols: acc[m]+=W*np.array(s.gam(bg[m],p,k,Gs[n],Gs[(n+1)%Nq])); ac0[m]+=W*np.array(s.gam(b0[m],z,k,Gs[n],Gs[n]))
+        geo=(2-2*np.cos(p0))/4; out={}
+        for m in pols:
+            x,Th,_=bg[m]; cl=(s.w*abs(Th)**2).sum()/4; g=acc[m].sum()/tot+0.5*(abs(x)**2).sum(); g0=ac0[m].sum()/tot+0.5*(abs(b0[m][0])**2).sum()
+            out[m]=((g-g0)/geo,cl/geo,g0)
         return out

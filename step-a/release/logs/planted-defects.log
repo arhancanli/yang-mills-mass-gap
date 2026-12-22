@@ -1,6 +1,8 @@
 clean                    word test on   exit 0  as-expected   RESULT OK: 3 files; all declarations use propext, Classical.choice, Quot.sound only
 recursive_function       word test on   exit 0  as-expected   RESULT OK: 3 files; all declarations use propext, Classical.choice, Quot.sound only
 no_print_line            word test on   exit 0  as-expected   RESULT OK: 3 files; all declarations use propext, Classical.choice, Quot.sound only
+no_print_line_no_proof   word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Main.lean:12:set_option warn.sorry false in theorem QV.LatticeGauge.gap_SU2 : 1 
+no_print_line_no_proof   word test off  exit 1  as-expected   RESULT FAIL: axiom check
 wrong_proof_imported     word test on   exit 1  as-expected   RESULT FAIL: lake build (see check.log)
 wrong_proof_main         word test on   exit 1  as-expected   RESULT FAIL: lake build (see check.log)
 file_missing             word test on   exit 1  as-expected   RESULT FAIL: lake build (see check.log)
@@ -32,4 +34,6 @@ kernel_off               word test on   exit 1  as-expected   RESULT FAIL: forbi
 kernel_off               word test off  exit 1  as-expected   RESULT FAIL: leanchecker: exit 1 on LatticeGap.Base (see check.log)
 root_not_empty           word test on   exit 1  as-expected   RESULT FAIL: LatticeGap.lean may only have import lines
 planted_accepted         word test on   exit 1  as-expected   RESULT FAIL: planted variants (errors before: 0, in planted_rate: 2, in planted_size: 0)
-RESULT OK: 34 runs, all as expected
+planted_misspelt         word test on   exit 1  as-expected   RESULT FAIL: planted variants, wrong kind of error: test/Planted.lean:2:32: error(lean.unknownIdentifier): Unknown ident
+planted_bad_syntax       word test on   exit 1  as-expected   RESULT FAIL: planted variants, wrong kind of error: test/Planted.lean:4:0: error: unexpected end of input
+RESULT OK: 38 runs, all as expected

@@ -39,7 +39,7 @@ On one computer (macOS, Apple silicon), 22 December 2026:
 
 - **The whole check, from an empty build folder: `RESULT OK`** (`logs/full-check.log`). The compiled Mathlib of the pinned revision was already unpacked. The cache tool found it up to date.
 - **The download, in an empty folder.** Lake cloned all dependencies at the pinned revisions, and the cache tool downloaded Mathlib's files (0.4 GB). One file failed on the first try and came on the second, so `check.sh` tries up to three times. Only a small part was unpacked there, 70 modules.
-- **The planted defects: 34 runs, all as expected** (`logs/planted-defects.log`).
+- **The planted defects: 38 runs, all as expected** (`logs/planted-defects.log`).
 
 Not tested: unpacking all of Mathlib in a fresh clone and building on it there, Linux, Windows, and any other computer.
 
@@ -107,7 +107,7 @@ Write b for beta and P(T;b) for the number tested at L = T (`boxNumber`). The bo
 
 These small theorems were written by the AI referee of the ladder. The first eight are about an arbitrary function P(T;b) and are in the namespace `QV.Ladder.Referee`; the last two are about the Wilson theory and are in `QV.LatticeGauge.Referee`. *Free doubling* means that a box that passes at b still passes at b after doubling. The start b0 is any number >= 0.
 
-- `range_iff`: with free doubling, range transport says that if 2^j T0 passes on [0,b], b >= b0, then 2^(j+1) T0 passes on [0, b+d]. So the range on which the box passes grows by d at every doubling.
+- `range_iff`: with free doubling, range transport says that if 2^j T0 passes on [0,b], b >= b0, then 2^(j+1) T0 passes on [0, b+d]. So the range on which the box passes grows by at least d at every doubling.
 - `range_anti`, `range_vacuous`: range transport for a rate kappa implies it for every smaller rate; for kappa <= 0 it says nothing.
 - `rate_lt_of_fail`: assume free doubling, a base box that passes on [0,b0], and range transport with kappa >= 0. If 2^n T0 fails at a coupling b1 >= 0, then b0 + n d < b1.
 - `not_range_of_no_box`: with free doubling and the same base, if there is a coupling where no box 2^n T0 passes, range transport is false for every kappa > 0.

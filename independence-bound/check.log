@@ -1,0 +1,28 @@
+ok   T1 Theorem 1, S3, 60 random arrays: largest Z[w]/(prod C_p Z[kappa]) = 0.939824
+ok   planted, refused: T1 constant taken from the trivial representation only: 29 violations
+ok   planted, refused: T1 'cutting plaquettes lowers Z' without positive type: ratio 73.307, coefficients [ 1.    -0.949  0.   ]
+ok   T2 SU(2), exp(B((1+s)/2)^P), P = 1,2,3,5, 2j <= 8: smallest increment 2.9e-15
+ok   T2 P = 3/2 is not of positive type: smallest coefficient -4.0e-05 at B = 0.05
+ok   T2 SU(3) Wilson, 20 representations, b <= 40: smallest increment 1.2e-08 (CHECKED only)
+ok   W1 |F - Sigma| <= e_2(q), 2e5 random plaquettes: largest ratio 1.000
+ok   planted, refused: W1 the same with e_2/4: 1.000 > 0.25
+ok   W1 number of non-tree links: 1376
+ok   W1 identity b E[X S] = 3 sum E(1 - s_l): 3877.7 against 3870.0, error 10.9; b sbar = 0.7572
+ok   planted, refused: W1 divergence 2 cos(theta) in place of 3 cos(theta): defect 1298
+ok   W1 rectangles: E(1 - W_m) <= m sbar: b(1-W_m) = 0.754, 1.289, 1.775
+ok   planted, refused: W1 E(1 - W_m) <= sqrt(m) sbar: 2.354 > 1.732
+ok   W2 lattice sums against enumeration, box 7 x 3 x 5 x 5: [ 0.58246  1.80561 12.16485  2.80527]
+     b | box half-sides | 2 b sbar between (limit 3/2) | b J <= | earlier bound b(r(6b) - r(b))
+     3e+07 | (880, 30, 22, 22) | 0.941, 3.786 | 1.422 | 1.250
+     1e+08 | (1320, 46, 33, 33) | 1.005, 2.980 | 0.987 | 1.250
+     1e+09 | (2720, 95, 68, 68) | 1.122, 2.282 | 0.580 | 1.250
+     1e+10 | (5760, 201, 144, 144) | 1.217, 1.961 | 0.372 | 1.250
+     1e+12 | (25440, 890, 636, 636) | 1.350, 1.688 | 0.169 | 1.250
+     1e+14 | (115200, 4031, 2880, 2880) | 1.425, 1.583 | 0.079 | 1.250
+ok   W2 improvement on 5/4 from b = 1e8: b J <= 0.987
+ok   W2 closed form: b J <= 21 (log b/b)^(1/6) at b = 1e12: constant 19.93, eps = 0.187
+ok   planted, refused: W2 the same constant at b = 1e9: constant 38.7
+ok   S  sup|f_h|/u and geometric mean at b = 0.515: 4.088, 2.022 (star bound: 1.83)
+ok   S  cube: exact <= operator bound <= star bound: 4.00, 16.7, 37.6 times u^6
+ok   planted, refused: S  cube <= u^6: 4.00
+RESULT OK   47 s
