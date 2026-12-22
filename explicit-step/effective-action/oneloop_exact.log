@@ -25,3 +25,13 @@ C. 2 complete steps, Nt=4 Nq=8: 12: -1.14094  13: -1.14161  classical 1.10075, v
 E. Nt=2 Nq= 8: one step -0.75871, two steps -1.11680, difference -0.35809 (p=0: -3.6e-01)  12 s
 E. Nt=2 Nq=16: one step -0.69770, two steps -1.01640, difference -0.31869 (p=0: -3.6e-01)  20 s
 E. Nt=3 Nq= 8: one step -0.79923, two steps -1.15426, difference -0.35503 (p=0: 1.2e-01)  90 s
+E. Nt=4 Nq= 8: one step -0.78975, two steps -1.14002, difference -0.35027 (p=0: -3.3e-02)  101 s
+C. 1 complete steps, Nt=2 Nq=8: 01: -0.75744  02: -0.75697  03: -0.76047  classical 1.07901, value at p=0 -2.0e-01  universal per step -0.25751  0 s
+C. 2 complete steps, Nt=2 Nq=8: 01: -1.11096  02: -1.11442  03: -1.12038  classical 1.10075, value at p=0 -3.6e-01  universal per step -0.25751  26 s
+C. 1 complete steps, Nt=2 Nq=16: 23: -0.69770  classical 1.01940, value at p=0 -2.0e-01  universal per step -0.25751  0 s
+C. 2 complete steps, Nt=2 Nq=16: 23: -1.01640  classical 1.02437, value at p=0 -3.6e-01  universal per step -0.25751  21 s
+C. 1 complete steps, Nt=2 Nq=16: 01: -0.69598  02: -0.69499  03: -0.69806  classical 1.01940, value at p=0 -2.0e-01  universal per step -0.25751  1 s
+C. 2 complete steps, Nt=2 Nq=16: 01: -1.00868  02: -1.01166  03: -1.01710  classical 1.02437, value at p=0 -3.6e-01  universal per step -0.25751  72 s
+D. rescaling, 1 steps, Nt=2 Nq=16: d(shift)/d(eps): 23 (eps -1): 0.6488  0 s
+D. Weyl type, 1 steps, Nt=2 Nq=16: d(shift)/d(eps): 23 (eps +1): -0.9571  1 s
+D. rescaling, 2 steps, Nt=2 Nq=16: d(shift)/d(eps): 23 (eps -1): 0.9553  60 s

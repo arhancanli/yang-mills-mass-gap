@@ -8,3 +8,4 @@ def spread(c): s=[sum(T[i][k] for i in c) for k in range(6)]; return max(s)-min(
 for n in range(1,7):
     best=min(itertools.combinations(range(24),n),key=spread) if n>1 else (0,); print('%d orders: smallest spread of the sum %.4f'%(n,spread(best)),[P[i] for i in best])
 print('one fixed order: %.4f per step, so %.1f after 100 steps'%(spread((0,)),100*spread((0,))))
+A4=[i for i,p in enumerate(P) if sum(p[a]>p[b] for a in range(4) for b in range(a+1,4))%2==0]; print('the 12 even orders: spread of the sum %.1e, mean per step %.4f'%(spread(A4),sum(T[i][0] for i in A4)/12))

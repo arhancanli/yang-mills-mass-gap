@@ -1,6 +1,7 @@
 # Numbers of FRAMES.md, section 4: P(angle V_c >= th) after j = 1, 2, 3 nested-midpoint steps, Wilson action, 4D SU(2).
 # Elementary functions only: zeta(b-nu)/zeta(b) <= (b/(b-nu))^(3/2) (sqrt(x) e^(-x) I_1(x) increases); directed safety factor 1 + 1e-9 on all sums, 1 + 1e-6 on q.
-import numpy as np, time
+import numpy as np, time, json, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from cell import *
 t0 = time.time(); PLANES = ((1,0),(2,0),(3,0),(2,1),(3,1),(3,2))
 def q(j, b, th, planes=PLANES, ys=(5.6,6.2,7.,7.6), **kw):
@@ -13,8 +14,7 @@ def q(j, b, th, planes=PLANES, ys=(5.6,6.2,7.,7.6), **kw):
             CACHE.clear()
         w = max(w, r)
     return w*(1+1e-6)
-import json, sys
-T = json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'table.json')))
+T = json.load(open(os.path.join(HERE,'table.json')))
 print('one block plaquette, worst of the six planes, q <= 4e-4 wanted')
 for j, th, b in T['single']:
     pl = PLANES if j < 3 else ((1,0),(3,0),(3,2)); v = q(j,b,th,pl); print('  j=%d th=%.2f b=%-9d q = %.2e  %s' % (j,th,b,v,'ok' if v <= 4e-4 else 'FAILED'), flush=True); assert v <= 4e-4

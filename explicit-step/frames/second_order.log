@@ -1,0 +1,20 @@
+gauge invariance of Q (averaged frames): 1.6e-14
+b^2 E|Q|^2 (sum of three components), infinite lattice; b x variance of the flux per colour
+  plane (3,0) j=1: averaged frames 0.8705 +- 0.0219; thin frames 2.490 +- 0.047; variance 0.2322 +- 0.0029
+  plane (3,0) j=2: averaged frames 0.9053 +- 0.0479; thin frames 6.319 +- 0.238; variance 0.1709 +- 0.0026
+  plane (3,0) j=3: averaged frames 0.9736 +- 0.0838; thin frames 13.914 +- 0.915; variance 0.1614 +- 0.0030
+  plane (3,0) j=4: averaged frames 1.1823 +- 0.1404; thin frames 34.903 +- 6.071; variance 0.1534 +- 0.0031
+  plane (3,0) j=5: averaged frames 1.1611 +- 0.1358; thin frames 70.700 +- 12.479; variance 0.1475 +- 0.0036
+  plane (1,0) j=1: averaged frames 0.7847 +- 0.0227; thin frames 2.060 +- 0.039; variance 0.2361 +- 0.0030
+  plane (1,0) j=2: averaged frames 0.8207 +- 0.0415; thin frames 5.495 +- 0.203; variance 0.1736 +- 0.0027
+  plane (1,0) j=3: averaged frames 1.0028 +- 0.0742; thin frames 15.575 +- 1.997; variance 0.1595 +- 0.0029
+  plane (1,0) j=4: averaged frames 1.0413 +- 0.0861; thin frames 135.370 +- 113.741; variance 0.1484 +- 0.0032
+  plane (1,0) j=5: averaged frames 1.1707 +- 0.1196; thin frames 60.301 +- 13.220; variance 0.1549 +- 0.0037
+  plane (3,2) j=1: averaged frames 0.8985 +- 0.0201; thin frames 2.488 +- 0.040; variance 0.2365 +- 0.0029
+  plane (3,2) j=2: averaged frames 1.0249 +- 0.0471; thin frames 6.771 +- 0.236; variance 0.1690 +- 0.0026
+  plane (3,2) j=3: averaged frames 1.1088 +- 0.0883; thin frames 17.232 +- 1.837; variance 0.1615 +- 0.0032
+  plane (3,2) j=4: averaged frames 1.3911 +- 0.1292; thin frames 27.173 +- 2.739; variance 0.1489 +- 0.0032
+  plane (3,2) j=5: averaged frames 1.7501 +- 0.2984; thin frames 43.867 +- 5.953; variance 0.1495 +- 0.0036
+  8^4, plane (3,0) j=1: averaged frames 0.8307 +- 0.0235; thin 2.402 +- 0.059; variance 0.2385 +- 0.0060
+  8^4, plane (3,0) j=2: averaged frames 1.1857 +- 0.2653; thin 7.758 +- 2.335; variance 0.1224 +- 0.0123
+time 77 s
