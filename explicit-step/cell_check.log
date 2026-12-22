@@ -14,3 +14,10 @@
    b=10    -44.61528 <= -42.70861 <= -38.77290  ok | planted 36b/7: -43.0041 caught
    b=30    -56.12121 <= -54.26944 <= -50.25627  ok | planted 36b/7: -54.5051 caught
    b=100   -68.75268 <= -66.91995 <= -62.88000  ok | planted 36b/7: -67.1348 caught
+   direct Monte Carlo at b=0.5: log Z = -10.8779 +- 0.0097
+4. one cell, 4000 replicas; bound from Theorem 3 at h=2; test Var(f)(2+0.454b) <= E|grad f|^2 (f = Re q_p, all p)
+   b=21 min S=0.0000  P(S>=2): measured 0.00e+00 (0 of 80000), bound 1.59e-05  | mean S=0.5006, min S + 10.5/b = 0.5000 | max ratio 0.041
+   b=21 min S=0.1968  P(S>=2): measured 0.00e+00 (0 of 80000), bound 9.93e-04  | mean S=0.6975, min S + 10.5/b = 0.6968 | max ratio 0.062
+   b=32 min S=0.2932  P(S>=2): measured 0.00e+00 (0 of 80000), bound 4.37e-09  | mean S=0.6218, min S + 10.5/b = 0.6213 | max ratio 0.065
+   b=10 min S=0.0000  P(S>=2): measured 7.52e-03 (602 of 80000), bound 1.00e+00  | mean S=1.0544, min S + 10.5/b = 1.0500 | max ratio 0.048
+time 191 s
