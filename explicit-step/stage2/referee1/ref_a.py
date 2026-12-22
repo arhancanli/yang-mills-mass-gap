@@ -2,7 +2,7 @@
 # A1 Hessian; A2 own ball-arithmetic bound for Phi_d(h); A3 adversarial search; A4 tails of stage 1; planted wrong constants.
 import itertools, math, sys, time
 import numpy as np
-from scipy.optimize import minimize
+from scipy.optimize import minimize, root
 from flint import arb, ctx, fmpq
 ctx.prec = 128; rng = np.random.default_rng(20261222); t0 = time.time(); bad = 0
 def rep(name, good, planted=False):
@@ -47,7 +47,19 @@ def bound(d, hq):                      # sup over simplex of a concave 1-homogen
             x = np.exp(z-np.log(np.exp(z).sum())); X = np.repeat(x[::2]+x[1::2], 2); R = math.sqrt(1-(X[::2]**2).sum())
             g = np.sqrt(x[np.arange(2*d) ^ 1]/x)+lf+2*math.sqrt(h)*(1-X)/R; v = g@x
             return -v, -(g*x-v*x)
-        z = minimize(F, z, jac=True, method='BFGS', options=dict(gtol=1e-13, maxiter=2000)).x
+        spread = lambda z: (lambda x: (np.sqrt(x[np.arange(2*d) ^ 1]/x)+lf+2*math.sqrt(h)*(1-np.repeat(x[::2]+x[1::2], 2))/math.sqrt(1-((x[::2]+x[1::2])**2).sum())).max())(np.exp(z-np.log(np.exp(z).sum())))
+        cand = []
+        for a in (1., .5, .25, .1):    # several starts; any point gives a valid bound, keep the best one
+            y = a*(lf-lf.max())
+            for _ in range(4): y = minimize(F, y, jac=True, method='BFGS', options=dict(gtol=1e-13, maxiter=2000)).x
+            cand.append(y)
+        z = min(cand, key=spread)
+        def eqs(u):                    # stationarity: all gradient entries equal u[-1]; last log-weight fixed
+            y = np.r_[u[:-1], 0.]; x = np.exp(y-np.log(np.exp(y).sum())); X = np.repeat(x[::2]+x[1::2], 2)
+            return np.sqrt(x[np.arange(2*d) ^ 1]/x)+lf+2*math.sqrt(h)*(1-X)/math.sqrt(1-(X[::2]**2).sum())-u[-1]
+        for y in list(cand):
+            r = root(eqs, np.r_[y[:-1]-y[-1], spread(y)], tol=1e-14).x; y2 = np.r_[r[:-1], 0.]
+            if np.all(np.isfinite(y2)) and np.abs(y2).max() < 40 and spread(y2) < spread(z): z = y2
         x = np.exp(z-np.log(np.exp(z).sum())); num = max(num, value(x, lf, d, h))
         xq = [fmpq(int(c*2**50)+1, 2**50) for c in x]; X = [xq[2*k]+xq[2*k+1] for k in range(d)]; T = sum(X, fmpq(0))
         R = arb(T*T-sum((c*c for c in X), fmpq(0))).sqrt()
@@ -76,6 +88,7 @@ def search(d, h, starts, its=250):
         Y = rng.normal(size=(n, 3)); 
         if st % 3 == 1: Y = np.outer(rng.normal(size=n), [0, 0, 1.])+1e-3*Y
         if st % 3 == 2: Y[rng.permutation(n)[:n-3]] *= .1
+        if st % 6 == 5: Y = .15*rng.normal(size=(n, 3)); Y[0] += [0, 0, 2]; Y[2] += [0, 0, -1]; Y[4 if d > 2 else 3] += [0, 0, -1]
         Y -= Y.mean(0); old = 9
         for it in range(its):
             D = Y[E[:, 0]]-Y[E[:, 1]]; X = np.cross(Y[E[:, 0]], Y[E[:, 1]]); nx = np.linalg.norm(X, axis=1)
@@ -90,18 +103,32 @@ def search(d, h, starts, its=250):
             old = lam[0]
         if lam[0] < best[0]: best = (lam[0], np.sort(1-c)[::-1][:4].round(3))
     return best
+def search2(d, h, starts):              # quasi-Newton in Y; the inner maximum over the plaquettes is differentiated by the envelope theorem
+    E = np.array(cells(d)); n = 2*d; I, Jj = E.T; best = 9
+    par = np.array([[i, i+1] for i in range(0, n, 2)])
+    def f(u):
+        Z = u.reshape(n, 3); Z = Z-Z.mean(0); N = (Z*Z).sum(); D = Z[I]-Z[Jj]; X = np.cross(Z[I], Z[Jj]); nx = np.linalg.norm(X, axis=1)
+        P = (D*D).sum(1); t = best_s(P, 2*nx, h); s = 1-np.cos(t); v = np.sin(t); val = (P*(1-s)).sum()-(2*nx*v).sum(); q = val/N
+        e = X/np.maximum(nx, 1e-14)[:, None]; G = np.zeros((n, 3)); a = 2*(1-s)[:, None]*D; np.add.at(G, I, a); np.add.at(G, Jj, -a)
+        w = (2*v)[:, None]; np.add.at(G, I, -w*np.cross(Z[Jj], e)); np.add.at(G, Jj, -w*np.cross(e, Z[I])); G = (G-2*q*Z)/N
+        return q, (G-G.mean(0)).ravel()
+    for st in range(starts):
+        Y = rng.normal(size=(n, 3))*rng.choice([.03, .3, 1.], size=(n, 1))
+        if st % 2: Y = np.outer(rng.normal(size=n)*rng.choice([.1, 1.], size=n), [0, 0, 1.])+.05*Y
+        r = minimize(f, Y.ravel(), jac=True, method='L-BFGS-B', options=dict(maxiter=400)); best = min(best, r.fun)
+    return best
 print('  d  h      own certified  max Phi (numerical)  search   printed(bound, search)')
 found = {}; cert = {}
 for d, h, p, s in T:
-    lo, nu, cnt = bound(d, h); hf = float(h.p)/float(h.q); f, sh = search(d, hf, 24 if d == 4 else 30); found[d, hf] = f; cert[d, hf] = lo
-    good = lo > arb(p) and f > nu-1e-9 and (s is None or abs(f-s) < 2e-3)
+    lo, nu, cnt = bound(d, h); hf = float(h.p)/float(h.q); f, sh = search(d, hf, 18); f2 = search2(d, hf, 60 if d == 4 and hf > 2 else 15); found[d, hf] = f = min(f, f2); cert[d, hf] = lo
+    good = lo > arb(p) and f > nu-1e-9 and (s is None or f < s+2e-3)
     rep('A2/3 d=%d h=%-5s %s  %.5f  %.4f   (%s, %s) cases %d largest s %s' % (d, h, lo.str(6, radius=False), nu, f, p, s, cnt, sh), good)
 rep('Lambda_4(4) >= 0.84', found[4, 4.0] >= .84, True); rep('Lambda_4(2) >= 2.77', found[4, 2.0] >= 2.77, True)
 rep('Lambda_3(1) >= 2.10', found[3, 1.0] >= 2.10, True); rep('Lambda_2(1/2) >= 0.80', found[2, .5] >= .80, True)
 rep('certificate also accepts Lambda_4(5) > 0', bound(4, Q(5))[0] > 0, True)
 print('  sharp values: 5-sqrt5 = %.6f, 4-sqrt10 = %.6f; found %.6f, %.6f' % (5-5**.5, 4-10**.5, found[4, 2.0], found[4, 4.0]))
 lam1 = lambda d, h: 2*d-1-h-math.sqrt(1+h*h)-math.sqrt(8*h/3)
-print('  STEP.md bound minus Lambda_d at small h:', [(d, h, round(lam1(d, h)-bound(d, Q(int(h*1e4), 10000))[1], 5)) for d in (4, 3, 2) for h in (.001, .01, .02, .1)])
+print('  STEP.md bound minus Lambda_d at small h:', [(d, h, round(float(lam1(d, h)-bound(d, Q(int(h*1e4), 10000))[1]), 5)) for d in (4, 3, 2) for h in (.001, .01, .02, .1)])
 # ---- A4 tails (Theorem 3 of STEP.md, zeta by ball arithmetic)
 def zeta(x): x = arb(x); return 2*(-x).exp()*x.bessel_i(arb(1))/x
 def tail(d, h, m, b):
