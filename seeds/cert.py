@@ -46,8 +46,8 @@ def pmul(p, r, D):
         for j, y in enumerate(r):
             if i+j <= D: s[i+j] += x*y
     return s
-def tail(b, dim, E0, power=2, neutral=False):
-    """Sum over label sets with E >= E0 of prod_l (n_l+1) u_n^power * prod_v dim Inv_v (Hoelder at the vertices)"""
+def tail(b, dim, E0, power=2, sector=None):
+    """Sum over label sets with E >= E0 (in one flux sector, if given) of prod_l (n_l+1) u_n^power * prod_v dim Inv_v (Hoelder at the vertices)"""
     q, _ = U(b); legs = 2*dim; nl = dim*2**dim; f = []
     for n in range(NM):
         if n <= 12:
@@ -64,15 +64,16 @@ def tail(b, dim, E0, power=2, neutral=False):
     V = list(itertools.product((0, 1), repeat=dim)); hist = {}
     for sg in itertools.product((1, -1), repeat=len(V)):
         S = dict(zip(V, sg))
-        for tw in itertools.product((1, -1), repeat=dim if neutral else 0):
-            k = 0
+        for tw in itertools.product((1, -1), repeat=dim if sector else 0):
+            k = 0; ch = 1
+            for t, e in zip(tw, sector or ()): ch *= t**e
             for v in V:
                 for m in range(dim):
                     w = list(v); w[m] ^= 1; s = S[v]*S[tuple(w)]
-                    if neutral and v[m] == 0: s *= tw[m]
+                    if sector and v[m] == 0: s *= tw[m]
                     k += s < 0
-            hist[k] = hist.get(k, 0)+1
-    norm = sum(hist.values()); fe = sum(ev)+EPS; fo = sum(od)+EPS; tot = A(0); low = [A(0)]*E0
+            hist[k] = hist.get(k, 0)+ch
+    norm = 2**(len(V)+(dim if sector else 0)); fe = sum(ev)+EPS; fo = sum(od)+EPS; tot = A(0); low = [A(0)]*E0
     P = [ev[i]+od[i] for i in range(E0)]; Mi = [ev[i]-od[i] for i in range(E0)]
     one = [A(1)]+[A(0)]*(E0-1); pp = [one]; mm = [one]
     for _ in range(nl): pp.append(pmul(pp[-1], P, E0-1)); mm.append(pmul(mm[-1], Mi, E0-1))
@@ -108,9 +109,10 @@ class ThreeD:
         SL = 32*u**6*G['L2']+s.sig4*G['L2']
         s.RL = hi(2*u**2*(I['L2']**2+I['a']**2)+2*u**4*(G['L2']-I['L2']**2-I['a']**2)+SL)
         s.Rt = hi(4*u**2*I['Lt']**2+2*u**4*(G['L2']-2*I['Lt']**2)+SL)
-    def X(s, m, sq, m2=None, sq2=None):
-        """neutral A in layer 0 with 2D mean m, sq = int V^2 A^2; same for B in layer 1 (None: B = 1): upper bound of int W A B"""
-        R = lambda m, g: 2*s.u**4*(g-m*m)+s.sig*g
+    def X(s, m, sq, m2=None, sq2=None, exact=True):
+        """neutral A in layer 0 with 2D mean m, sq = int V^2 A^2; same for B in layer 1 (None: B = 1): upper bound of int W A B.
+        exact=False: m is only an upper bound of the mean, so its square is not subtracted"""
+        R = lambda m, g: 2*s.u**4*(g-m*m if exact else g)+s.sig*g
         return hi(m*s.I['1']+(R(m, sq)*s.R1).sqrt()) if m2 is None else hi(m*m2+(R(m, sq)*R(m2, sq2)).sqrt())
 def up_24444(b, detail=False):
     """upper bound of log Z(2,4,4,4) (normalised)"""
@@ -132,7 +134,7 @@ def up_24444(b, detail=False):
     r0 = u**4*(2*Gm['1']-2*v00**2-v0p**2/2)
     Wb = hi(u**2*(2*v00**2+v0p**2/2)+r0+jp); Wp = hi(2*u**2*v00*v0p+r0+jp)
     sk = sum(q[k]**2 for k in range(1, NM))+EPS; sn = sum((n+1)*q[n]**2 for n in range(1, NM))+EPS
-    WD = T.X(A(3).sqrt()*u**2+4/A(3).sqrt()*sk*sn, A(16)/3*Gm['1'])
+    WD = T.X(A(3).sqrt()*u**2+4/A(3).sqrt()*sk*sn, A(16)/3*Gm['1'], exact=False)
     WE = T.X(2/A(3).sqrt()*abs(I['Lt']-v0p/2), 12*Gm['1'])
     # vacuum column c
     m4low = 24*(2*u*zl)**2
@@ -141,26 +143,27 @@ def up_24444(b, detail=False):
     c8 = u**8*(G-zl**2-m4low)
     cperp = hi(u**4*(12*Wa**2+6*Wd**2)+12*u2**2*WX**2+c6+c8); cc = hi(cP+cperp)
     # block J (Hilbert-Schmidt)
-    X = lambda k, k2, *a: hi(pre*D.X(J[k], H[k2], *a))
+    X = lambda k, k2, *a, **w: hi(pre*D.X(J[k], H[k2], *a, **w))
     Gp, Ga, GX, GL = X('p2', 'p4'), X('a2', 'a4'), X('X2', 'X4'), X('L2', 'L4')
-    Gd = X('L2', 'L4', J['L2'], H['L4']); Gc = X('c2', 'c4')
-    jE4 = u**8*(24*Gp+12*Ga+6*Gd)+12*u2**4*GX; jE6 = shell('shells.json', b, 'N', 6, 2)*G; jE8 = shell('shells.json', b, 'N', 8, 2)*G
-    tN = tail(b, 3, 10, 2, True)*G; tA = tail(b, 3, 10)*G
+    Gd = X('L2', 'L4', J['L2'], H['L4']); Gc = X('c2', 'c4', exact=False)
+    jE4 = u**8*(24*Gp+12*Ga+6*Gd)+12*u2**4*GX; jE6 = shell('shells.json', b, 'N', 6, 2)*G; jE8 = (shell('shells.json', b, 'N', 8, 2)+shell('shells.json', b, 'N', 10, 2))*G
+    tN, tC1, tC2, tC3 = [tail(b, 3, 12, 2, e)*G for e in ((0,0,0), (1,0,0), (1,1,0), (1,1,1))]
     j2 = hi(jE4+jE6+jE8+tN); j = hi(j2.sqrt())
     if not j < zl: raise ValueError('block J too large')
     qJ = hi(((4*u**8*W0p**2*YY).sqrt()+(j*cperp).sqrt())**2)
+    assert cc/zl**2+2*qJ/zl**3+3*cc*j2/(zl**2*(zl-j)**2) < 1                  # the bound below increases with the vacuum entry
     lam = hi(zu+cc/zu+qJ/zu**2+cc*j2/(zu**2*(zu-j)))
     lam = min(lam, hi(zu+cc/(zu-j)), key=lambda x: float(x.mid()))
     A0 = hi(lam**4+(cc+j2)**2)
     # charged sectors, traces of T^2
     sh = lambda cl, E: shell('shells.json', b, cl, E, 2)*G
     eps4 = 8*Win**2+8*XC**2
-    t1 = hi(u**4*(4*Wss**2+8*Wa**2+4*Wd**2)+8*u**2*(u**4*eps4+u**6*(GL-zl**2))+16*u**8*GL+(sh('C1', 6)+sh('C1', 8))/3+tA)
-    t2 = hi(8*u**8*(GL+(4*Gc+8*G)/3+Gd)+(sh('C2', 6)+sh('C2', 8))/3+tA); t3 = hi(sh('C3', 6)+sh('C3', 8)+tA)
+    t1 = hi(u**4*(4*Wss**2+8*Wa**2+4*Wd**2)+8*u**2*(u**4*eps4+u**6*(GL-zl**2))+16*u**8*GL+(sh('C1', 6)+sh('C1', 8)+sh('C1', 10))/3+tC1)
+    t2 = hi(8*u**8*(GL+(4*Gc+8*G)/3+Gd)+(sh('C2', 6)+sh('C2', 8)+sh('C2', 10))/3+tC2); t3 = hi(sh('C3', 6)+sh('C3', 8)+sh('C3', 10)+tC3)
     Z1 = hi(A0+3*t1**2+3*t2**2+t3**2)
-    a = lo(8*u**4*(1+4*u**4+64*u**6)**2); a1 = lo(4*u**8); assert Z1 > 2*a+a1+a
+    a = lo(8*u**4*(1+4*u**4+64*u**6)**2); a1 = lo(4*u**8); assert Z1 < 2 and Z1 > 2*a+a1+1
     Z2 = hi((Z1-2*a-a1)**2+2*a**2+a1**2)
-    a = lo(16*u**4*(1+128*u**6)**2); a1 = lo(8*u**8); assert Z2 > 2*a+2*a1
+    a = lo(16*u**4*(1+128*u**6)**2); a1 = lo(8*u**8); assert Z2 < 2 and Z2 > a+2*a1+1
     Z3 = hi((Z2-a-2*a1)**2+a**2+2*a1**2)
     if detail:
         f = lambda x: float(x.mid())
@@ -173,7 +176,27 @@ def low_4444(b):
     """lower bound of log Z(4,4,4,4) (normalised)"""
     u = U(b)[0][1]
     return lo(4*(4*(1+64*u**6).log()+(1+768*u**6).log()))
+def cover(b_end, thr, first='0.2'):
+    """cells [b1,b2]: P(2;b) <= 2 up(b2) - low(b1) <= thr, because the normalised Z of every box is nondecreasing in b"""
+    from fractions import Fraction as F
+    D = 10000; q = lambda k: A(k)/D; end = round(F(b_end)*D); cur = 0; nx = round(F(first)*D); out = []
+    while cur < end:
+        while True:
+            try: p = hi(2*up_24444(q(nx))-(low_4444(q(cur)) if cur else 0)); ok = p < A(thr)
+            except (ValueError, AssertionError): ok = False
+            if ok: break
+            step = (nx-cur)*3//4
+            if step < 1: raise SystemExit('cover fails at %d/10000' % cur)
+            nx = cur+step
+        out.append((cur, nx, p)); step = max(1, (nx-cur)*5//4); cur, nx = nx, min(end, nx+step)
+    return out
 if __name__ == '__main__':
-    for s in sys.argv[1:]:
-        b = A(s); up = up_24444(b, True); lw = low_4444(b)
-        print('b =', s, ' 2 log Z(2,4,4,4) <=', (2*up).str(8, radius=False), ' log Z(4^4) >=', lw.str(8, radius=False), ' P(2;b) <=', hi(2*up-lw).str(6, radius=False), flush=True)
+    if sys.argv[1] == 'cover':
+        c = cover(sys.argv[2], sys.argv[3])
+        for x, y, p in c: print('[%.4f, %.4f] P <= %s' % (x/1e4, y/1e4, p.str(5, radius=False)))
+        m = max(c, key=lambda t: float(t[2].upper()))
+        print('RESULT cover: %d cells, every b in (0, %s], P(2;b) <= %s < %s' % (len(c), sys.argv[2], m[2].str(6, radius=False), sys.argv[3]))
+    else:
+        for s in sys.argv[1:]:
+            b = A(s); up = up_24444(b, True); lw = low_4444(b)
+            print('b =', s, ' 2 log Z(2,4,4,4) <=', (2*up).str(8, radius=False), ' log Z(4^4) >=', lw.str(8, radius=False), ' P(2;b) <=', hi(2*up-lw).str(6, radius=False), flush=True)

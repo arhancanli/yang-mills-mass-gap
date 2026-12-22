@@ -77,12 +77,12 @@ class Cell:
 def exponent(C, b, th, lam, chi=.5, parts=False, cost=1.0):
     """log of the Chernoff bound on the event that all c_p <= d; of 2 lam R_p at most chi b goes into the exponential moment, the rest is paid with c_p <= d"""
     R, W = C.R, C.W; sel = W > 0; w = W[sel]; ln = C.len[sel]
-    eps = 2.01*ln/b                                          # frame clouds: 4 x (E tau)/2, E tau <= phi/(b sin phi), phi <= 0.1
+    eps = 2.04*ln/((1-chi)*b)                                # frame clouds: 4 x (E tau)/2, E tau <= phi/(b' sin phi), phi <= 0.3, b' >= (1-chi) b
     kap = np.sqrt(2/b); full = 2*lam*R*(1+lam*w.max()/((1-chi)*b))   # last factor: centre of the bridge against Umid
     add = lam*w*eps; n1 = full[C.t].copy(); n1[sel] += add/kap; full[C.t] = n1
     nu = np.minimum(full, chi*b); rest = .5*(full-nu).sum()*C.d**2
     nl = b-nu[C.t][sel]; s = lam*w/nl
-    if s.max() > .5: return np.inf
+    if C.rho*C.d+1.05*s.max() > .3: return np.inf            # bridge end points within 0.3 (bridge.py)
     g = (nl*(1-np.sqrt(1-s**2))).sum(); x = lam*2*np.sin(th/2)
     fr = .5*(add*kap).sum(); noise = -1.5*np.log1p(-nu/b).sum(); lead = -(x-np.log(2*x)+np.log1p(-np.exp(-2*x)))
     t = lead+cost*g+fr+noise+rest

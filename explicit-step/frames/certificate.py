@@ -14,13 +14,17 @@ def q(j, b, th, planes=PLANES, ys=(5.6,6.2,7.,7.6), **kw):
             CACHE.clear()
         w = max(w, r)
     return w*(1+1e-6)
+PART = sys.argv[1] if len(sys.argv) > 1 else '1234'
 T = json.load(open(os.path.join(HERE,'table.json')))
-print('one block plaquette, worst of the six planes, q <= 4e-4 wanted')
+if '1' in PART or '2' in PART: print('one block plaquette, worst of the six planes, q <= 4e-4 wanted')
 for j, th, b in T['single']:
+    if str(min(j,2)) not in PART: continue
     pl = PLANES if j < 3 else ((1,0),(3,0),(3,2)); v = q(j,b,th,pl); print('  j=%d th=%.2f b=%-9d q = %.2e  %s' % (j,th,b,v,'ok' if v <= 4e-4 else 'FAILED'), flush=True); assert v <= 4e-4
-print('sets of blocks: q^(1/24) <= 0.01 wanted (four tilings, six planes), P(Y) <= 0.01^|Y|')
+if '3' in PART: print('sets of blocks: q^(1/24) <= 0.01 wanted (four tilings, six planes), P(Y) <= 0.01^|Y|')
 for j, th, b in T['sets']:
+    if '3' not in PART: continue
     pl = PLANES if j < 3 else ((1,0),(3,0)); v = q(j,b,th,pl,(15.8,16.6,17.8)); print('  j=%d th=%.2f b=%-9d q = %.2e  %s' % (j,th,b,v,'ok' if v <= 1e-48 else 'FAILED'), flush=True); assert v <= 1e-48
+if '4' not in PART: print('time %.0f s, RESULT OK' % (time.time()-t0)); sys.exit()
 print('planted, must be refused:')
 for j, th, b in ((1,.06,9000),(1,.12,4200),(2,.06,110000),(2,.01,700000)):
     v = q(j,b,th); print('  j=%d th=%.2f b=%d: q = %.1e %s' % (j,th,b,v,'refused' if v > 4e-4 else 'NOT refused')); assert v > 4e-4

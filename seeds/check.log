@@ -1,0 +1,12 @@
+cells join up: True
+largest cell bound 0.044423 < 0.0445: True
+P(2;0.77) <= 0.042477
+threshold 0.0445 propagates: True  gap > 0.00702
+b = 0.15: bound 2.636e-07, 480 u^8 = 1.863e-09
+must fail: b = 0.78 at threshold 0.0445 -> rejected
+must fail: threshold 0.0446 -> rejected
+must fail: threshold 0.05 -> rejected
+must fail: corrupted table (bound for neutral E = 6 times 1000) -> rejected
+must fail: 17 flux strings in place of 16 (contradicts P >= 0) -> rejected
+RESULT check: OK
+$PY -I check.py  10.38s user 0.43s system 26% cpu 40.917 total

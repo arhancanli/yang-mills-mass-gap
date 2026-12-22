@@ -1,0 +1,7 @@
+delta 0.005, random       : largest plaquette 0.00500, |xi*| = 0.181 delta (bound 1.82), |H*^-1| = 0.6517 (bound 0.908), smallest eigenvalue 3.994 PASS
+delta 0.005, constant flux: largest plaquette 0.00499, |xi*| = 0.333 delta (bound 1.82), |H*^-1| = 0.6517 (bound 0.908), smallest eigenvalue 3.980 PASS
+delta 0.009, random       : largest plaquette 0.00899, |xi*| = 0.186 delta (bound 2.94), |H*^-1| = 0.6517 (bound 1.470), smallest eigenvalue 3.989 PASS
+delta 0.009, constant flux: largest plaquette 0.00899, |xi*| = 0.333 delta (bound 2.94), |H*^-1| = 0.6517 (bound 1.470), smallest eigenvalue 3.964 PASS
+V = 1, one e-link moved: second derivative of the one-loop term -0.665, of S_cl 4.250
+V = 1, one m-link moved: second derivative of the one-loop term -4.614, of S_cl 9.807
+RESULT OK 69 s

@@ -63,12 +63,15 @@ need('  delta = 0.012',data(q('0.012'),q('0.05')) is not None,planted=True)
 print('Theorem 4 (caps of order b^0): V regular (delta) everywhere, links t <= r.  E2 for pairs of links (m,m), (m,e), (e,e)')
 for d,r,b in (('0.005','0.04','50000'),('0.005','0.04','100000'),('0.005','0.04','1000000'),('0.002','0.04','100000'),('0.002','0.04','1000000'),('0.0005','0.04','100000000')):
     c=caps(q(d),q(r),q(b)); w=caps(q(d),q(r),q(b),True)
-    need('  delta = %s, b = %s'%(d,b),c is not None and w is not None,'' if c is None else 'b|E eta| <= %s, b E|eta|^2 <= %s, boundary flux %s; E1 (m,e) = %s, %s; E2 = %s, %s, %s; with decay rate 0.2: %s, %s, %s; E2(mm)/(28 b) = %s'%(f(c['m']*q(b)),f(c['M2']*q(b)),f(c['phi'],2),f(c['E1']['m'],3),f(c['E1']['e'],3),*(f(c['E2'][k][0],3) for k in ('mm','me','ee')),*(f(w['E2'][k][0],3) for k in ('mm','me','ee')),f(c['E2']['mm'][0]/28/q(b),2)))
+    need('  delta = %s, b = %s'%(d,b),c is not None and w is not None,'' if c is None else 'b|E eta| <= %s, b E|eta|^2 <= %s, boundary flux %s; E1 (m,e) = %s, %s; E2 = %s, %s, %s; with decay rate 0.2: %s, %s, %s; E2(mm)/(10 b) = %s'%(f(c['m']*q(b)),f(c['M2']*q(b)),f(c['phi'],2),f(c['E1']['m'],3),f(c['E1']['e'],3),*(f(c['E2'][k][0],3) for k in ('mm','me','ee')),*(f(w['E2'][k][0],3) for k in ('mm','me','ee')),f(c['E2']['mm'][0]/10/q(b),2)))
 need('  b = 5000 at delta = 0.005, r = 0.04',caps(q('0.005'),q('0.04'),q(5000)) is not None,planted=True)
 print('How often the hypotheses hold: P(plaquette action >= s0) <= min_nu e^(-nu s0) zeta(b-nu)/zeta(b) (ENERGY.md, Theorem A, quoted)')
 def tail(b,s0): 
     x=b*s0; nu=b*(1-q('1.5')/x) if x>2 else q(0); return (-nu*s0).exp()*zeta(b-nu)/zeta(b)
-for d,b in (('0.005','6500000'),('0.002','42000000')):
-    c=q(d)/q('2.02'); need('  block plaquette above delta = %s at b = %s below 0.01 (4 fine plaquettes above delta/2.02)'%(d,b),4*tail(q(b),c*c/2)<q('0.01'),f(4*tail(q(b),c*c/2),3))
+for d,b in (('0.005','3700000'),('0.002','23000000')):
+    c=q(d)/q('2.02'); need('  block plaquette above delta = %s at b = %s below 0.01 (6 fine plaquettes above delta/2.02)'%(d,b),6*tail(q(b),c*c/2)<q('0.01'),f(6*tail(q(b),c*c/2),3))
 for r,b in (('0.04','40000'),('0.04','100000')): print('  P(link angle >= %s) at b = %s: <= %s'%(r,b,f(tail(q(b),2*q(r).sin()**2),3)))
+D=data(q('0.005'),q('0.04')); Lm=D[2]-26*(MU.cosh()-1); e1=q('0.04').exp(); gm=arb(6).sqrt()*e1+128*e1*e1*D[3]; ge=arb(12).sqrt()*e1; top=gm if gm>ge else ge
+need('local classical part: |g_j|_2 |g_k|_2 e^(2m)/Lambda_m < 11',top*top*(2*MU).exp()/Lm<11,f(top*top*(2*MU).exp()/Lm))
+C=arb(150).sqrt()*20*27**2*(3*MU).exp()/Lm+20*(2*MU).exp(); need('Theorem 4: C < 1.7e5',C<170000,f(C)); need('Theorem 4: C < 1.4e5',C<140000,planted=True)
 print('RESULT','OK' if ok else 'NOT OK')

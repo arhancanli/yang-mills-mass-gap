@@ -5,16 +5,19 @@ PASS   delta = 0.005, r = 0.04: Lambda 2.511, kappa 0.2214, x* = 0.009071 = 1.81
 PASS   delta = 0.009, r = 0.05: Lambda 2.058, kappa 0.5184, x* = 0.02640 = 2.933 delta, rho = 1.466
 PASS (planted, refused)   delta = 0.012
 Theorem 4 (caps of order b^0): V regular (delta) everywhere, links t <= r.  E2 for pairs of links (m,m), (m,e), (e,e)
-PASS   delta = 0.005, b = 50000: b|E eta| <= 4.250, b E|eta|^2 <= 1.195, boundary flux 0.00011; E1 (m,e) = 1.11e+2, 68.6; E2 = 1.26e+4, 1.37e+4, 2.00e+4; with decay rate 0.2: 6.17e+4, 9.04e+4, 1.65e+5; E2(mm)/(28 b) = 0.0090
-PASS   delta = 0.005, b = 100000: b|E eta| <= 4.000, b E|eta|^2 <= 1.195, boundary flux 3.5e-16; E1 (m,e) = 1.10e+2, 65.5; E2 = 1.03e+4, 9.62e+3, 1.31e+4; with decay rate 0.2: 4.86e+4, 6.43e+4, 1.14e+5; E2(mm)/(28 b) = 0.0037
-PASS   delta = 0.005, b = 1000000: b|E eta| <= 3.500, b E|eta|^2 <= 1.195, boundary flux 1.6e-254; E1 (m,e) = 1.07e+2, 59.2; E2 = 9.07e+3, 7.80e+3, 1.05e+4; with decay rate 0.2: 3.90e+4, 4.62e+4, 7.94e+4; E2(mm)/(28 b) = 0.00032
-PASS   delta = 0.002, b = 100000: b|E eta| <= 1.500, b E|eta|^2 <= 1.181, boundary flux 2.5e-31; E1 (m,e) = 93.9, 34.1; E2 = 5.20e+3, 4.80e+3, 7.10e+3; with decay rate 0.2: 1.61e+4, 1.88e+4, 3.37e+4; E2(mm)/(28 b) = 0.0019
-PASS   delta = 0.002, b = 1000000: b|E eta| <= 1.250, b E|eta|^2 <= 1.181, boundary flux 8.4e-422; E1 (m,e) = 92.7, 31.0; E2 = 4.61e+3, 3.88e+3, 6.07e+3; with decay rate 0.2: 1.34e+4, 1.39e+4, 2.57e+4; E2(mm)/(28 b) = 0.00016
-PASS   delta = 0.0005, b = 100000000: b|E eta| <= 0.2500, b E|eta|^2 <= 1.174, boundary flux 1.6e-53901; E1 (m,e) = 87.6, 18.4; E2 = 3.29e+3, 2.61e+3, 5.00e+3; with decay rate 0.2: 8.48e+3, 8.09e+3, 1.83e+4; E2(mm)/(28 b) = 1.2e-6
+PASS   delta = 0.005, b = 50000: b|E eta| <= 4.250, b E|eta|^2 <= 1.195, boundary flux 0.00011; E1 (m,e) = 1.11e+2, 68.6; E2 = 1.26e+4, 1.37e+4, 2.00e+4; with decay rate 0.2: 6.17e+4, 9.04e+4, 1.65e+5; E2(mm)/(10 b) = 0.025
+PASS   delta = 0.005, b = 100000: b|E eta| <= 4.000, b E|eta|^2 <= 1.195, boundary flux 3.5e-16; E1 (m,e) = 1.10e+2, 65.5; E2 = 1.03e+4, 9.62e+3, 1.31e+4; with decay rate 0.2: 4.86e+4, 6.43e+4, 1.14e+5; E2(mm)/(10 b) = 0.010
+PASS   delta = 0.005, b = 1000000: b|E eta| <= 3.500, b E|eta|^2 <= 1.195, boundary flux 1.6e-254; E1 (m,e) = 1.07e+2, 59.2; E2 = 9.07e+3, 7.80e+3, 1.05e+4; with decay rate 0.2: 3.90e+4, 4.62e+4, 7.94e+4; E2(mm)/(10 b) = 0.00091
+PASS   delta = 0.002, b = 100000: b|E eta| <= 1.500, b E|eta|^2 <= 1.181, boundary flux 2.5e-31; E1 (m,e) = 93.9, 34.1; E2 = 5.20e+3, 4.80e+3, 7.10e+3; with decay rate 0.2: 1.61e+4, 1.88e+4, 3.37e+4; E2(mm)/(10 b) = 0.0052
+PASS   delta = 0.002, b = 1000000: b|E eta| <= 1.250, b E|eta|^2 <= 1.181, boundary flux 8.4e-422; E1 (m,e) = 92.7, 31.0; E2 = 4.61e+3, 3.88e+3, 6.07e+3; with decay rate 0.2: 1.34e+4, 1.39e+4, 2.57e+4; E2(mm)/(10 b) = 0.00046
+PASS   delta = 0.0005, b = 100000000: b|E eta| <= 0.2500, b E|eta|^2 <= 1.174, boundary flux 1.6e-53901; E1 (m,e) = 87.6, 18.4; E2 = 3.29e+3, 2.61e+3, 5.00e+3; with decay rate 0.2: 8.48e+3, 8.09e+3, 1.83e+4; E2(mm)/(10 b) = 3.3e-6
 PASS (planted, refused)   b = 5000 at delta = 0.005, r = 0.04
 How often the hypotheses hold: P(plaquette action >= s0) <= min_nu e^(-nu s0) zeta(b-nu)/zeta(b) (ENERGY.md, Theorem A, quoted)
-PASS   block plaquette above delta = 0.005 at b = 6500000 below 0.01 (4 fine plaquettes above delta/2.02): 1.95e-6
-PASS   block plaquette above delta = 0.002 at b = 42000000 below 0.01 (4 fine plaquettes above delta/2.02): 1.05e-6
+PASS   block plaquette above delta = 0.005 at b = 3700000 below 0.01 (6 fine plaquettes above delta/2.02): 0.00668
+PASS   block plaquette above delta = 0.002 at b = 23000000 below 0.01 (6 fine plaquettes above delta/2.02): 0.00704
   P(link angle >= 0.04) at b = 40000: <= 9.71e-53
   P(link angle >= 0.04) at b = 100000: <= 1.75e-135
+PASS local classical part: |g_j|_2 |g_k|_2 e^(2m)/Lambda_m < 11: 10.87
+PASS Theorem 4: C < 1.7e5: 1.636e+5
+PASS (planted, refused) Theorem 4: C < 1.4e5
 RESULT OK

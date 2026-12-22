@@ -35,3 +35,4 @@ C. 2 complete steps, Nt=2 Nq=16: 01: -1.00868  02: -1.01166  03: -1.01710  class
 D. rescaling, 1 steps, Nt=2 Nq=16: d(shift)/d(eps): 23 (eps -1): 0.6488  0 s
 D. Weyl type, 1 steps, Nt=2 Nq=16: d(shift)/d(eps): 23 (eps +1): -0.9571  1 s
 D. rescaling, 2 steps, Nt=2 Nq=16: d(shift)/d(eps): 23 (eps -1): 0.9553  60 s
+D. Weyl type, 2 steps, Nt=2 Nq=16: d(shift)/d(eps): 23 (eps +1): -1.4549  130 s
