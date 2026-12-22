@@ -75,7 +75,7 @@ def logs(x,J,lap,idx):                                # u = log(1-t^2)/2
     for i in idx:
         s=1-x[:,i]**2; G=(J[:,i]**2).sum(-1); d1=-x[:,i]/s; d2=-(1+x[:,i]**2)/s**2; lp.append(d1*lap[:,i]+d2*G); g.append(d1[:,None]*J[:,i])
     return np.stack(lp,1),np.stack(g,1)
-Ntr,Nte={1:(1500,4000),2:(2600,9000),3:(2200,5000)}[n]; tr=geometry(fields(Ntr)); te=geometry(fields(Nte))
+Ntr,Nte={1:(1500,4000),2:(2600,9000),3:(2200,5000)}[n]; te=geometry(fields(Nte)); po=geometry(fields(Ntr+Nte)); tr=tuple(z[:Ntr] for z in po)   # po: pool for the constraints, te: untouched validation fields
 # geometry self-test by finite differences on one field
 U0=haar(1,Lk); X0=rng.normal(size=(Lk,3)); ee=1e-3
 def sh(e): a=e*X0; r=np.linalg.norm(a,axis=1,keepdims=True); return mul(np.concatenate([np.cos(r/2),np.sinc(r/2/np.pi)*a/2],1)[None],U0)
@@ -129,17 +129,31 @@ def value(R,pc,al,sg=1):
     M=R.copy(); q=0; gus=[]
     for LB,g,Pg in pc: a=al[q:q+LB.shape[1]]; q+=LB.shape[1]; gu=np.einsum('nkh,k->nh',g,a); M+=sg*(LB@a-(gu**2).sum(1))[:,None,None]*Pg; gus.append(gu)
     return M,gus
-def solve(R,pc,al=None,taus=(.5,.1,.03,.01,.003),maxit=300,sg=1):
-    N=len(R); K=[p[0].shape[1] for p in pc]; q0=np.concatenate([[0],np.cumsum(K)]); s=np.concatenate([1/np.quantile(np.abs(p[0]),.6,axis=0) for p in pc])
-    LBs=[p[0]*s[q0[i]:q0[i+1]] for i,p in enumerate(pc)]; Gs=[(np.swapaxes(p[1],1,2)*s[q0[i]:q0[i+1]]).reshape(N*h,-1) for i,p in enumerate(pc)]
-    z=np.zeros(q0[-1]) if al is None else al/s
-    def f(z,tau):
+def solve(R,pc,z=None,taus=None,sg=1):                 # damped Newton for the concave soft minimum -tau log sum exp(-eig/tau)
+    N=len(R); K=[p[0].shape[1] for p in pc]; q0=np.concatenate([[0],np.cumsum(K)]); s=np.concatenate([1/np.quantile(np.abs(p[0]),.6,axis=0) for p in pc]); T=q0[-1]
+    LBs=[p[0]*s[q0[i]:q0[i+1]] for i,p in enumerate(pc)]; Gs=[p[1]*s[q0[i]:q0[i+1]][None,:,None] for i,p in enumerate(pc)]; z=np.zeros(T) if z is None else z/s
+    def ev(z):
         M=R.copy(); gus=[]
-        for i,p in enumerate(pc): a=z[q0[i]:q0[i+1]]; gu=(Gs[i]@a).reshape(N,h); M+=sg*(LBs[i]@a-(gu**2).sum(1))[:,None,None]*p[2]; gus.append(gu)
-        e,V=np.linalg.eigh(M); mn=e.min(); q=np.exp(-(e-mn)/tau); Z=q.sum(); B=(V*(q/Z)[:,None,:])@np.swapaxes(V,1,2); gr=np.zeros(len(z))
-        for i,p in enumerate(pc): rho=(B*p[2]).sum((1,2)); gr[q0[i]:q0[i+1]]=sg*(rho@LBs[i]-2*((rho[:,None]*gus[i]).ravel()@Gs[i]))
-        return -(mn-tau*np.log(Z)),-gr
-    for tau in taus: z=minimize(f,z,args=(tau,),jac=True,method='L-BFGS-B',options=dict(maxiter=maxit,maxcor=40)).x
+        for i,p in enumerate(pc): a=z[q0[i]:q0[i+1]]; gu=np.tensordot(Gs[i],a,(1,0)); M+=sg*(LBs[i]@a-(gu**2).sum(1))[:,None,None]*p[2]; gus.append(gu)
+        return M,gus
+    def obj(z,tau): e=np.linalg.eigvalsh(ev(z)[0]); mn=e.min(); return mn-tau*np.log(np.exp(-(e-mn)/tau).sum())
+    e0=np.linalg.eigvalsh(ev(z)[0]).min(); tau=max(1.,.2*(3-e0)) if taus is None else taus
+    while tau>=.0009:
+        for it in range(12):
+            M,gus=ev(z); mn=np.linalg.eigvalsh(M)[:,0]; act=mn-mn.min()<32*tau; e,V=np.linalg.eigh(M[act]); lo=e.min(); x=np.exp(-(e-lo)/tau); Z=x.sum(); x/=Z; a=-e/tau
+            da=a[:,:,None]-a[:,None,:]; near0=np.abs(da)<1e-6; Dd=np.where(near0,(x[:,:,None]+x[:,None,:])/2,(x[:,:,None]-x[:,None,:])/np.where(near0,1,da))
+            Pt=[np.swapaxes(V,1,2)@p[2][act]@V for p in pc]; C=[LBs[i][act]-2*np.einsum('nkh,nh->nk',Gs[i][act],gus[i][act]) for i in range(len(pc))]
+            rho=[np.einsum('ni,nii->n',x,q) for q in Pt]; g=np.concatenate([r@c for r,c in zip(rho,C)]); H=np.zeros((T,T))
+            for i in range(len(pc)):
+                for k in range(i,len(pc)):
+                    w=(Dd*Pt[i]*Pt[k]).sum((1,2)); B=(C[i]*w[:,None]).T@C[k]/tau; H[q0[i]:q0[i+1],q0[k]:q0[k+1]]=B; H[q0[k]:q0[k+1],q0[i]:q0[i+1]]=B.T
+                Q=(Gs[i][act]*np.sqrt(np.maximum(rho[i],0))[:,None,None]).transpose(0,2,1).reshape(-1,K[i]); H[q0[i]:q0[i+1],q0[i]:q0[i+1]]+=2*Q.T@Q
+            H-=np.outer(g,g)/tau; d=np.linalg.solve(H+(1e-9*np.trace(H)/T+1e-9)*np.eye(T),g); dec=g@d; f0=obj(z,tau); t=1.
+            while t>1e-4 and obj(z+t*d,tau)<f0+.2*t*dec: t/=2
+            if t<=1e-4: break
+            z=z+t*d
+            if dec<.05*tau: break
+        tau/=2.5
     return z*s
 def start(pc,r):                                      # rails start at w = sin(theta) of their own plaquette (exact for n = 1 at g = infinity)
     out=[]
@@ -148,16 +162,22 @@ def start(pc,r):                                      # rails start at w = sin(t
         for q in own[gi]: a[len(a)-len(pl)+pl.index(q)]=.98 if len(own[gi])==1 else .3
         out.append(a)
     return np.concatenate(out)
+def best(c,WP,WT,z=None,r=0,rounds=4,mod=None):         # solve on Ntr fields, add the worst fields of the pool, repeat; validate on te
+    R,pc=pieces(po,c,WP); Rt,pt=pieces(te,c,WT); idx=np.arange(Ntr); z=start(pc,r) if z is None else z
+    for k in range(rounds):
+        z=solve(R[idx],[tuple(a[idx] for a in p) for p in pc],z); lo=np.linalg.eigvalsh(value(R,pc,z)[0])[:,0]; mu=lo[idx].min(); new=np.setdiff1d(np.where(lo<mu-.003)[0],idx)
+        if len(new)==0: break
+        idx=np.concatenate([idx,new[np.argsort(lo[new])[:400]]])
+    return z,mu,lo.min(),np.linalg.eigvalsh(value(Rt,pt,z)[0])[:,0],np.linalg.eigvalsh(Rt).min(),(R,pc,Rt,pt)
 if __name__=='__main__':
-    deg={1:8,2:5,3:3}[n]; g2s={1:(1e6,8,4,2,1,.5),2:(1e6,8,4,2,1.4,1),3:(1e6,4,2)}[n]; c=np.zeros(len(exf)+1); xo=0.; warm={}
-    if len(sys.argv)>2: g2s=[float(z) for z in sys.argv[2].split(',')]
-    WFr={r:(weightfeats(tr,r,deg),weightfeats(te,r,deg)) for r in range(n)}
+    arg=dict(a.split('=') for a in sys.argv[2:]); deg=int(arg.get('deg',{1:8,2:5,3:3}[n])); g2s=[float(z) for z in arg.get('g2','1e6,2').split(',')]; rs_=[int(z) for z in arg.get('r',','.join(map(str,range(n)))).split(',')]
+    c=np.zeros(len(exf)+1); xo=0.; warm={}; WFr={r:(weightfeats(po,r,deg),weightfeats(te,r,deg)) for r in rs_}
     for g2 in g2s:
         xc=4/g2**2
         for z in np.linspace(xo,xc,1+int(np.ceil((xc-xo)/.5)))[1:]: c,rs=vacuum(z,c)
-        xo=xc; lam=gap(c,exps({1:6,2:3,3:2 if n<3 else 3}[n],range(m),cost)); s=f'g^2={g2:9.4g} x={xc:.4g} residual {rs:.1e} e0 {c[-1]:.5f} gap {lam[0]:.4f},{(lam[1] if len(lam)>1 else 0):.3f} |'
-        for r in range(n):
-            R,pc=pieces(tr,c,WFr[r][0]); Rt,pt=pieces(te,c,WFr[r][1]); al=warm[r]=solve(R,pc,warm.get(r,start(pc,r)),(.5,.1,.03,.01,.003) if r not in warm else (.03,.01,.003)); a=np.linalg.eigvalsh(value(R,pc,al)[0]).min(); bt=np.linalg.eigvalsh(value(Rt,pt,al)[0]).min(axis=1)
-            s+=f' range {r}: mu {a:.3f} fresh {bt.min():.3f} (0.1% {np.quantile(bt,.001):.3f})'
-            if r==0: s=s.replace('|',f'| no weights {np.linalg.eigvalsh(Rt).min():.3f};',1)
+        xo=xc; lam=gap(c,exps({1:6,2:4,3:3}[n],range(m),cost)); s=f'n={n} deg={deg} g^2={g2:7.4g} residual {rs:.0e} gap {lam[0]:.4f},{lam[1]:.3f}'
+        for r in rs_:
+            z,mu,pm,val,no,_=best(c,*WFr[r],warm.get(r),r); warm[r]=z
+            if r==rs_[0]: s+=f' | no weights {no:.3f}'
+            s+=f' | range {r}: mu {mu:.3f} pool {pm:.3f} valid {val.min():.3f} (1e-3: {np.quantile(val,.001):.3f})'
         print(s,f'[{time.time()-t00:.0f}s]',flush=True)

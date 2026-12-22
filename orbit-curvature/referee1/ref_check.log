@@ -17,22 +17,23 @@ PASS torus 3^3 weak  S per link 0.3245..0.4029; one link S 0.3644 Q 0.6073; tail
 PASS box 6^3 Haar  S per link 0.2176..0.2540; one link S 0.2215 Q 0.3753; tail l=2 0.0000
 PASS box 6^3 flat  S per link 0.2276..0.2775; one link S 0.2276 Q 0.3859; tail l=2 0.0009
 PASS box 6^3 weak  S per link 0.2179..0.2546; one link S 0.2210 Q 0.3744; tail l=2 0.0000
-PASS planted: lower 0.25, upper 0.30  
-   random descent, period 3: smallest S on one link 0.2229 (bound 0.2)
+PASS flat field, centre of a large box: S tends to the upper constant from below  0.2775 0.3322 0.3371
+PASS planted: lower constant 0.25; upper constant 0.33  
+   random descent, period 3: smallest S on one link 0.2230 (bound 0.2)
 PASS lower constant survives descent  
    random descent, period 2: smallest S on one link 0.1667 (bound 0.2, hypothesis period >= 3 not met)
 --- C. Theorem 3, the flow
 PASS axis returns after one turn, angle moves by 2t  
-PASS Haar goes to Haar x sin^2(theta-2t)/sin^2(theta)  z=-1.40
-PASS planted: flow preserves Haar measure  z=-346.3
+PASS Haar goes to Haar x sin^2(theta-2t)/sin^2(theta)  z=-0.08
+PASS planted: flow preserves Haar measure  z=-345.8
    step (2): exact 4(1/2+Qmax)(2pi)^2/2 = 92.979, printed 93.1, used 93; 8 pi^2 = 78.957
    step (4): ball constant 0.0252 (used 0.0243); -2 log Z <= |P|(22.87 + 6 log(1/g^2)), so E_0 <= |P|(23.62 + 6 log); printed 47 + 12 log
 --- D. one plaquette, one frozen site: quotient = unit 3-sphere
 PASS 1/2+Q=2 on the quotient  S radial 0.8750..0.8750, tangential 0.8750..0.8750
 PASS   Hess F at U_p=-1 is (4/3g^2)(E_0-8/g^2) and <= -16/(3g^4)  -0.0842, direct -0.0842, bound -0.0833
-PASS g^2=8  lambda_1 3.0008; scalar form with Q 2.0009 (pointwise 1.916), with S 1.3759 (pointwise 1.291); my weights with S 1.3674; Thm 2: 0.001 <= 1.002
+PASS g^2=8  lambda_1 3.0008; scalar form with Q 2.0009 (pointwise 1.916), with S 1.3759 (pointwise 1.291); my weights with S 1.3655; Thm 2: 0.001 <= 1.002
 PASS   Hess F at U_p=-1 is (4/3g^2)(E_0-8/g^2) and <= -16/(3g^4)  -0.3472, direct -0.3471, bound -0.3333
-PASS g^2=4  lambda_1 3.0124; scalar form with Q 2.0150 (pointwise 1.653), with S 1.3900 (pointwise 1.028); my weights with S 1.3444; Thm 2: 0.013 <= 1.029
+PASS g^2=4  lambda_1 3.0124; scalar form with Q 2.0150 (pointwise 1.653), with S 1.3900 (pointwise 1.028); my weights with S 1.3333; Thm 2: 0.013 <= 1.029
 PASS   Hess F at U_p=-1 is (4/3g^2)(E_0-8/g^2) and <= -16/(3g^4)  -1.5422, direct -1.5417, bound -1.3333
 PASS g^2=2  lambda_1 3.1816; scalar form with Q 2.2216 (pointwise 0.458), with S 1.5966 (pointwise -0.167); my weights with S 1.4357; Thm 2: 0.196 <= 1.426
 PASS   Hess F at U_p=-1 is (4/3g^2)(E_0-8/g^2) and <= -16/(3g^4)  -7.5557, direct -7.5481, bound -5.3333
@@ -47,4 +48,4 @@ PASS link 2  int |nabla_i X_l|^2 4.589838 = int (Lw/w)|X_l|^2 -0.391082 + remain
 PASS link 3  int |nabla_i X_l|^2 4.589838 = int (Lw/w)|X_l|^2 0.268734 + remainder 4.321104
 PASS link 4  int |nabla_i X_l|^2 6.035065 = int (Lw/w)|X_l|^2 -0.134049 + remainder 6.169114
 PASS planted: opposite sign of Lw/w breaks the identity  
-RESULT OK 38 s
+RESULT OK 37 s

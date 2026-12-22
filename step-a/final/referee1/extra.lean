@@ -1,5 +1,5 @@
 import YMFinal
-/-! Referee 1: four consequences that README.md or the comments state but YMFinal.lean does not export.
+/-! Referee 1: five consequences that README.md or the comments state but YMFinal.lean does not export.
 They compile as written, so they can be pasted at the end of section 5 of YMFinal.lean. -/
 namespace QV.LatticeGauge
 open MeasureTheory Finset
@@ -54,6 +54,55 @@ theorem gap_window {L : ℕ} (hL : 1 ≤ L)
   have h4 := le_of_pow_le_pow_left₀ (by omega : L ≠ 0) (Real.exp_pos _).le (h2.trans h3)
   rwa [div_le_iff₀ h0] at h4
 
+/-- **Theorem 3, sum over the weights after the first `q`** (COVER.md, Theorem 3 with (L2)); this is the
+form that the passage to the continuum uses for `q ≥ 2`. -/
+theorem tail_of_weak_test {q B m : ℕ} (hq : 1 ≤ q) (hB : q + (q + 1) ^ (q + 1) ≤ B + 1)
+    (hm : 1 ≤ m) {η : ℝ} (hη : constA q B ^ 6 * η < 1)
+    (test : ∀ w : Fin 3 → ℕ, (∀ j, 1 ≤ w j ∧ w j ≤ B) →
+      newton (fun c => Z ρ dU β (Matrix.vecCons (c * m) fun j => w j * m)) (q + 1) ≤
+        ((2 * (q : ℝ)) ^ (q + 1))⁻¹ * η *
+          Z ρ dU β (Matrix.vecCons m fun j => w j * m) ^ (q + 1))
+    (k : ℕ) (w : Fin 3 → ℕ) (hw : ∀ j, 1 ≤ w j ∧ w j ≤ B)
+    {x : ℕ → ℝ} (hx : IsTransferWeights ρ dU β (fun j => 2 ^ k * w j * m) x)
+    {b : ℕ} (hb : q ≤ b) :
+    Summable (fun i => (x (i + q) / x 0) ^ (2 ^ k * m * b)) ∧
+      ∑' i, (x (i + q) / x 0) ^ (2 ^ k * m * b) ≤
+        (constA q B ^ 6)⁻¹ * (constA q B ^ 6 * η) ^ 2 ^ k := by
+  let F := boxW hρ hβ (dU := dU) m hm
+  have hT : F.Test q B η := by
+    refine F.test_of_partition_functions hq hη fun v hv => ?_
+    have h1 := test v hv
+    have hc : ∀ c, F.Z (Matrix.vecCons c v) = Z ρ dU β (Matrix.vecCons (c * m) fun j => v j * m) :=
+      fun c => congrArg (Z ρ dU β) (cons_mul m c v)
+    unfold WeakBox.BoxFamily.r
+    simp only [hc, one_mul]
+    rw [← newton_eq, div_le_iff₀ (pow_pos (Z_pos hρ hβ _) _)]
+    exact h1
+  have h1 := (F.weak_test hq hB hη hT k w hw).1
+  have hv1 : ∀ j, 1 ≤ (fun j => 2 ^ k * w j : Fin 3 → ℕ) j := fun j =>
+    Nat.mul_pos (by positivity) (hw j).1
+  have hX0 := F.lead_pos _ hv1
+  unfold WeakBox.BoxFamily.R at h1
+  rw [div_le_iff₀ (pow_pos hX0 _), pow_mul (F.x _ 0)] at h1
+  have h2 := WeakBox.L2_tail (x := fun i => F.x (fun j => 2 ^ k * w j) i ^ 2 ^ k)
+    (fun i => pow_nonneg (F.nonneg _ hv1 i) _)
+    (WeakBox.summable_pow (F.nonneg _ hv1) (F.summable _ hv1) Nat.one_le_two_pow)
+    (fun i j hij => pow_le_pow_left₀ (F.nonneg _ hv1 j) (F.anti _ hv1 hij) _) (pow_pos hX0 _) hq h1 hb
+  have e : ∀ i, F.x (fun j => 2 ^ k * w j) i = x i ^ m := fun i => by
+    change weights ρ dU β (fun j => 2 ^ k * w j * m) i ^ m = _
+    rw [weights_unique (weights_spec hρ hβ _) hx]
+  have e2 : ∀ y : ℝ, ((y ^ m) ^ 2 ^ k) ^ b = y ^ (2 ^ k * m * b) := fun y => by
+    rw [← pow_mul, ← pow_mul]; congr 1; ring
+  simp only [e, e2] at h2
+  have hT1 : 1 ≤ 2 ^ k * m * b := Nat.mul_pos (Nat.mul_pos (by positivity) hm) (hq.trans hb)
+  have hs : Summable fun i => x (i + q) ^ (2 ^ k * m * b) :=
+    (summable_nat_add_iff q).mpr (hx.trace _ hT1).summable
+  have h0 := pow_pos (first_weight_pos hρ hβ hx) (2 ^ k * m * b)
+  simp only [div_pow]
+  exact ⟨hs.div_const _, by rw [tsum_div_const, div_le_iff₀ h0]; exact h2⟩
+
+omit [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G]
+  [BorelSpace G] [dU.IsMulLeftInvariant] hρ hβ in
 /-- The hypotheses of `gap_of_weak_test` can hold (`q = 1`, `B = 4`, `η = 0`, here at `β = 0`). -/
 theorem weak_test_at_zero (m : ℕ) (w : Fin 3 → ℕ) :
     newton (fun c => Z ρ dU 0 (Matrix.vecCons (c * m) fun j => w j * m)) 2 = 0 := by
@@ -64,4 +113,5 @@ end QV.LatticeGauge
 #print axioms QV.LatticeGauge.test_of_two_cubes
 #print axioms QV.LatticeGauge.small_beta_test
 #print axioms QV.LatticeGauge.gap_window
+#print axioms QV.LatticeGauge.tail_of_weak_test
 #print axioms QV.LatticeGauge.weak_test_at_zero

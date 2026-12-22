@@ -126,3 +126,15 @@ A lattice formula like Lemma 1 may well be in the literature; one search did not
 
 ## 9. Files
 check_curvature.py, check_curvature.log (about 1 minute, one process). Nothing running, nothing committed.
+
+## 10. Revision 1 (22 Dec 2026, coordinator, after referee1/REPORT.md). This replaces the earlier text where they differ.
+Referee 1 (internal AI): no false theorem. Lemma 1 and Theorems 1 to 4 certified with their constants, with these changes.
+1. **Theorem 3, stronger and with a short proof (found by the referee, re-derived by hand by the coordinator).** Hypotheses as printed. Then for every g > 0, uniformly in the volume, **K >= 8/(3 g^4) - 1.178.**
+   Proof. Let A* have links +-1 and U_p = -1 for every plaquette (signs 1, (-1)^(x_1), (-1)^(x_1+x_2)). Constant conjugations fix psi_0 and A*, so grad phi(A*) = 0. The equation (g^2/2)(Lap phi - |grad phi|^2) + V = E_0 gives trace Hess F = (4/g^2)(E_0 - V(A*)), with V(A*) = 8|P|/g^2 and, from the constant trial state, E_0 <= 4|P|/g^2.
+   So the trace is <= -16|P|/g^4. At A* Hess F vanishes on vertical directions, and there are at most 3|E| <= 6|P| horizontal ones, so Hess F(X,X) <= -8/(3 g^4) for some unit horizontal X, while 1/2 + Q <= 1.178. QED
+   This field is very rare: nothing is said about typical fields. In the older proof 93 should be 93.1 before the factor 2 lost in step (4) is recovered.
+2. **Theorem 2** is for d = 2, 3 (the constant is 1/2 + 1/(2d-1)). The cancellation is proved **only where gap(H) < 0.35 g^2**; the title, section 0 item 2 and section 8 must be read with this condition.
+3. **(K)** is equivalent to a gap of the lattice theory, on gauge-invariant functions and for period >= N(g), with *some* exponent C. For a mass gap in the continuum limit one needs C = 10.77 and the two-loop power of g.
+4. **U(1) row of section 5:** "no gap, as it must be" is for weak coupling. At strong coupling the compact theory has a gap that (W) misses (at g = infinity (W) forces mu <= 0, while lambda_1 = 4). So (W) implies a gap but is not equivalent to one for U(1); no converse is known for SU(2).
+5. A necessary condition for (W): for EVERY horizontal vector field X, int [1/2|X|^2 + S(X) + Hess F(X,X) + sum_l |grad |X_l||^2] dnu >= mu int |X|^2 dnu. One trial field can refute (W).
+6. Row d = 1 after Theorem 1: every field is reducible there; G is the inverse of D*D on the complement of the kernel. Section 5: read "action ((1+s)/2)^P", not weight; the gradient estimate for other potentials is 4 sup|grad_l V|/g^2. Theorem 4, last sentence: S may be replaced by Q with or without frozen gauge. Section 4: that no other one-loop terms contribute is inferred from the known total.

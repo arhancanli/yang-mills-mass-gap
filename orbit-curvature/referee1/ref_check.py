@@ -102,7 +102,11 @@ for nm,n,per,eps in (('torus 3^3 Haar',3,1,None),('torus 3^3 weak',3,1,.4),('box
     D,M,ls=fastDM(nv,L,U,fr); lo,hi=Srange(D,M,ls); res.append((lo,hi)); ok=lo>=.2-1e-9 and (per or hi<=.3388); t2=0 if per else Srange(D,M,ls,4.)[1]
     X=np.zeros(3*len(L)); X[3*ls[0]:3*ls[0]+3]=rng.normal(size=3); S,Q,_,_,_=geom(D,M,X); q=X@X
     say(nm,ok and S<=Q<=2*S and t2<=.06,f'S per link {lo:.4f}..{hi:.4f}; one link S {S/q:.4f} Q {Q/q:.4f}; tail l=2 {t2:.4f}')
-say('planted: lower 0.25, upper 0.30',min(r[0] for r in res)<.25 and max(r[1] for r in res)>.25)
+def flat(n):                                                   # S on the central link, flat field, n^3 free sites, frozen boundary (sine modes)
+    k=np.arange(1,n+1)*np.pi/(n+1); c=(n+1)//2; f=2/(n+1)*np.sin(k*c)**2; g=2/(n+1)*np.sin(k*c)*np.sin(k*(c+1)); f1=2/(n+1)*np.sin(k*(c+1))**2
+    e=6-2*(np.cos(k)[:,None,None]+np.cos(k)[None,:,None]+np.cos(k)[None,None,:]); return np.einsum('i,j,k,ijk',f/2+f1/2+g,f,f,1/e)
+fl=[flat(n) for n in (4,41,161)]; say('flat field, centre of a large box: S tends to the upper constant from below',max(fl)<g0+g1 and fl[-1]>.33,' '.join(f'{x:.4f}' for x in fl))
+say('planted: lower constant 0.25; upper constant 0.33',min(r[0] for r in res)<.25 and max(fl)>.33)
 # descent: can the lower constant be violated at period 3, or at period 2 (double links, outside the hypothesis)?
 for n in (3,2):
     nv,L,fr=box(n,1); best=9; U=haar(len(L)); step=.8; t=time.time(); 

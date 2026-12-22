@@ -1,0 +1,16 @@
+1. Hessian formula vs finite differences, 20 random cases, max error 1.2e-08
+2. h=0.5  convexity: worst found 4.6907, bound 4.2273 | uniqueness: 4.6567, 4.1572  ok
+2. h=1.0  convexity: worst found 4.0681, bound 2.9528 | uniqueness: 4.0361, 2.8537  ok
+2. h=1.5  convexity: worst found 3.4792, bound 1.6972 | uniqueness: 3.5371, 1.5759  ok
+2. h=2.0  convexity: worst found 2.7639, bound 0.4545 | uniqueness: 2.7639, 0.3144  ok
+2. h=3.0  convexity: worst found 1.8118, bound -1.9907 | uniqueness: 1.8119, -2.1623  ok
+2. h=4.0  convexity: worst found 0.8377, bound -4.3891 | uniqueness: 0.8377, -4.5872  ok
+2. h=5.0  convexity: worst found -0.1131, bound -6.7505 | uniqueness: -0.1131, -6.9720  ok
+2. h=6.0  convexity: worst found -1.1231, bound -9.0828 | uniqueness: -1.1231, -9.3254  ok
+   planted wrong bound 6-h-sqrt(8h/3)/3 at h=1: 4.4557, worst found 4.0681 -> caught
+3. flat walls: b, 7log zeta(6b) <= log Z <= 7log zeta(24b/7)
+   b=0.5   -14.21628 <= -10.88916 <= -9.56917  ok | planted 36b/7: -12.8454 caught
+   b=2     -27.90067 <= -25.64795 <= -22.21133  ok | planted 36b/7: -26.3223 caught
+   b=10    -44.61528 <= -42.70861 <= -38.77290  ok | planted 36b/7: -43.0041 caught
+   b=30    -56.12121 <= -54.26944 <= -50.25627  ok | planted 36b/7: -54.5051 caught
+   b=100   -68.75268 <= -66.91995 <= -62.88000  ok | planted 36b/7: -67.1348 caught
