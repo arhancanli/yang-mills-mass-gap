@@ -56,6 +56,7 @@ uni = lambda d, h: 2 * d - 1 - A(h) - (1 + A(h) ** 2).sqrt() - (3 * A(h)).sqrt()
 for d, hs in ((4, (Q(1), Q(3, 2), Q(2), Q(21, 10))), (3, (Q(1, 2), Q(1), Q(5, 4))), (2, (Q(1, 4), Q(1, 2)))):
     for h in hs: print("  d = %d  h = %-5s convexity %s  uniqueness %s" % (d, h, lam(d, h).str(6, radius=False), uni(d, h).str(6, radius=False)))
 check("d=4: convexity >= 1.69 at h=3/2, >= 0.454 at h=2; uniqueness > 0 at h=2", lam(4, Q(3, 2)) > arb("1.69") and lam(4, Q(2)) > arb("0.454") and uni(4, Q(2)) > 0)
+check("d=4: uniqueness > 0 at h = 21/10", uni(4, Q(21, 10)) > 0)
 check("d=3: convexity >= 0.95 at h=1, uniqueness > 0", lam(3, Q(1)) > arb("0.95") and uni(3, Q(1)) > 0)
 check("d=2: convexity >= 0.22 at h=1/2, uniqueness > 0", lam(2, Q(1, 2)) > arb("0.22") and uni(2, Q(1, 2)) > 0)
 check("d=4, h = 9/4: convexity > 0", lam(4, Q(9, 4)) > 0, planted=True)

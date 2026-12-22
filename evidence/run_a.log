@@ -16,3 +16,8 @@ STEP T=3 b=2.2000 u_box=0.5744967(0.0000780) u_cube=0.5692253(0.0000631) dPdb=40
 STEP T=4 b=2.2000 u_box=0.5692070(0.0000634) u_cube=0.5691064(0.0000665) dPdb=2.4726 err=2.2576 n=32916,16292 fac=1.000
 STEP T=4 b=2.2000 u_box=0.5693398(0.0000551) u_cube=0.5690970(0.0000538) dPdb=5.9684 err=1.8919 n=36096,17478 fac=1.000
 STEP T=4 b=2.2400 u_box=0.5833761(0.0000707) u_cube=0.5829762(0.0000588) dPdb=9.8286 err=2.2600 n=36451,18070 fac=1.000
+STEP T=4 b=2.2000 u_box=0.5694524(0.0000612) u_cube=0.5692943(0.0000614) dPdb=3.8871 err=2.1312 n=36579,17925 fac=1.000
+# earlier runs of the same program (T>=2 code path unchanged): validation, T=2 b=1.5, and a planted 1 percent error of b in the large box
+PLAQ L=8 b=2.2986 u=0.6017555 err=0.0000568 n=13271
+STEP T=2 b=1.5000 u_box=0.3629439(0.0000457) u_cube=0.3624394(0.0000563) dPdb=0.7749 err=0.1114 n=175663,88606 fac=1.000
+STEP T=2 b=1.5000 u_box=0.3629360(0.0000681) u_cube=0.3660708(0.0000735) dPdb=-4.8150 err=0.1540 n=85378,43538 fac=1.010

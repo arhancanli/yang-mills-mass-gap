@@ -2,7 +2,7 @@
 # test_script.sh [case ...] : runs an unmodified copy of ../check_all.sh on a tree of eleven tiny files with the
 # same names and import order (no Mathlib import, so each case takes seconds) with one planted defect per case.
 # The verdict wanted is FAIL for every case except "clean".  One Lean process at a time.
-R=${0:A:h}; W=$(mktemp -d "${TMPDIR:-/tmp}/ref1-script.XXXXXX") || exit 1
+R=${0:A:h}; W=$(mktemp -d "${TMPDIR:-/tmp}/ref1-script.XXXXXX") || exit 1; W=${W:A}
 trap 'rm -rf $W' EXIT
 mk() {  # a fresh tree
   rm -rf $W/a; mkdir -p $W/a/{transfer,threshold,weak-test,final}; cp $R/../check_all.sh $W/a/final/

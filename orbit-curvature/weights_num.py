@@ -45,6 +45,7 @@ def geometry(U,full=True):
     for l in range(Lk):
         K=MW[:,3*l:3*l+3]@np.swapaxes(MW[:,3*l:3*l+3],1,2); X=hz[:,3*l:3*l+3]; XT=np.swapaxes(X,1,2)
         Pl[:,l]=XT@X; S+=np.trace(K,axis1=1,axis2=2)[:,None,None]*Pl[:,l]-XT@K@X
+    globals()['AL']=np.stack([np.stack([np.swapaxes(hz[:,3*l:3*l+3],1,2)@(H[:,3*l:3*l+3]@hz) for H in Hs],1) for l in range(Lk)],1) if 'light' in sys.argv else None
     J=dx@hz; A=np.stack([np.swapaxes(hz,1,2)@H@hz for H in Hs],1); return x,J,lap,A,Pl,S
 def haar(N,L): q=rng.normal(size=(N,L,4)); return q/np.linalg.norm(q,axis=-1,keepdims=True)
 def fields(N):                                        # half Haar, half with flat angle law and partly aligned axes (tree gauge)
@@ -75,7 +76,7 @@ def logs(x,J,lap,idx):                                # u = log(1-t^2)/2
     for i in idx:
         s=1-x[:,i]**2; G=(J[:,i]**2).sum(-1); d1=-x[:,i]/s; d2=-(1+x[:,i]**2)/s**2; lp.append(d1*lap[:,i]+d2*G); g.append(d1[:,None]*J[:,i])
     return np.stack(lp,1),np.stack(g,1)
-Ntr,Nte={1:(1500,4000),2:(2600,9000),3:(2200,5000)}[n]; te=geometry(fields(Nte)); po=geometry(fields(Ntr+Nte)); tr=tuple(z[:Ntr] for z in po)   # po: pool for the constraints, te: untouched validation fields
+Ntr,Nte={1:(1500,4000),2:(2600,9000),3:(2200,5000)}[n] if 'light' not in sys.argv else (400,20); te=geometry(fields(Nte)); po=geometry(fields(Ntr+Nte)); tr=tuple(z[:Ntr] for z in po)   # po: pool for the constraints, te: untouched validation fields
 # geometry self-test by finite differences on one field
 U0=haar(1,Lk); X0=rng.normal(size=(Lk,3)); ee=1e-3
 def sh(e): a=e*X0; r=np.linalg.norm(a,axis=1,keepdims=True); return mul(np.concatenate([np.cos(r/2),np.sinc(r/2/np.pi)*a/2],1)[None],U0)

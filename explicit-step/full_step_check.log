@@ -1,0 +1,8 @@
+plaquettes by link classes: {(1, 1, 2, 2): 24, (3, 3, 4, 4): 24, (2, 2, 3, 3): 48} (expected 24, 48, 24)
+V = 1     b=0.1  log Z(V) = -9.480 +- 0.001  upper bound -9.314 ok | planted 8b/3 in the last stage: -11.594 caught | lower bound 45 log zeta(6b) = -24.99
+V = 1     b=0.2  log Z(V) = -18.720 +- 0.002  upper bound -18.059 ok | planted 8b/3 in the last stage: -22.383 caught | lower bound 45 log zeta(6b) = -46.13
+V = 1     b=0.3  log Z(V) = -27.721 +- 0.004  upper bound -26.253 ok | planted 8b/3 in the last stage: -32.390 caught | lower bound 45 log zeta(6b) = -63.86
+V random  b=0.1  log Z(V) = -9.479 +- 0.001  upper bound -9.314 ok | planted 8b/3 in the last stage: -11.594 caught
+V random  b=0.2  log Z(V) = -18.720 +- 0.002  upper bound -18.059 ok | planted 8b/3 in the last stage: -22.383 caught
+V random  b=0.3  log Z(V) = -27.721 +- 0.004  upper bound -26.253 ok | planted 8b/3 in the last stage: -32.390 caught
+asymptotic width per coarse cell: 73.97

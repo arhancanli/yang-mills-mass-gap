@@ -1,9 +1,27 @@
 import YMFinal
-/-! Referee 1: five consequences that README.md or the comments state but YMFinal.lean does not export.
+/-! Referee 1: consequences that README.md or the comments state but YMFinal.lean does not export.
 They compile as written, so they can be pasted at the end of section 5 of YMFinal.lean. -/
 namespace QV.LatticeGauge
 open MeasureTheory Finset
 noncomputable section
+/-- The tail in COVER.md, Theorem 3 with (L2), for the abstract family. -/
+theorem WeakBox.BoxFamily.weak_tail (F : WeakBox.BoxFamily) {q B : ℕ} (hq : 1 ≤ q)
+    (hB : q + (q + 1) ^ (q + 1) ≤ B + 1) {η : ℝ} (hη : WeakBox.cA q B ^ 6 * η < 1)
+    (h : F.Test q B η) (k : ℕ) (w : Fin 3 → ℕ) (hw : ∀ j, 1 ≤ w j ∧ w j ≤ B) {b : ℕ} (hb : q ≤ b) :
+    ∑' i, (F.x (fun j => 2 ^ k * w j) (i + q) ^ 2 ^ k) ^ b ≤
+      (WeakBox.cA q B ^ 6)⁻¹ * (WeakBox.cA q B ^ 6 * η) ^ 2 ^ k *
+        (F.x (fun j => 2 ^ k * w j) 0 ^ 2 ^ k) ^ b := by
+  have h1 := (F.weak_test hq hB hη h k w hw).1
+  have hv1 : ∀ j, 1 ≤ (fun j => 2 ^ k * w j : Fin 3 → ℕ) j := fun j =>
+    Nat.mul_pos (by positivity) (hw j).1
+  have hX0 := F.lead_pos _ hv1
+  unfold WeakBox.BoxFamily.R at h1
+  rw [div_le_iff₀ (pow_pos hX0 _), pow_mul (F.x _ 0)] at h1
+  exact WeakBox.L2_tail (x := fun i => F.x (fun j => 2 ^ k * w j) i ^ 2 ^ k)
+    (fun i => pow_nonneg (F.nonneg _ hv1 i) _)
+    (WeakBox.summable_pow (F.nonneg _ hv1) (F.summable _ hv1) Nat.one_le_two_pow)
+    (fun i j hij => pow_le_pow_left₀ (F.nonneg _ hv1 j) (F.anti _ hv1 hij) _) (pow_pos hX0 _) hq h1 hb
+
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
   {N : ℕ} {ρ : G →* Matrix.unitaryGroup (Fin N) ℂ} (hρ : Continuous ρ)
@@ -78,22 +96,15 @@ theorem tail_of_weak_test {q B m : ℕ} (hq : 1 ≤ q) (hB : q + (q + 1) ^ (q + 
     simp only [hc, one_mul]
     rw [← newton_eq, div_le_iff₀ (pow_pos (Z_pos hρ hβ _) _)]
     exact h1
-  have h1 := (F.weak_test hq hB hη hT k w hw).1
-  have hv1 : ∀ j, 1 ≤ (fun j => 2 ^ k * w j : Fin 3 → ℕ) j := fun j =>
-    Nat.mul_pos (by positivity) (hw j).1
-  have hX0 := F.lead_pos _ hv1
-  unfold WeakBox.BoxFamily.R at h1
-  rw [div_le_iff₀ (pow_pos hX0 _), pow_mul (F.x _ 0)] at h1
-  have h2 := WeakBox.L2_tail (x := fun i => F.x (fun j => 2 ^ k * w j) i ^ 2 ^ k)
-    (fun i => pow_nonneg (F.nonneg _ hv1 i) _)
-    (WeakBox.summable_pow (F.nonneg _ hv1) (F.summable _ hv1) Nat.one_le_two_pow)
-    (fun i j hij => pow_le_pow_left₀ (F.nonneg _ hv1 j) (F.anti _ hv1 hij) _) (pow_pos hX0 _) hq h1 hb
-  have e : ∀ i, F.x (fun j => 2 ^ k * w j) i = x i ^ m := fun i => by
-    change weights ρ dU β (fun j => 2 ^ k * w j * m) i ^ m = _
-    rw [weights_unique (weights_spec hρ hβ _) hx]
+  have h2 : ∑' i, ((weights ρ dU β (fun j => 2 ^ k * w j * m) (i + q) ^ m) ^ 2 ^ k) ^ b ≤
+      (constA q B ^ 6)⁻¹ * (constA q B ^ 6 * η) ^ 2 ^ k *
+        ((weights ρ dU β (fun j => 2 ^ k * w j * m) 0 ^ m) ^ 2 ^ k) ^ b :=
+    WeakBox.BoxFamily.weak_tail F hq hB hη hT k w hw hb
+  rw [weights_unique (weights_spec hρ hβ _) hx] at h2
+  generalize (constA q B ^ 6)⁻¹ * (constA q B ^ 6 * η) ^ 2 ^ k = c at h2 ⊢
   have e2 : ∀ y : ℝ, ((y ^ m) ^ 2 ^ k) ^ b = y ^ (2 ^ k * m * b) := fun y => by
     rw [← pow_mul, ← pow_mul]; congr 1; ring
-  simp only [e, e2] at h2
+  simp only [e2] at h2
   have hT1 : 1 ≤ 2 ^ k * m * b := Nat.mul_pos (Nat.mul_pos (by positivity) hm) (hq.trans hb)
   have hs : Summable fun i => x (i + q) ^ (2 ^ k * m * b) :=
     (summable_nat_add_iff q).mpr (hx.trace _ hT1).summable

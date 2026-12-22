@@ -127,7 +127,8 @@ for T in (4,5):
 # ---------- 5. b*(T) and shifts ----------
 print('--- 5. b*(T) and drop per doubling')
 val={}
-for T in (4,5): val[T]=(mod[T][0],.03,mod[T][1],mod[T][2])
+if 4 in bst: # two estimates: spectrum model and strong-coupling fit to Monte Carlo; the range covers both
+    f4=fitP(4,2); d4=f4[0]-mod[4][0]; val[4]=((f4[0]+mod[4][0])/2,abs(d4)/2,mod[4][1],f4[0]+f4[1]); val[5]=(mod[5][0]+d4/4,.03,mod[5][1],mod[5][2]+d4/2)
 for T in (6,8,10,12,16,20,24,32):
     v=bstar(LT,T); boot=[bstar(LT+LE*rng.standard_normal(len(LT)),T) for _ in range(200)]; lo,hi=bstar(LH,T),bstar(LL,T); val[T]=(v,np.std(boot),lo,hi)
 for T in (1,2,3):
@@ -137,9 +138,9 @@ print()
 sh={}
 for T in (1,2,3,4,5,6,8,10,12,16):
     if T in val and 2*T in val:
-        a,c=val[T],val[2*T]; worst=c[0]-a[0]-.33*math.log(2)*0  # common model factor
-        adv=min(c[2]-a[2],c[3]-a[3]); one=c[2]-a[0] if T>=4 else c[2]-a[3]  # adversarial: model error only at 2T
-        sh[T]=(c[0]-a[0],math.hypot(a[1],c[1]),adv,one); print(f'  {T}->{2*T}: {sh[T][0]:.3f}({sh[T][1]:.3f}); same model factor on both {adv:.3f}; factor 1.4 at {2*T} only {one:.3f}; margin over 0.172 {sh[T][0]-K1:+.3f}, over 0.18 {sh[T][0]-K2:+.3f}')
+        a,c=val[T],val[2*T]
+        adv=min(c[2]-a[2],c[3]-a[3]) if T>5 else c[2]-a[0]; one=c[2]-a[3]  # opposite ends of the two ranges
+        sh[T]=(c[0]-a[0],math.hypot(a[1],c[1]),adv,one); print(f'  {T}->{2*T}: {sh[T][0]:.3f}({sh[T][1]:.3f}); common model factor {adv:.3f}; opposite ends of both ranges {one:.3f}; margin over 0.172 {sh[T][0]-K1:+.3f}, over 0.18 {sh[T][0]-K2:+.3f}')
 # ---------- 6. length-bound form ----------
 print('--- 6. passing length: log2(T*(b)/S0) <= (b-1/3)/kappa')
 bt=2.80; Lt=math.log2(xs/.07242)

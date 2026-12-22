@@ -15,6 +15,7 @@ PASS d=3: L(L-4)(L-6) = 0
   d = 2  h = 1/4   convexity 0.902727  uniqueness 0.853198
   d = 2  h = 1/2   convexity 0.227265  uniqueness 0.157221
 PASS d=4: convexity >= 1.69 at h=3/2, >= 0.454 at h=2; uniqueness > 0 at h=2
+PASS d=4: uniqueness > 0 at h = 21/10
 PASS d=3: convexity >= 0.95 at h=1, uniqueness > 0
 PASS d=2: convexity >= 0.22 at h=1/2, uniqueness > 0
 PASS [planted, must be refused] d=4, h = 9/4: convexity > 0
