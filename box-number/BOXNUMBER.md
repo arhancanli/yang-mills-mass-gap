@@ -135,3 +135,5 @@ Referee 1: no error in Lemma 1, Theorem 1, the bound of Theorem 2, Theorem 3, Th
 1. A weaker inequality than (E) is enough on the lattice, and equivalent to a bounded P for the ranges used: (E') 6 n^4 int [u_b(n) - u_b(infinity)] db >= -C.
 2. Section 5, filters: "free at large distance" excludes (E) along the trajectory of the construction; it does not exclude the sign u_b(n) > u_b(2n) at a fixed lattice.
 3. For fixed n the sign u_b(n) > u_b(2n) holds for b >= b_0(n). It is open in the range that matters: b large and n of the order of the physical length.
+4. Convention: in b_1 = 11 C_A/(24 pi^2) the Casimir is the one of ../paper/PAPER.md, section 1 (inner product -tr(XY)/d_rho), so C_A = 8 for SU(2) and b_1 = 0.3715. With the common convention C_A = 2 the same number is 11 C_A/(6 pi^2).
+5. (After sign/referee1.) Item 1 of this revision: "equivalent" holds up to one halving of the physical size.

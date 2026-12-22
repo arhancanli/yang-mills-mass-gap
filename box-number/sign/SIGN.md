@@ -156,3 +156,9 @@ Next, in order. (1) *Bulk part in 4D from Proposition 4:* prove (Cov) for slabs 
 
 weak.py/.log (A_n, comparison with Monte Carlo), wk.c, run_wk.sh, wk.log (Monte Carlo, about 7 min in all), bign.py/.log (1/N), tba.py/.log (O(3), O(4)), filt.py/.log (open plaquette, Ising ring, 3D O(N), 2D SU(2)). Run: `python -I weak.py` (reads wk.log), and so on, under 1 min each; run_wk.sh needs BIN = a directory outside this folder with the compiled wk.
 Planted and caught: logarithm with twice its coefficient (0.489 for 0.243), heat bath without its acceptance step (71.90 for 71.57 at n = 2, b = 10), 1/N without the constant mode (+1.50 for -1.50), Bethe formula with undressed charges. Nothing running, nothing committed.
+
+## Revision 1 (23 Dec 2026, coordinator, after referee1/REPORT.md). This replaces the earlier text where they differ.
+Referee 1 (internal AI, on a different model from the author, own program): no false step in Theorem 1 (the quoted expansion is valid with the flat directions), Proposition 4 (in the continuum, under real boosts), Theorem 3, Theorem 2 and the result on one open plaquette. Exact texts R1 to R6 are in the report. Corrections:
+1. **Theorem 3:** the error is O(M^-4 log M), not O(M^-4); its window rests on TWO_CUTOFFS.md (answer 4) and B_PROOF.md 5.4, not on P1.
+2. **"(E') is equivalent to a bounded P"** holds only up to one halving: it needs P bounded at physical sizes between R_0/2 and R_0, and b < b*(n) must be stated.
+3. **Open plaquette:** "every n" was checked only up to n = 16; "a proof must use the closed torus" was too strong. The result shows only that this one local comparison has the wrong sign for b = 4 to 32.

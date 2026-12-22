@@ -25,3 +25,5 @@ build    SlabGeom.lean exit=0 time=187s sha256=f999d8c931ef2c7a
 'QV.Continuum.Slab.W_full' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QV.Continuum.Slab.integral_pick4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QV.Continuum.Slab.inv_mp' depends on axioms: [propext, Classical.choice, Quot.sound]
+build    SlabFeature.lean exit=0 time=220s sha256=cc8c974b011c439b
+'QV.YangMills.Transfer.exists_feature' depends on axioms: [propext, Classical.choice, Quot.sound]
