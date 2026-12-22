@@ -118,18 +118,19 @@ lemma ω_near (m : ℝ) (j : ℕ) (G : ℂ × ℂ) :
 and errors that are not zero. -/
 theorem model_decay (m : ℝ) : (one m).Decay S m := by
   have hκ : Tendsto (fun j : ℕ => 2 * (1 / ((j : ℝ) + 1)) ^ 2) atTop (𝓝 0) := by
-    simpa using (tendsto_one_div_add_atTop_nhds_zero_nat.pow 2).const_mul 2
+    have h := ((tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).pow 2).const_mul (2 : ℝ)
+    simpa using h
   refine (one m).decay_of_torus_bounds (one_state m) (ω := fun j _ => ω j) (SR := ω)
     (fun A => Eventually.of_forall fun j => tendsto_const_nhds) (fun A => ?_) hκ
     (good := fun _ => Set.univ)
     (Eventually.of_forall fun j => (Eventually.of_forall fun N => trivial).frequently)
     (D := Set.univ) (fun t ht => subset_closure ⟨trivial, ht⟩) ?_
-  · have h1 : Tendsto (fun j : ℕ => ((1 / ((j : ℝ) + 1) : ℝ) : ℂ)) atTop (𝓝 0) := by
-      have := (Complex.continuous_ofReal.tendsto 0).comp
-        (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
-      simpa using this
-    have h2 := tendsto_const_nhds (x := A.1) |>.add (h1.mul_const A.2)
-    simpa [ω, S_apply] using h2
+  · have h1 : Tendsto (fun j : ℕ => ((1 / ((j : ℝ) + 1) : ℝ) : ℂ)) atTop (𝓝 ((0 : ℝ) : ℂ)) :=
+      (Complex.continuous_ofReal.tendsto 0).comp (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+    have h2 := (tendsto_const_nhds (x := A.1)).add (h1.mul_const A.2)
+    have h3 : A.1 + ((0 : ℝ) : ℂ) * A.2 = S A := by simp [S_apply]
+    rw [h3] at h2
+    exact h2
   · intro F _ H _ t _ _
     refine ⟨0, Eventually.of_forall fun j => Eventually.of_forall fun N _ => ?_⟩
     unfold TimeOrdered.TorusBound
@@ -150,7 +151,7 @@ theorem model_decay (m : ℝ) : (one m).Decay S m := by
 theorem model_sharp {m : ℝ} (hm : 0 < m) : ¬ (one m).Decay S (2 * m) := by
   intro h
   have h1 := h (0, 1) trivial (0, 1) trivial 1 zero_le_one
-  rw [one_var, S_apply, S_apply, S_apply, one_prod_apply, one_τ_apply] at h1
+  simp only [one_var, S_apply, one_prod_apply, one_τ_apply] at h1
   simp only [map_zero, zero_mul, zero_add, map_one, one_mul, mul_one, sub_zero, norm_one, one_pow,
     Real.sqrt_one, Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le] at h1
   have h2 := Real.exp_le_exp.mp h1
@@ -161,8 +162,10 @@ theorem model_excited {m : ℝ} (hm : 0 ≤ m) :
     ∃ v : TimeOrdered.Hil ((model_decay m).contr (one_state m) hm),
       v ≠ 0 ∧ inner ℂ (TimeOrdered.Ω _) v = 0 := by
   refine ⟨TimeOrdered.vec _ ⟨(0, 1), trivial⟩, ?_, ?_⟩
-  · rw [← norm_ne_zero_iff, ← sq_eq_zero_iff.not, TimeOrdered.norm_vec_sq, S_apply, one_prod_apply]
-    simp
+  · intro h0
+    have h1 := TimeOrdered.norm_vec_sq ((model_decay m).contr (one_state m) hm) ⟨(0, 1), trivial⟩
+    rw [h0, norm_zero, S_apply, one_prod_apply] at h1
+    simp at h1
   · rw [TimeOrdered.inner_Ω_vec]; rfl
 
 /-! ## Two phases -/
@@ -199,10 +202,17 @@ lemma S₂_re (F : ℂ × ℂ) : (S₂ (two.prod F F)).re = (‖F.1‖ ^ 2 + ‖
 
 lemma two_state : two.OSState S₂ where
   one := by rw [S₂_apply]; change (1 / 2 : ℂ) * (1 + 1) = 1; norm_num
-  herm F _ H _ := by simp [S₂_apply, two_prod_apply, mul_comm]
+  herm F _ H _ := by
+    have h2 : conj (1 / 2 : ℂ) = 1 / 2 := by
+      rw [show (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) by norm_num, Complex.conj_ofReal]
+    rw [S₂_apply, S₂_apply, two_prod_apply, two_prod_apply]
+    simp only [map_mul, map_add, Complex.conj_conj, h2]
+    ring
   nonneg F _ := by rw [S₂_re]; positivity
   transl _ _ := rfl
-  cont F _ H _ := continuousOn_const
+  cont F _ H _ := by
+    change ContinuousOn (fun _ : ℝ => S₂ (two.prod F H)) _
+    exact continuousOn_const
 
 /-- **Without `κ j → 0` the conclusion is false.**  For the constant sequence of states `S₂` and
 `κ j = 1` every other hypothesis of `decay_of_torus_bounds` holds, for every rate `m`: the vacuum
@@ -239,8 +249,7 @@ theorem two_phases {m : ℝ} (hm : 0 < m) :
     rw [e1, e2, e3] at h1
     have h3 : m * (1 / m) = 1 := by field_simp
     have h2 : Real.exp (-1 : ℝ) < 1 := Real.exp_lt_one_iff.mpr (by norm_num)
-    rw [h3] at h1
-    norm_num at h1
+    rw [h3, map_zero, zero_mul, sub_zero, norm_one, Real.sqrt_one, mul_one, mul_one] at h1
     linarith
 
 end Model

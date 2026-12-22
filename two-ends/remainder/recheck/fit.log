@@ -1,0 +1,5 @@
+exact force, b = 2.3, 24 block fields of 4 x 4^3, 73728 link-directions; noise/force (one half) 0.043
+n = 2: phi = 18.8 +- 0.2 per cent; coefficients w_E 1.696(4), w_M 3.038(9)
+n = 4: phi = 17.2 +- 0.2 per cent; coefficients w_E 1.881(5), w_M 2.531(16), w_E^2 -0.247(4), w_M^2 0.477(10)
+PLANTED known action (0.9, 1.2, 0.3, 0): recovered 0.900(1), 1.200(2), 0.300(1), 0.000(1), phi = 0.00 +- 0.00 per cent -> recovered
+PLANTED, list without w_E^2: phi = 10.7 +- 0.1 per cent -> remainder seen

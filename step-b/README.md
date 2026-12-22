@@ -19,7 +19,7 @@ The paper proof is Theorem 1 of the note "From one box test on the lattice to a 
 | `Trivial.lean` | All hypotheses of `mass_gap_of_test` hold together for the trivial group. This only shows that they do not contradict each other: that example has the vacuum and nothing else. |
 | `Planted.lean` | Two false variants of the limit theorem (without `κ_j -> 0`; with rate `2m`). Lean must reject both. |
 
-In words, the last theorem says: `H` has no spectrum between 0 and `0.0109/R0`, and the vacuum is unique. In Lean this is stated for the bounded operators `E t`, and as a lower bound for the energy. The self-adjoint generator `H` is not constructed as an object.
+In words, the last theorem says: `H` has no spectrum between 0 and `0.0109/R0`, and the vacuum is unique. In Lean this is stated for the bounded operators `E t`, and as a lower bound for the energy. The self-adjoint generator `H` is not constructed as an object; the step from the spectrum of `E t` to the spectrum of `H` is the spectral theorem, on paper.
 
 ## What is assumed
 
@@ -56,7 +56,7 @@ Assumptions 2 and 3 were formulated by us from the paper. Nobody has derived the
 
 `<folder>` is a Lake project with Lean 4.33.1 and the compiled Mathlib v4.33.1, for example `../step-a/release` after its own check. It is only read. The script compiles the 11 files of step-a, then the seven files here, one at a time, checks the axioms (`propext`, `Classical.choice`, `Quot.sound` only) and checks that `Planted.lean` is rejected. The last line is `RESULT OK` or `RESULT FAIL`. With `STEPA=<folder>` it uses files of step-a that are already compiled; it then checks that the sources agree with the log of step-a.
 
-`check.log` is the output of our last run. STEPLINE
+`check.log` is the output of our last run, on 23 December 2026 on one computer (macOS, Apple silicon). In that run the files of step-a were reused from an earlier compilation of the same sources, whose log is in step-a.
 
 ## Prior work
 

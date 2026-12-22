@@ -77,6 +77,10 @@ def pmul(p, r, D):
         for j, y in enumerate(r):
             if i+j <= D: s[i+j] += x*y
     return s
+def prod(it):
+    r = A(1)
+    for x in it: r *= x
+    return r
 def dimv(n, legs):
     v = {0: 1}
     for _ in range(legs):
@@ -133,22 +137,63 @@ def tail(b, kind, E0, power=2, sector=None, legs=None):
         tot += c*hi(t)
     return hi(tot)
 _tab = {}
-def shell(name, b, cls, E, power, col=4):
+def table(name):
     if name not in _tab: _tab[name] = json.load(open(os.path.join(OLD, name)))
+    return _tab[name]
+def shell(name, b, cls, E, power, col=4):
     q, _ = U(b); s = A(0)
-    for r in _tab[name]:
+    for r in table(name):
         if (cls is None or r[0] == cls) and r[1] == E:
             t = A(r[col])
             for n, m in r[2]: t *= q[n]**(power*m)
             s += t
     return s
 ONE = ((0, 0), (0, 0), ())
+@lru_cache(None)
+def flatsets(E0, E1):
+    """label sets on the 2 x 2 torus with E0 <= E <= E1: {(E, {label: number}, areas of the faces left by the labelled links): number of invariant states}"""
+    V = [(0, 0), (1, 0), (0, 1), (1, 1)]; L = [(v, m) for v in V for m in (0, 1)]; r = {}         # link from v in direction m
+    inc = {v: [i for i, (w, m) in enumerate(L) if w == v or ((w[0]+(m == 0)) % 2, (w[1]+(m == 1)) % 2) == v] for v in V}
+    face = lambda i: [L[i][0], (L[i][0][0]-(L[i][1] == 1), L[i][0][1]-(L[i][1] == 0))]           # the two plaquettes (named by the lower corner) at link i
+    def inv(ns):
+        v = {0: 1}
+        for n in ns:
+            w = {}
+            for j, c in v.items():
+                for t in range(abs(j-n), j+n+1, 2): w[t] = w.get(t, 0)+c
+            v = w
+        return v.get(0, 0)
+    def rec(i, n, E):
+        if i == 8:
+            if E < E0 or any(sum(n[l] for l in inc[v]) % 2 for v in V): return
+            mu = 1
+            for v in V: mu *= inv([n[l] for l in inc[v]])
+            if mu:
+                lab = {v: v for v in V}
+                for l in range(8):
+                    if n[l] == 0:
+                        a, b = [(x % 2, y % 2) for x, y in face(l)]; a, b = lab[a], lab[b]
+                        for v in V: lab[v] = a if lab[v] == b else lab[v]
+                k = (E, tuple(sorted((x, n.count(x)) for x in set(n) if x)), tuple(sorted(list(lab.values()).count(x) for x in set(lab.values())))); r[k] = r.get(k, 0)+mu
+            return
+        for x in range(E1-E+1): rec(i+1, n+[x], E+x)
+    rec(0, [], 0); return r
 class Slab:
     """3D torus 2^3 at coupling b read as two 2 x 2 layers; sg: twist inside the layers"""
     def __init__(s, b, sg=0):
         s.b, s.sg = b, sg; q, c = U(b); s.u, s.v = u, v = q[1], q[2]; s.I = I = Flat(b, sg); s.H = H = Flat(2*b, sg); s.r4 = r4 = (U(2*b)[1]/c**2)**4
         s.g1 = lambda *a, **k: r4*H.one(*a, **k); s.g2 = lambda *a, **k: r4*H.two(*a, **k); s.gc = r4*H.cross()
         s.s2 = hi(sum(shell('shells2.json', b, None, E, 2) for E in (6, 8, 10, 12))+tail(b, ('t', 2), 14))          # Sum_{E>=6} K^2 sup rho
+        def dens(E0, E1, pw):                # >= Sum over E0 <= E <= E1 of K^pw int V^2 phi^2: per label content the better of sup rho * int V^2 and (density of V^2 on the labelled links) * states
+            t = {}; m = {}
+            for (E, lab, ar), k in flatsets(E0, E1).items(): t[E, lab] = t.get((E, lab), A(0))+k*r4*prod(H.disc(a) for a in ar); m[E, lab] = m.get((E, lab), 0)+k
+            z = A(0)
+            for (E, lab), x in t.items():
+                rows = [r for r in table('shells2.json') if r[1] == E and tuple(map(tuple, r[2])) == lab]; assert sum(r[3] for r in rows) == m[E, lab]
+                z += prod(q[n]**(pw*k) for n, k in lab)*mn(x, sum(r[4] for r in rows)*s.g1())
+            return hi(z)
+        s.dens = dens
+        s.d2 = hi(s.dens(6, 10, 2)+shell('shells2.json', b, None, 12, 2)*s.g1()+tail(b, ('t', 2), 14)*s.g1())                    # >= Sum_{E>=6} K_i^2 int V^2 phi_i^2 (density of V^2 on the labelled links)
         s.sig4 = u**8*(16*4+2*16+4*16)+36*v**4+s.s2; s.sig = 16*u**4+s.sig4
         o, t = I.one, I.two; s.I1, s.Ip, s.Ia, s.IX = o(), o(1), t((1, 0), (1, 0)), o(loop=(0, 1)); s.L2, s.Lt = o(loop=(2, 0)), t((1, 0), (1, 0), areas=(1, 3))
         s.GL = s.g1(loop=(2, 0)); s.G1 = s.g1()
@@ -156,24 +201,25 @@ class Slab:
         s.r2 = pos(s.GL-s.L2**2-s.Ia**2-4*s.Lt**2); Ia2, IX2 = t((2, 0), (2, 0)), o(loop=(0, 2))
         s.e44n = (u**8*(4*o(2)**2+12*o(1, 1)**2+16*t((1, 0), (1, 0), (1,))**2+4*Ia2**2)
                   +2*u**4*v**2*(16*o(1, loop=(0, 1))**2+4*t((1, 1), (1, 0))**2+4*Ia2*IX2)+v**4*(12*IX2**2+4*t((0, 1), (0, 1))**2))
-        s.row4 = 12*s.GL+8*s.gc; s.rn = 4*s.g1(2)+2*s.g2((2, 0), (2, 0))
-        s.err = hi(2*u**6*s.r0+s.e44n+u**8*s.row4+2*u**10*(s.rn+s.row4)+8*v**2*u**6*s.g1(loop=(0, 2))+s.s2*s.G1)
+        s.row4 = 12*s.GL+8*s.gc; dl = 2-I.disc(4); s.rn = 4*s.g1(2)+2*s.g2((2, 0), (2, 0))
+        s.t1 = (4*u**8*s.L2**2, 4*u**8*s.GL); s.t11 = (u**8*(4*s.L2**2+8*dl**2), u**8*(4*s.GL+8*s.gc))   # (E=4,E=4), one flux (one direction) / two fluxes: lower, upper
+        s.er0 = hi(2*u**6*s.r0+s.e44n+2*u**10*(s.rn+s.row4)+8*v**2*u**6*s.g1(loop=(0, 2))+s.d2); s.err = hi(s.er0+2*s.t1[1]+s.t11[1])
         s.memo = {}; s.up0 = s.Z(0, 0)[1]; s.R1 = hi(s.up0-s.I1**2)
     def Z(s, al, be):
         """(lower, upper) bound of the twisted Z_3; al, be = 1: twist in the plane (x,z), (y,z)"""
-        k = (-1)**al+(-1)**be; u = s.u
+        k = (-1)**al+(-1)**be; u = s.u; q = (-1)**(al+be)
         x = s.I1**2+2*s.e04+2*k*u**4*(s.L2**2+s.Ia**2)+16*k*u**6*s.Lt**2
-        return lo(x-(0 if k == 2 else s.err+8*u**8*s.r2)), hi(x+s.err+(4*u**8*k*s.r2 if k > 0 else 0))
+        up = x+s.er0+k*s.t1[k > 0]+q*s.t11[q > 0]+(4*u**8*k*s.r2 if k > 0 else 0)
+        return lo(x+k*s.t1[k < 0]+q*s.t11[q < 0]-(0 if k == 2 else s.er0+8*u**8*s.r2)), hi(up)
     def plaq(s, al, be):
-        """upper bound of |W_0p|, p inside a layer"""
+        """(lower, upper) bound of |W_0p|, p inside a layer"""
         u, v, I = s.u, s.v, s.I; k = (-1)**al+(-1)**be; o, t = I.one, I.two; pa = t((1, 0), (1, 0), (1,))
         Q1, Q3 = t((1, 0), (1, 0), (1,), areas=(1, 3)), t((1, 0), (1, 0), (1,), areas=(3, 1))
-        x = (s.Ip*s.I1+2*u**4*(s.Ip*(o(2)+3*o(1, 1))+2*pa*s.Ia)+8*v**2*o(1, loop=(0, 1))*s.IX
-             +2*k*u**4*(o(1, loop=(2, 0))*s.L2+pa*s.Ia)+2*k*u**6*s.Lt*(2*Q1+6*Q3)) if k >= 0 else \
-            (s.Ip*s.I1+2*u**4*(s.Ip*(o(2)+3*o(1, 1))+2*pa*s.Ia)+8*v**2*o(1, loop=(0, 1))*s.IX)
+        x = s.Ip*s.I1+2*u**4*(s.Ip*(o(2)+3*o(1, 1))+2*pa*s.Ia)+8*v**2*o(1, loop=(0, 1))*s.IX
+        y = 2*k*u**4*(o(1, loop=(2, 0))*s.L2+pa*s.Ia)+2*k*u**6*s.Lt*(2*Q1+6*Q3)
         rV = s.err+8*u**8*s.r2
         rP = 4*(2*u**6*s.G1+8*u**8*s.GL+u**8*(s.rn+4*v**2/u**4*s.g1(loop=(0, 2))+s.row4)+2*u**10*(s.rn+s.row4)+8*v**2*u**6*s.g1(loop=(0, 2))+s.s2*s.G1)
-        return hi(x+(rV*rP).sqrt())
+        r = (rV*rP).sqrt(); return lo(x+y-r), hi(x+y+r)
     def R(s, m, g): return 2*s.u**4*pos(g-m*m)+s.sig*g                        # all pairs (i,j) != (0,0), no explicit terms
     def data(s, T):
         """A = (a, b, i): L_0^.. L_1^.. (matrices W(a), W(b)) times insertions chi^k on different plaquettes (i nonempty only if there is no string).
@@ -202,11 +248,11 @@ class Slab:
             p, q = sorted((z for k, z in x[1] if k == sel), key=key), sorted((z for k, z in y[1] if k == sel), key=key); assert len(p) == len(q); r += 2*w*sum(hi(i)*hi(j) for i, j in zip(p, q))
         r += u**4*sum(hi(i)*hi(j) for i, j in zip(sorted(x[2], key=key), sorted(y[2], key=key)))
         return hi(r+(x[3]*y[3]).sqrt())
-    def Y(s, m, g): return hi(m*s.I1+(s.R(m, g)*s.R1).sqrt())               # the same for a function A known only by mean and square
-    def C(s, a, b):
-        """A in layer 0, B in layer 1, both of flux x; a = (int V A L_0, int V A L_1, int V^2 A^2)"""
+    def Y(s, m, g, exact=True): return hi(m*s.I1+(s.R(m if exact else A(0), g)*s.R1).sqrt())    # A known only by its mean (or a bound of it) and square
+    def C(s, a, b, tw=0):
+        """A in layer 0, B in layer 1, both of flux x; a = (int V A L_0, int V A L_1, int V^2 A^2); tw = 1: the plane (x,z) is twisted"""
         u = s.u; rest = lambda a: 2*u**4*pos(a[2]-a[0]**2-a[1]**2)+(32*u**6+s.sig4)*a[2]
-        return hi(2*u**2*(a[0]*b[0]+a[1]*b[1])+(rest(a)*rest(b)).sqrt())
+        return hi((0 if tw else 2)*u**2*(a[0]*b[0]+a[1]*b[1])+(rest(a)*rest(b)).sqrt())
 class Corr:
     """upper bounds of the 3D correlators W_st at coupling b (maximum over the twist in the layers)"""
     def __init__(s, b):
@@ -216,7 +262,7 @@ class Corr:
         a_, X_ = (1, 0), (0, 1); s.zu = S[0].up0; s.zl = S[0].Z(0, 0)[0]
         L0 = lambda x: (x.L2, x.Ia, x.GL); L1 = lambda x: (x.Ia, x.L2, x.GL); T0 = lambda x: (x.Lt, x.Lt, x.GL)
         P = lambda *i: ((0, 0), (0, 0), i); st = lambda a, b=(0, 0): (a, b, ()); O, S2 = (0, 0), (2, 0); x2 = lambda *d: M(lambda x: x.X(*d))
-        s.LL = x2(st(S2)); s.ad = mn(x2(st(a_, a_)), M(lambda x: x.C(L0(x), L0(x)))); s.dg = M(lambda x: x.C(L0(x), L1(x)))   # simple closed string squared; adjacent; diagonal
+        s.LL = x2(st(S2)); s.ad = mn(x2(st(a_, a_)), M(lambda x: x.C(L0(x), L0(x)))); s.dg = M(lambda x: x.C(L0(x), L1(x))); s.at = M(lambda x: x.C(L0(x), L0(x), 1))   # simple closed string squared; adjacent; diagonal
         s.X = x2(st(X_)); s.in_ = M(lambda x: x.Y(x.Lt, x.g2(S2, S2, areas=(1, 3)))); s.pr = M(lambda x: x.C(L0(x), T0(x)))
         s.pp, s.p1, s.p2 = x2(P(2)), x2(P(1, 1)), x2(P(1), P(1))
         s.aa, s.par, s.DD = x2(st(S2, S2)), x2(st(a_, a_), st(a_, a_)), x2(st(S2), st(S2))
@@ -225,25 +271,22 @@ class Corr:
         s.XX, s.X1, s.X2 = x2(st((0, 2))), x2(st(X_, X_)), x2(st(X_), st(X_)); s.aX, s.aY = x2(st((1, 1), a_)), x2(st(a_, a_), st(X_))
         s.DX = M(lambda x: x.C((o(x, loop=(2, 1)), t(x, (1, 1), a_), x.g1(loop=(2, 2))), L1(x)))
         s.DY = M(lambda x: x.C(L0(x), (t(x, (1, 1), a_), t(x, S2, X_), x.g2(S2, (0, 2)))))
-        s.c2 = M(lambda x: x.Y(x.I.cross(), 4*x.gc))                                          # L_x^2 L_y^2 in one layer
+        s.cr = M(lambda x: x.Y(2*x.I.cross(), A(64)/9*x.gc, False))                           # both states of L_x, L_y crossing in one layer
 def upper(b, detail=False):
     """upper bound of log Z(2,4,4,4) (normalised)"""
     q, c = U(b); u, v = q[1], q[2]; W3 = Corr(b); S = W3.S; pre = (U(2*b)[1]/c**2)**24; D = Corr(2*b); G = hi(pre*D.zu); zu, zl = W3.zu, W3.zl
-    g = {k: hi(pre*getattr(D, k)) for k in ('LL', 'pp', 'aa', 'DD', 'XX', 'c2')}
+    g = {k: hi(pre*getattr(D, k)) for k in ('LL', 'pp', 'aa', 'DD', 'XX', 'cr')}
     # ---- the column c (states with E = 4 other than plaquettes, E = 6, E >= 8), the same bound for every twist
-    x0 = S[0]; s1 = hi(sum(shell('shells2.json', b, None, E, 1) for E in (6, 8, 10, 12))+tail(b, ('t', 2), 14, 1))
-    s4 = u**4*(4*4+2*16+8*4+4*4+4*8)+9*4*v**2+s1                             # Sum_{E>=4} K sup rho on the 2 x 2 torus
     ww = []; wp = []
     for x in S:
-        rest = (u**4*pos(2*x.G1-2*x.I1**2-x.Ip**2/2)+u**4*(x.L2**2+x.Ia**2+2*x.Lt**2)+16*u**6*x.G1+8*u**6*x.GL+2*u**4*s4*x.G1)
+        s4 = hi(u**4*(x.rn+x.row4)+4*v**2*x.g1(loop=(0, 2))+x.dens(6, 10, 1)+shell('shells2.json', b, None, 12, 1)*x.G1+tail(b, ('t', 2), 14, 1)*x.G1)      # Sum_{E>=4} K int V^2 phi^2 on the 2 x 2 torus
+        rest = (u**4*pos(2*x.G1-2*x.I1**2-x.Ip**2/2)+u**4*(x.L2**2+x.Ia**2+2*x.Lt**2)+16*u**6*x.G1+8*u**6*x.GL+2*u**4*s4)
         ww.append(u**2*(2*x.I1**2+x.Ip**2/2)+rest); wp.append(2*u**2*x.I1*x.Ip+rest)
     Wb, Wp = mx(*ww), mx(*wp)
     sk = sum(q[k]**2 for k in range(1, NM))+EPS; sn = sum((n+1)*q[n]**2 for n in range(1, NM))+EPS
     WD = mx(*(hi((A(3).sqrt()*u**2+4/A(3).sqrt()*sk*sn)*x.I1+(x.R(A(0), mn(A(16)/3*x.G1, x.r4*x.H.disc(2)**2))*x.R1).sqrt()) for x in S))
     WE = mx(*(hi(2/A(3).sqrt()*abs(x.Lt-x.Ip/2)*x.I1+(x.R(A(0), mn(12*x.G1, x.r4*x.H.disc(1)*x.H.disc(3)))*x.R1).sqrt()) for x in S))
-    c4 = hi(u**4*(12*W3.ad**2+6*W3.dg**2)+12*v**2*W3.X**2)
     c6 = hi(u**6*(96*Wb**2+32*Wp**2+96*W3.pr**2)+u**4*v*(48*WD**2+96*WE**2))
-    c8 = hi(u**8*(G-zl**2-24*(2*u*zl)**2))
     # ---- the block J (neutral sector), Hilbert-Schmidt
     PP = u**8*(8*W3.pp**2+24*W3.p1**2+32*W3.p2**2)
     RR = (u**8*(4*W3.aa**2+4*W3.par**2+8*W3.ab**2+2*W3.DD**2+2*W3.par**2+16*W3.aD**2)
@@ -255,10 +298,10 @@ def upper(b, detail=False):
     j66 = hi(sh('N', 6)+sh('N', 8)+sh('N', 10)+T3[0]); j2 = hi(j44+j46+j66); j = hi(j2.sqrt())
     # ---- charged sectors, traces of T^4
     a2 = hi(u**4*(4*W3.LL**2+8*W3.ad**2+4*W3.dg**2)); an = hi(u**2*(W3.LL+2*W3.ad+W3.dg))
-    be = hi(4*u**6*(8*W3.in_**2+8*W3.pr**2)+4*u**8*(g['LL']-zl**2))
+    be = hi(4*u**6*(8*W3.in_**2+8*W3.pr**2)+4*u**8*g['LL'])
     de = hi((16*u**4*W3.LL)**2+32*u**10*g['LL']+(sh('C1', 6)+sh('C1', 8)+sh('C1', 10))/3+T3[1])
     t1 = hi((an*a2.sqrt()+be)**2+(de+be)**2+2*be*(an+de.sqrt())**2)
-    s2 = 8*(A(4)/3*(W3.c2+W3.LL)+W3.DD+W3.LL); G2 = 8*(A(4)/3*(g['c2']+g['LL'])+g['DD']+g['LL'])
+    s2 = 8*(W3.cr+W3.DD+W3.LL); G2 = 8*(g['cr']+g['DD']+g['LL'])
     t2 = hi((u**4*s2)**2+2*u**10*G2+(sh('C2', 6)+sh('C2', 8)+sh('C2', 10))/3+T3[2]); t3 = hi(sh('C3', 6)+sh('C3', 8)+sh('C3', 10)+T3[3])
     ch = hi(3*t1+3*t2**2+t3**2)
     # ---- second moment of Y = sum of all 24 chi/2
@@ -267,13 +310,13 @@ def upper(b, detail=False):
     for k in range(4):                                                         # twist classes: k of the three planes are twisted
         m = [1]*k+[0]*(3-k); ori = [(m[i], *[m[l] for l in range(3) if l != i]) for i in range(3)]
         au = mn(*(S[o[0]].Z(o[1], o[2])[1] for o in ori)); al = max((S[o[0]].Z(o[1], o[2])[0] for o in ori), key=fl)
-        w = [S[o[0]].plaq(o[1], o[2]) for o in ori]; cP = hi(8*u**4*sum(x*x for x in w))
+        wb = [S[o[0]].plaq(o[1], o[2]) for o in ori]; w = [x[1] for x in wb]; c8 = hi(u**8*(G-al**2-8*sum(x[0]**2 for x in wb))); cP = hi(8*u**4*sum(x*x for x in w))
         zp = mn(*(Sp[o[0]].Z(o[1], o[2])[1] for o in ori)); zm = mn(*(Sm[o[0]].Z(o[1], o[2])[1] for o in ori))
         YY = hi((zp*(cp/c)**24+zm*(cm/c)**24-2*al)/h**2)
-        wm = mx(*w); wl = min(w, key=fl)
-        gP = 2*u**4*hi(wl)*YY.sqrt()+8*u**4*sum(hi(x)-hi(wl) for x in w)*wpp.sqrt()   # sqrt of c_P^T J c_P
+        wm = mx(*w); gP = 2*u**4*wm*YY.sqrt()+8*u**4*sum(wm-x[0] for x in wb)*wpp.sqrt()   # sqrt of c_P^T J c_P
+        c4 = hi(u**4*(4*(3-k)*W3.ad**2+4*k*W3.at**2+6*W3.dg**2)+12*v**2*W3.X**2)                       # adjacent parallel strings in an untwisted / twisted plane
         cc = hi(cP+c4+c6+c8)
-        gB = mn(u**4*(12*W3.ad*W3.aa.sqrt()+6*W3.dg*W3.DD.sqrt())+12*v**2*W3.X*W3.XX.sqrt(), (j44.sqrt()*c4).sqrt())
+        gB = mn(u**4*(4*((3-k)*W3.ad+k*W3.at)*W3.aa.sqrt()+6*W3.dg*W3.DD.sqrt())+12*v**2*W3.X*W3.XX.sqrt(), (j44.sqrt()*c4).sqrt())
         qJ = hi((gP+gB+(j66.sqrt()*(c6+c8)).sqrt())**2)
         assert j < al and cc/al**2+2*qJ/al**3+3*cc*j2/(al**2*(al-j)**2) < 1
         lam = hi(au+cc/au+qJ/au**2+cc*j2/(au**2*(au-j)))
@@ -317,7 +360,25 @@ def cubes(b, detail=False):
     r = lo(256*I4.log()-256*I3.log()-64*ring.log()-16*lay.log()-4*tor.log())
     if detail: print(' open blocks: log I^4 %.6g I^3 %.6g ring %.6g layer %.6g (16 ring^.. j %.3g) torus4^3 %.6g (j %.3g, cr %.3g) -> log Z(4^4) >= %.6f; 4096 u^6 = %.6f, +36864 u^10 = %.6f' % (*(fl(x) for x in (I4.log(), I3.log(), ring.log(), lay.log(), jj, tor.log(), jj3, cr, r, 4096*u**6, 4096*u**6+36864*u**10)),))
     return r
+def cover(b_end, thr, first=2500):
+    """cells [b1,b2] in units of 1/10000: P(2;b) <= 2 up(b2) - low(b1) < thr, because the normalised Z of every periodic box is nondecreasing in b"""
+    q = lambda k: A(k)/10000; end = round(float(b_end)*10000); cur = 0; nx = first; out = []
+    while cur < end:
+        while True:
+            try: p = hi(2*upper(q(nx))-(cubes(q(cur)) if cur else 0)); ok = p < A(thr)
+            except (ValueError, AssertionError): ok = False
+            if ok: break
+            step = (nx-cur)*3//4
+            if step < 1: raise SystemExit('cover fails at %d/10000' % cur)
+            nx = cur+step
+        out.append((cur, nx, p)); step = max(1, (nx-cur)*5//4); cur, nx = nx, min(end, nx+step)
+    return out
 if __name__ == '__main__':
+    if sys.argv[1] == 'cover':
+        c = cover(sys.argv[2], sys.argv[3])
+        for x, y, p in c: print('[%.4f, %.4f] P <= %s' % (x/1e4, y/1e4, p.str(6, radius=False)))
+        m = max(c, key=lambda t: float(t[2].upper()))
+        print('RESULT cover: %d cells, every b in (0, %s], P(2;b) <= %s < %s' % (len(c), sys.argv[2], m[2].str(6, radius=False), sys.argv[3])); sys.exit()
     for s in sys.argv[1:]:
         b = A(s); up = upper(b, True); lw = cubes(b, True)
         print('b =', s, ' 2 log Z(2,4,4,4) <=', (2*up).str(7, radius=False), ' log Z(4^4) >=', lw.str(7, radius=False), ' P(2;b) <=', hi(2*up-lw).str(5, radius=False), flush=True)

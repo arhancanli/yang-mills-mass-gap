@@ -1,0 +1,18 @@
+2 x 2 torus, states with E = 2, 4, 6: {2: 4, 4: 30, 6: 112}
+label classes 11; violations of Lemma 2: 0; planted (no factor for even chains) violated: 6 times
+  E 2 labels (1, 1) dim 1 bound 4.00  largest found 4.000
+  E 4 labels (2, 2) dim 1 bound 9.00  largest found 9.000
+  E 4 labels (1, 1, 1, 1) dim 2 bound 32.00  largest found 16.000
+  E 4 labels (1, 1, 1, 1) dim 1 bound 4.00  largest found 4.000
+  E 4 labels (1, 1, 1, 1) dim 1 bound 16.00  largest found 16.000
+  E 6 labels (3, 3) dim 1 bound 16.00  largest found 16.000
+  E 6 labels (1, 1, 2, 2) dim 2 bound 72.00  largest found 36.000
+  E 6 labels (1, 1, 1, 1, 2) dim 1 bound 12.00  largest found 12.000
+  E 6 labels (1, 1, 1, 1, 2) dim 1 bound 48.00  largest found 5.332
+  E 6 labels (1, 1, 1, 1, 1, 1) dim 4 bound 256.00  largest found 64.000
+  E 6 labels (1, 1, 2, 2) dim 1 bound 36.00  largest found 36.000
+2^3 torus: 60 label sets with E <= 8, violations 0, largest ratio found/bound 1.000
+joined and fused states equal the constructed spin networks: max difference 2.4e-15 2.2e-15, one state each: True
+bounds of Lemma 2: joined 48.00 (text 16/3 from the explicit form), fused 12.00 (text 12)
+crossing strings: 2 states, max of rho - formula 0.0e+00 (must be <= 0), sup found 16.000 (text 16)
+RESULT lemma2: all ok

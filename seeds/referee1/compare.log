@@ -1,0 +1,75 @@
+overlaps with W at b = 0.4
+  W adj                              truth 0.019678(2e-04)  <= 0.020673  ok
+  W diag                             truth 0.000673(2e-04)  <= 0.019824  ok
+  W chi2                             truth 0.000098(2e-04)  <= 0.001029  ok
+  W bent                             truth 0.019962(2e-04)  <= 0.021016  ok
+  W corner                           truth 0.004152(2e-04)  <= 0.005011  ok
+  W pair                             truth 0.001666(2e-04)  <= 0.003616  ok
+  W joined                           truth 0.017078(2e-04)  <= 0.019699  ok
+  W fused                            truth 0.001112(2e-04)  <= 0.004075  ok
+  W Lt                               truth 0.100606(2e-04)  <= 0.101281  ok
+  W Lt_far                           truth 0.002007(2e-04)  <= 0.003616  ok
+  half_p                             truth 0.099617(4e-05)  <= 0.100087  ok
+  Y2                                 truth 11.653924(6e-03)  <= 12.101694  ok
+  mean plaquette >= u                truth 0.099617(4e-05)  >= 0.099340  ok
+  W L^2 >= Z                         truth 1.000714(2e-04)  >= 1.000616  ok
+overlaps with W at b = 0.77
+  W adj                              truth 0.071758(2e-04)  <= 0.087543  ok
+  W diag                             truth 0.010732(3e-04)  <= 0.076229  ok
+  W chi2                             truth 0.002290(2e-04)  <= 0.017683  ok
+  W bent                             truth 0.075457(2e-04)  <= 0.116311  ok
+  W corner                           truth 0.027425(2e-04)  <= 0.069797  ok
+  W pair                             truth 0.015717(2e-04)  <= 0.030973  ok
+  W joined                           truth 0.061973(2e-04)  <= 0.104908  ok
+  W fused                            truth 0.005877(2e-04)  <= 0.062303  ok
+  W Lt                               truth 0.196632(2e-04)  <= 0.212286  ok
+  W Lt_far                           truth 0.015329(2e-04)  <= 0.030973  ok
+  half_p                             truth 0.189977(4e-05)  <= 0.191621  ok
+  Y2                                 truth 26.824796(9e-03)  <= 28.559141  ok
+  mean plaquette >= u                truth 0.189977(4e-05)  >= 0.187914  ok
+  W L^2 >= Z                         truth 1.011402(2e-04)  >= 1.009048  ok
+integrals of W^2 at b = 0.77 (measured at 2b)
+  W^2 L2                             truth 36.349227(1e-02)  <= 59.501327  ok
+  W^2 t2                             truth 35.820021(9e-03)  <= 59.501327  ok
+  W^2 p2                             truth 45.221968(8e-03)  <= 79.527472  ok
+  W^2 adj2                           truth 39.053638(2e-02)  <= 85.446051  ok
+  W^2 diag2                          truth 37.981531(2e-02)  <= 160.272702  ok
+  W^2 chi2sq                         truth 36.352762(1e-02)  <= 67.616135  ok
+  W^2 cross2                         truth 37.539566(2e-02)  <= 76.820310  ok
+  W^2 cross2far                      truth 37.711779(2e-02)  <= 160.272702  ok
+  W^2 rho_cross                      truth 72.498229(2e-02)  <= 195.763904  ok
+partition functions
+  log Z(2,2,2) upper                 truth 0.009073(1e-04)  <= 0.009133  ok
+  log Z(2,2,2) lower                 truth 0.009073(1e-04)  >= 0.009007  ok
+  |c|^2 (all neutral states)         truth 0.004345(2e-04)  <= 0.004779  ok
+  Tr T^2 on 2^3                      truth 1.043418(3e-04)  <= 1.077373  ok
+  sector traces: t1 0.00529 t2 0.00011 t3 -0.00008 (errors about 1e-04)
+  one flux upper                     truth 0.005295(5e-05)  <= 0.008431  ok
+  one flux lower 4 u^4 Z^2           truth 0.005295(5e-05)  >= 0.005078  ok
+  two fluxes                         truth 0.000108(1e-04)  <= 0.005458  ok
+  three fluxes                       truth -0.000077(2e-04)  <= 0.001109  ok
+  log Z(4,2,2,2)                     truth 0.053501(5e-04)  <= 0.056197  ok
+  log Z(4,4,2,2)                     truth 0.067007(1e-03)  <= 0.073890  ok
+  log Z(2,4,4,4)                     truth 0.092081(2e-03)  <= 0.110263  ok
+  log Z(4,4,4,4)                     truth 0.184068(4e-03)  >= 0.178049  ok
+  flux weight on (4,2,2)             truth 0.010984(3e-04)  >= 0.010132  ok
+  flux weight on (4,4,2)             truth 0.021910(5e-04)  >= 0.020176  ok
+  <W,KW>/W00^2 on 4^3, log           truth 0.034441(1e-03)  >= 0.033256  ok
+  P(2;0.77) measured 0.0001 +- 0.0051, bound 0.0425
+  log Z(2,4,4,4), b = 0.6            truth 0.021369(1e-03)  <= 0.023228  ok
+  log Z(4,4,4,4), b = 0.6            truth 0.040649(3e-03)  >= 0.042566  ok
+planted wrong formulas (each must violate a truth value)
+  bent vacuum term halved (b = 0.40)                   detected  truth 0.01996(2e-04), formula 0.01115
+  corner vacuum term halved (b = 0.40)                 detected  truth 0.00415(2e-04), formula 0.00305
+  hexagon without corrections (b = 0.77)               detected  truth 0.07545(2e-04), formula 0.07334
+  one plaquette per double plaquette (12, not 24)      detected  |c|^2 0.00434(2e-04), formula 0.00254
+  8 straight strings per direction on 2^3 (not 4)      detected  t1 0.00529(5e-05), formula 0.01016
+  16 strings on (4,2,2)                                detected  exact 0.01098(3e-04), formula 0.02026
+  32 strings on (4,4,2)                                detected  exact 0.02191(5e-04), formula 0.04035
+  with this error the certificate would give P <= -0.0324
+series: (upper bound of log Z(2,4,4,4))/u^6 and (lower bound of log Z(4^4))/u^6 for b -> 0, exact 2048 and 4096 (h = 1/8192 here)
+  b = 0.40: 2113.05  4094.84   P bound/u^8 = 13301 (exact limit 480)
+  b = 0.30: 2080.79  4095.79   P bound/u^8 = 11783 (exact limit 480)
+  b = 0.25: 2070.30  4095.93   P bound/u^8 = 11493 (exact limit 480)
+  b = 0.20: 2062.38  4095.98   P bound/u^8 = 11549 (exact limit 480)
+RESULT compare: all ok, all planted errors detected

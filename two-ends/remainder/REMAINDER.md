@@ -121,3 +121,7 @@ All shifts are negative: the list looks more strongly coupled than the truth, so
 
 ## 7. Files
 block.c (simulation: exact force at fixed block field, complete step, list action, all-fields test, one-link moves), terms.py (tables of 43 and 74 terms), fit.py, coef.py, matched.py, analyse.py, run.sh (all runs, into a directory given by the user), results.log (all tables). No compiled program is kept here. Nothing running.
+
+## Revision 1 (23 Dec 2026, coordinator, after recheck/RECHECK.md)
+An independent program, written on another model from the definitions only, confirms the size of the typical-field numbers at b = 2.3: relative force remainder 18.8% with 2 terms (here 20.0%), change of the remainder under one link move 0.35 +- 0.05 with 2 terms (here 0.39) and 0.32 with 4 terms. **Not re-measured:** the values with 43 terms (0.26) and the all-field value 0.18.
+**Unexplained:** the full change of log rho' under one link move is 1.24 there and 1.9 here. The verdict on the plan does not rest on this number, but the difference is open.
