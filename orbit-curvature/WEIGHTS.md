@@ -5,7 +5,7 @@ mu* = best constant in (W). gap = true lambda_1 = 2 gap(H)/g^2 on gauge-invarian
 
 ## 0. Verdict
 1. **mu* falls when plaquettes are added at fixed g.** At g = infinity, where the gap stays 3: mu* = 3 for one plaquette, 2.18 to 2.38 for two, 1.50 to 1.99 for three (lower end: weights found; upper end: trial fields). At g^2 = 2 the weights found give 3.43, 2.57, 1.86 against gaps 3.43, 3.35, 3.32.
-2. **At g = infinity the fall stops (PROVED):** any row has mu* >= 1, and in 3D, in every volume, 0.7 <= mu* <= 1.172. So there (W) keeps a volume-uniform bound but loses at least 61% of the gap. At finite g no uniform bound is known from the numerics.
+2. **At g = infinity the fall stops (PROVED):** any row has mu* >= 1; in 3D, in every volume, mu* >= 0.7 on the torus and mu* <= 1.172 with frozen boundary (torus: at most about 1.08, CHECKED). So there (W) keeps a volume-uniform bound but loses about 60% of the gap or more. At finite g no uniform bound is known from the numerics.
 3. **Where the loss comes from (PROVED identity).** One scalar weight per link forgets the direction of X_l in colour space. The loss is exactly the energy of the turning of that direction.
 4. **At weak coupling in large volume (W) should fail (MODEL, section 5):** the turning energy is then larger than the gap. So (W) with scalar weights is a strong-coupling and small-volume tool, not the route to (K). The repair is a weight that keeps the colour direction.
 5. **What it does prove:** volume-uniform Poincare inequalities on a longer range than the pointwise curvature bound: for the 4D Euclidean Wilson measure b < 0.0833 (Ricci only), 0.1071 (with S), **0.1580** (with S and weights), b = 4/g^2 (Theorem 5).
@@ -76,8 +76,8 @@ Method: horizontal vectors have dimension 1, 3, 6 for 1, 2, 3 plaquettes in a ro
 | 2 | 3 | 3.319 | 0.07 | 1.70 | 1.86 | 2.46 | |
 | 1 | 1 | 6.538 | 2.04 | 6.537 | | 6.50 | |
 | 1 | 2 | 6.120 | -4.04 | 3.94 | 4.85 | 5.54 | |
-Columns 4 to 6 are lower values reached by weights on the constraint fields; on untouched fields the minimum is lower by up to 0.08. The last two are upper bounds up to sampling error (1 to 2%).
-**Trial fields asked for by the coordinator.** The smallest single-field values are in column 7. The minimisers are gradients to within 1% in L2, so no non-gradient field did better, and none refutes (W) with mu > 0 here. Mixtures have a 5 to 7% non-gradient part and go lower. SU(2) at strong coupling is not like U(1): mu* stays >= 0.7 (Theorem 7).
+Columns 4 to 6 are lower values reached by weights on the constraint fields; on untouched fields the minimum is lower by up to 0.09. The last two are upper bounds up to sampling error (1 to 2%).
+**Trial fields asked for by the coordinator.** The smallest single-field values are in column 7. The minimisers are gradients to within 1% in L2, so no non-gradient field did better, and none refutes (W) with mu > 0 here. The mixtures go lower; the first field of each had a non-gradient part of 1 to 7% (the others were not measured). SU(2) at strong coupling is not like U(1): mu* stays >= 0.7 (Theorem 7).
 **Falling with the number of plaquettes.** mu/gap: at g = infinity 1, 0.73 to 0.79, 0.50 to 0.66; at g^2 = 2: 1, 0.77 to 0.84, 0.56 to 0.74. That is a loss of about 0.2 of the gap per plaquette, twice. From one and two plaquettes the ratio is slightly better at weak coupling (at least 0.79 at g^2 = 1). Three sizes do not show whether it levels off at finite g.
 **Locality.** Part of log w_l that a function of the plaquettes containing l cannot reproduce (relative size in the vacuum): 0.42 for the outer links of two plaquettes at g^2 = 1; 0.33 for three at g^2 = 2, and 0.18 to 0.24 beyond the nearest neighbour. These numbers are soft, because near the optimum the weights are not unique. Range 2 did not raise mu (1.85 against 1.86), but that solve failed on a few untouched fields, so it is not validated.
 
