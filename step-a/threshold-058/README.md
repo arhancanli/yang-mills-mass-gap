@@ -47,7 +47,7 @@ Two places differ from the text we followed. Step 1 there takes a derivative in 
 ## Limits and planted variants
 
 - **L = 17 is the last size for 0.058.** The internal referee of the text found by computation that the recursion does not close at L = 16.
-- `Planted.lean` must fail in three places, and does. (1) The proof repeated with threshold 0.07 stops at the inequality 0.07 <= phi(0.0299). (2) The proof repeated with 0.058 at every L >= 1 stops at the starting condition of the closed form. (3) One entry of a table lowered by one unit of 10^-8 is rejected, and the same file proves that this entry is false.
+- `Planted.lean` must fail in three places, and does. (1) The proof repeated with threshold 0.07 stops at the inequality 0.07 <= 4r/(r+2) - r^2 with r = 0.0299; the right side is the lower bound for phi(r) used in the proof. (2) The proof repeated with 0.058 at every L >= 1 stops at the starting condition of the closed form. (3) One entry of a table lowered by one unit of 10^-8 is rejected, and the same file proves that this entry is false.
 - (1) and (2) show where this proof stops. **They do not show that these statements are false.** `start_070_false` and `start_one_false` prove that the starting inequality of the closed form fails there.
 
 ## How to check
@@ -58,7 +58,7 @@ Two places differ from the text we followed. Step 1 there takes a derivative in 
 
 In our run the older files marked "reused" were not compiled again. For `YMBox`, `Trace`, `Fock`, `YMThreshold` and `SUN` the compiled form comes from a run that recorded the same checksum. For `Lattice`, `Wilson`, `YMWeakBox`, `Reorder` and `Shapes` it comes from a development build of the same day that recorded no checksum; we know only that it is newer than the source file. All ten sources compile, with these checksums, in `../final/check_all.log`. Without the variable `REUSE` the script compiles everything.
 
-The third planted variant was replaced after that run. `check-planted.log` is a second run with the new `Planted.lean`; there all other files are reused from the first run, with the checksums of `check.log`.
+The third planted variant was replaced after that run, and `check.sh` got the options `REUSEALL` and `LOGNAME`. `check-planted.log` is a second run with the new `Planted.lean`; there all other files are reused from the first run, with the checksums of `check.log`.
 
 ## Credit
 
