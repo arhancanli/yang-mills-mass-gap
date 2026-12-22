@@ -410,7 +410,7 @@ if __name__ == '__main__':
     if sys.argv[1] == 'planted': sys.exit(planted() > 0)
     if sys.argv[1] == 'gap':                                                   # Theorem 1 of version 1 at size 2
         sys.path.insert(0, OLD); from threshold import run
-        for e in sys.argv[2:]: ok, g = run(A(e), 2); print('P(2;b) <=', e, ':', 'gap >= '+g.lower().str(4, radius=False) if ok else 'rejected')
+        for e in sys.argv[2:]: ok, g = run(A(e), 2); print('P(2;b) <=', e, ':', 'gap >= %.4f (rounded down)' % (int(float(g.lower())*1e4)/1e4) if ok else 'rejected')
         sys.exit()
     if sys.argv[1] == 'cover':
         c = cover(sys.argv[2], sys.argv[3])

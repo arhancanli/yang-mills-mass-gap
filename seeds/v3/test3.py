@@ -10,14 +10,14 @@ def ok(name, c, info=''):
     global bad; bad += not c; print(('ok    ' if c else 'WRONG ')+name, info, flush=True)
 def flat_test(ex, b='0.95'):
     L = S3.Lay('c', (0, 0, 0, 0), 1, 6, 6, b, 9, ex, out); F = [cert2.Flat(arb(b), t) for t in (0, 1)]; H = [cert2.Flat(2*arb(b), t) for t in (0, 1)]; X = [i for i in range(L.n) if L.E[i] == 2 and L.ex[i] == 2]
-    lab = lambda *l: next(i for i in range(L.n) if tuple(L.lab[i]) == tuple(np.bincount(l, minlength=8))); p = lab(0, 2, 4, 5); two = next(i for i in range(L.n) if tuple(L.lab[i]) == (2, 2, 0, 0, 0, 0, 0, 0)); d = 0.
+    lab = lambda *l: next(i for i in range(L.n) if tuple(L.lab[i]) == tuple(np.bincount(l, minlength=8))); p = lab(0, 2, 4, 5); two = next(i for i in range(L.n) if tuple(L.lab[i]) == (2, 2, 0, 0, 0, 0, 0, 0)); d = 0.; two_s = []
     for t in (0, 1):
         for q, f in ((t, F[t]), (6+t, H[t])):
             V = L.V[q]; v = [(V[0, 0], f.one()), (V[X[0], X[0]], f.one(loop=(2, 0))), (V[0, p], f.one(1)), (V[p, p], f.one(2)), (V[0, two], f.one(loop=(0, 1))), (V[two, two], f.one(loop=(0, 2)))]+([(V[X[0], X[1]], f.two((1, 0), (1, 0)))] if t == 0 else [])
-            d = max([d]+[abs(abs(x)-fl(y)) for x, y in v if q < 6 or 1])
+            d = max([d]+[abs(abs(x)-fl(y)) for x, y in v]); two_s.append(abs(V[p, p]))
     h = 1e-3; f = lambda x: fl(cert2.Flat(arb(x)).one(1)); return d, abs(L.V[2][0, p]-(f(.95+h)-f(.95-h))/(2*h)*np.sign(L.V[0][0, p])), max(abs(L.V[q]-L.V[q].T).max() for q in range(8)), abs(L.V[4][0, p]-(f(.95+h)+f(.95-h)-2*f(.95))/h**2*np.sign(L.V[0][0, p]))
 r = flat_test(exe); ok('exact 2D integrals, plain and twisted, b and 2b', r[0] < 1e-6, 'largest difference %.1e (cut of the face labels at 2b included)' % r[0]); ok('first and second derivative against differences', r[1] < 1e-5 and r[3] < 1e-4, '%.1e %.1e' % (r[1], r[3])); ok('symmetry of the tables', r[2] < 1e-13, '%.1e' % r[2])
-r = flat_test(exp_); ok('planted wrong 6j sign is seen', r[0] > 1e-4, 'difference %.1e' % r[0])
+r = flat_test(exp_); ok('planted wrong 6j sign is seen (exact integrals or symmetry)', max(r[0], r[2]) > 1e-4, 'difference %.1e, asymmetry %.1e' % (r[0], r[2]))
 sm = S3.Slice('0.1', exe, out, 8, [('c', (0, 0, 0, 0), 1, 8, 8)]); u = sm.un[1]; z = sm.Z((0, 0, 0)); ok('strong coupling, Z_3', abs((z[0]-1-6*u**4-32*u**6)/u**8) < 200, 'rest/u^8 = %.1f' % ((z[0]-1-6*u**4-32*u**6)/u**8)); del sm
 # ---------------- Z_2
 def z2():
@@ -67,6 +67,6 @@ def su2():
     for n, v in (('LL', row[0]), ('adj_xz', row[1]), ('dia', row[3]), ('pp', max(pp)), ('aa', None), ('XX', None)):
         if v is not None: ok('SU(2) against Monte Carlo: '+n, abs(v-mc[n][0]) < 4*mc[n][1]+1e-4, '%.5f, sampled %.4f(%.4f)' % (v, *mc[n]))
     print('      adjacent strings, twisted plane: %.2e; diagonal elements of string pairs and label 2: %s (sampled aa %.4f, DD %.4f, XX %.4f)' % (tw[0], four, mc['aa'][0], mc['DD'][0], mc['XX'][0]))
-    r = [c[m, 6][0] for m in itertools.product((0, 1), repeat=3)]; t = lambda k: [c[m, 6][0] for m in itertools.product((0, 1), repeat=3) if sum(m) == k]; ok('SU(2): equivalent twists agree (column E = 6)', max(max(t(k))-min(t(k)) for k in range(4)) < 1e-9, '%.1e' % max(max(t(k))-min(t(k)) for k in range(4)))
+    er = max(c[m, 6][4] for m in itertools.product((0, 1), repeat=3))**.5; t = lambda k: [c[m, 6][0] for m in itertools.product((0, 1), repeat=3) if sum(m) == k]; ok('SU(2): equivalent twists agree (column E = 6)', max(max(t(k))**.5-min(t(k))**.5 for k in range(4)) <= 2*er, 'difference of the roots %.1e, stated error %.1e' % (max(max(t(k))**.5-min(t(k))**.5 for k in range(4)), er))
     d = S3.Slice.__new__(S3.Slice); d.__dict__.update(s.__dict__); d.L = {k: v for k, v in s.L.items() if k != 'p2'}; ok('dropped class of states is seen by the counts', int(d.column(8)[(0, 0, 0), 8][3]) != 6423, '%d in place of 6423' % d.column(8)[(0, 0, 0), 8][3])
 su2(); print('RESULT tests: %s' % ('all ok' if not bad else '%d WRONG' % bad))

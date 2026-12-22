@@ -14,3 +14,5 @@ build    YMFinal exit=0 time=228s sha256=f26d88b10183f333
 reused   Torus sha256=5f9e7c472ecba018
 reused   Limit sha256=56788ad4e34ca10d
 reused   Hilbert sha256=6214871cfec15687
+build    Box exit=0 time=221s sha256=632d487ce1b1dca7
+build    Join exit=0 time=250s sha256=ed4dec69b9e22846

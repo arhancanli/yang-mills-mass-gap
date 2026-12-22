@@ -130,3 +130,8 @@ Referee 1: no error in Lemma 1, Theorem 1, the bound of Theorem 2, Theorem 3, Th
 3. "Bounded iff a bounded amount of information": "if" is correct; the converse is false with a prescribed affinity. The sentence on stiffness is MODEL.
 4. Credit: both halves of P = (3/2) log b + log log b + O(1) for SU(2) are in Bhattacharjee et al., preprints.org 202611.1282 v4, Prop. 99 (c), p. 227.
 5. (E) is open and sufficient; only its summed form along chains is shown necessary.
+
+## Revision 2 (23 Dec 2026, coordinator, after sign/SIGN.md; that file is not refereed yet)
+1. A weaker inequality than (E) is enough on the lattice, and equivalent to a bounded P for the ranges used: (E') 6 n^4 int [u_b(n) - u_b(infinity)] db >= -C.
+2. Section 5, filters: "free at large distance" excludes (E) along the trajectory of the construction; it does not exclude the sign u_b(n) > u_b(2n) at a fixed lattice.
+3. For fixed n the sign u_b(n) > u_b(2n) holds for b >= b_0(n). It is open in the range that matters: b large and n of the order of the physical length.

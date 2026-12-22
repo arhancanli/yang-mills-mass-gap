@@ -39,8 +39,26 @@ def upper(R, R2, x, cor):
             two = B([1-i for i in e], 4, 4)+2*B([1-i for i in e], 4, 6)+2*u**12*8*(g['cr']+g['DD']+4*G)+H[2]; tot += sq(two)
         zs[m] = top(tot*(1+nc)**4)
     y = [sum((sq(zs[a, b, k]) for a in (0, 1) for b in (0, 1)), I(0))/4-(I(cor[k])*(1-I(1e-9)) if cor else 0) for k in (0, 1)]; return top(iv.log((sq(y[0])+sq(y[1]))/2))        # average over the twists that contain the doubled direction
+def shifted(x, z=None, k=4):
+    """open blocks with shifted trial couplings; formulas of SEEDS3, section 5, own code"""
+    ser, R, E = c1.ser, range(K.SZ), K.ERR; d = k*ser(x)[0][1]**5; y2, y3 = x+2*d, x+3*d; (q2, n2), (q3, n3) = ser(y2), ser(y3); u, v = q2[1], q2[2]; U3 = q3[1]; lg = iv.log
+    ball_ = lambda a, A: (lambda M: sum((int(M[n, m])*(n+1)*(m+1)*q2[n]**a*q2[m]**(6-a) for n in R for m in R if M[n, m]), I(0))+E)(K.S(*A)); cap = sum((q2[n]**4*sq(sum(((m+1)*q2[m] for m in R if abs(n-m) == 1), I(0))) for n in R), I(0))+E
+    i4 = bot(sq(ball_(3, (0, 0)))+6*u**4*sq(ball_(1, (1, 0)))+12*u**6*sq(ball_(2, (1, 0)))+(4*u**6+6*u**8)*sq(ball_(3, (1, 0)))+6*v**4*sq(ball_(1, (0, 1)))+3*u**8*sq(cap)); i3 = sum(((n+1)**2*q3[n]**6 for n in R), I(0))+E
+    def ring(w, s, t):                                                 # square with weights w, side plaquettes s, s, t, t: Tr (D W)^4
+        N = 12; M = [[sq(s[a]*t[a])*sum((c+1)*w[c] for c in range(abs(a-b), a+b+1, 2)) for b in range(N)] for a in range(N)]; T = [[sum((M[a][c]*M[c][b] for c in range(N)), I(0)) for b in range(N)] for a in range(N)]; return top(sum((T[a][b]*T[b][a] for a in range(N) for b in range(N)), I(0))+E)
+    ins = lambda q: [((n*q[n-1] if n else 0)+(n+2)*q[n+1])/(n+1) for n in range(len(q)-1)]
+    def lay(w, wq, s, sc):                                             # w = couplings of the planes with the short side, s >= w of the long plane; block bounds at s
+        rho = ser(2*sc)[1]/ser(sc)[1]**2; f = ins(s); h = K.ising('ladder')[1]; J = top(rho**4*(s[1]**8*(4*ins(ins(ser(2*sc)[0]))[0]+2)+4*h[6]*s[1]**12+K.graphtail(sc, 'ladder', 8, lambda n: (n+1)**2))); c = ring(w, w, s)-1; j = rt(J)
+        q = sq(rt(4*s[1]**10*(4*ins(f)[0]+48*s[1]**2))+rt(j*K.nn(c-16*w[1]**4*s[1]**2))); l = 1+c+q+c*J/(1-j); return top(l**4+sq(J+sq(c)))
+    L23, L22 = lay(q2, y2, q3, y3), lay(q2, y2, q2, y2); p = ser(2*y2)[0]; rho = ser(2*y2)[1]/n2**2; tr = lambda h, e, b: sum((b[n]**(16-e)*h(n) for n in R), I(0))+E; f1, f2 = ins(q2), ins(ins(q2)); g2 = ins(ins(p)); a = tr(lambda n: 1, 0, q2); V1 = tr(lambda n: f1[n], 1, q2)
+    J = top(rho**16*u**8*(16*tr(lambda n: g2[n], 1, p)+8*tr(lambda n: 2 if n else 1, 0, p))+(4*K.ising('4x4')[1][6]*u**12+K.graphtail(y2, '4x4', 8, lambda n: (n+1)*rt(I(n+1))))*rho**16*tr(lambda n: 1, 0, p))
+    if z: J = small(J, top(z(y2)-sq(a)-32*u**4*sq(V1)))
+    c = top(L22-sq(a)); j = rt(J); l = a+c/a+sq(rt(u**8*sq(V1)*(16*tr(lambda n: f2[n], 1, q2)+240*tr(lambda n: sq(f1[n]), 2, q2)))+rt(j*K.nn(c-16*u**4*sq(V1))))/sq(a)+c*J/(sq(a)*(a-j)); T = top(l**4+sq(J+sq(c)/sq(a)))
+    return bot(256*(lg(i4)+24*lg(n2))-256*(lg(i3)+6*lg(n3))-64*(lg(ring(q2, q3, q3))+4*lg(n2)+16*lg(n3))-16*(lg(L23)+32*lg(n2)+32*lg(n3))-4*(lg(T)+192*lg(n2))-1536*lg(ser(x)[1]))
 def main():
     d, thr = sys.argv[1], iv.mpf(sys.argv[2]); plant = sys.argv[-1] == 'plant'; nodes = [a for a in sys.argv[3:] if a != 'plant']; two = lambda b: ('%.6f' % (2*float(b))).rstrip('0'); F = {}
+    zs = sorted((float(j['b']), j['b'], j['val']+j['err']) for j in (json.load(open(os.path.join(d, f))) for f in os.listdir(d) if f.startswith('z442_')))
+    def z(y): return next((ball(v, 0) for t, s, v in zs if iv.mpf(s).a >= y.b), I(100))
     for b in nodes:
         R, R2 = (json.load(open(os.path.join(d, 'sums_%s.json' % t))) for t in (b, two(b))); f = os.path.join(d, 'corr_%s.json' % b); cor = json.load(open(f))['R1'] if os.path.exists(f) else None; x = iv.mpf(b)
         if plant:
@@ -49,13 +67,13 @@ def main():
                 try: test(r); print('NOT rejected:', n)
                 except AssertionError as e: print('rejected:', n, '(%s)' % e)
             return
-        F[b] = upper(R, R2, x, cor); lw = K.lower(x); print('b = %s: log Z(2,4,4,4) <= %s, log Z(4^4) >= %s, P <= %s' % (b, iv.nstr(F[b].b, 7), iv.nstr(lw.a, 7), iv.nstr((2*F[b]-lw).b, 5)), flush=True)
+        F[b] = upper(R, R2, x, cor); lw = K.lower(x); ls = shifted(x, z); print('b = %s: log Z(2,4,4,4) <= %s, log Z(4^4) >= %s, P <= %s; with shifted couplings %s, P <= %s' % (b, iv.nstr(F[b].b, 7), iv.nstr(lw.a, 7), iv.nstr((2*F[b]-lw).b, 5), iv.nstr(ls.a, 7), iv.nstr((2*F[b]-ls).b, 6)), flush=True)
     if len(nodes) < 2: return
-    lc = lambda x: iv.log(c1.ser(x)[1]); worst = 0; n = 0; H = 1000
+    lc = lambda x: iv.log(c1.ser(x)[1]); worst = 0; n = 0; H = 10000
     for b1, b2 in zip(nodes, nodes[1:]):
         x1, x2 = iv.mpf(b1), iv.mpf(b2); f1, f2 = F[b1]+768*lc(x1), F[b2]+768*lc(x2)
         for i in range(round(float(b1)*H), round(float(b2)*H)):
-            x = I(i)/H; s = (f2-f1)/(x2-x1); p = 2*(f1+s*(x-x1)-768*lc(x)+K.nn(s-768*c1.ser(x)[0][1])/H)-K.lower(x); n += 1; worst = max(worst, float(p.b))
+            x = I(i)/H; s = (f2-f1)/(x2-x1); p = 2*(f1+s*(x-x1)-768*lc(x)+K.nn(s-768*c1.ser(x)[0][1])/H)-shifted(x, z); n += 1; worst = max(worst, float(p.b))
             if not p.b < thr.a: raise SystemExit('cover fails at b = %d/%d: %s' % (i, H, iv.nstr(p.b, 6)))
     print('RESULT second program: %d cells, every b in [%s, %s]: P(2;b) <= %.6f < %s' % (n, nodes[0], nodes[-1], worst, sys.argv[2]))
 main()

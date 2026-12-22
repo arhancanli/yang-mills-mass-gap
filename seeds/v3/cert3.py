@@ -5,6 +5,7 @@ import sys, os, json, itertools
 from flint import arb, ctx
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'v2')); _a = sys.argv; sys.argv = ['x']; import cert2; sys.argv = _a; sys.path.insert(0, HERE); import boxes3
 ctx.prec = 128; A = arb; hi, lo, fl, U = cert2.hi, cert2.lo, cert2.fl, cert2.U
+SUP = 1; ECMAX = 99                                              # SUP < 1 multiplies the supremum bounds for E >= 6: only for estimates, never for a certificate; ECMAX: smaller cut of the column (still a certificate)
 COUNT = {4: 54, 6: 368, 8: 6423, 10: 74712}
 def pm(x, e): return A(x, abs(e)+1e-9*abs(x)+1e-12)                    # value with error, rounding allowance added
 def mx(v): return cert2.mx(*v)
@@ -17,7 +18,7 @@ class Data:
             for E in range(4, s.R['EC']+1, 2): assert s.R['col'][mk(m)+'_%d' % E][3] == COUNT[E]
 def two(b): return ('%.6f' % (2*float(b))).rstrip('0')
 def upper(d, b, detail=False, corr=None):
-    D = Data(d, b); R, R2 = D.R, D.R2; bb = A(b); q, c0 = U(bb); u = q[1]; pre = (U(2*bb)[1]/c0**2)**24; du = u*(1/bb-u+q[2]/q[1]); EC = R['EC']; ncut = A(R['ncut'])
+    D = Data(d, b); R, R2 = D.R, D.R2; bb = A(b); q, c0 = U(bb); u = q[1]; pre = (U(2*bb)[1]/c0**2)**24; du = u*(1/bb-u+q[2]/q[1]); EC = min(R['EC'], ECMAX); ncut = A(R['ncut'])
     Z2 = R2['Z']['000']; C2 = cert2.Corr(2*bb); G = cert2.mn(pre*pm(Z2[0], Z2[1]+Z2[0]*R2['ncut']), pre*C2.zu)                       # int W^2; for twisted W it is not larger (SEEDS2, section 4)
     def dia(E, flux):                                                                       # sum over the states s of one sector with energy E, no vertical link after a permutation, of int W^2 s^2 (largest over twists)
         best = A(0); fam = {}
@@ -39,7 +40,7 @@ def upper(d, b, detail=False, corr=None):
     blk = lambda m, f, a, c: (lambda v: (A(v[0]).sqrt()+A(v[1]).sqrt())**2*(1+A(1e-9))+A(1e-12))(R['blk']['%s_%s_%d_%d' % (mk(m), mk(f), a, c)])
     g = {k: hi(pre*getattr(C2, k)) for k in ('LL', 'pp', 'aa', 'DD', 'XX')}      # second set of proved bounds (cert2: plaquette, pairs of strings in one / two layers, label 2); simple loops: s^2 <= 4
     s4n = cert2.mn(dia(4, (0, 0, 0)), 24*g['pp']+12*g['aa']+6*g['DD']+12*g['XX']); sL = cert2.mn(dia(2, (1, 0, 0)), 4*g['LL'], 16*G); s4c = cert2.mn(dia(4, (1, 0, 0)), 64*G); s4d = dia(4, (1, 1, 0)); hN = sh('N', 6)+sh('N', 8)+sh('N', 10)+T3[0]; hC = (sh('C1', 6)+sh('C1', 8)+sh('C1', 10))/3+T3[1]; hD = (sh('C2', 6)+sh('C2', 8)+sh('C2', 10))/3+T3[2]
-    t3 = sh('C3', 6)+sh('C3', 8)+sh('C3', 10)+T3[3]; out = {}
+    t3 = sh('C3', 6)+sh('C3', 8)+sh('C3', 10)+T3[3]; out = {}; hN, hC, hD, t3 = (A(SUP)*x for x in (hN, hC, hD, t3))
     for m in itertools.product((0, 1), repeat=3):
         z = R['Z'][mk(m)]; a, a1, a2 = pm(z[0], z[1]), pm(z[2], z[3]+100*z[0]*R['ncut']), pm(z[4], z[5]+1e4*z[0]*R['ncut']); S1 = 2*(a1+24*u*a); S2 = 4*(a2+48*u*a1+(24*du+576*u**2)*a)
         col = {E: R['col'][mk(m)+'_%d' % E] for E in range(4, EC+1, 2)}
@@ -86,7 +87,15 @@ def cover(d, nodes, thr, h=4000, detail=True):
         if detail: print('[%s, %s] P <= %s' % (b1, b2, w.str(6, radius=False)), flush=True)
     print('RESULT cover: %d cells, every b in [%s, %s], P(2;b) <= %s < %s' % (n, nodes[0], nodes[-1], worst.str(6, radius=False), thr)); return worst
 if __name__ == '__main__':
-    if sys.argv[1] == 'cover': cover(sys.argv[2], sys.argv[4:], sys.argv[3]); sys.exit()
+    if sys.argv[1] == 'cover': cover(sys.argv[2], sys.argv[4:], sys.argv[3], 20000); sys.exit()
+    if sys.argv[1] == 'table':                                                              # certified values for smaller cuts of the column; then estimates with the supremum bounds for E >= 6 scaled down
+        d = sys.argv[2]; zt = boxes3.z442_table(d)
+        def P(b):
+            try: return '%.4f' % float((2*upper(d, b, False, corr_file(d, b))-boxes3.low(A(b), 4, zt)).upper())
+            except (AssertionError, ValueError): return 'no bound'
+        for e in (6, 8, 10): ECMAX = e; print('certified, column to E = %2d: ' % e, '  '.join('%s: %s' % (b, P(b)) for b in sys.argv[3:]), flush=True)
+        for f in (.3, .1, .03): SUP = f; print('ESTIMATE, bounds for E >= 6 times %.2f: ' % f, '  '.join('%s: %s' % (b, P(b)) for b in sys.argv[3:]), flush=True)
+        sys.exit()
     d = sys.argv[1]; zt = boxes3.z442_table(d)
     for b in sys.argv[2:]:
         c = corr_file(d, b); r = upper(d, b, True, c); r0 = upper(d, b, False, None) if c else r; l = boxes3.low(A(b), None, zt); print('b = %s  log Z(2,4,4,4) <= %.6f (without the correction of the doublings %.6f)  log Z(4^4) >= %.6f  P(2;b) <= %s' % (b, fl(r), fl(r0), fl(l), hi(2*r-l).str(5, radius=False)), flush=True)

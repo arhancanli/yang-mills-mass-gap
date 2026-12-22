@@ -17,11 +17,11 @@ def solve(model,r,y,sgn=1):
         if e<1e-9: break
     return y
 def c(r,y): return 3/np.pi**2*r*np.sum(np.cosh(t)*np.logaddexp(0,y[0]))*dt
-def trace(model,r,y):
-    n=1/(1+np.exp(-y)); out=0
+def trace(model,r,y,plant=False):
+    n=1/(1+np.exp(np.minimum(-y,700))); out=0
     for s in (1,-1):
         X=np.zeros_like(y)
-        for i in range(6000):
+        for i in range(1 if plant else 6000):
             M=n*X; S=np.zeros_like(X); S[1:K]+=M[2:K+1]; S[2:K+1]+=M[1:K]; S[K]+=M[K]
             if model==4: S[0]+=2*M[1]; S[1]+=M[0]
             else: S[0]+=M[2]; S[2]+=M[0]
@@ -34,4 +34,5 @@ for model in (4,3):
     for r in (8.,4.,2.,1.,.5,.2,.1,.03,.01,.001):
         y=solve(model,r,y); e=1e-3; cp=(c(r*(1+e),solve(model,r*(1+e),y))-c(r*(1-e),solve(model,r*(1-e),y)))/(2*e)
         print("O(%d) r=%.3f c=%.6f  -r c'=%.6f  trace formula=%.6f"%(model,r,c(r,y),-cp,trace(model,r,y)),flush=True)
+print("PLANTED at r=2, O(4) (undressed charges): %.6f instead of 0.921138"%trace(4,2.,solve(4,2.,np.log(np.maximum((k+1.)**2-1,1e-300))[:,None]*np.ones(N)-10.*(k[:,None]==0)),True))
 print("RESULT tba done")

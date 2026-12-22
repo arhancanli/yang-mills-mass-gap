@@ -34,9 +34,6 @@ static LD sixj(int a,int b,int c,int d,int e,int f){
   int t1=(a+b+c)/2,t2=(a+e+f)/2,t3=(d+b+f)/2,t4=(d+e+c)/2,q1=(a+b+d+e)/2,q2=(b+c+e+f)/2,q3=(a+c+d+f)/2;
   int lo=t1;if(t2>lo)lo=t2;if(t3>lo)lo=t3;if(t4>lo)lo=t4;int hi=q1;if(q2<hi)hi=q2;if(q3<hi)hi=q3;
   for(int t=lo;t<=hi;t++){LD x=fac[t+1]/(fac[t-t1]*fac[t-t2]*fac[t-t3]*fac[t-t4]*fac[q1-t]*fac[q2-t]*fac[q3-t]);s+=(t&1)?-x:x;}
-#ifdef PLANT
-  if(a==1&&b==1&&c==2&&d==1&&e==1&&f==2)s=-s;   /* planted error for the tests: one wrong sign */
-#endif
   return p*s;}
 static LD ninej(int a,int b,int c,int d,int e,int f,int g,int h,int i){
   if(!tri(a,b,c)||!tri(d,e,f)||!tri(g,h,i)||!tri(a,d,g)||!tri(b,e,h)||!tri(c,f,i))return 0;
@@ -84,7 +81,11 @@ static MAT*Rm(int k0,int k1,int k2,int k3,int Jx){                             /
     r->m[x*a.n+y]=1;
 #else
     int j=a.a[x],jj=a.b[x],i=b.a[y],ii=b.b[y];LD v=sqrtl((LD)(j+1)*(jj+1)*(i+1)*(ii+1))*ninej(k0,k1,j,k3,k2,jj,ii,i,Jx);
-    if(((k2+k3-jj+k1+k2-i+i+ii-Jx)/2)&1)v=-v;r->m[x*a.n+y]=(double)v;
+    if(((k2+k3-jj+k1+k2-i+i+ii-Jx)/2)&1)v=-v;
+#ifdef PLANT
+    if(k0==1&&k1==1&&k2==1&&k3==1&&Jx==0&&j==2&&i==2)v=-v;   /* planted error for the tests: wrong sign of the 6j symbol {1/2 1/2 1; 1/2 1/2 1} */
+#endif
+    r->m[x*a.n+y]=(double)v;
 #endif
   }*p=r;return r;}
 static MAT*Sm(const int*k,const int*q,int n21,int n03,int Jx){                 /* odd faces at a site: [out][in] in trees A, row length = number of trees of k */
@@ -247,7 +248,8 @@ int main(int ac,char**av){if(ac<5)return 1;clock_t t0=clock();fac[0]=1;for(int i
     weights(b);BL*Bc,*Ba;int nbc=blocks(EC,J,&Bc,&nc),nba=blocks(EA,J,&Ba,&na);uinit(&hl,1<<16);
     JC=0;for(int i=0;i<nbc;i++){TR t[MS];sitetrees(Bc[i].k,J,t);for(int s=0;s<NS;s++)for(int x=0;x<t[s].n;x++){if(t[s].a[x]>JC)JC=t[s].a[x];if(t[s].b[x]>JC)JC=t[s].b[x];}}
    
-    for(int i=0;i<nbc;i++)evenblock(&Bc[i]);
+    int pk=0,pn=1;{const char*e=getenv("LAYER_PART");if(e&&sscanf(e,"%d/%d",&pk,&pn)!=2)return 1;}      /* LAYER_PART=k/n: only the rows c of every n-th label set; the sum of the n files is the whole table */
+    for(int i=0;i<nbc;i++)if(i%pn==pk)evenblock(&Bc[i]);
     cs=xm(8*(size_t)(nd+2));memset(cs,0,8*(size_t)(nd+2));for(long e=0;e<nen;e++)cs[en[e].d+1]++;for(long i=0;i<nd;i++)cs[i+1]+=cs[i];cc=xm(4*(size_t)nen);cw=xm(64*(size_t)nen);long*ps=xm(8*(size_t)(nd+1));memcpy(ps,cs,8*(size_t)(nd+1));
     for(long e=0;e<nen;e++){long q=ps[en[e].d]++;cc[q]=en[e].c;memcpy(cw+8*q,en[e].w,48);cw[8*q+6]=en2[2*e];cw[8*q+7]=en2[2*e+1];}xf(en);xf(en2);xf(ps);
     double t1=(double)(clock()-t0)/CLOCKS_PER_SEC;out=xm((size_t)64*nc*na);memset(out,0,(size_t)64*nc*na);for(int i=0;i<nba;i++)oddblock(&Ba[i]);

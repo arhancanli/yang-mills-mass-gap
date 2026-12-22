@@ -36,7 +36,7 @@ A={}
 for n,m in ((1,400000),(2,400000),(3,200000),(4,100000),(6,40000),(8,20000)):
     v,e=o(n,m); A[n]=4*(j0+v); print("n=%d o_n=%.4f(%.4f) A_n=%.3f(%.3f)"%(n,v,e,A[n],4*e),flush=True)
 print("check, one site, b^3 Z = (log b + A_1)/(8 pi^2):",["%.4f"%((np.log(b)+A[1])/(8*np.pi**2)) for b in (1e2,1e3,1e4,1e5,1e6)],"Monte Carlo in ../check_boxnumber.log: 0.1257(25) 0.1554(10) 0.1845(10) 0.2164(35) 0.2426(10)")
-print("PLANTED (weight power -1 in place of -2 changes the log):",round((np.log(1e6)+A[1])/(4*np.pi**2),4))
+print("PLANTED (logarithm with coefficient 1/(4 pi^2)), b = 1e6:",round((np.log(1e6)+A[1])/(4*np.pi**2),4))
 import re,os
 G={}
 for l in open("wk.log") if os.path.exists("wk.log") else []:
@@ -49,4 +49,13 @@ M=[(n,b,G[2*n,b][0]-16*G[n,b][0],np.hypot(G[2*n,b][1],16*G[n,b][1]),"wk") for n,
 M+=[(2,b,b*x,b*e,"check_mc") for b,x,e in ((3.2,15.3,.2),(4.,10.4,.2),(6.,5.8,.1),(10.,3.,.05))]+[(3,b,b*x,b*e,"sign.log") for b,x,e in ((2.8,25.719,.427),(3.5,14.73,.339),(5.,7.526,.213))]
 for n,b,x,e,s in M:
     f=22.5+16/(np.log(b)+A[n])-1/(np.log(b)+A[2*n]); print("  n=%d b=%-5g %.2f(%.2f)  %.2f  C=%.1f(%.1f)  %s"%(n,b,x,e,f,b*(x-f),b*e,s))
+from scipy.optimize import minimize_scalar
+be=11/(3*np.pi**2)
+def run(n,b,c):
+    x,y=b-be*np.log(n)-c,b-be*np.log(2*n)-c
+    return b*(24/x-1.5/y+16/(x*(np.log(x)+A[n]))-1/(y*(np.log(y)+A[2*n])))
+fit=[(n,b,x,e) for n,b,x,e,s in M if n==3 and b>=10]; c=minimize_scalar(lambda c:sum(((run(n,b,c)-x)/e)**2 for n,b,x,e in fit),bounds=(-1,3),method="bounded").x
+print("MODEL: b replaced by b_n = b - 0.3715 log n - c; c = %.2f fitted at n=3, b=10 and 20 only; prediction for the other points at n=3:"%c)
+for n,b,x,e,s in M:
+    if n==3: print("  b=%-5g measured %.1f(%.1f)  without running %.1f  MODEL %.1f"%(b,x,e,22.5+16/(np.log(b)+A[n])-1/(np.log(b)+A[2*n]),run(n,b,c)))
 print("RESULT weak done")

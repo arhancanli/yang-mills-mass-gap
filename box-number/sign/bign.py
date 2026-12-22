@@ -19,7 +19,7 @@ def D(n,b,**k):
     A,B=F(n,b,**k),F(2*n,b,**k); return [4*x-y for x,y in zip(A[1:],B[1:])]+[A[0]]
 if __name__=="__main__":
     h=1e-5
-    for n,b in ((8,.3),(16,.6)): print("derivative check n=%d b=%.1f:"%(n,b),[round((F(n,b+h)[i]-F(n,b-h)[i])/2/h-F(n,b)[i+1],6) for i in (1,3)])
+    for n,b in ((8,.3),(16,.6)): print("derivative check n=%d b=%.1f:"%(n,b),[float(round((F(n,b+h)[i]-F(n,b-h)[i])/2/h-F(n,b)[i+1],6)) for i in (1,3)])
     print("large b, n=8,b=300: b D0' = %.4f (3/2), b D1' = %.4f (-3/2);  PLANTED without the constant mode of B: %.2f"%(300*D(8,300.)[1],300*D(8,300.)[3],300*D(8,300.,plant=True)[3]))
     print("fixed b: D' = N D0' + D1'; ratio r = -D1'/D0' : first-order sign holds for N > r")
     for n in (4,16,64,256):
@@ -28,11 +28,11 @@ if __name__=="__main__":
             d=D(n,b); 
             if d[1]>1e-7: r.append((-d[3]/d[1],b,d[1]>0))
         print("  n=%d  largest r = %.2f at b = %.2f; r at b=11.75: %.3f; D0'>0 at all %d points: %s"%(n,max(r)[0],max(r)[1],r[-1][0],len(r),all(x[2] for x in r)))
-    print("step function: d, d-s0, thr = s1/(d-s0): D(n) - D(2n) = N (d-s0) - s1 > 0 iff N > thr; small-R limit 3, for n = 16, 64, 128")
-    for t in (1e-3,1e-2,.05,.1,.2,.4,.6,.8,1.0,1.25,1.5,2.0,2.5,3.5,4.5):
+    print("step function: d, d-s0, thr = s1/(d-s0): D(n) - D(2n) = N (d-s0) - s1 > 0 iff N > thr;\n thr2 = the same with D = (N-1) d held fixed instead of D = N d. Columns: d-s0, thr, thr2 for n = 16, 64, 128")
+    for t in (1e-3,1e-2,.05,.1,.2,.4,.6,.8,1.0,1.25,1.5,2.0,2.5,3.5,4.5,6.,8.):
         out=[]
         for n in (16,64,128):
             f=lambda b: D(n,b)[0]-t
-            b=brentq(f,.03,3000.); a,c=D(n,b),D(2*n,b); s1=c[2]-c[1]/a[1]*a[2]; out.append((a[0]-c[0],s1/(a[0]-c[0]),b,n*a[4]**.5))
-        print("  d=%.3f"%t,"  ".join("n: d-s0=%.5f thr=%.3f (b=%.3f, R=%.2f)"%o for o in out),flush=True)
+            b=brentq(f,.03,3000.); a,c=D(n,b),D(2*n,b); q=c[1]/a[1]; s1=c[2]-q*a[2]; out.append((a[0]-c[0],s1/(a[0]-c[0]),(s1+c[0]-t*q)/(a[0]-c[0]),b,n*a[4]**.5))
+        print("  d=%.3f"%t,"  ".join("| %.5f %.3f %.3f (b=%.3f R=%.2f)"%o for o in out),flush=True)
     print("RESULT bign done")
