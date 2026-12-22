@@ -21,9 +21,11 @@ the periodic box with sides `n 0, n 1, n 2, n 3` is written out in full in secti
   decreasing nonnegative summable sequence `x` with `Z (T, w) = ∑ i, x i ^ T` for all `T ≥ 1`.
 * Section 4: the theorems.  A numerical test on two boxes (`gap_of_one_box`, `gap_of_two_cubes`),
   or on finitely many boxes (`gap_of_weak_test`), gives a bound on the weights which is uniform
-  over all boxes obtained by repeated doubling.
-* Section 5: checks.  The hypotheses hold for `SU(N)`, and the test does hold for
-  `β ≤ 1/8832`.
+  over all boxes obtained by repeated doubling.  `tail_of_one_box` bounds the sum over all weights
+  after the first.  `gap_all_shapes` and `tail_all_shapes` replace the cubes by all transverse
+  boxes with sides at least `2L` and within a factor two of each other.
+* Section 5: checks.  The test holds for `β ≤ 1/8832`, and the hypotheses on the group hold for
+  `SU(N)`; `gap_SU2` is the statement for `SU(2)`.
 
 Nothing here says that the test holds at any larger `β`, and nothing concerns the continuum
 limit.
@@ -78,7 +80,8 @@ end Definitions
 /-- `x` lists the weights of the transfer matrix for the transverse sides `w`: a decreasing
 sequence of nonnegative numbers with finite sum such that the box with sides `T, w 0, w 1, w 2`
 has `Z = ∑ i, x i ^ T` for every `T ≥ 1`.  The first weight is `x 0`, the second `x 1`.
-Existence and uniqueness are proved below. -/
+Existence and uniqueness are proved below.  The nonzero `x i` are the nonzero eigenvalues of the
+transfer matrix, because they have the same power sums; the operator itself is not named here. -/
 structure IsTransferWeights {G : Type*} [Group G] [MeasurableSpace G] {N : ℕ}
     (ρ : G →* Matrix.unitaryGroup (Fin N) ℂ) (dU : Measure G) (β : ℝ)
     (w : Fin 3 → ℕ) (x : ℕ → ℝ) : Prop where

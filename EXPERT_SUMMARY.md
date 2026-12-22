@@ -103,7 +103,7 @@ preprints.org 202611.1282 v4 (8 December 2026, not peer reviewed). `prior-art/CO
 - Independence of the infinite-volume limit from the sequence of periods. For the original test (q = 1) we have a proof with one internal referee (uniqueness/ML2_PROOF.md and
   uniqueness/derivative/DERIVATIVE.md), for schedules with a finite list of extra delays. For q >= 2 one further lemma is open.
 - Whether a theory built directly on the lattice with G-valued links equals the one built from the cover. Not needed for the statement above.
-- A published objection to the construction itself (PhilArchive NIETOA-3), which we have not been able to open.
+- Full non-triviality of the construction (exclusion of every generalised free field), raised by J. L. Nielsen (PhilArchive NIETOA-3); our reading of that paper is in sources/OBJECTION_NIELSEN.md.
 
 ## 6. Where the proofs are
 

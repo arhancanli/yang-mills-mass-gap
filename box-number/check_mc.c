@@ -1,5 +1,5 @@
 /* 4D SU(2) Wilson theory, weight exp(b sum_p tr U_p/2): mean plaquette u on boxes, heat bath (Kennedy-Pendleton).
-   Prints u and binned error. Floating point, statistical errors, NOT a proof. cc -O3 -o /tmp/x check_mc.c -lm ; x SECONDS_PER_BOX MODE */
+   Prints u and binned error. Floating point, statistical errors, NOT a proof. cc -O3 -o mc check_mc.c -lm ; mc 2.4 2 ; mc 6 4 ; mc 5 9 (CPU seconds, mode) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>

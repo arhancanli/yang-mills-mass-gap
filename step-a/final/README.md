@@ -1,10 +1,10 @@
-# One-box criteria for a mass gap in 4D Wilson lattice gauge theory, in Lean 4
+# One-box criteria for a transfer-matrix gap in 4D Wilson lattice gauge theory, in Lean 4
 
 `YMFinal.lean` states and proves the theorems for the Wilson theory itself. The partition function is written there as an integral over link variables, and no structural hypothesis is left. Check everything with one command:
 
     ./check_all.sh
 
-It compiles eleven files in order into a new temporary folder, checks the axioms of the final theorems, prints a RESULT line and keeps a copy in `check_all.log`.
+It compiles eleven files in order into a new temporary folder, checks the axioms of the final theorems, prints a RESULT line and keeps a copy in `check_all.log`. Files that do not import each other are compiled side by side (`JOBS=1 ./check_all.sh` runs one at a time).
 
 - Lean 4.33.1, Mathlib v4.33.1 (project `LEAN_PROJECT`, only read).
 - Axioms: `propext`, `Classical.choice`, `Quot.sound`. No `sorry`, no `native_decide`.

@@ -216,3 +216,7 @@ Our wording in the notation of `ChallengeSpec.lean` and `PublicTheory.lean`. **N
 The core verdict holds: existence claimed, no gap. It is incomplete in these ways: uniqueness of the infinite-volume limit is
 also unproved; a stronger November submission exists with the same two open points; the unique vacuum holds in each phase, not in the
 unselected limit; and the non-triviality test is narrower than "not a free theory".
+
+
+## Update, 22 Dec 2026
+PhilArchive NIETOA-3 was opened and read in full; see OBJECTION_NIELSEN.md. preprints.org 202611.1282 v4 was read in part; see ../prior-art/COMPARISON.md.

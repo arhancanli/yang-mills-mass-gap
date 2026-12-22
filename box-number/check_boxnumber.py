@@ -5,7 +5,7 @@ C: one-site SU(2): b^3 Z(b) = log(b)/(8 pi^2) + const.
 D: 2D SU(2) heat kernel: P decreasing in the area; step identity.
 E: information criterion on random positive kernels; planted wrong version."""
 import numpy as np, itertools, time
-t0=time.time(); rng=np.random.default_rng(1)
+np.set_printoptions(legacy='1.25'); t0=time.time(); rng=np.random.default_rng(1)
 # ---------------- A
 def modes(w): return [2-2*np.cos(2*np.pi*np.arange(n)/n) for n in w]
 def omega(w,m):
@@ -35,7 +35,8 @@ c=np.log(2); T=3
 Fl=lambda s: c*sum(np.prod([s[j] for j in range(4) if j!=i]) for i in range(4))
 XL=Fl((T,2*T,2*T,2*T))-T*c*3*(2*T)**2; F2=Fl((2*T,)*4)
 print("A line model: Phi(2T)/X =",F2/XL,"  P(2T)/P(T) =", (2*Fl((2*T,)+(4*T,)*3)-Fl((4*T,)*4))/(2*Fl((T,)+(2*T,)*3)-Fl((2*T,)*4)))
-print("A PLANTED: constant t/a in place of t/(a-T):",pl_E,"violations (must be > 0); Phi(2T) <= 3X in the line model violated:",F2>3*XL)
+r8=(2*Fl((2*T,)+(4*T,)*3)-Fl((4*T,)*4))/(2*Fl((T,)+(2*T,)*3)-Fl((2*T,)*4))
+print("A PLANTED (line model): Phi(2T) <= 3X violated:",F2>3*XL," P(2T) <= 7 P(T) violated:",r8>7,"| stronger constant t/a on scalars: violations",pl_E,"(no claim)")
 # ---------------- B
 def lZ(n,m,K):
     Ks=-0.5*np.log(np.tanh(K)); 
@@ -91,7 +92,7 @@ q,er=onesite(1e-3); print("C normalisation Z(0+)=",round(q,3),"+-",round(er,3))
 # ---------------- D
 j=np.arange(1,400); lz=lambda A: np.log(np.exp(-(j*j-1)*A/8).sum())
 Ps=[2*lz(A)-lz(2*A) for A in (0.1,0.2,0.4,0.8,1.6,3.2,6.4,12.8)]
-print("D 2D SU(2) P(area):",[round(x,4) for x in Ps],"decreasing:",all(np.diff(Ps)<0),"; growth as A->0: P - 1.5 log(1/A):",[round(Ps[i]-1.5*np.log(1/A),3) for i,A in enumerate((0.1,0.2,0.4))])
+print("D 2D SU(2) P(area):",[round(x,4) for x in Ps],"decreasing:",all(np.diff(Ps)<0),"; growth as A->0: P - 0.5 log(1/A):",[round(Ps[i]-0.5*np.log(1/A),3) for i,A in enumerate((0.1,0.2,0.4))])
 # ---------------- E
 bad=pl=0; worst=0
 for _ in range(400):

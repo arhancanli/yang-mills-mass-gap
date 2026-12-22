@@ -24,8 +24,8 @@ Still open:
 1. **(*) for one R_0. This is the whole remaining difficulty of the gap (step C). No known method. Constraints on any proof: core/CORE.md sections 2-4 and 9 (one internal referee).**
 2. Independence of the infinite-volume limit from the sequence of periods: proved for q = 1 (uniqueness/ML2_PROOF.md with Revision 1, one internal referee) except for one derivative bound that the text gives only in prose. Open for q >= 2 (ML3). Not needed for the gap.
 3. (closed 22 Dec) (T_q) as one inequality in the continuum: two-periods/unequal/UNEQUAL.md, one internal referee.
-4. Existence itself rests on the construction above; one published objection (PhilArchive NIETOA-3) has not been read by us.
-Prior art: the one-box reduction is also claimed in preprints.org 202611.1282 (unrefereed, not opened). Check before any claim of novelty.
+4. Existence itself rests on the construction above. The published objection (PhilArchive NIETOA-3) was read on 22 December: sources/OBJECTION_NIELSEN.md.
+Prior art: the one-box reduction is in preprints.org 202611.1282 v4; see prior-art/COMPARISON.md.
 
 **Lattice form (two-cutoffs/TWO_CUTOFFS.md, one internal referee, repairs in its Revision 1).** On trajectories with schedule S*, a lattice length bound exp(sigma b) with sigma < 4.03 (SU(2); expected 2.69) at one large b, uniformly over the
 terminal window, gives (*). **Uniqueness (q = 1)** is proved from displayed statements plus schedule conditions (uniqueness/, two internal referees).
