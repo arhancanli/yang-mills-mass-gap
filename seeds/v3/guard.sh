@@ -4,7 +4,8 @@
 # Start (macOS): cap <= 2 GB: at least 35 per cent of memory free and swap used < 6 GB; cap <= 4 GB: 45 per cent and 4 GB.  Linux: free memory twice the cap.
 # While running: once a minute the free memory is read; below 20 per cent the run is stopped (its own process ids only).
 D="$1"; L="$D/guard.lock"; shift; RUN_GB=${RUN_GB:-2}; LAYER_GB=$(echo "$RUN_GB*0.7" | bc -l); export LAYER_GB
-if ! mkdir "$L" 2>/dev/null; then P=$(cat "$L/pid" 2>/dev/null); if [ -n "$P" ] && kill -0 "$P" 2>/dev/null; then echo "guard: run $P is active, not started" >&2; exit 75; fi; fi
+T=0; until mkdir "$L" 2>/dev/null; do P=$(cat "$L/pid" 2>/dev/null); if [ -n "$P" ] && ! kill -0 "$P" 2>/dev/null; then rm -rf "$L"; continue; fi
+  T=$((T+3)); if [ $T -gt $((60*${WAIT_MIN:-0})) ]; then echo "guard: run $P is active, not started" >&2; exit 75; fi; sleep 3; done
 echo $$ > "$L/pid"; trap 'rm -rf "$L"' EXIT
 free() { if [ "$(uname)" = Darwin ]; then memory_pressure | awk '/free percentage/{sub("%","",$5);print int($5)}'; else awk '/MemTotal/{t=$2}/MemAvailable/{a=$2}END{print int(100*a/t)}' /proc/meminfo; fi; }
 may() { if [ "$(uname)" = Darwin ]; then S=$(sysctl -n vm.swapusage | awk '{u=$6;sub("M","",u);print int(u)}'); F=$(free); if [ "$(echo "$RUN_GB>2" | bc -l)" = 1 ]; then nf=45; ns=4096; else nf=35; ns=6144; fi; [ "$F" -ge $nf ] && [ "$S" -lt $ns ]

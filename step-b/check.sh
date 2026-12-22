@@ -10,7 +10,7 @@
 #                 imports).  If it is not set, the 11 source files of step-a are compiled first.
 # The compiled files go to a temporary folder, which is removed at the end.
 F=${0:A:h}; A=$F/../step-a; LOG=$F/check.log
-P=${LEAN_PROJECT:-LEAN_PROJECT}
+P=${LEAN_PROJECT:?set LEAN_PROJECT, see README.md}
 OUT=$(mktemp -d "${TMPDIR:-/tmp}/qv-step-b.XXXXXX") || exit 1
 : > $LOG
 say() { print -r -- "$*" | tee -a $LOG }
@@ -30,7 +30,7 @@ comp() {  # comp file : writes name.olean and name.log, returns the exit code of
 path=($HOME/.elan/bin $path)
 cd $P || finish "RESULT FAIL: Lean project not found" 1
 say "$(date '+%Y-%m-%d %H:%M %z')  $(lake env lean --version)"
-bad=$(cd $F; grep -nwE 'sorry|admit|native_decide|axiom|unsafe|implemented_by|skipKernelTC|extern' ${^MINE}.lean | grep -v '#print')
+bad=$(cd $F; grep -nwE 'sorryAx|sorry|admit|native_decide|axiom|unsafe|implemented_by|skipKernelTC|extern' ${^MINE}.lean | grep -v '#print')
 [ -z "$bad" ] || finish "RESULT FAIL: forbidden word: $bad" 1
 say "words    OK"
 if [ -z "$STEPA" ]; then
@@ -59,6 +59,13 @@ done
 grep -h 'depends on axioms' $OUT/*.log | sort | tee -a $LOG
 [ $want -gt 0 ] && [ $want -eq $have ] || finish "RESULT FAIL: axioms ($have of $want lines as expected)" 1
 say "axioms   OK ($want theorems)"
+for t in Construction.mass_gap_of_test Construction.osState TimeOrdered.decay_of_torus_bounds \
+  TimeOrdered.gap TimeOrdered.vacuum_unique TimeOrdered.spectrum_E TimeOrdered.energy_ge \
+  Model.model_sharp Model.two_phases Trivial.hypotheses_consistent; do
+  cat $OUT/*.log | grep -qxF "'QV.Continuum.$t' depends on axioms: [propext, Classical.choice, Quot.sound]" ||
+    finish "RESULT FAIL: no axioms line for $t" 1
+done
+say "names    OK"
 comp $F/Planted.lean && finish "RESULT FAIL: the planted variants compile" 1
 p1=$(grep -n '^theorem planted_kappa' $F/Planted.lean | cut -d: -f1)
 p2=$(grep -n '^theorem planted_rate' $F/Planted.lean | cut -d: -f1)

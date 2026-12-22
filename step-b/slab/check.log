@@ -10,3 +10,7 @@ reused   YMWeakBox sha256=95bf3948fa752140
 reused   Reorder sha256=a5e465a9e53f086b
 reused   Shapes sha256=4bd91b154df27b9c
 reused   Wilson sha256=be60bd1a7ff47312
+build    YMFinal exit=0 time=228s sha256=f26d88b10183f333
+reused   Torus sha256=5f9e7c472ecba018
+reused   Limit sha256=56788ad4e34ca10d
+reused   Hilbert sha256=6214871cfec15687

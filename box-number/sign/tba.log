@@ -1,0 +1,23 @@
+./box-number/sign/tba.py:21: RuntimeWarning: overflow encountered in exp
+  n=1/(1+np.exp(-y)); out=0
+O(4) r=8.000 c=0.003021  -r c'=0.022778  trace formula=0.022778
+O(4) r=4.000 c=0.119372  -r c'=0.419324  trace formula=0.419323
+O(4) r=2.000 c=0.618906  -r c'=0.921137  trace formula=0.921138
+O(4) r=1.000 c=1.229528  -r c'=0.770065  trace formula=0.770067
+O(4) r=0.500 c=1.662056  -r c'=0.489875  trace formula=0.489878
+O(4) r=0.200 c=1.997724  -r c'=0.270246  trace formula=0.270250
+O(4) r=0.100 c=2.153204  -r c'=0.186205  trace formula=0.186210
+O(4) r=0.030 c=2.327067  -r c'=0.112465  trace formula=0.112472
+O(4) r=0.010 c=2.430431  -r c'=0.078881  trace formula=0.078889
+O(4) r=0.001 c=2.567218  -r c'=0.044962  trace formula=0.044974
+O(3) r=8.000 c=0.002266  -r c'=0.017086  trace formula=0.017086
+O(3) r=4.000 c=0.089788  -r c'=0.316269  trace formula=0.316269
+O(3) r=2.000 c=0.469243  -r c'=0.701720  trace formula=0.701721
+O(3) r=1.000 c=0.928687  -r c'=0.565088  trace formula=0.565090
+O(3) r=0.500 c=1.233503  -r c'=0.326572  trace formula=0.326575
+O(3) r=0.200 c=1.442929  -r c'=0.156013  trace formula=0.156017
+O(3) r=0.100 c=1.529466  -r c'=0.100154  trace formula=0.100159
+O(3) r=0.030 c=1.620794  -r c'=0.058311  trace formula=0.058317
+O(3) r=0.010 c=1.674557  -r c'=0.041303  trace formula=0.041310
+O(3) r=0.001 c=1.747503  -r c'=0.024529  trace formula=0.024538
+RESULT tba done

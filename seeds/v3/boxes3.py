@@ -126,10 +126,10 @@ def plaq(R, tw, L, EM, u, sg=None):
     return 2*u**8*best**2
 def corr(b, tmp, exe):
     """lower bounds R1(m_yz = 0, 1), R2: Z(4,4,2,2;m) <= average of squares - R1(m), Z(4,4,4,2) <= average of squares - R2"""
-    q = U(A(b))[0]; u, u2 = float(q[1].lower())*(1-1e-15), float(q[2].lower())*(1-1e-15); S = Ring(2, 2, 8, b, exe, tmp, 9); T = z442(b, tmp, exe, 8)[0]; R1 = []; info = []
+    q = U(A(b))[0]; u, u2 = float(q[1].lower())*(1-1e-15), float(q[2].lower())*(1-1e-15); S = Ring(2, 2, 8, b, exe, tmp, 9); T = z442(b, tmp, exe)[0]; R1 = []; info = []
     for tw in (0, 1):                                                    # slice (4,2,2), directions (t,y,z), twist in (y,z): strings along y and z; plaquettes (y,z); plaquettes (t,y), (t,z) from two layers (t,y), twist = sign on one bond
-        r, p, w = 2*e2sum(S, tw, 4, 4, u, u2, False), 16*plaq(S, tw, 4, 4, u), 32*plaq(T, 0, 2, 4, u, 1.-2*T.fy if tw else None); R1.append(r+p+w); info.append((r, p, w))
-    r, p = e2sum(T, 0, 4, 6, u, u2, True), 64*plaq(T, 0, 4, 4, u); info.append((r, p)); f = 1-1e-9; return [R1[0]*f, R1[1]*f], (r+p)*f, info      # slice (4,4,2): strings along z, plaquettes (t,z), (x,z)
+        r, p, w = 2*e2sum(S, tw, 4, 4, u, u2, False), 16*plaq(S, tw, 4, 4, u), 32*plaq(T, 0, 2, 2, u, 1.-2*T.fy if tw else None); R1.append(r+p+w); info.append((r, p, w))
+    r, p = e2sum(T, 0, 4, 4, u, u2, True), 64*plaq(T, 0, 4, 2, u); info.append((r, p)); f = 1-1e-9; return [R1[0]*f, R1[1]*f], (r+p)*f, info      # slice (4,4,2): strings along z, plaquettes (t,z), (x,z)
 if __name__ == '__main__':
     if sys.argv[1] == 'low':
         for b in sys.argv[2:]:

@@ -37,4 +37,16 @@ for n,m in ((1,400000),(2,400000),(3,200000),(4,100000),(6,40000),(8,20000)):
     v,e=o(n,m); A[n]=4*(j0+v); print("n=%d o_n=%.4f(%.4f) A_n=%.3f(%.3f)"%(n,v,e,A[n],4*e),flush=True)
 print("check, one site, b^3 Z = (log b + A_1)/(8 pi^2):",["%.4f"%((np.log(b)+A[1])/(8*np.pi**2)) for b in (1e2,1e3,1e4,1e5,1e6)],"Monte Carlo in ../check_boxnumber.log: 0.1257(25) 0.1554(10) 0.1845(10) 0.2164(35) 0.2426(10)")
 print("PLANTED (weight power -1 in place of -2 changes the log):",round((np.log(1e6)+A[1])/(4*np.pi**2),4))
+import re,os
+G={}
+for l in open("wk.log") if os.path.exists("wk.log") else []:
+    m=re.match(r"n=(\d+) b=(\S+) G=(\S+) err=(\S+)",l)
+    if m and "PLANTED" not in l: G[int(m[1]),float(m[2])]=(float(m[3]),float(m[4]))
+print("Monte Carlo (wk.log): b (G - (9V-3)/2 + 1/(log b + A_n)) = second coefficient g_n up to O(1/b)")
+for (n,b),(x,e) in G.items(): print("  n=%d b=%g: %.2f(%.2f)"%(n,b,b*(x-(9*n**4-3)/2+1/(np.log(b)+A[n])),b*e))
+print("b dD/db: measured, formula 45/2 + 16/(log b+A_n) - 1/(log b+A_2n), difference x b (= C_n)")
+M=[(n,b,G[2*n,b][0]-16*G[n,b][0],np.hypot(G[2*n,b][1],16*G[n,b][1]),"wk") for n,b in G if (2*n,b) in G]
+M+=[(2,b,b*x,b*e,"check_mc") for b,x,e in ((3.2,15.3,.2),(4.,10.4,.2),(6.,5.8,.1),(10.,3.,.05))]+[(3,b,b*x,b*e,"sign.log") for b,x,e in ((2.8,25.719,.427),(3.5,14.73,.339),(5.,7.526,.213))]
+for n,b,x,e,s in M:
+    f=22.5+16/(np.log(b)+A[n])-1/(np.log(b)+A[2*n]); print("  n=%d b=%-5g %.2f(%.2f)  %.2f  C=%.1f(%.1f)  %s"%(n,b,x,e,f,b*(x-f),b*e,s))
 print("RESULT weak done")
