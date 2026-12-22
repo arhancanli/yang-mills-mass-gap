@@ -6,7 +6,7 @@ Draft, 22 December 2026.
 - **The mass gap is not proved here.** We prove an implication: one inequality about finite boxes gives the gap. The inequality is open, and we have no evidence for or against it.
 - **No outside mathematician has checked this work.** The arguments were written with AI systems. Each source document had one internal AI referee, except where section 6 says "none". Section 5 and Lemma 3.1 are new in this paper and have had no referee.
 - Everything about the continuum is relative to OpenAI, "Continuum Yang-Mills theory", 15 November 2026 ("the text", cited [p.N]). Its theorems and estimates are taken as given and were not checked by us.
-- We make no claim of novelty. An unrefereed preprint (preprints.org 202611.1282) appears to claim a similar one-box reduction, and a published objection to the construction exists (PhilArchive NIETOA-3). We have been able to open neither.
+- **Prior art.** Bhattacharjee, Bhattacharya, Lockwood, Romanov, Sessford and Singha Roy (preprints.org 202611.1282 v4, 8 December 2026, not peer reviewed) already have the one-box reduction for SU(2) on the same pair of tori, with threshold 1/4097, the passage to the continuum under an existence hypothesis, and the implication from zero-free regions to the gap. Those parts are not new here. We make no claim of novelty for the rest until a detailed comparison is done. A published objection to the construction exists (PhilArchive NIETOA-3); we have not read it yet.
 
 ## 1. Introduction
 
@@ -140,11 +140,11 @@ In each case the theory (each phase, under (b)) satisfies, for G, the conditions
 
 Units: R_0 is measured in a_0 = 1, the scale at which the inverse coupling is bbar. Hypothesis (c) implies (a). Constants R_*, r_b, eps(.), M come from "sufficiently large" choices in the text and have no numerical values. The numbers tau_q are about 10^-56 and 10^-116 for q = 1 and 2, so (b) is a target for a proof, not for a computer.
 
-**Lemma 3.1 (joining the thresholds; new here, no referee).** At one bare coupling let P(L) <= 1/46, L_k = 2^k L, gamma = 0.01096. Then for k >= 10: D(L_k) <= 1.21 e^(-gamma 2^k) < 2^-13, and for all integer w in [L_k, 4L_k]^3
+**Lemma 3.1 (joining the thresholds; new here, no referee).** At one bare coupling let P(L) <= 1/46, L_k = 2^k L, gamma = 0.01095. Then for k >= 10: D(L_k) <= 1.21 e^(-gamma 2^k) < 2^-13, and for all integer w in [L_k, 4L_k]^3
 
     -log(lambda_2/lambda_1)(w)  >=  gamma/L - log(2401)/L_k.
 
-*Proof.* TARGET Theorem 2 gives s = S(L;(2L)^3) <= 0.01099 and S(L_k;(2L_k)^3) <= (90 s)^(2^k)/90, where 90 s <= 0.9891 <= e^-gamma. Since P <= 2S, P(L_k) <= e^(-gamma 2^k)/45, which is <= 1/108 for k >= 7. Proposition A(i) of B_PROOF, D(2r) <= 2431 P(r)^2 if P(r) <= 1/108, gives D(L_k) <= (2431/2025) e^(-gamma 2^k) for k >= 8. For k = 10 this is 1.6e-5 < 1/6912. Then Proposition A(iii) gives S(L_k;w) <= 2000 D(L_k) <= 2401 e^(-gamma 2^k), and (lambda_2/lambda_1)^(L_k) <= S(L_k;w). QED
+*Proof.* TARGET Theorem 2 gives s = S(L;(2L)^3) <= 0.01099 and S(L_k;(2L_k)^3) <= (90 s)^(2^k)/90, where 90 s <= 0.9891 <= e^-gamma. Since P <= 2S, P(L_k) <= e^(-gamma 2^k)/45, which is <= 1/108 for k >= 7. Proposition A(i) of B_PROOF, D(2r) <= 2431 P(r)^2 if P(r) <= 1/108, gives D(L_k) <= (2431/2025) e^(-gamma 2^k) for k >= 8. For k >= 10 this is at most 1.7e-5, below 2^-13 and 1/6912. Then Proposition A(iii) gives S(L_k;w) <= 2000 D(L_k) <= 2401 e^(-gamma 2^k), and (lambda_2/lambda_1)^(L_k) <= S(L_k;w). QED
 
 ## 4. Outline of the proof
 
@@ -175,7 +175,7 @@ Let N >= K >= m, let x_m = a_K/a_m, and let Delta denote the difference between 
 **Lemma 5.1 (linear data).** On a common complex strip, at levels m and m-1, Delta of the metric H~, its inverse, ell, and the precision K are <= e_m := C_J (1+K-m) x_m^2. The stationary column A_0 of the step m -> m-1 obeys its bounds [(8.19), p.56-57], also for fine differences, with the extra factor e_m.
 *Proof.* Write the covariance as G_i = a_i/s + R_i [(8.10), p.54]. (i) Noise terms introduced at levels r < K are the same for both depths. Those with r >= K are <= C_J (a_r/a_m)^2 [p.54, 107]. (ii) In the initial term, each alias of the two depths differs by factors sinc(u/2P), P >= 1/x_m, and by sinc(u x_m/2) to a power <= J_m + K - m. All are even, so the relative error is C_J (1+K-m) |u|^2 x_m^2. The alias weights sum |u|^2, and the tail |u| > 1/x_m obeys the same bound. The same holds for a_i and s. (iii) Ghat_i = a_i + s R_i, h in the pole-free form (8.13), and H are rational in these quantities, with denominators bounded below uniformly in the depth [p.54]. H~^-1 and the square root follow by the resolvent identity [p.107]. (iv) A_0 is given by (8.15) in the pole-free form (8.17)-(8.18), with denominators v, Ghat', h' bounded below [p.56]. Replace one factor at a time by its difference. QED
 
-**Proposition 5.2 (rate).** Under (s2) and (s3), for every eta in (0,1/4) and q = 2, 3, 4, in the working path norm (9.2),
+**Proposition 5.2 (rate).** Under (s2) and (s3), for every eta in (0,1/4] and q = 2, 3, 4, in the working path norm (9.2),
 
     |r_q(N,m) - r_q(K,m)|  <=  C_eta bh_K^(1/4) (a_K/a_m)^(2-eta).
 
@@ -249,7 +249,7 @@ These are used but not displayed as statements in the text; internal referees ac
 6. **Sources:** partial sums over output labels obey the same bounds [p.231, 238, 245]; constants are uniform for targets near bbar [p.341-342, 345]. Used only for independence of the periods.
 7. **The schedule** of Proposition 2.1 is permitted by the text's wording and not asserted there.
 
-Items 1 to 3 are the shortest list for the gap itself. None of items 1 to 6 is needed if the lattice test is proved directly at the couplings beta_N(R;bbar) for all large R.
+For the cubic form of (a), items 1, 2, 3 and 7 are the whole list for the gap itself. For the gap, none of these items is needed if the lattice test is proved directly at the couplings beta_N(R;bbar) for all large R.
 
 ## 7. What is open
 

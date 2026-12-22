@@ -9,6 +9,9 @@ import numpy as np
 from fractions import Fraction as Fr
 
 def partA():
+    g0 = 0.01095                                       # the value of gamma stated in Lemma 3.1, from S <= 0.01099
+    ok = (90*0.01099 <= math.exp(-g0), math.exp(-g0*2**7)/45 <= 1/108, 2431/2025*math.exp(-g0*2**10) <= 1.7e-5, 1.7e-5 < min(2**-13, 1/6912), g0 >= 0.0109)
+    print("A stated inequalities of Lemma 3.1 with gamma = 0.01095:", ok, " planted gamma = 0.01096:", 90*0.01099 <= math.exp(-0.01096))
     e = math.exp(1/46) - 1
     t = (1 - math.sqrt(1 - e*e))/e                     # smaller root of 2t/(1+t^2) = e
     g = -math.log(90*t)

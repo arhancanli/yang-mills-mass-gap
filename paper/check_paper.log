@@ -1,3 +1,4 @@
+A stated inequalities of Lemma 3.1 with gamma = 0.01095: (True, True, True, True, True)  planted gamma = 0.01096: False
 A t = 0.010990  90t = 0.98909  gamma = 0.01097
 A first k with P(L_(k-1)) <= 1/108: 8;  first k with D(L_k) < 2^-13: 10, D = 1.59e-05; 2431/2025 = 1.2005, 2000*2431/2025 = 2401
 A 2431/8192 = 0.2968, -log = 1.2149 (>= log 2 = 0.6931)
