@@ -1,0 +1,61 @@
+1. Theorem 1 and 2 on 600 random positive kernels
+  [ok] (a) H(q) >= log(1+t), equality at the vacuum
+  [ok] (b) log(1+t) <= H(nu) <= min(3 log(1+t), I)
+  [ok] (c) both bounds for beta, first one for any q x q
+  [ok] 2(a): H(marg M) <= I(M)+KL(M||J) <= H(q)
+  [ok] 2(a): value at a law with marginal q is H(q)+2KL(.||M)
+  [ok] 2(b): S_A >= log(1+t), decreasing in a
+  [ok] 2(b): hermitian T, even n and a
+  [caught] wrong statement: H(nu) bounds log(1+t(n/2)) (wrong circumference)
+  [caught] wrong statement: M has marginal nu~
+  [caught] wrong statement: some law with marginal nu~ attains H(nu~)
+  [caught] wrong statement: (2.1) with odd exponents for hermitian T
+  T = 1 + 1000000 equal weak levels in disjoint places: t=1.0, l_2^n=1e-06: H(nu)/log(1+t) = 2.9971, random maximum 2.978
+  T = 1 + 10000 equal weak levels in disjoint places: t=0.01, l_2^n=1e-06: H(nu)/log(1+t) = 2.9980, random maximum 2.978
+  [caught] wrong statement: constant 2.9 in place of 3 in (b)
+  beta=1/200: t <= 0.010076, 90 t = 0.9068; exp(0.011)-1 = 0.011061 < 1/90 = 0.011111; fidelity >= 0.99387
+  three sides from s = 1/90, best constants: [0.02261 0.04687 0.10158] then squared: 0.01032 <= 1/90
+  [ok] the doubling step closes at 1/90
+  90 t after j doublings from beta=1/200: ['9.1e-01', '4.6e-01', '4.4e-02', '3.6e-06']
+2. Coupling statements: which two fields
+  [ok] bridges of the torus from independent x, x': beta <= E TV(P_x,P_x') <= 2 beta
+  signs, correlation 0.4: both pairs have law J (0e+00), slices 0 independent, P(ends differ) = 0, beta = 0.200, J=K^2/Z with K>=0
+  [caught] wrong statement: any coupling of two torus fields with independent slices 0 bounds beta
+  [caught] wrong statement: a coupling of two VACUUM chains bounds the torus test (1-(1+t)^-1/2 <= P(differ))
+3. Theorem 4 on a ring of 8 slices with 4 blocks
+  [ok] (a) log(1+t) <= -2 log(1 - beta_0 - eps), eps computed exactly
+  block map blind to a nearly ordered spin: log(1+t) = 0.546, -2 log(1-beta_0) = 1.08e-07, eps = 0.494
+  [caught] wrong statement: (a) without eps
+  [ok] (b) beta_0 <= 3 (sqrt tau + tau), tau at circumference R - 4h
+  [caught] wrong statement: (b) with t at circumference R itself
+4. Continuum limit of log(1+t): free scalar on R x (2R)^3, M R = 2, and 2D SU(2) at fixed area
+  g_N = [0.71938 0.49382 0.45772 0.44974]  c_j at n=32: [0.43832 0.44888 0.44973 0.44974]
+  [ok] differences fall by about 4 per halving of a
+  [ok] (1-1/j) Theta <= c_j <= Theta
+  [caught] wrong statement: Theta = -(1/2) log rho(2)
+5. Cases that must fail, and cases that must pass
+  photons n=8: log(1+t) = 1.1015;   photons n=16: log(1+t) = 1.0114;   photons n=32: log(1+t) = 0.9912; continuum 0.9847
+  gluons (6 states) at R/2, continuum: 36.90; kappa^2 = exp(-pi) = 0.0432; pressure 6 pi^2/90 = 0.658; 8/0.011 = 727
+  [ok] photons above 1/90
+  critical Ising n x 2n, n=2..5: [0.6277 0.6072 0.5953 0.5897] conformal limit 0.5816
+  [ok] limit 0.5816
+  2D U(1), theta=pi, b=0.5: negative eigenvalues True, log(1+t) at n=2,4: [0.6931, 0.6931] >= log 2
+  [ok] theta = pi fails the test
+  2D U(1), theta=pi, b=8.0: negative eigenvalues True, log(1+t) at n=2,4: [1.0203, 0.707] >= log 2
+  [ok] theta = pi fails the test
+  patterned action, one tube, b=12, direction 1, n=2 on width 4: l_2 = 0.9997, t >= 0.999
+  [ok] patterned action fails in direction 1
+  2D SU2: passes at n = 1.218, 1.223, 1.224 sqrt b
+  2D U1: passes at n = 2.232, 2.267, 2.276 sqrt b
+  4D scalar passes at n M = 7.163, 7.037
+  spectral gap against the test: t = N l_2^n with N = 10^4, l_2^n = 10^-4 gives t = 1
+  [caught] wrong statement: l_2^n <= 1/90 implies t <= 1/90
+6. Theorem 6 in the 2D Ising model, n x 2n: slope = energy on the torus minus energy on the cylinder
+  K=0.3000 n=4: numerical 2.054326, space 0.556563 + time 1.497762 = 2.054325
+  [ok] formula
+  [caught] wrong statement: time-like terms alone
+  K=0.4407 n=4: numerical 2.642908, space 0.711048 + time 1.931860 = 2.642909
+  [ok] formula
+  [caught] wrong statement: time-like terms alone
+7. Exponents: 3 pi^2/11 = 2.6917, times 3/2 = 4.0376; plaquettes on n x (2n)^3 = 6*8 n^4 = 48 n^4
+RESULT all_ok=True time=2.7s

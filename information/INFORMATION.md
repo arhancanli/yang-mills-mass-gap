@@ -139,3 +139,11 @@ Next attacks, in order:
 - (FL) is not proved for the construction; the Gaussian check is in 2D with one blocking step of size M, not the text's kernel.
 - MODEL statements: pressure reading, product trial laws, the abelian boundary field, dilation remark.
 Files: check_information.py, .log (54 s, 7 sections, 7 planted wrong statements, all caught; the slogdet warnings at M = 15 are harmless, values finite). No jobs running, nothing committed.
+
+## Revision 1 (22 Dec 2026, coordinator, after referee1/REPORT.md)
+Referee 1: no error in the proofs of Theorems 1 to 5 or in the formula and the "if" part of Theorem 6. Total variation <= 1/200 between the joint law of two opposite slices of n x (2n)^3 and the product of its marginals forces the gap. Corrections:
+1. Theorem 6 "only if" and verdict 4 "equal to (*)" assume that the box test has passed. "Spectral gap => test" is unproved.
+2. (K) is equivalent to the length bound of Theorem 7 only in the form of a bound on D. For a correlation length or a spectral gap only (K) => bound is proved.
+3. "Any coupling of two fields" is false as worded. Valid: two torus fields with slice 0 fixed to independent values x, x', each keeping its own conditional law. Couplings of vacuum chains do not bound beta.
+4. Theorem 2 (a): "the best J~ is M" is false (M has another marginal); repaired in the report. The reduction to trial vacua stands.
+5. (FL) stays a hypothesis; "Shannon from (FL)" is not certified. 6. Window uniformity in (K) is automatic for M >= C' s_K, so one coupling on the S* trajectory is enough: (K') in the report.
