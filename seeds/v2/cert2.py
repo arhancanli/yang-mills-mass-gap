@@ -248,6 +248,15 @@ class Slab:
             p, q = sorted((z for k, z in x[1] if k == sel), key=key), sorted((z for k, z in y[1] if k == sel), key=key); assert len(p) == len(q); r += 2*w*sum(hi(i)*hi(j) for i, j in zip(p, q))
         r += u**4*sum(hi(i)*hi(j) for i, j in zip(sorted(x[2], key=key), sorted(y[2], key=key)))
         return hi(r+(x[3]*y[3]).sqrt())
+    def loop(s, kind, y=True):
+        """data (as in s.data) of A = t^2 for a loop t of length 4 with flux, B = 1 in the other layer; kind 'bent': deformed string, 'stair': staircase.
+        SEEDS2.md, section 4: the layer cut along t is an annulus of area 4; t and a parallel straight string bound one plaquette; the layer cut along t and a string
+        that crosses it is a disc.  y = False drops the terms int V t^2 L_i^2 (planted error)"""
+        o, u = s.I.one, s.u; mean, pl, g = o(loop=(2, 0)), o(1, loop=(2, 0)), s.g1(loop=(4, 0)); d = s.I.disc(4); dX = d*A(2).sqrt()
+        yy = s.I.two((2, 0), (2, 0), areas=(1, 3)) if y else A(0)
+        near = [(0, yy), (1, mx(yy, mean)), (1, mx(yy, mean))] if kind == 'bent' else [(0, d), (1, dX), (1, dX)]          # L_0 L_1, chi_2(L_0), chi_2(L_1)
+        s.memo[kind, y] = (mean, [(0, pl)]*4+near+[(0, d), (1, dX), (1, dX)], ([yy]*4 if kind == 'bent' else [d]*4)+[d]*4, hi((34*u**6+s.sig4)*g), g)
+        return kind, y
     def Y(s, m, g, exact=True): return hi(m*s.I1+(s.R(m if exact else A(0), g)*s.R1).sqrt())    # A known only by its mean (or a bound of it) and square
     def C(s, a, b, tw=0):
         """A in layer 0, B in layer 1, both of flux x; a = (int V A L_0, int V A L_1, int V^2 A^2); tw = 1: the plane (x,z) is twisted"""
@@ -271,11 +280,19 @@ class Corr:
         s.XX, s.X1, s.X2 = x2(st((0, 2))), x2(st(X_, X_)), x2(st(X_), st(X_)); s.aX, s.aY = x2(st((1, 1), a_)), x2(st(a_, a_), st(X_))
         s.DX = M(lambda x: x.C((o(x, loop=(2, 1)), t(x, (1, 1), a_), x.g1(loop=(2, 2))), L1(x)))
         s.DY = M(lambda x: x.C(L0(x), (t(x, (1, 1), a_), t(x, S2, X_), x.g2(S2, (0, 2)))))
-        s.cr = M(lambda x: x.Y(2*x.I.cross(), A(64)/9*x.gc, False))                           # both states of L_x, L_y crossing in one layer
-def upper(b, detail=False):
-    """upper bound of log Z(2,4,4,4) (normalised)"""
+        s.tt = s.loops(); s.cr = M(lambda x: x.Y(2*x.I.cross(), A(64)/9*x.gc, False))                           # both states of L_x, L_y crossing in one layer
+    def loops(s, y=True): return mx(*(x.X(x.loop(k, y)) for x in s.S for k in ('bent', 'stair')))        # >= int W t^2, t a deformed string or a staircase
+class NotCovered(ValueError): pass
+def upper(b, detail=False, plant=None, pick=None):
+    """upper bound of log Z(2,4,4,4) (normalised). For the tests: plant = function of Corr giving another number for the loops t; pick = one twist class only"""
     q, c = U(b); u, v = q[1], q[2]; W3 = Corr(b); S = W3.S; pre = (U(2*b)[1]/c**2)**24; D = Corr(2*b); G = hi(pre*D.zu); zu, zl = W3.zu, W3.zl
     g = {k: hi(pre*getattr(D, k)) for k in ('LL', 'pp', 'aa', 'DD', 'XX', 'cr')}
+    tt, gt = W3.tt, D.tt                                                        # int W t^2 at b and at 2b
+    if plant:
+        for n, C in (('b', W3), ('2b', D)):
+            if not plant(C) >= C.tt: raise NotCovered('int W t^2 at %s: %.5f is below the proved bound %.5f' % (n, fl(plant(C)), fl(C.tt)))
+        tt, gt = plant(W3), plant(D)
+    gt = hi(pre*gt)
     # ---- the column c (states with E = 4 other than plaquettes, E = 6, E >= 8), the same bound for every twist
     ww = []; wp = []
     for x in S:
@@ -299,9 +316,9 @@ def upper(b, detail=False):
     # ---- charged sectors, traces of T^4
     a2 = hi(u**4*(4*W3.LL**2+8*W3.ad**2+4*W3.dg**2)); an = hi(u**2*(W3.LL+2*W3.ad+W3.dg))
     be = hi(4*u**6*(8*W3.in_**2+8*W3.pr**2)+4*u**8*g['LL'])
-    de = hi((16*u**4*W3.LL)**2+32*u**10*g['LL']+(sh('C1', 6)+sh('C1', 8)+sh('C1', 10))/3+T3[1])
+    de = hi((16*u**4*tt)**2+32*u**10*gt+(sh('C1', 6)+sh('C1', 8)+sh('C1', 10))/3+T3[1])
     t1 = hi((an*a2.sqrt()+be)**2+(de+be)**2+2*be*(an+de.sqrt())**2)
-    s2 = 8*(W3.cr+W3.DD+W3.LL); G2 = 8*(g['cr']+g['DD']+g['LL'])
+    s2 = 8*(W3.cr+W3.DD+tt); G2 = 8*(g['cr']+g['DD']+gt)
     t2 = hi((u**4*s2)**2+2*u**10*G2+(sh('C2', 6)+sh('C2', 8)+sh('C2', 10))/3+T3[2]); t3 = hi(sh('C3', 6)+sh('C3', 8)+sh('C3', 10)+T3[3])
     ch = hi(3*t1+3*t2**2+t3**2)
     # ---- second moment of Y = sum of all 24 chi/2
@@ -321,7 +338,7 @@ def upper(b, detail=False):
         assert j < al and cc/al**2+2*qJ/al**3+3*cc*j2/(al**2*(al-j)**2) < 1
         lam = hi(au+cc/au+qJ/au**2+cc*j2/(au**2*(au-j)))
         z = hi(lam**4+(j2+cc**2/al**2)**2+ch); out.append((z, au, al, cP, qJ, lam, w))
-    z = [o[0] for o in out]
+    z = [o[0] for o in out] if pick is None else [out[pick][0]]*4
     y0 = (z[0]**2+2*z[1]**2+z[2]**2)/4; y1 = (z[1]**2+2*z[2]**2+z[3]**2)/4; r = hi(((y0**2+y1**2)/2).log())
     if detail:
         F = lambda *v: ' '.join('%.3g' % fl(x) for x in v)
@@ -329,7 +346,7 @@ def upper(b, detail=False):
         print(' plaq/2', ' '.join('%.5f' % fl(x/2) for x in out[0][6]), ' u %.5f' % fl(u), ' lambda', ' '.join('%.6f' % fl(o[5]) for o in out))
         print(' G', F(G), 'GL', F(g['LL']), '| cP', F(out[0][3]), 'c4', F(c4), 'c6', F(c6), 'c8', F(c8), 'qJ', F(*(o[4] for o in out)), '| j44', F(j44), 'j46', F(j46), 'j66', F(j66))
         print(' E6: bent %s corner %s pair %s joined %s fused %s' % tuple(F(x) for x in (Wb, Wp, W3.pr, WD, WE)), '| parts of c6:', F(u**6*96*Wb**2, u**6*32*Wp**2, u**6*96*W3.pr**2, u**4*v*48*WD**2, u**4*v*96*WE**2))
-        print(' charged: Tr T^4 one flux', F(t1), '(a2 %s be %s de %s)' % (F(a2), F(be), F(de)), 'two', F(t2**2), 'three', F(t3**2), ' W: LL', F(W3.LL), 'adj', F(W3.ad), 'dia', F(W3.dg), 'pp', F(W3.pp, W3.p1, W3.p2), 'aa', F(W3.aa))
+        print(' charged: Tr T^4 one flux', F(t1), '(a2 %s be %s de %s)' % (F(a2), F(be), F(de)), 'two', F(t2**2), 'three', F(t3**2), ' W: LL %.5f tt %.5f (at 2b: %.4f, %.4f)' % (fl(W3.LL), fl(W3.tt), fl(D.LL), fl(D.tt)), 'adj', F(W3.ad), 'dia', F(W3.dg), 'pp', F(W3.pp, W3.p1, W3.p2), 'aa', F(W3.aa))
         print(' log z', ' '.join('%.6f' % fl(x.log()) for x in z), ' log Z(2,4,4,4) <= %.6f' % fl(r))
     return r
 def cubes(b, detail=False):
@@ -373,7 +390,28 @@ def cover(b_end, thr, first=2500):
             nx = cur+step
         out.append((cur, nx, p)); step = max(1, (nx-cur)*5//4); cur, nx = nx, min(end, nx+step)
     return out
+def planted():
+    """wrong inputs that must be rejected; the first line is a control that must be accepted"""
+    bad = 0; thr = A('0.0445'); P = lambda b, **k: hi(2*upper(A(b), **k)-cubes(A(b)))
+    def test(name, f, want=False):
+        nonlocal bad
+        try: ok, why = f(), ''
+        except (ValueError, AssertionError) as e: ok, why = False, '(%s)' % e
+        bad += ok != want; print('planted:', name, '->', 'accepted' if ok else 'rejected', why, '' if ok == want else 'ERROR', flush=True)
+    test('CONTROL, must be accepted: number of a straight string for the loops t, b = 0.5', lambda: P('0.5', plant=lambda C: C.LL) < thr, True)
+    test('number of a straight string for the loops t, b = 0.85', lambda: P('0.85', plant=lambda C: C.LL) < thr)
+    test('terms y dropped in the bound for the loops t, b = 0.85', lambda: P('0.85', plant=lambda C: C.loops(False)) < thr)
+    test('b = 0.856', lambda: P('0.856') < thr)
+    test('only the class with three twists (contradicts P >= 0), b = 0.15', lambda: P('0.15', pick=3) >= 0)
+    old = table('shells.json'); _tab['shells.json'] = [r[:4]+[r[4]*1000]+r[5:] if r[0] == 'C1' and r[1] == 6 else r for r in old]
+    test('corrupted table (bound for one flux, E = 6, times 1000), b = 0.85', lambda: P('0.85') < thr); _tab['shells.json'] = old
+    print('RESULT planted:', 'all wrong inputs rejected' if not bad else 'FAILED'); return bad
 if __name__ == '__main__':
+    if sys.argv[1] == 'planted': sys.exit(planted() > 0)
+    if sys.argv[1] == 'gap':                                                   # Theorem 1 of version 1 at size 2
+        sys.path.insert(0, OLD); from threshold import run
+        for e in sys.argv[2:]: ok, g = run(A(e), 2); print('P(2;b) <=', e, ':', 'gap >= '+g.lower().str(4, radius=False) if ok else 'rejected')
+        sys.exit()
     if sys.argv[1] == 'cover':
         c = cover(sys.argv[2], sys.argv[3])
         for x, y, p in c: print('[%.4f, %.4f] P <= %s' % (x/1e4, y/1e4, p.str(6, radius=False)))

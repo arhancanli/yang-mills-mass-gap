@@ -16,7 +16,8 @@ fresh() {  # a clean tiny tree; the compiled step-a files are stubs (never impor
   for m in Torus Limit Hilbert Model Box Join Trivial; do
     print -r -- "theorem main_$m (p : Prop) : p ∨ ¬p := Classical.em p
 #print axioms main_$m" > $TMP/t/step-b/$m.lean; done
-  print -r -- 'theorem control : 1 = 1 := rfl
+  print -r -- 'namespace Tiny
+theorem control : 1 = 1 := rfl
 theorem planted_kappa : 1 = 2 := (rfl : 1 = 1)
 theorem planted_rate : 1 = 3 := (rfl : 1 = 1)' > $TMP/t/step-b/Planted.lean
 }
@@ -28,22 +29,25 @@ run() {  # run name expected
 }
 fresh; run "clean copy" PASS
 fresh; print 'theorem x : False := sorry' >> $D/Torus.lean; run "sorry" REJECT
-fresh; print 'theorem main_Torus (p : Prop) : p ∨ ¬p := sorryAx _
+fresh; print 'theorem main_Torus (p : Prop) : p ∨ ¬p := sorryAx _ false
 #print axioms main_Torus' > $D/Torus.lean; run "sorryAx in a printed theorem" REJECT
 fresh; print 'axiom bad : False -- #print
 theorem main_Torus (p : Prop) : p ∨ ¬p := bad.elim
 #print axioms main_Torus' > $D/Torus.lean; run "new axiom, word filter evaded" REJECT
 fresh; print 'theorem y : 1 = 2 := rfl' >> $D/Torus.lean; run "compile error" REJECT
 fresh; print -- '-- changed' >> $TMP/t/step-a/YMBox.lean; run "step-a source changed" REJECT
-fresh; print 'theorem control : 1 = 2 := (rfl : 1 = 1)
+fresh; print 'namespace Tiny
+theorem control : 1 = 2 := (rfl : 1 = 1)
 theorem planted_kappa : 1 = 2 := (rfl : 1 = 1)
 theorem planted_rate : 1 = 3 := (rfl : 1 = 1)' > $D/Planted.lean; run "control broken" REJECT
-fresh; print 'theorem control : 1 = 1 := rfl
+fresh; print 'namespace Tiny
+theorem control : 1 = 1 := rfl
 theorem planted_kappa : 1 = 1 := rfl
 theorem planted_rate : 1 = 3 := (rfl : 1 = 1)' > $D/Planted.lean; run "one planted variant is true" REJECT
-fresh; print 'theorem control : 1 = 1 := rfl
+fresh; print 'namespace Tiny
+theorem control : 1 = 1 := rfl
 theorem planted_kappa : 1 = 2 := noSuchName
 theorem planted_rate : 1 = 3 := (rfl : 1 = 1)' > $D/Planted.lean; run "planted variant fails for another reason" REJECT
 fresh; print 'theorem other (p : Prop) : p ∨ ¬p := Classical.em p
 #print axioms other
-theorem main_Join : 1 = 2 := sorryAx _' > $D/Join.lean; run "main theorem uses sorryAx, its print line removed" REJECT
+theorem main_Join : 1 = 2 := sorryAx _ false' > $D/Join.lean; run "main theorem uses sorryAx, its print line removed" REJECT

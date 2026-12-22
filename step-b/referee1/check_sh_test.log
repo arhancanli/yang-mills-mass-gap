@@ -1,0 +1,10 @@
+clean copy | wanted PASS | got PASS (exit 0) | RESULT OK
+sorry | wanted REJECT | got REJECT (exit 1) | RESULT FAIL: forbidden word: Torus.lean:3:theorem x : False := sorry
+sorryAx in a printed theorem | wanted REJECT | got REJECT (exit 1) | RESULT FAIL: axioms (6 of 7 lines as expected)
+new axiom, word filter evaded | wanted REJECT | got REJECT (exit 1) | RESULT FAIL: axioms (6 of 7 lines as expected)
+compile error | wanted REJECT | got REJECT (exit 1) | RESULT FAIL: Torus
+step-a source changed | wanted REJECT | got REJECT (exit 1) | RESULT FAIL: step-a/YMBox.lean does not match its log
+control broken | wanted REJECT | got REJECT (exit 1) | RESULT FAIL: planted variants (errors before: 1, planted_kappa: 1, planted_rate: 1)
+one planted variant is true | wanted REJECT | got REJECT (exit 1) | RESULT FAIL: planted variants (errors before: 0, planted_kappa: 0, planted_rate: 1)
+planted variant fails for another reason | wanted REJECT | got REJECT (exit 1) | RESULT FAIL: planted variants, wrong kind of error: Planted.lean:3:33: error(lean.unknownIdentifier): Unknown identifier `noSuchName`
+main theorem uses sorryAx, its print line removed | wanted REJECT | got PASS (exit 0) | RESULT OK

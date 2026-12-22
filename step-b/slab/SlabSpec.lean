@@ -271,7 +271,7 @@ theorem exists_spectral [μ.IsOpenPosMeasure] :
   · refine (Equiv.hasSum_iff s (f := fun y => (l₀ y : ℂ) * ⟪b y, Op μ k (b y)⟫_ℂ)).mpr ?_
       |>.congr_fun fun i => ?_
     swap
-    · unfold mat; rw [hb']
+    · unfold mat; rw [hb']; rfl
     refine (he.hasSum_iff fun y hy => by rw [hl' y hy]; simp).mp ?_
     let F : σ → X × X → ℂ := fun i p => k p * (((⟪v p.2, a i⟫_ℝ * ⟪v p.1, a i⟫_ℝ : ℝ)) : ℂ)
     have hFc : ∀ i, Continuous (F i) := fun i => by simp only [F]; fun_prop

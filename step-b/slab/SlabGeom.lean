@@ -311,13 +311,19 @@ lemma E_continuous :
 
 lemma W_continuous (k : ℕ) : Continuous (W (M := M) w k) := by
   induction k with
-  | zero => simpa [W] using continuous_const
+  | zero =>
+    have h : W (M := M) w 0 = fun _ => 1 := by funext U; simp [W]
+    rw [h]; exact continuous_const
   | succ k ih =>
     have h : W (M := M) w (k + 1) = fun U => W w k U * E w (sl k U) (tl k U) (sl (k + 1) U) := by
       funext U; exact Finset.prod_range_succ _ _
+    have h2 : Continuous fun U : Links G (cube M) =>
+        ((sl k U, tl k U, sl (k + 1) U) : Slice G M × Gauge G M × Slice G M) :=
+      (sl_continuous k).prodMk ((tl_continuous k).prodMk (sl_continuous (k + 1)))
+    have h3 := Continuous.comp (g := fun p : Slice G M × Gauge G M × Slice G M =>
+      E w p.1 p.2.1 p.2.2) (E_continuous w) h2
     rw [h]
-    exact ih.mul ((E_continuous w).comp ((sl_continuous k).prodMk
-      ((tl_continuous k).prodMk (sl_continuous (k + 1)))))
+    exact Continuous.mul ih h3
 
 end Weights
 

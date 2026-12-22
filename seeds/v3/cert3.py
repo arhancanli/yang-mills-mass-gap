@@ -1,9 +1,9 @@
 # Certificate, third version: P(2;b) = 2 log Z(2,4,4,4) - log Z(4,4,4,4) from the sums of slice3.py (files sums_<b>.json, sums_<2b>.json), in ball arithmetic.
 # It does not trust the order or meaning of the files beyond the definitions in SEEDS3.md; state counts, symmetry between equivalent twists and the
-# old bounds of cert2.py are tested.  usage: cert3.py dir b1 b2 ... ;  cert3.py cover dir b_list threshold
+# old bounds of cert2.py are tested.  usage: cert3.py dir b... ;  cert3.py cover dir threshold node node ...
 import sys, os, json, itertools
 from flint import arb, ctx
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'v2')); _a = sys.argv; sys.argv = ['x']; import cert2; sys.argv = _a
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'v2')); _a = sys.argv; sys.argv = ['x']; import cert2; sys.argv = _a; sys.path.insert(0, HERE); import boxes3
 ctx.prec = 128; A = arb; hi, lo, fl, U = cert2.hi, cert2.lo, cert2.fl, cert2.U
 COUNT = {4: 54, 6: 368, 8: 6423, 10: 74712}
 def pm(x, e): return A(x, abs(e)+1e-9*abs(x)+1e-12)                    # value with error, rounding allowance added
@@ -18,7 +18,7 @@ class Data:
 def two(b): return ('%.6f' % (2*float(b))).rstrip('0')
 def upper(d, b, detail=False, corr=None):
     D = Data(d, b); R, R2 = D.R, D.R2; bb = A(b); q, c0 = U(bb); u = q[1]; pre = (U(2*bb)[1]/c0**2)**24; du = u*(1/bb-u+q[2]/q[1]); EC = R['EC']; ncut = A(R['ncut'])
-    Z2 = R2['Z']['000']; G = hi(pre*pm(Z2[0], Z2[1]+Z2[0]*R2['ncut']))                       # int W^2; for twisted W it is not larger (SEEDS2, section 4)
+    Z2 = R2['Z']['000']; C2 = cert2.Corr(2*bb); G = cert2.mn(pre*pm(Z2[0], Z2[1]+Z2[0]*R2['ncut']), pre*C2.zu)                       # int W^2; for twisted W it is not larger (SEEDS2, section 4)
     def dia(E, flux):                                                                       # sum over the states s of one sector with energy E, no vertical link after a permutation, of int W^2 s^2 (largest over twists)
         best = A(0); fam = {}
         for key, v in R2['diag'].items():
@@ -37,7 +37,8 @@ def upper(d, b, detail=False, corr=None):
         return hi(pre*best*(1+A(R2['ncut'])))
     sh = lambda cl, E: cert2.shell('shells.json', bb, cl, E, 2)*G; T3 = [cert2.tail(bb, ('t', 3), 12, 2, e)*G for e in ((0, 0, 0), (1, 0, 0), (1, 1, 0), (1, 1, 1))]
     blk = lambda m, f, a, c: (lambda v: (A(v[0]).sqrt()+A(v[1]).sqrt())**2*(1+A(1e-9))+A(1e-12))(R['blk']['%s_%s_%d_%d' % (mk(m), mk(f), a, c)])
-    s4n, sL, s4c, s4d = dia(4, (0, 0, 0)), dia(2, (1, 0, 0)), dia(4, (1, 0, 0)), dia(4, (1, 1, 0)); hN = sh('N', 6)+sh('N', 8)+sh('N', 10)+T3[0]; hC = (sh('C1', 6)+sh('C1', 8)+sh('C1', 10))/3+T3[1]; hD = (sh('C2', 6)+sh('C2', 8)+sh('C2', 10))/3+T3[2]
+    g = {k: hi(pre*getattr(C2, k)) for k in ('LL', 'pp', 'aa', 'DD', 'XX')}      # second set of proved bounds (cert2: plaquette, pairs of strings in one / two layers, label 2); simple loops: s^2 <= 4
+    s4n = cert2.mn(dia(4, (0, 0, 0)), 24*g['pp']+12*g['aa']+6*g['DD']+12*g['XX']); sL = cert2.mn(dia(2, (1, 0, 0)), 4*g['LL'], 16*G); s4c = cert2.mn(dia(4, (1, 0, 0)), 64*G); s4d = dia(4, (1, 1, 0)); hN = sh('N', 6)+sh('N', 8)+sh('N', 10)+T3[0]; hC = (sh('C1', 6)+sh('C1', 8)+sh('C1', 10))/3+T3[1]; hD = (sh('C2', 6)+sh('C2', 8)+sh('C2', 10))/3+T3[2]
     t3 = sh('C3', 6)+sh('C3', 8)+sh('C3', 10)+T3[3]; out = {}
     for m in itertools.product((0, 1), repeat=3):
         z = R['Z'][mk(m)]; a, a1, a2 = pm(z[0], z[1]), pm(z[2], z[3]+100*z[0]*R['ncut']), pm(z[4], z[5]+1e4*z[0]*R['ncut']); S1 = 2*(a1+24*u*a); S2 = 4*(a2+48*u*a1+(24*du+576*u**2)*a)
@@ -65,9 +66,27 @@ def upper(d, b, detail=False, corr=None):
         F = lambda *v: ' '.join('%.3g' % fl(x) for x in v); o = [out[m] for m in ((0, 0, 0), (1, 0, 0), (1, 1, 0), (1, 1, 1))]; x = o[0]
         print(' Z3', ' '.join('%.6f+-%.0e' % (fl(v[1]), float(v[1].rad())) for v in o), ' lambda', ' '.join('%.6f' % fl(v[2]) for v in o)); print(' G', F(G), 'int W2 s2: E4', F(s4n), 'LL', F(sL), 'E4 charged', F(s4c, s4d), ' trial', '%.3g' % x[6], ' tail, residual', F(*x[7]))
         print(' column by E', ' '.join('%s(%.0e)' % (F(A(v[0])), v[4]) for v in x[10].values()), ' j2', F(x[3]), '= 44', F(blk((0, 0, 0), (0, 0, 0), 4, 4)), '46', F(blk((0, 0, 0), (0, 0, 0), 4, 6)), '4,8+', F(2*u**12*s4n), '6+', F(hN), '(E6 %s)' % F(sh('N', 6)))
-        print(' charged', F(x[4]), 'one flux (Tr T^4, A^2, beta, delta)', F(*x[8][0]), 'two flux Tr T^2', F(x[9]), 'three', F(t3), ' log z', ' '.join('%.6f' % fl(v.log()) for v in cl), ' log Z(2,4,4,4) <= %.6f' % fl(r))
+        print(' charged', F(x[4]), 'one flux (Tr T^4, A^2, beta, delta)', F(*x[8][0]), 'two flux Tr T^2', F(x[9]), 'three', F(t3), '| E>=6: sup bounds one, two, three', F(hC, hD, t3), ' log z', ' '.join('%.6f' % fl(v.log()) for v in cl), ' log Z(2,4,4,4) <= %.6f' % fl(r))
     return r
+def corr_file(d, b):
+    f = os.path.join(d, 'corr_%s.json' % b)
+    if not os.path.exists(f): return None
+    j = json.load(open(f)); assert j['b'] == b and min(j['R1']+[j['R2']]) >= 0; return lambda x: ((A(j['R1'][0]), A(j['R1'][1])), A(j['R2']))
+def cover(d, nodes, thr, h=4000, detail=True):
+    """P(2;b) for all b between the nodes.  F = log of the unnormalised Z(2,4,4,4) is convex in b: F <= chord of the upper bounds at the nodes.  D(b) = chord - 768 log c0(b) is concave: D(b) <= D(x) + max(0, D'(x)) (b - x).
+    The normalised Z(4^4) is nondecreasing: log Z(4^4;b) >= low(x) for b >= x.  Cells [x, x + 1/h]."""
+    zt = boxes3.z442_table(d); lc = lambda x: U(x)[1].log(); N = {b: hi(upper(d, b, False, corr_file(d, b))) for b in nodes}; worst = A(0); n = 0
+    for b1, b2 in zip(nodes, nodes[1:]):
+        x1, x2 = A(b1), A(b2); f1, f2 = N[b1]+768*lc(x1), N[b2]+768*lc(x2); i1, i2 = round(float(b1)*h), round(float(b2)*h); assert A(i1)/h-x1 == 0 or abs(i1/h-float(b1)) < 1e-12; w = A(0)
+        for i in range(i1, i2):
+            x = A(i)/h; ch = (f1*(x2-x)+f2*(x-x1))/(x2-x1); sl = (f2-f1)/(x2-x1)-768*U(x)[0][1]; p = hi(2*(ch-768*lc(x)+cert2.pos(sl)/h)-boxes3.low(x, 4, zt)); n += 1
+            if not p < A(thr): raise SystemExit('cover fails at b = %d/%d: %s' % (i, h, p.str(6, radius=False)))
+            w = mx([w, p])
+        worst = mx([worst, w])
+        if detail: print('[%s, %s] P <= %s' % (b1, b2, w.str(6, radius=False)), flush=True)
+    print('RESULT cover: %d cells, every b in [%s, %s], P(2;b) <= %s < %s' % (n, nodes[0], nodes[-1], worst.str(6, radius=False), thr)); return worst
 if __name__ == '__main__':
-    d = sys.argv[1]
+    if sys.argv[1] == 'cover': cover(sys.argv[2], sys.argv[4:], sys.argv[3]); sys.exit()
+    d = sys.argv[1]; zt = boxes3.z442_table(d)
     for b in sys.argv[2:]:
-        r = upper(d, b, True); l = cert2.cubes(A(b)); print('b = %s  log Z(2,4,4,4) <= %.6f  log Z(4^4) >= %.6f  P <= %s   (old doubling, old lower bound)' % (b, fl(r), fl(l), hi(2*r-l).str(5, radius=False)))
+        c = corr_file(d, b); r = upper(d, b, True, c); r0 = upper(d, b, False, None) if c else r; l = boxes3.low(A(b), None, zt); print('b = %s  log Z(2,4,4,4) <= %.6f (without the correction of the doublings %.6f)  log Z(4^4) >= %.6f  P(2;b) <= %s' % (b, fl(r), fl(r0), fl(l), hi(2*r-l).str(5, radius=False)), flush=True)

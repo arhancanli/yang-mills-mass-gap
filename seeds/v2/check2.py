@@ -1,6 +1,6 @@
 # Independent check of cert2.py: other interval library (mpmath.iv), Bessel functions by their own series, 2D integrals as traces of dense
 # integer matrices, label sets rebuilt as cycle + 2 x occupation numbers, cycle enumerators by a sum over Ising spins, tables from enum.c.
-# No code or number is taken from cert2.py; only the list of cells (cover2.log) is read, and every cell is evaluated again.
+# No code or number is taken from cert2.py; only the lists of cells (cover2.log, cover2_080.log) are read, and every cell is evaluated again.
 import sys, os, re, itertools
 from functools import lru_cache
 import numpy as np
@@ -71,6 +71,36 @@ def labelsets(E0, E1):
                     ar.append(a)
                 key = (sum(n), tuple(n.count(j) for j in range(1, 11)), tuple(sorted(ar))); r[key] = r.get(key, 0)+mu
     return r
+@lru_cache(None)
+def windings():
+    """All simple loops t of 4 links with flux on the 2 x 2 torus, found by search, with the topology that SEEDS2.md, section 4 uses. For each t and each of the
+    straight strings x0, x1, y0, y1: 'near' (cut along both, the layer is a disc of 1 plaquette and an annulus of 3) or 'far' (one disc of 4 plaquettes, and
+    each of the two loops has a link of its own). Anything else is an error."""
+    sites = list(itertools.product((0, 1), repeat=2)); links = [(d, x, y) for d in 'xy' for x, y in sites]
+    ends = {(d, x, y): ((x, y), ((x+1) % 2, y) if d == 'x' else (x, (y+1) % 2)) for d, x, y in links}
+    faces = {(d, x, y): ((x, y), (x, (y-1) % 2) if d == 'x' else ((x-1) % 2, y)) for d, x, y in links}                # the plaquettes on the two sides
+    def pieces(cut):                                              # (area, Euler characteristic) of the open pieces of the layer cut along the links in cut
+        left = set(sites); out = []
+        while left:
+            comp = {left.pop()}; grow = True
+            while grow:
+                more = {g for l in links if l not in cut for g in faces[l] if set(faces[l]) & comp}-comp; grow = bool(more); comp |= more
+            left -= comp; inner = [l for l in links if l not in cut and faces[l][0] in comp]
+            free = [v for v in sites if not any(v in ends[l] for l in cut) and any(v in ends[l] for l in inner)]; out.append((len(comp), len(comp)-len(inner)+len(free)))
+        return sorted(out)
+    strings = [{('x', 0, a), ('x', 1, a)} for a in (0, 1)]+[{('y', a, 0), ('y', a, 1)} for a in (0, 1)]; found = []
+    for t in map(set, itertools.combinations(links, 4)):
+        if any(sum(v in ends[l] for l in t) != 2 for v in sites): continue
+        reach = {(0, 0)}
+        for _ in range(4): reach |= {v for l in t if set(ends[l]) & reach for v in ends[l]}
+        flux = (sum(l[:2] == ('x', 0) for l in t) % 2, sum(l[0] == 'y' and l[2] == 0 for l in t) % 2)
+        if len(reach) < 4 or flux == (0, 0): continue             # two separate strings; a plaquette
+        assert pieces(t) == [(4, 0)]; rel = []                    # an annulus with all 4 plaquettes
+        for g in strings:
+            p = pieces(t | g); assert p in ([(1, 1), (3, 0)], [(4, 1)]) and t-g and g-t; rel.append('near' if len(p) == 2 else 'far')
+        found.append((flux, tuple(rel)))
+    assert sorted(found) == sorted([((1, 0), ('near',)*2+('far',)*2)]*4+[((0, 1), ('far',)*2+('near',)*2)]*4+[((1, 1), ('far',)*4)]*4)
+    return tuple(sorted(set(r for _, r in found)))
 TAB = c1.Table(); tabsum = c1.tab; rest = c1.rest
 class Layered:                                                    # torus 2^3 as two layers; t: twist inside the layers
     def __init__(s, x, t, T=TAB):
@@ -131,9 +161,19 @@ class Layered:                                                    # torus 2^3 as
     def corr(s, A, B=('p',)):
         a, b = s.table(A), s.table(B); dot = lambda i: sum((top(x)*top(y) for x, y in zip(a[i], b[i])), I(0))
         return top(a[0]*b[0]+2*s.u**4*dot(1)+2*s.v**2*dot(2)+s.u**4*dot(3)+rt(a[4]*b[4]))
+    def winding(s, drop=False):                                   # >= int W t^2 for every loop t of windings(); drop: planted error, int V t^2 L^2 = 0 for the near strings
+        f, no = s.f, [0]*4; mean, face = f.ring(no, 2), f.ring([1, 0, 0, 0], 2); disc = f.D(4); near = I(0) if drop else f.pair([0], [0]*3, (2, 0), (2, 0)); r = []
+        for rel in windings():
+            sq_ = [near if a == 'near' else disc for a in rel]    # int V t^2 S^2 for the four straight strings S
+            mix = [rt(sq_[0]*sq_[1]), rt(sq_[2]*sq_[3])]          # int V t^2 S S' for the two parallel pairs, by Cauchy-Schwarz
+            two = [big(near, mean) if a == 'near' else rt(I(2))*disc for a in rel]   # int V t^2 (S^2 - 1); in a disc the Haar mean of t^2 |chi_2| is at most 2^(1/2)
+            order = lambda z: sorted(z, key=lambda e: -mpf(e.b)); key = ('t', rel, drop)
+            s.d[key] = (mean, order([face]*4+mix), order(two), order(sq_+mix+mix), (34*s.u**6+s.sg)*s.r*s.g.ring(no, 4)); r.append(s.corr(key))
+        return big(*r)
     def flux(s, a, b, fac=2):                                     # a = (with L_0, with L_1, square)
         u = s.u; r = lambda a: 2*u**4*nn(a[2]-sq(a[0])-sq(a[1]))+(32*u**6+s.sg)*a[2]
         return top(fac*u**2*(a[0]*b[0]+a[1]*b[1])+rt(r(a)*r(b)))
+class NotCovered(ValueError): pass
 def correlators(x, T=TAB):
     Y = [Layered(x, 0, T), Layered(x, 1, T)]; M = lambda h: big(*(h(y) for y in Y)); z = [0, 0]; s1, s2, no, xx = (1, 0), (2, 0), (0, 0), (0, 1); C = {'Y': Y}
     pr = lambda y, A, B, i=0: y.f.pair(z, z, A, B); G = lambda y, A, B: y.r*y.g.pair(z, z, A, B)
@@ -144,9 +184,15 @@ def correlators(x, T=TAB):
     C['in'] = M(lambda y: y.alone(y.Vt, y.r*y.g.pair([0], [0]*3, s2, s2))); C['pr'] = M(lambda y: y.flux(e0(y), (y.Vt, y.Vt, y.gL)))
     q = lambda y: (pr(y, (3, 0), s1), pr(y, s2, s2), G(y, (4, 0), s2)); C['ab'] = M(lambda y: y.flux(q(y), e0(y))); C['aD'] = M(lambda y: y.flux(q(y), e1(y)))
     C['DX'] = M(lambda y: y.flux((y.f.ring([0]*4, 2, 1), pr(y, (1, 1), s1), y.r*y.g.ring([0]*4, 2, 2)), e1(y))); C['DY'] = M(lambda y: y.flux(e0(y), (pr(y, (1, 1), s1), pr(y, s2, xx), G(y, s2, (0, 2)))))
-    C['cr'] = M(lambda y: y.alone(2*y.f.D(4), I(64)/9*y.gD, False)); return C
-def upper(x, T=TAB, pick=None):
+    C['tt'] = M(lambda y: y.winding()); C['cr'] = M(lambda y: y.alone(2*y.f.D(4), I(64)/9*y.gD, False)); return C
+def upper(x, T=TAB, pick=None, plant=None):
     q, c = c1.ser(x); u, v = q[1], q[2]; w = correlators(x, T); Y = w['Y']; pre = (c1.ser(2*x)[1]/c**2)**24; d = correlators(2*x, T); G = top(pre*d['Y'][0].bounds(1, 1)[1]); g = {k: top(pre*d[k]) for k in ('LL', 'pp', 'aa', 'DD', 'XX', 'cr')}
+    loop = [w['tt'], d['tt']]                                     # int W t^2 for deformed strings and staircases, at x and at 2x
+    if plant:                                                     # planted error: another number, refused if it is below the proved one
+        for i, C in enumerate((w, d)):
+            if not plant(C).a >= loop[i].b: raise NotCovered('int W t^2 at %s: %s is below the proved bound %s' % (('b', '2b')[i], iv.nstr(plant(C).b, 6), iv.nstr(loop[i].b, 6)))
+            loop[i] = plant(C)
+    loop[1] = top(pre*loop[1])
     hexa, corner, join, fuse = [], [], [], []; r3 = rt(I(3)); s_a = sum((q[k]**2 for k in range(1, N)), I(0))+ERR; s_b = sum(((n+1)*q[n]**2 for n in range(1, N)), I(0))+ERR
     for y in Y:
         t4 = u**4*(y.neut+y.char)+4*v**2*y.gX+y.tail1; r = u**4*nn(2*y.g0-2*sq(y.V0)-sq(y.Vp)/2)+u**4*(sq(y.VL)+sq(y.Va)+2*sq(y.Vt))+16*u**6*y.g0+8*u**6*y.gL+2*u**4*t4
@@ -160,8 +206,8 @@ def upper(x, T=TAB, pick=None):
     sh = lambda cl, n: (sum((tabsum(T.t3, x, E, 2, cl) for E in (6, 8, 10)), I(0))/n)*G+rest(x, 3, 12, 2, (1,)*cl+(0,)*(3-cl))*G
     j66 = top(sh(0, 1)); j2 = top(j44+j46+j66); j = top(rt(j2))
     A2 = u**4*(4*sq(w['LL'])+8*sq(w['ad'])+4*sq(w['dg'])); An = u**2*(w['LL']+2*w['ad']+w['dg']); B2 = 32*u**6*(sq(w['in'])+sq(w['pr']))+4*u**8*g['LL']
-    D2 = sq(16*u**4*w['LL'])+32*u**10*g['LL']+sh(1, 3); T1 = sq(An*rt(A2)+B2)+sq(D2+B2)+2*B2*sq(An+rt(D2))
-    T2 = sq(8*u**4*(w['cr']+w['DD']+w['LL']))+16*u**10*(g['cr']+g['DD']+g['LL'])+sh(2, 3); ch = 3*T1+3*sq(T2)+sq(sh(3, 1))
+    D2 = sq(16*u**4*loop[0])+32*u**10*loop[1]+sh(1, 3); T1 = sq(An*rt(A2)+B2)+sq(D2+B2)+2*B2*sq(An+rt(D2))
+    T2 = sq(8*u**4*(w['cr']+w['DD']+loop[0]))+16*u**10*(g['cr']+g['DD']+loop[1])+sh(2, 3); ch = 3*T1+3*sq(T2)+sq(sh(3, 1))
     h = I(1)/16; cp, cm = c1.ser(x+h)[1], c1.ser(x-h)[1]; Up = [Layered(x+h, t, T) for t in (0, 1)]; Dn = [Layered(x-h, t, T) for t in (0, 1)]; z = []
     for k in range(4):
         m = [1]*k+[0]*(3-k); ori = [(m[i], *[1-2*m[l] for l in range(3) if l != i]) for i in range(3)]; bd = lambda F: [F[o[0]].bounds(o[1], o[2]) for o in ori]
@@ -225,21 +271,37 @@ def lower(x, show=False):
     l2 = a+x2/a+sq(rt(u**8*sq(V1)*(16*V2+240*V11))+rt(jn*cr))/sq(a)+x2*J3/(sq(a)*(a-jn)); cube = top(l2**4+sq(J3+sq(x2)/sq(a)))
     if show: print([iv.nstr(y, 9) for y in (iv.log(I4), iv.log(I3), iv.log(ring), iv.log(lay), iv.log(cube), J, J3, qa, cr)])
     return bot(256*iv.log(I4)-256*iv.log(I3)-64*iv.log(ring)-16*iv.log(lay)-4*iv.log(cube))
+def cells(name):
+    return [re.findall(r'[\d.]+', L)[:2] for L in open(os.path.join(HERE, name)) if L.startswith('[')]
+def cover(cl, end, thr, show=True):
+    """every b in (0, end]: P(2;b) <= 2 upper(right end) - lower(left end) < thr on each cell; the cells must join up from 0 to end"""
+    prev, worst = 0, I(0); num = lambda s: round(float(s)*10000)
+    for lo, hi in cl:
+        if num(lo) != prev or num(hi) <= prev: raise ValueError('cells do not join up at %s' % lo)
+        prev = num(hi); p = top(2*upper(I(hi))-(lower(I(lo)) if num(lo) else 0)); worst = big(worst, p); ok = p.b < I(thr).a
+        if show: print('cell [%s, %s] P <= %s' % (lo, hi, iv.nstr(p.b, 7)), '' if ok else 'FAILS', flush=True)
+        if not ok: raise ValueError('cell [%s, %s] is not below %s' % (lo, hi, thr))
+    if prev != num(end): raise ValueError('cells end at %s, not at %s' % (prev/1e4, end))
+    return worst
 if __name__ == '__main__':
-    dec = lambda s: I(s); thr = I('0.0445'); bad = 0
-    for s in ('0.3', '0.6', '0.77', '0.8', '0.82', '0.85'): print('b =', s, 'P(2;b) <=', iv.nstr(top(2*upper(dec(s))-lower(dec(s))), 8), flush=True)
-    cells = [re.findall(r'[\d.]+', L)[:3] for L in open(os.path.join(HERE, 'cover2.log')) if L.startswith('[')]; prev = '0.0000'
-    for lo, hi, val in cells:
-        assert lo == prev; prev = hi; p = top(2*upper(dec(hi))-(lower(dec(lo)) if float(lo) else 0)); ok = p.b < thr.a; bad += not ok
-        print('cell [%s, %s] P <= %s' % (lo, hi, iv.nstr(p, 7)), '' if ok else 'FAILS', flush=True)
-    assert prev == '0.8500'
-    def must_fail(name, f):
+    dec = lambda s: I(s); thr = I('0.0445'); bad = 0; P = lambda b, **k: top(2*upper(dec(b), **k)-lower(dec(b)))
+    for s in ('0.3', '0.6', '0.77', '0.8', '0.82', '0.85'): print('b =', s, 'P(2;b) <=', iv.nstr(P(s).b, 8), flush=True)
+    for s in ('0.85', '1.7'): C = correlators(dec(s)); print('int W t^2 at coupling', s, ': straight string', iv.nstr(C['LL'].b, 7), ' deformed string and staircase', iv.nstr(C['tt'].b, 7), flush=True)
+    for name, end, t in (('cover2.log', '0.85', '0.0445'), ('cover2_080.log', '0.8', '0.02171')):
+        cl = cells(name)
+        try: print('RESULT cover: %d cells of %s, every b in (0, %s], P(2;b) <= %s < %s' % (len(cl), name, end, iv.nstr(cover(cl, end, t).b, 7), t), flush=True)
+        except ValueError as e: bad += 1; print('FAILS:', name, e, flush=True)
+    def planted(name, f, want=False):
         global bad
-        try: ok = f()
-        except (ValueError, AssertionError): ok = False
-        print('must fail:', name, '-> ACCEPTED (error)' if ok else '-> rejected'); bad += ok
-    must_fail('b = 0.856', lambda: top(2*upper(dec('0.856'))-lower(dec('0.856'))).b < thr.a)
-    must_fail('only the class with three twists (contradicts P >= 0)', lambda: top(2*upper(dec('0.15'), pick=3)-lower(dec('0.15'))).b >= 0)
+        try: ok, why = bool(f()), ''
+        except (ValueError, AssertionError) as e: ok, why = False, '(%s)' % e
+        bad += ok != want; print('control:' if want else 'must fail:', name, '-> accepted' if ok else '-> rejected', why, '' if ok == want else 'ERROR', flush=True)
+    planted('number of a straight string for the loops t, b = 0.5', lambda: P('0.5', plant=lambda C: C['LL']).b < thr.a, True)
+    planted('number of a straight string for the loops t, b = 0.85', lambda: P('0.85', plant=lambda C: C['LL']).b < thr.a)
+    planted('terms y dropped in the bound for the loops t, b = 0.85', lambda: P('0.85', plant=lambda C: big(*(y.winding(True) for y in C['Y']))).b < thr.a)
+    planted('b = 0.856', lambda: P('0.856').b < thr.a)
+    planted('only the class with three twists (contradicts P >= 0)', lambda: P('0.15', pick=3).b >= 0)
     T = c1.Table(); T.t3 = [r[:9]+((r[9]*1000,) if r[0] == 1 and r[1] == 6 else (r[9],)) for r in T.t3]
-    must_fail('corrupted table (bound for one flux, E = 6, times 1000)', lambda: top(2*upper(dec('0.85'), T)-lower(dec('0.85'))).b < thr.a)
-    print('RESULT check2:', 'OK' if not bad else 'FAILED')
+    planted('corrupted table (bound for one flux, E = 6, times 1000)', lambda: P('0.85', T=T).b < thr.a)
+    cl = cells('cover2.log'); planted('list of cells with one cell left out', lambda: cover(cl[:1]+cl[2:], '0.85', '0.0445', False).b > 0)
+    print('RESULT check2:', 'OK' if not bad else 'FAILED'); sys.exit(bad > 0)

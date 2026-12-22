@@ -1,0 +1,281 @@
+structure QV.Continuum.TimeOrdered.{u_1} (W : Type u_1) [AddCommGroup W] [Module ℂ W] : Type u_1
+number of parameters: 3
+fields:
+  QV.Continuum.TimeOrdered.pos : Submodule ℂ W
+  QV.Continuum.TimeOrdered.one : W
+  QV.Continuum.TimeOrdered.τ : ℝ → W →ₗ[ℂ] W
+  QV.Continuum.TimeOrdered.prod : W →ₗ⋆[ℂ] W →ₗ[ℂ] W
+  QV.Continuum.TimeOrdered.one_mem : self.one ∈ self.pos
+  QV.Continuum.TimeOrdered.τ_zero : ∀ (A : W), (self.τ 0) A = A
+  QV.Continuum.TimeOrdered.τ_add : ∀ (s t : ℝ) (A : W), (self.τ (s + t)) A = (self.τ s) ((self.τ t) A)
+  QV.Continuum.TimeOrdered.τ_one : ∀ (t : ℝ), (self.τ t) self.one = self.one
+  QV.Continuum.TimeOrdered.τ_mem : ∀ {t : ℝ} {F : W}, 0 ≤ t → F ∈ self.pos → (self.τ t) F ∈ self.pos
+  QV.Continuum.TimeOrdered.one_prod : ∀ H ∈ self.pos, (self.prod self.one) H = H
+  QV.Continuum.TimeOrdered.prod_τ : ∀ {t : ℝ} {F H : W},
+      0 ≤ t → F ∈ self.pos → H ∈ self.pos → (self.prod ((self.τ t) F)) H = (self.τ (-t)) ((self.prod F) ((self.τ t) H))
+  QV.Continuum.TimeOrdered.dur : ∀ F ∈ self.pos,
+      ∃ (d₀ : ℝ), ∀ (d : ℝ), d₀ ≤ d → ∀ H ∈ self.pos, (self.τ d) ((self.prod F) H) ∈ self.pos
+constructor:
+  QV.Continuum.TimeOrdered.mk.{u_1} {W : Type u_1} [AddCommGroup W] [Module ℂ W] (pos : Submodule ℂ W) (one : W)
+    (τ : ℝ → W →ₗ[ℂ] W) (prod : W →ₗ⋆[ℂ] W →ₗ[ℂ] W) (one_mem : one ∈ pos) (τ_zero : ∀ (A : W), (τ 0) A = A)
+    (τ_add : ∀ (s t : ℝ) (A : W), (τ (s + t)) A = (τ s) ((τ t) A)) (τ_one : ∀ (t : ℝ), (τ t) one = one)
+    (τ_mem : ∀ {t : ℝ} {F : W}, 0 ≤ t → F ∈ pos → (τ t) F ∈ pos) (one_prod : ∀ H ∈ pos, (prod one) H = H)
+    (prod_τ : ∀ {t : ℝ} {F H : W}, 0 ≤ t → F ∈ pos → H ∈ pos → (prod ((τ t) F)) H = (τ (-t)) ((prod F) ((τ t) H)))
+    (dur : ∀ F ∈ pos, ∃ (d₀ : ℝ), ∀ (d : ℝ), d₀ ≤ d → ∀ H ∈ pos, (τ d) ((prod F) H) ∈ pos) : TimeOrdered W
+structure QV.Continuum.TimeOrdered.OSState.{u_1} {W : Type u_1} [AddCommGroup W] [Module ℂ W] (T : TimeOrdered W)
+  (S : W →ₗ[ℂ] ℂ) : Prop
+number of parameters: 5
+fields:
+  QV.Continuum.TimeOrdered.OSState.one : S T.one = 1
+  QV.Continuum.TimeOrdered.OSState.herm : ∀ F ∈ T.pos,
+      ∀ H ∈ T.pos, S ((T.prod F) H) = (starRingEnd ℂ) (S ((T.prod H) F))
+  QV.Continuum.TimeOrdered.OSState.nonneg : ∀ F ∈ T.pos, 0 ≤ (S ((T.prod F) F)).re
+  QV.Continuum.TimeOrdered.OSState.transl : ∀ (t : ℝ) (A : W), S ((T.τ t) A) = S A
+  QV.Continuum.TimeOrdered.OSState.cont : ∀ F ∈ T.pos,
+      ∀ H ∈ T.pos, ContinuousOn (fun (t : ℝ) => S ((T.prod F) ((T.τ t) H))) (Set.Ici 0)
+constructor:
+  QV.Continuum.TimeOrdered.OSState.mk.{u_1} {W : Type u_1} [AddCommGroup W] [Module ℂ W] {T : TimeOrdered W}
+    {S : W →ₗ[ℂ] ℂ} (one : S T.one = 1)
+    (herm : ∀ F ∈ T.pos, ∀ H ∈ T.pos, S ((T.prod F) H) = (starRingEnd ℂ) (S ((T.prod H) F)))
+    (nonneg : ∀ F ∈ T.pos, 0 ≤ (S ((T.prod F) F)).re) (transl : ∀ (t : ℝ) (A : W), S ((T.τ t) A) = S A)
+    (cont : ∀ F ∈ T.pos, ∀ H ∈ T.pos, ContinuousOn (fun (t : ℝ) => S ((T.prod F) ((T.τ t) H))) (Set.Ici 0)) :
+    T.OSState S
+structure QV.Continuum.TimeOrdered.OSContr.{u_1} {W : Type u_1} [AddCommGroup W] [Module ℂ W] (T : TimeOrdered W)
+  (S : W →ₗ[ℂ] ℂ) : Prop
+number of parameters: 5
+parents:
+  QV.Continuum.TimeOrdered.OSContr.toOSState : T.OSState S
+fields:
+  QV.Continuum.TimeOrdered.OSState.one : S T.one = 1
+  QV.Continuum.TimeOrdered.OSState.herm : ∀ F ∈ T.pos,
+      ∀ H ∈ T.pos, S ((T.prod F) H) = (starRingEnd ℂ) (S ((T.prod H) F))
+  QV.Continuum.TimeOrdered.OSState.nonneg : ∀ F ∈ T.pos, 0 ≤ (S ((T.prod F) F)).re
+  QV.Continuum.TimeOrdered.OSState.transl : ∀ (t : ℝ) (A : W), S ((T.τ t) A) = S A
+  QV.Continuum.TimeOrdered.OSState.cont : ∀ F ∈ T.pos,
+      ∀ H ∈ T.pos, ContinuousOn (fun (t : ℝ) => S ((T.prod F) ((T.τ t) H))) (Set.Ici 0)
+  QV.Continuum.TimeOrdered.OSContr.contr : ∀ F ∈ T.pos,
+      ∀ (t : ℝ), 0 ≤ t → (S ((T.prod F) ((T.τ t) F))).re ≤ (S ((T.prod F) F)).re
+constructor:
+  QV.Continuum.TimeOrdered.OSContr.mk.{u_1} {W : Type u_1} [AddCommGroup W] [Module ℂ W] {T : TimeOrdered W}
+    {S : W →ₗ[ℂ] ℂ} (toOSState : T.OSState S)
+    (contr : ∀ F ∈ T.pos, ∀ (t : ℝ), 0 ≤ t → (S ((T.prod F) ((T.τ t) F))).re ≤ (S ((T.prod F) F)).re) : T.OSContr S
+field notation resolution order:
+  QV.Continuum.TimeOrdered.OSContr, QV.Continuum.TimeOrdered.OSState
+def QV.Continuum.TimeOrdered.Decay.{u_1} : {W : Type u_1} →
+  [inst : AddCommGroup W] → [inst_1 : Module ℂ W] → TimeOrdered W → (W →ₗ[ℂ] ℂ) → ℝ → Prop :=
+fun {W : Type u_1} [AddCommGroup W] [Module ℂ W] (T : TimeOrdered W) (S : W →ₗ[ℂ] ℂ) (m : ℝ) =>
+  ∀ F ∈ T.pos,
+    ∀ H ∈ T.pos,
+      ∀ (t : ℝ),
+        0 ≤ t →
+          ‖S ((T.prod F) ((T.τ t) H)) - (starRingEnd ℂ) (S F) * S H‖ ≤
+            Real.exp (-(m * t)) * (√(T.var S F) * √(T.var S H))
+def QV.Continuum.TimeOrdered.var.{u_1} : {W : Type u_1} →
+  [inst : AddCommGroup W] → [inst_1 : Module ℂ W] → TimeOrdered W → (W →ₗ[ℂ] ℂ) → W → ℝ :=
+fun {W : Type u_1} [AddCommGroup W] [Module ℂ W] (T : TimeOrdered W) (S : W →ₗ[ℂ] ℂ) (F : W) =>
+  (S ((T.prod F) F)).re - ‖S F‖ ^ 2
+structure QV.Continuum.Construction.{u_1, u_2} {G : Type u_1} [Group G] [TopologicalSpace G] [MeasurableSpace G] {K : ℕ}
+  (ρ : G →* ↥(Matrix.unitaryGroup (Fin K) ℂ)) (dU : MeasureTheory.Measure G) {W : Type u_2} [AddCommGroup W]
+  [Module ℂ W] (T : TimeOrdered W) : Type (max u_1 u_2)
+number of parameters: 11
+fields:
+  QV.Continuum.Construction.n : ℕ → ℕ
+  QV.Continuum.Construction.n_pos : ∀ (N : ℕ), 0 < self.n N
+  QV.Continuum.Construction.n_dvd : ∀ (N : ℕ), self.n N ∣ self.n (N + 1)
+  QV.Continuum.Construction.n_large : Filter.Tendsto self.n Filter.atTop Filter.atTop
+  QV.Continuum.Construction.R : ℕ → ℕ
+  QV.Continuum.Construction.R_large : Filter.Tendsto self.R Filter.atTop Filter.atTop
+  QV.Continuum.Construction.β : ℕ → ℕ → ℝ
+  QV.Continuum.Construction.β_nonneg : ∀ᶠ (j : ℕ) (N : ℕ) in Filter.atTop, 0 ≤ self.β N (self.R j)
+  QV.Continuum.Construction.fn : (N j : ℕ) → W → Links G (cube (self.R j * self.n N)) → ℂ
+  QV.Continuum.Construction.fn_cont : ∀ (N j : ℕ) (A : W), Continuous (self.fn N j A)
+  QV.Continuum.Construction.fn_one : ∀ (N j : ℕ) (U : Links G (cube (self.R j * self.n N))), self.fn N j T.one U = 1
+  QV.Continuum.Construction.fn_slab : ∀ F ∈ T.pos,
+      ∃ (d₀ : ℕ), ∀ (d : ℕ), d₀ ≤ d → ∀ᶠ (j : ℕ) (N : ℕ) in Filter.atTop, InSlab (d * self.n N) (self.fn N j F)
+  QV.Continuum.Construction.fn_move : ∀ (A : W) (m i : ℕ),
+      ∀ᶠ (j : ℕ) (N : ℕ) in Filter.atTop,
+        ∀ (U : Links G (cube (self.R j * self.n N))),
+          self.fn N j ((T.τ (↑i / ↑(self.n m))) A) U = self.fn N j A (moveLinks (i * (self.n N / self.n m)) U)
+  QV.Continuum.Construction.fn_pair : ∀ F ∈ T.pos,
+      ∀ H ∈ T.pos,
+        ∀ (m i : ℕ),
+          ∀ᶠ (j : ℕ) (N : ℕ) in Filter.atTop,
+            ∀ (U : Links G (cube (self.R j * self.n N))),
+              self.fn N j ((T.prod F) ((T.τ (↑i / ↑(self.n m))) H)) U =
+                osPair (self.fn N j F) (i * (self.n N / self.n m)) (self.fn N j H) U
+  QV.Continuum.Construction.Sper : ℕ → W → ℂ
+  QV.Continuum.Construction.S : W →ₗ[ℂ] ℂ
+  QV.Continuum.Construction.lim_cutoff : ∀ (A : W),
+      ∀ᶠ (j : ℕ) in Filter.atTop,
+        Filter.Tendsto (fun (N : ℕ) => expect ρ dU (self.β N (self.R j)) (self.fn N j A)) Filter.atTop
+          (nhds (self.Sper j A))
+  QV.Continuum.Construction.lim_period : ∀ (A : W),
+      Filter.Tendsto (fun (j : ℕ) => self.Sper j A) Filter.atTop (nhds (self.S A))
+  QV.Continuum.Construction.cont_move : ∀ (A : W), Continuous fun (t : ℝ) => self.S ((T.τ t) A)
+  QV.Continuum.Construction.cont_pair : ∀ F ∈ T.pos,
+      ∀ H ∈ T.pos, ContinuousOn (fun (t : ℝ) => self.S ((T.prod F) ((T.τ t) H))) (Set.Ici 0)
+constructor:
+  QV.Continuum.Construction.mk.{u_1, u_2} {G : Type u_1} [Group G] [TopologicalSpace G] [MeasurableSpace G] {K : ℕ}
+    {ρ : G →* ↥(Matrix.unitaryGroup (Fin K) ℂ)} {dU : MeasureTheory.Measure G} {W : Type u_2} [AddCommGroup W]
+    [Module ℂ W] {T : TimeOrdered W} (n : ℕ → ℕ) (n_pos : ∀ (N : ℕ), 0 < n N) (n_dvd : ∀ (N : ℕ), n N ∣ n (N + 1))
+    (n_large : Filter.Tendsto n Filter.atTop Filter.atTop) (R : ℕ → ℕ)
+    (R_large : Filter.Tendsto R Filter.atTop Filter.atTop) (β : ℕ → ℕ → ℝ)
+    (β_nonneg : ∀ᶠ (j : ℕ) (N : ℕ) in Filter.atTop, 0 ≤ β N (R j)) (fn : (N j : ℕ) → W → Links G (cube (R j * n N)) → ℂ)
+    (fn_cont : ∀ (N j : ℕ) (A : W), Continuous (fn N j A))
+    (fn_one : ∀ (N j : ℕ) (U : Links G (cube (R j * n N))), fn N j T.one U = 1)
+    (fn_slab :
+      ∀ F ∈ T.pos, ∃ (d₀ : ℕ), ∀ (d : ℕ), d₀ ≤ d → ∀ᶠ (j : ℕ) (N : ℕ) in Filter.atTop, InSlab (d * n N) (fn N j F))
+    (fn_move :
+      ∀ (A : W) (m i : ℕ),
+        ∀ᶠ (j : ℕ) (N : ℕ) in Filter.atTop,
+          ∀ (U : Links G (cube (R j * n N))),
+            fn N j ((T.τ (↑i / ↑(n m))) A) U = fn N j A (moveLinks (i * (n N / n m)) U))
+    (fn_pair :
+      ∀ F ∈ T.pos,
+        ∀ H ∈ T.pos,
+          ∀ (m i : ℕ),
+            ∀ᶠ (j : ℕ) (N : ℕ) in Filter.atTop,
+              ∀ (U : Links G (cube (R j * n N))),
+                fn N j ((T.prod F) ((T.τ (↑i / ↑(n m))) H)) U = osPair (fn N j F) (i * (n N / n m)) (fn N j H) U)
+    (Sper : ℕ → W → ℂ) (S : W →ₗ[ℂ] ℂ)
+    (lim_cutoff :
+      ∀ (A : W),
+        ∀ᶠ (j : ℕ) in Filter.atTop,
+          Filter.Tendsto (fun (N : ℕ) => expect ρ dU (β N (R j)) (fn N j A)) Filter.atTop (nhds (Sper j A)))
+    (lim_period : ∀ (A : W), Filter.Tendsto (fun (j : ℕ) => Sper j A) Filter.atTop (nhds (S A)))
+    (cont_move : ∀ (A : W), Continuous fun (t : ℝ) => S ((T.τ t) A))
+    (cont_pair : ∀ F ∈ T.pos, ∀ H ∈ T.pos, ContinuousOn (fun (t : ℝ) => S ((T.prod F) ((T.τ t) H))) (Set.Ici 0)) :
+    Construction ρ dU T
+structure QV.Continuum.SlabPicture.{u_1} {G : Type u_1} [Group G] [TopologicalSpace G] [MeasurableSpace G] {N : ℕ}
+  (ρ : G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)) (dU : MeasureTheory.Measure G) (β : ℝ) (M : ℕ) : Type (max 1 u_1)
+number of parameters: 9
+fields:
+  QV.Continuum.SlabPicture.ι : Type
+  QV.Continuum.SlabPicture.l : self.ι → ℝ
+  QV.Continuum.SlabPicture.nonneg : ∀ (i : self.ι), 0 ≤ self.l i
+  QV.Continuum.SlabPicture.trace : ∀ (T : ℕ),
+      1 ≤ T → HasSum (fun (i : self.ι) => self.l i ^ T) (Z ρ dU β (Matrix.vecCons T fun (x : Fin 3) => M))
+  QV.Continuum.SlabPicture.X : ℕ → (Links G (cube M) → ℂ) → self.ι → self.ι → ℂ
+  QV.Continuum.SlabPicture.hs : ∀ (k : ℕ) (F : Links G (cube M) → ℂ),
+      1 ≤ k → k + 1 ≤ M → Continuous F → InSlab k F → HS (self.X k F)
+  QV.Continuum.SlabPicture.state : ∀ (k : ℕ) (F : Links G (cube M) → ℂ),
+      1 ≤ k →
+        k + 1 ≤ M →
+          Continuous F →
+            InSlab k F →
+              ↑(Z ρ dU β (cube M)) * expect ρ dU β F = ∑' (i : self.ι), ↑(self.l i ^ (M - k)) * self.X k F i i
+  QV.Continuum.SlabPicture.pair : ∀ (k s : ℕ) (F H : Links G (cube M) → ℂ),
+      1 ≤ k →
+        2 * k + s + 1 ≤ M →
+          Continuous F →
+            Continuous H →
+              InSlab k F →
+                InSlab k H →
+                  (self.X (2 * k + s) fun (U : Links G (cube M)) => osPair F s H (moveLinks k U)) =
+                    QV.Continuum.refl self.l (self.X k F) s (self.X k H)
+constructor:
+  QV.Continuum.SlabPicture.mk.{u_1} {G : Type u_1} [Group G] [TopologicalSpace G] [MeasurableSpace G] {N : ℕ}
+    {ρ : G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)} {dU : MeasureTheory.Measure G} {β : ℝ} {M : ℕ} (ι : Type) (l : ι → ℝ)
+    (nonneg : ∀ (i : ι), 0 ≤ l i)
+    (trace : ∀ (T : ℕ), 1 ≤ T → HasSum (fun (i : ι) => l i ^ T) (Z ρ dU β (Matrix.vecCons T fun (x : Fin 3) => M)))
+    (X : ℕ → (Links G (cube M) → ℂ) → ι → ι → ℂ)
+    (hs : ∀ (k : ℕ) (F : Links G (cube M) → ℂ), 1 ≤ k → k + 1 ≤ M → Continuous F → InSlab k F → HS (X k F))
+    (state :
+      ∀ (k : ℕ) (F : Links G (cube M) → ℂ),
+        1 ≤ k →
+          k + 1 ≤ M →
+            Continuous F →
+              InSlab k F → ↑(Z ρ dU β (cube M)) * expect ρ dU β F = ∑' (i : ι), ↑(l i ^ (M - k)) * X k F i i)
+    (pair :
+      ∀ (k s : ℕ) (F H : Links G (cube M) → ℂ),
+        1 ≤ k →
+          2 * k + s + 1 ≤ M →
+            Continuous F →
+              Continuous H →
+                InSlab k F →
+                  InSlab k H →
+                    (X (2 * k + s) fun (U : Links G (cube M)) => osPair F s H (moveLinks k U)) =
+                      QV.Continuum.refl l (X k F) s (X k H)) :
+    SlabPicture ρ dU β M
+def QV.Continuum.SlabFormula.{u_1} : {G : Type u_1} →
+  [inst : Group G] →
+    [TopologicalSpace G] →
+      [inst_2 : MeasurableSpace G] →
+        {N : ℕ} → (G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)) → MeasureTheory.Measure G → Prop :=
+fun {G : Type u_1} [Group G] [TopologicalSpace G] [MeasurableSpace G] {N : ℕ}
+    (ρ : G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)) (dU : MeasureTheory.Measure G) =>
+  ∀ (β : ℝ) (M : ℕ), 0 ≤ β → 1 ≤ M → Nonempty (SlabPicture ρ dU β M)
+def QV.Continuum.BoxTest.{u_1} : {G : Type u_1} →
+  [inst : Group G] →
+    [inst_1 : MeasurableSpace G] →
+      {N : ℕ} → (G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)) → MeasureTheory.Measure G → ℝ → ℕ → Prop :=
+fun {G : Type u_1} [Group G] [MeasurableSpace G] {N : ℕ} (ρ : G →* ↥(Matrix.unitaryGroup (Fin N) ℂ))
+    (dU : MeasureTheory.Measure G) (β : ℝ) (L : ℕ) =>
+  2 * Real.log (Z ρ dU β ![L, 2 * L, 2 * L, 2 * L]) - Real.log (Z ρ dU β ![2 * L, 2 * L, 2 * L, 2 * L]) ≤ 1 / 46
+def QV.Continuum.expect.{u_1} : {G : Type u_1} →
+  [inst : Group G] →
+    [inst_1 : MeasurableSpace G] →
+      {N : ℕ} →
+        (G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)) → MeasureTheory.Measure G → ℝ → {n : Fin 4 → ℕ} → (Links G n → ℂ) → ℂ :=
+fun {G : Type u_1} [Group G] [MeasurableSpace G] {N : ℕ} (ρ : G →* ↥(Matrix.unitaryGroup (Fin N) ℂ))
+    (dU : MeasureTheory.Measure G) (β : ℝ) {n : Fin 4 → ℕ} (F : Links G n → ℂ) =>
+  (∫ (U : Links G n),
+      F U * ↑(Real.exp (-wilsonAction ρ β U)) ∂MeasureTheory.Measure.pi fun (x : Site n × Fin 4) => dU) /
+    ↑(Z ρ dU β n)
+def QV.LatticeGauge.Z.{u_1} : {G : Type u_1} →
+  [inst : Group G] →
+    {N : ℕ} →
+      (G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)) →
+        [inst : MeasurableSpace G] → MeasureTheory.Measure G → ℝ → (Fin 4 → ℕ) → ℝ :=
+fun {G : Type u_1} [Group G] {N : ℕ} (ρ : G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)) [MeasurableSpace G]
+    (dU : MeasureTheory.Measure G) (β : ℝ) (n : Fin 4 → ℕ) =>
+  ∫ (U : Links G n), Real.exp (-wilsonAction ρ β U) ∂MeasureTheory.Measure.pi fun (x : Site n × Fin 4) => dU
+def QV.LatticeGauge.wilsonAction.{u_1} : {G : Type u_1} →
+  [inst : Group G] → {n : Fin 4 → ℕ} → {N : ℕ} → (G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)) → ℝ → Links G n → ℝ :=
+fun {G : Type u_1} [Group G] {n : Fin 4 → ℕ} {N : ℕ} (ρ : G →* ↥(Matrix.unitaryGroup (Fin N) ℂ)) (β : ℝ)
+    (U : Links G n) =>
+  β * ∑ x : Site n, ∑ μ : Fin 4, ∑ ν > μ, (1 - (↑(ρ (plaquette U x μ ν))).trace.re / ↑N)
+def QV.LatticeGauge.plaquette.{u_1} : {G : Type u_1} →
+  [Group G] → {n : Fin 4 → ℕ} → Links G n → Site n → Fin 4 → Fin 4 → G :=
+fun {G : Type u_1} [Group G] {n : Fin 4 → ℕ} (U : Links G n) (x : Site n) (μ ν : Fin 4) =>
+  U (x, μ) * U (next μ x, ν) * (U (next ν x, μ))⁻¹ * (U (x, ν))⁻¹
+@Construction.osState : ∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [IsTopologicalGroup G]
+  [CompactSpace G] [SecondCountableTopology G] [inst_5 : MeasurableSpace G] [BorelSpace G] {K : ℕ}
+  {ρ : G →* ↥(Matrix.unitaryGroup (Fin K) ℂ)} {dU : MeasureTheory.Measure G} {W : Type u_2} [inst_7 : AddCommGroup W]
+  [inst_8 : Module ℂ W] {T : TimeOrdered W} (C : Construction ρ dU T) [MeasureTheory.IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant], Continuous ⇑ρ → SlabFormula ρ dU → T.OSState C.S
+@Construction.decay_of_test : ∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [IsTopologicalGroup G]
+  [CompactSpace G] [SecondCountableTopology G] [inst_5 : MeasurableSpace G] [BorelSpace G] {K : ℕ}
+  {ρ : G →* ↥(Matrix.unitaryGroup (Fin K) ℂ)} {dU : MeasureTheory.Measure G} {W : Type u_2} [inst_7 : AddCommGroup W]
+  [inst_8 : Module ℂ W] {T : TimeOrdered W} (C : Construction ρ dU T) [MeasureTheory.IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant],
+  Continuous ⇑ρ →
+    SlabFormula ρ dU →
+      ∀ {R₀ : ℕ},
+        1 ≤ R₀ →
+          (∀ᶠ (j : ℕ) in Filter.atTop, ∃ᶠ (N : ℕ) in Filter.atTop, BoxTest ρ dU (C.β N (C.R j)) (R₀ * C.n N)) →
+            T.Decay C.S (109e-4 / ↑R₀)
+@Construction.mass_gap_of_test : ∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [IsTopologicalGroup G]
+  [CompactSpace G] [SecondCountableTopology G] [inst_5 : MeasurableSpace G] [BorelSpace G] {K : ℕ}
+  {ρ : G →* ↥(Matrix.unitaryGroup (Fin K) ℂ)} {dU : MeasureTheory.Measure G} {W : Type u_2} [inst_7 : AddCommGroup W]
+  [inst_8 : Module ℂ W] {T : TimeOrdered W} (C : Construction ρ dU T) [MeasureTheory.IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant],
+  Continuous ⇑ρ →
+    SlabFormula ρ dU →
+      ∀ {R₀ : ℕ},
+        1 ≤ R₀ →
+          (∀ᶠ (j : ℕ) in Filter.atTop, ∃ᶠ (N : ℕ) in Filter.atTop, BoxTest ρ dU (C.β N (C.R j)) (R₀ * C.n N)) →
+            ∃ (hS : T.OSContr C.S),
+              (∀ (t : NNReal) (v : TimeOrdered.Hil hS),
+                  inner ℂ (TimeOrdered.Ω hS) v = 0 → ‖(TimeOrdered.E hS t) v‖ ≤ Real.exp (-(109e-4 / ↑R₀ * ↑t)) * ‖v‖) ∧
+                (∀ (t : NNReal) (v : TimeOrdered.Hil hS),
+                    0 < t → (TimeOrdered.E hS t) v = v → v = inner ℂ (TimeOrdered.Ω hS) v • TimeOrdered.Ω hS) ∧
+                  (∀ (t : NNReal),
+                      spectrum ℂ (TimeOrdered.E hS t) ⊆
+                        insert 1 (Metric.closedBall 0 (Real.exp (-(109e-4 / ↑R₀ * ↑t))))) ∧
+                    ∀ (v h : TimeOrdered.Hil hS),
+                      inner ℂ (TimeOrdered.Ω hS) v = 0 →
+                        Filter.Tendsto (fun (t : NNReal) => ↑(↑t)⁻¹ • (v - (TimeOrdered.E hS t) v))
+                            (nhdsWithin 0 (Set.Ioi 0)) (nhds h) →
+                          109e-4 / ↑R₀ * ‖v‖ ^ 2 ≤ (inner ℂ v h).re
+'QV.Continuum.Construction.mass_gap_of_test' depends on axioms: [propext, Classical.choice, Quot.sound]

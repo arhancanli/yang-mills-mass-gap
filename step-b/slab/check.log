@@ -1,0 +1,12 @@
+2026-12-23 02:11 +0400  Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+words    OK
+reused   YMBox sha256=ba5eee95d1695dd1
+reused   Trace sha256=8dba9c50d8efdf91
+reused   Fock sha256=1f95c6289feccdc8
+reused   YMThreshold sha256=e46296f3aa334bd8
+build    SUN exit=0 time=103s sha256=6ef9f68a98d00ac6
+reused   Lattice sha256=9b7202c11d8cb220
+reused   YMWeakBox sha256=95bf3948fa752140
+reused   Reorder sha256=a5e465a9e53f086b
+reused   Shapes sha256=4bd91b154df27b9c
+reused   Wilson sha256=be60bd1a7ff47312
