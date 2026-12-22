@@ -47,3 +47,6 @@ CUBE n=3 b=2.400 u_n=0.639434 u_2n=0.631497 dD/db=61.712 err=0.887 ratio=69.5  p
 CUBE n=3 b=2.800 u_n=0.702933 u_2n=0.699626 dD/db=25.719 err=0.427 ratio=60.3  pred_large_b=13.24  sweeps=177939,25200
 CUBE n=3 b=3.500 u_n=0.769886 u_2n=0.767992 dD/db=14.730 err=0.339 ratio=43.4  pred_large_b=9.85  sweeps=176694,25911
 CUBE n=3 b=5.000 u_n=0.843437 u_2n=0.842469 dD/db=7.526 err=0.213 ratio=35.4  pred_large_b=6.36  sweeps=182495,26591
+CUBE n=6 b=2.300 u_n=0.602928 u_2n=0.602204 dD/db=90.073 err=12.648 ratio=7.1  pred_large_b=17.61  sweeps=34031,4850
+CUBE n=6 b=2.600 u_n=0.670543 u_2n=0.670133 dD/db=50.933 err=5.162 ratio=9.9  pred_large_b=14.69  sweeps=34444,4881
+RESULT done Wed Dec 23 01:47:31 +04 2026

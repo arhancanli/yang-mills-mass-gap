@@ -16,7 +16,7 @@ PROVED = full argument here, **NOT REFEREED**. MEASURED = Monte Carlo, one progr
 | 3 | **Certified boxes** | lattice gap for b up to about 1.2 or 1.3 | No, and it cannot (section 3.3) | **negative beyond 1.3**: numbers in 4.1 |
 | 4 | **Response lemma** (compare box numbers, not actions) | removes one of three missing pieces of any comparison of two theories | No, a lemma and not a route | the version with measures in place of actions is already excluded by REMAINDER |
 
-3. **Certified boxes cannot be the main line up to b = 2.3.** Test 4.1: on the slice 3^3, with a better tail bound (Lemma 1), one must keep 10^8 to 10^12 spin-network states at b = 1.3, 10^12 to 10^16 at 1.5 and more than 10^25 at 1.9. At size 4, b = 2.1, the mean label sum is already 47.
+3. **Certified boxes cannot be the main line up to b = 2.3.** Test 4.1: on the slice 3^3, with a better tail bound (Lemma 1), one must keep 10^8 to 10^12 spin-network states at b = 1.3, 10^12 to 10^16 at 1.5 and more than 10^25 at 1.9; a contraction layer by layer needs a bond of about 10^11 already at 1.5. At size 4, b = 2.1, the mean label sum is already 47.
 4. Dropped, each with its reason in section 5: bounds by Migdal-Kadanoff decimation, pointwise convexity of a renormalised potential, rigorous sampling, tensor contraction with certified error, other actions, a gap along a subsequence, a gap for almost every coupling, paths through Higgs or twisted phases.
 
 ## 1. Intuition
@@ -57,7 +57,7 @@ A route is dropped if its key statement would also hold for one of these: U(1) a
 
 ### 3.3 Rank 3. Certified boxes at growing size and coupling
 **What it can give for the whole problem.** A lattice gap at fixed b, on a longer interval. Nothing about the continuum: the comparison of cutoffs is not touched, and at any coupling where it could start (b above 10) the box has more than 10^9 sites a side.
-**Known.** b <= 0.77 at T = 2 (SEEDS, not refereed). Ceilings of the test itself: b = 1.3 to 1.4 at T = 2, about 1.9 at T = 3, 2.1 at T = 4, 2.25 at T = 6 (EVIDENCE).
+**Known.** b <= 0.85 at T = 2 (../seeds/v2/SEEDS2.md, 23 Dec, being refereed; 0.77 in SEEDS). Ceilings of the test itself: b = 1.3 to 1.4 at T = 2, about 1.9 at T = 3, 2.1 at T = 4, 2.25 at T = 6 (EVIDENCE).
 **An improvement of the tail bound.** SEEDS bounds everything above a label cut by u^(R+2) times int W^2, which counts all plaquettes of the slice.
 > **Lemma 1 (PROVED).** Slice transfer operator T = K^(1/2) W K^(1/2), K diagonal in spin networks with eigenvalue prod u_(n_l)(b), W >= 0 multiplication, u_n = I_(n+1)/I_1, P = projection on label sums at most R, R_0 = next label sum, b' > b. Then for every integer n >= 1
 >   **(Tr T^n)^(1/n) <= (Tr (PTP)^n)^(1/n) + z^(-R_0) Z(b',b)^(1/n),**
@@ -66,7 +66,7 @@ A route is dropped if its key statement would also hold for one of these: U(1) a
 
 The same holds in each flux sector. In Lemma 1 only a rough bound on Z(b',b) is needed (within a factor e^2 or so); such a bound is not supplied here.
 **Missing.** (a) A rigorous rough bound for Z(b',b). (b) The matrix elements between kept states: expectations in the 3D theory on the slice. (c) A lower bound for log Z((2T)^4) correct to about 10^-3, from a trial vector on 192 links (T = 2) or 648 links (T = 3).
-**Test.** Section 4.1. **Result: T = 2 can perhaps be pushed to 1.2, at most 1.3; T = 3 never becomes useful**, because it is needed only for b > 1.3.
+**Test.** Section 4.1. **Result: T = 2 can perhaps be pushed to 1.2, at most 1.3 (SEEDS2 has the same estimate). T = 3, needed only for b > 1.3, is out of reach there for both schemes we know:** listing the states of the slice, and the contraction layer by layer proposed in SEEDS2, section 9.
 **Other algorithmic ideas for b = 2.3, all negative.** *Signs and convergent expansions:* end between 0.8 and 1.2 (CERTIFICATE2). *Tensor contraction:* a cut link carries label 1 or higher with probability 0.38 at b = 2.3, w = 3 (0.13 at 1.9), each with (n+1)^2 states, so the bond dimension grows exponentially with the area of the cut; no certified truncation error is known for such networks in 4D (WATCH I7). *Rigorous sampling:* section 5.
 
 ### 3.4 Rank 4. Response of the box number instead of the size of the remainder
@@ -94,7 +94,7 @@ This needs no constant per site, no volume factor and no action: only the law of
 | 3^3, 6 | 1.9 / 2.3 | 10.8 / 34.6 | 6.7 / 9.0 | 0.87 / 0.62 | 0.13 / 0.34 |
 | 4^3, 8 | 1.9 / 2.1 | 25.2 / 46.9 | 10.1 / 13.2 | 0.87 / 0.77 | 0.12 / 0.22 |
 
-*Cut needed.* Label sum up to which states must be kept so that the last term of Lemma 1, relative to (Tr T^n)^(1/n), is below 5 x 10^-3 and below 3 x 10^-4. Z(b',b) MEASURED, best b'. The box number needs about 10^-4 to 6 x 10^-4, because errors are multiplied by about 32 (T = 2) or 48 (T = 3) on the way from the small slice to P. "Old" = u^(E) c^(plaquettes) <= 5 x 10^-3, c = c_0(2b)/c_0(b)^2, without volume factors. States = number of gauge-invariant spin networks at that label sum (saddle point; checked: 10^5.9 against the enumerated 605 772 at 2^3, E = 10).
+*Cut needed.* Label sum up to which states must be kept so that the last term of Lemma 1, relative to (Tr T^n)^(1/n), is below 5 x 10^-3 and below 3 x 10^-4. Z(b',b) MEASURED, best b'. The box number needs about 10^-4 to 6 x 10^-4, because errors are multiplied by about 32 (T = 2) or 48 (T = 3) on the way from the small slice to P. "Old" = u^(E) c^(plaquettes) <= 5 x 10^-3, c = c_0(2b)/c_0(b)^2, without volume factors. States = number of gauge-invariant spin networks at that label sum (saddle point; checked at 2^3: 10^5.8, 10^6.9, 10^7.9, 10^8.9 at E = 10, 12, 14, 16, exact 10^5.78, 10^6.84, 10^7.85, 10^8.82 in SEEDS2).
 
 | slice | b | old cut | Lemma 1, 5e-3 | Lemma 1, 3e-4 | states at these two cuts |
 |---|---|---|---|---|---|
@@ -109,10 +109,23 @@ This needs no constant per site, no volume factor and no action: only the law of
 | 3^3 | 1.7 | 49 | 29 | 37 | 10^17.6, 10^22.1 |
 | 3^3 | 1.9 | 62 | 43 | 51 | > 10^25, 10^29.3 |
 
-*Reading it.* Symmetry (8 x 48 at 2^3, 27 x 48 at 3^3, and flux sectors) removes 3 to 4 decades. So 2^3 is possible in size up to about b = 1.2 or 1.3, where the test ends anyway. For 3^3 Lemma 1 halves the cut, which divides the number of states by 10^8 to 10^10 against the old bound, but at b = 1.3, where this slice would first be needed, 10^8.6 to 10^11.7 states remain, with a block between them. **The line ends at b of about 1.3.** The wall is not the loss in the bounds: at b = 1.9 the exact state itself has E = 11 +- 7 on 3^3, and at size 4, b = 2.1, E = 47 +- 13. Any method that lists electric states meets it.
+*Reading it.* Symmetry (8 x 48 at 2^3, 27 x 48 at 3^3, and flux sectors) removes 3 to 4 decades. So 2^3 is possible in size up to about b = 1.2 or 1.3, where the test ends anyway. For 3^3 Lemma 1 halves the cut, which divides the number of states by 10^8 to 10^10 against the old bound, but at b = 1.3, where this slice would first be needed, 10^8.6 to 10^11.7 states remain, with a block between them. 
+*Layer by layer (layers.py, layers.log).* SEEDS2, section 9 proposes a label cut in each 3 x 3 layer of the slice 3^3: about 14 at b = 1.5 and 20 at 1.9. The bond of such a contraction is the set of layer states with an open spin at every site. Their number (saddle point; checked on 2 x 2 against exact counts, 10^4.60 for 10^4.55) is 10^9.0, 10^10.3, 10^11.6, 10^14.8 at label sums 10, 12, 14, 20. So this scheme does not remove the wall either.
+**The line ends at b of about 1.3.** The wall is not the loss in the bounds: at b = 1.9 the exact state itself has E = 11 +- 7 on 3^3, and at size 4, b = 2.1, E = 47 +- 13. Any method that lists electric states meets it. (The link labels themselves carry little entropy at b = 1.6, about 0.25 per link, so a different, adapted basis is not excluded; none with a proved tail is known to us.)
 
 ### 4.2 The sign of u_b(n) - u_b(2n) (sign.log, filters.log F4)
-@@SIGN@@
+dD/db is 2^d d n^d [u_b(n) - u_b(2n)]; negative at large b would refute the pointwise form.
+
+| Model | points | result |
+|---|---|---|
+| 2D O(4), n = 4, 8, 16, 32, b = 1 to 3.5 | 20 | positive wherever it is resolved; at n = 32: 6.0(1.6), 6.5(1.1), 2.2(7) at b = 2, 2.5, 3.5 |
+| 2D O(3), same n, b = 1 to 2.5 | 20 | the same; at n = 32: 5.1(1.6), 17.6(1.4), 4.8(1.2), 2.7(7) at b = 1.4, 1.6, 1.8, 2.5 |
+| 4D SU(2), n = 3 | 6 | 69.5(1.2), 151.9(1.0), 61.7(9), 25.7(4), 14.7(3), 7.5(2) at b = 2, 2.2, 2.4, 2.8, 3.5, 5; the limit formula gives 6.4 at b = 5 |
+| 4D SU(2), n = 6 | 2 | 90(13), 51(5) at b = 2.3, 2.6 |
+| N = infinity, 2D, n = 2 to 64, b = 0.05 to 10 | 63 | >= 0 up to rounding, as proved |
+| planted: 2D Ising, exact values 1.397, 0.659, -0.066 | 3 | 1.383(49), 0.72(14), **-0.073(9)**: the program does see a wrong sign |
+
+Of the 40 points in 2D, 33 are positive by more than 3 standard errors and none lies more than 1 standard error below 0; the three negative values (-0.5(5), -0.7(1.1), -0.9(1.3)) are at b = 1, n = 16 and 32, where the box is far larger than the correlation length and the true value is near 0. **The sign survives. This is evidence at small n, not a proof, and it decides nothing at large R.**
 
 ### 4.3 Quick filters (filters.py, filters.log)
 - *F1, Migdal-Kadanoff in d = 4.* The upper bound for (log Z)/site at b = 2.3 is too large by at least 0.41; P allows about 10^-6. As a flow: SU(2) reaches strong coupling in 8 steps from b = 2.3. U(1) at b = 1.2 to 2 does not move visibly in 2000 steps, so the numbers do not show the quoted failure for U(1) (../gap-routes/ROUTES.md); the reason for dropping the route is the loss per site.
@@ -135,7 +148,7 @@ This needs no constant per site, no volume factor and no action: only the law of
 
 1. Route 3.1: the 1/N correction, then 2D O(4). It is the only item that is weaker than the open statement, about the right theory, and not excluded by a filter.
 2. Route 3.2, test (1): read the 3D text for its explicit cutoff before anything is computed.
-3. Route 3.3: stop at T = 2. Go from 0.77 towards 1.2 only if a lattice gap on a longer interval is wanted for its own sake; b = 0.8138 is the figure to pass (claimed by H. T. Rajabu for free boundaries).
+3. Route 3.3: stop at T = 2. Going from 0.85 towards 1.2 (../seeds) lengthens the interval of a lattice gap and has its own value; it does not approach the open statement. Do not start T = 3 with the present schemes.
 4. Say openly in the paper that the middle range has no method, ours or others', and that certified boxes do not approach it.
 
 ## 7. Self-review
@@ -149,4 +162,4 @@ This needs no constant per site, no volume factor and no action: only the law of
 - One author, one program for each number; the 4D update code is the one of ../evidence. At times two of our single-threaded programs ran at once.
 
 ## 8. Files
-r4.c (4D: cubes, electric labels, two couplings), on2d.c (2D O(N)), tail.py, filters.py, run.sh (all runs; needs BIN = a directory outside this folder for the programs), elec.log, tail.log, tail_eval.log, sign.log, filters.log. Nothing running, nothing committed.
+r4.c (4D: cubes, electric labels, two couplings), on2d.c (2D O(N)), tail.py, layers.py, filters.py, run.sh (Monte Carlo runs; needs BIN = a directory outside this folder for the programs; `run.sh elec` also repeats elec.log), elec.log, tail.log, tail_eval.log, layers.log, sign.log, planted.log, filters.log. The line for 2D Ising in sign.log is too noisy to show the sign; planted.log has the resolved cases. Nothing running, nothing committed.

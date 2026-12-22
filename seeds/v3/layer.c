@@ -4,7 +4,7 @@
    on (k2,k1) and (k0,k3).  V = product of w over the faces of the layer = (even faces)(odd faces); each half is a tensor product over sites.
    Matrix elements <c|V|a> = sum over d of <c|even|d><d|odd|a>: exact finite sums, only the face label is cut at NMAX.
    usage: layer V  LX LY J... EC EA NMAX b out     (tables <c|V|a>, E_c <= EC, E_a <= EA; the pieces listed below)
-          layer F  LX LY J... ES EB out            (products <d|A B>, A with outer legs J, B closed, E_A + E_B <= ES, E_B <= EB)
+          layer F  LX LY J... J2... J3... ES EB ED out   (products <d|A B>: outer legs J of A, J2 of B, coupled to J3; E_A+E_B <= ES, E_B <= EB, E_d <= ED)
           layer S  LX LY J... EA                   (only the numbers of states by E)
    Pieces of V: 0,1: V(b) without / with a twist (one even face carries (-1)^n); 2,3: d/db; 4,5: d^2/db^2; 6,7: V(2b).
    All weights are normalised: w = sum (n+1) u_n(b) chi_n, u_n = I_{n+1}(b)/I_1(b). */
@@ -19,8 +19,12 @@ typedef unsigned __int128 U; typedef uint64_t u64; typedef long double LD;
 #define ML 32
 static int LX,LY,NS,NL,NF,J[MS],leg[MS][4],ef[ML],of[ML],pe[MS][2],po[MS][2],end1[ML],end2[ML];
 static LD fac[200];
-static void *xm(size_t n){void*p=malloc(n?n:1);if(!p){fprintf(stderr,"memory\n");exit(2);}return p;}
-static void *xr(void*q,size_t n){void*p=realloc(q,n);if(!p){fprintf(stderr,"memory\n");exit(2);}return p;}
+/* all memory goes through xm/xr/xf: live bytes are counted and the program stops above LAYER_GB (default 4) */
+static size_t live,peak,capb;
+static void chk(void){if(!capb){const char*e=getenv("LAYER_GB");capb=(size_t)((e?atof(e):4.0)*1e9);}if(live>peak)peak=live;if(live>capb){fprintf(stderr,"memory cap reached: %.2f GB wanted\n",live/1e9);exit(4);}}
+static void *xm(size_t n){live+=n;chk();size_t*p=malloc(n+16);if(!p){fprintf(stderr,"memory\n");exit(2);}p[0]=n;return p+2;}
+static void xf(void*q){if(q){size_t*p=(size_t*)q-2;live-=p[0];free(p);}}
+static void *xr(void*q,size_t n){if(!q)return xm(n);size_t*p=(size_t*)q-2;live+=n;chk();live-=p[0];p=realloc(p,n+16);if(!p){fprintf(stderr,"memory\n");exit(2);}p[0]=n;return p+2;}
 static inline int tri(int a,int b,int c){return !((a+b+c)&1)&&c<=a+b&&c>=abs(a-b);}
 #ifndef Z2
 static LD del(int a,int b,int c){return fac[(a+b-c)/2]*fac[(a-b+c)/2]*fac[(-a+b+c)/2]/fac[(a+b+c)/2+1];}
@@ -52,6 +56,8 @@ static void trees(int k0,int k1,int k2,int k3,int Jx,TR*t){t->n=0;
   for(int j=abs(k0-k1);j<=k0+k1;j+=2)for(int i=abs(k2-k3);i<=k2+k3;i+=2)if(tri(j,i,Jx)){if(t->n>=64){fprintf(stderr,"trees\n");exit(3);}t->a[t->n]=j;t->b[t->n++]=i;}
 #endif
 }
+/* trees of a middle state d that the even half can reach: it keeps (j,j') of the state c, so j,j' <= JC = largest coupling of any c */
+static int JC=99;static void dtrees(int k0,int k1,int k2,int k3,int Jx,TR*t,int*full){TR f;trees(k0,k1,k2,k3,Jx,&f);t->n=0;for(int i=0;i<f.n;i++)if(f.a[i]<=JC&&f.b[i]<=JC){t->a[t->n]=f.a[i];t->b[t->n]=f.b[i];if(full)full[t->n]=i;t->n++;}}
 #ifdef Z2
 static inline double corner(int ka,int kb,int j,int n,int kc,int kd){return kc==((ka+n)&1)&&kd==((kb+n)&1);}
 #else
@@ -65,7 +71,7 @@ static double *ctab;static inline double corner(int ka,int kb,int j,int n,int kc
 typedef struct{u64*k;void**v;size_t cap,n;}H;
 static inline u64 mixh(u64 x){x^=x>>31;x*=0x9e3779b97f4a7c15ULL;x^=x>>29;x*=0xbf58476d1ce4e5b9ULL;return x^x>>32;}
 static void hinit(H*h,size_t c){h->cap=c;h->n=0;h->k=xm(8*c);h->v=xm(8*c);memset(h->k,0xff,8*c);}
-static void**hget(H*h,u64 key){if(2*h->n>h->cap){H g;hinit(&g,2*h->cap);for(size_t i=0;i<h->cap;i++)if(h->k[i]!=~0ULL){void**p=hget(&g,h->k[i]);*p=h->v[i];}free(h->k);free(h->v);*h=g;}
+static void**hget(H*h,u64 key){if(2*h->n>h->cap){H g;hinit(&g,2*h->cap);for(size_t i=0;i<h->cap;i++)if(h->k[i]!=~0ULL){void**p=hget(&g,h->k[i]);*p=h->v[i];}xf(h->k);xf(h->v);*h=g;}
   size_t i=mixh(key)&(h->cap-1);while(h->k[i]!=~0ULL&&h->k[i]!=key)i=(i+1)&(h->cap-1);if(h->k[i]==~0ULL){h->k[i]=key;h->v[i]=0;h->n++;}return&h->v[i];}
 static H hR,hS,hF;
 typedef struct{int n;double m[];}MAT;
@@ -83,7 +89,7 @@ static MAT*Rm(int k0,int k1,int k2,int k3,int Jx){                             /
   }*p=r;return r;}
 static MAT*Sm(const int*k,const int*q,int n21,int n03,int Jx){                 /* odd faces at a site: [out][in] in trees A, row length = number of trees of k */
   u64 key=0;for(int i=0;i<4;i++)key=key<<10|(u64)k[i]<<5|(u64)q[i];key=(key<<4|(u64)n21)<<4|(u64)n03;key=key<<3|(u64)Jx;void**p=hget(&hS,key);if(*p)return*p;
-  TR ka,kb,qa,qb;trees(k[0],k[1],k[2],k[3],Jx,&ka);trees(k[2],k[1],k[0],k[3],Jx,&kb);trees(q[0],q[1],q[2],q[3],Jx,&qa);trees(q[2],q[1],q[0],q[3],Jx,&qb);
+  TR ka,kb,qa,qb;int fu[64],qn;trees(k[0],k[1],k[2],k[3],Jx,&ka);trees(k[2],k[1],k[0],k[3],Jx,&kb);dtrees(q[0],q[1],q[2],q[3],Jx,&qa,fu);trees(q[2],q[1],q[0],q[3],Jx,&qb);qn=qb.n;
   MAT*s=xm(sizeof(MAT)+8*(size_t)(ka.n*qa.n+1));s->n=ka.n;memset(s->m,0,8*(size_t)(ka.n*qa.n+1));
   if(ka.n&&qa.n){MAT*r=Rm(k[0],k[1],k[2],k[3],Jx),*t=Rm(q[0],q[1],q[2],q[3],Jx);
   for(int y=0;y<kb.n;y++)for(int z=0;z<qb.n;z++)
@@ -91,11 +97,11 @@ static MAT*Sm(const int*k,const int*q,int n21,int n03,int Jx){                 /
    if(kb.a[y]==qb.a[z]&&kb.b[y]==qb.b[z])
 #endif
    {double c=corner(k[2],k[1],kb.a[y],n21,q[2],q[1])*corner(k[0],k[3],kb.b[y],n03,q[0],q[3]);if(c!=0)
-     for(int o=0;o<qa.n;o++)for(int i=0;i<ka.n;i++)s->m[o*ka.n+i]+=t->m[o*qa.n+z]*c*r->m[i*ka.n+y];}}
+     for(int o=0;o<qa.n;o++)for(int i=0;i<ka.n;i++)s->m[o*ka.n+i]+=t->m[fu[o]*qn+z]*c*r->m[i*ka.n+y];}}
   p=hget(&hS,key);*p=s;return s;}
-static MAT*Fm(const int*a,const int*b,const int*d,int Jx){                     /* product of trees: A (J) times B (0) -> d (J): [A][B][d] */
-  u64 key=0;for(int i=0;i<4;i++)key=key<<15|(u64)a[i]<<10|(u64)b[i]<<5|(u64)d[i];key=key<<3|(u64)Jx;void**p=hget(&hF,key);if(*p)return*p;
-  TR A,B,D;trees(a[0],a[1],a[2],a[3],Jx,&A);trees(b[0],b[1],b[2],b[3],0,&B);trees(d[0],d[1],d[2],d[3],Jx,&D);
+static MAT*Fm(const int*a,const int*b,const int*d,int J1,int J2,int J3){         /* product of trees A (outer leg J1) times B (J2), outer legs coupled to J3: [A][B][d] */
+  u64 key=0;for(int i=0;i<4;i++)key=key<<12|(u64)a[i]<<8|(u64)b[i]<<4|(u64)d[i];key=((key<<3|(u64)J1)<<3|(u64)J2)<<3|(u64)J3;void**p=hget(&hF,key);if(*p)return*p;
+  TR A,B,D;trees(a[0],a[1],a[2],a[3],J1,&A);trees(b[0],b[1],b[2],b[3],J2,&B);trees(d[0],d[1],d[2],d[3],J3,&D);
   MAT*s=xm(sizeof(MAT)+8*(size_t)(A.n*B.n*D.n+1));s->n=D.n;
   for(int x=0;x<A.n;x++)for(int y=0;y<B.n;y++)for(int z=0;z<D.n;z++){
 #ifdef Z2
@@ -103,7 +109,7 @@ static MAT*Fm(const int*a,const int*b,const int*d,int Jx){                     /
 #else
     int j1=A.a[x],i1=A.b[x],j2=B.a[y],i2=B.b[y],j=D.a[z],i=D.b[z];LD v=0;
     if(tri(j1,j2,j)&&tri(i1,i2,i)){v=sqrtl((LD)(j1+1)*(j2+1)*(d[0]+1)*(d[1]+1))*ninej(a[0],a[1],j1,b[0],b[1],j2,d[0],d[1],j);
-      v*=sqrtl((LD)(i1+1)*(i2+1)*(d[2]+1)*(d[3]+1))*ninej(a[2],a[3],i1,b[2],b[3],i2,d[2],d[3],i);v*=sqrtl((LD)(Jx+1)*(j+1)*(i+1))*ninej(j1,i1,Jx,j2,i2,0,j,i,Jx);}
+      v*=sqrtl((LD)(i1+1)*(i2+1)*(d[2]+1)*(d[3]+1))*ninej(a[2],a[3],i1,b[2],b[3],i2,d[2],d[3],i);v*=sqrtl((LD)(J1+1)*(J2+1)*(j+1)*(i+1))*ninej(j1,i1,J1,j2,i2,J2,j,i,J3)*sqrtl((LD)(J3+1)/((LD)(J1+1)*(J2+1)));}
     s->m[(x*B.n+y)*D.n+z]=(double)v;
 #endif
   }p=hget(&hF,key);*p=s;return s;}
@@ -146,13 +152,13 @@ static void weights(LD b){
 typedef struct{U*k;int*v;size_t cap,n;}HU;
 static void uinit(HU*h,size_t c){h->cap=c;h->n=0;h->k=xm(16*c);h->v=xm(4*c);memset(h->v,0xff,4*c);}
 static inline size_t uh(U k,size_t cap){return mixh((u64)k^mixh((u64)(k>>64)+0x1234567ULL))&(cap-1);}
-static int*uget(HU*h,U key,int add){if(add&&2*h->n>h->cap){HU g;uinit(&g,2*h->cap);for(size_t i=0;i<h->cap;i++)if(h->v[i]>=0){*uget(&g,h->k[i],1)=h->v[i];g.n++;}g.n=h->n;free(h->k);free(h->v);*h=g;}
+static int*uget(HU*h,U key,int add){if(add&&2*h->n>h->cap){HU g;uinit(&g,2*h->cap);for(size_t i=0;i<h->cap;i++)if(h->v[i]>=0){*uget(&g,h->k[i],1)=h->v[i];g.n++;}g.n=h->n;xf(h->k);xf(h->v);*h=g;}
   size_t i=uh(key,h->cap);while(h->v[i]!=-1&&h->k[i]!=key)i=(i+1)&(h->cap-1);if(h->v[i]==-1){if(!add)return 0;h->k[i]=key;}return&h->v[i];}
 static U labkey(const int*d){U k=0;for(int l=0;l<NL;l++)k=k<<4|(unsigned)d[l];return k;}
-static HU hd,hl;                                   /* label sets of d; states: id = first[label id] + mixed index of the trees */
+static HU hl;                                   /* label sets of d; states: id = first[label id] + mixed index of the trees */
 typedef struct{int first,num;int dim[MS];}DL;static DL*dl;static int ndl,cdl;static long nd;
 static int dlabel(const int*d,int add){U k=labkey(d);int*p=uget(&hl,k,add);if(!p)return-1;if(*p>=0)return*p;
-  if(ndl==cdl){cdl=cdl?2*cdl:4096;dl=xr(dl,cdl*sizeof(DL));}DL*x=&dl[ndl];x->first=nd;x->num=1;for(int s=0;s<NS;s++){TR t;trees(d[leg[s][0]],d[leg[s][1]],d[leg[s][2]],d[leg[s][3]],J[s],&t);x->dim[s]=t.n;x->num*=t.n;}
+  if(ndl==cdl){cdl=cdl?2*cdl:4096;dl=xr(dl,cdl*sizeof(DL));}DL*x=&dl[ndl];x->first=nd;x->num=1;for(int s=0;s<NS;s++){TR t;dtrees(d[leg[s][0]],d[leg[s][1]],d[leg[s][2]],d[leg[s][3]],J[s],&t,0);x->dim[s]=t.n;x->num*=t.n;}
   nd+=x->num;*p=ndl;hl.n++;return ndl++;}
 typedef struct{int d,c;double w[6];}EN;static EN*en;static long nen,cen;       /* even half: d, c, then value/first/second x (even,odd number on the twisted face); 2b kept in a second array */
 static double*en2;
@@ -176,7 +182,7 @@ static void evenblock(const BL*B){int k[ML];for(int l=0;l<NL;l++)k[l]=B->k[l];TR
 #endif
       d[i]=lo[i];}
     for(;;){int c=0;for(int f=0;f<NF&&c<=EA;f++)c+=cost(d,fl_o,f);int mx=0;for(int i=0;i<NL;i++)if(d[i]>mx)mx=d[i];if(mx>15){fprintf(stderr,"label > 15\n");exit(3);}
-      if(c<=EA){int good=1;TR q[MS];for(int s=0;s<NS&&good;s++){trees(d[leg[s][0]],d[leg[s][1]],d[leg[s][2]],d[leg[s][3]],J[s],&q[s]);if(!q[s].n)good=0;}
+      if(c<=EA){int good=1;TR q[MS];for(int s=0;s<NS&&good;s++){dtrees(d[leg[s][0]],d[leg[s][1]],d[leg[s][2]],d[leg[s][3]],J[s],&q[s],0);if(!q[s].n)good=0;}
         if(good){double nr=1;for(int i=0;i<NL;i++)nr*=(double)DIM(k[i])*DIM(n[ef[i]])/DIM(d[i]);nr=sqrt(nr);int id=-1;
           for(int x=0;x<NC;x++){int r=x,ix=0;double v=nr;int idx[MS];for(int s=NS-1;s>=0;s--){idx[s]=r%t[s].n;r/=t[s].n;}
             for(int s=0;s<NS&&v!=0;s++){int j=t[s].a[idx[s]],i=t[s].b[idx[s]],z=-1;int*g=leg[s];
@@ -239,16 +245,18 @@ int main(int ac,char**av){if(ac<5)return 1;clock_t t0=clock();fac[0]=1;for(int i
     NM=1;
 #endif
     weights(b);BL*Bc,*Ba;int nbc=blocks(EC,J,&Bc,&nc),nba=blocks(EA,J,&Ba,&na);uinit(&hl,1<<16);
+    JC=0;for(int i=0;i<nbc;i++){TR t[MS];sitetrees(Bc[i].k,J,t);for(int s=0;s<NS;s++)for(int x=0;x<t[s].n;x++){if(t[s].a[x]>JC)JC=t[s].a[x];if(t[s].b[x]>JC)JC=t[s].b[x];}}
+   
     for(int i=0;i<nbc;i++)evenblock(&Bc[i]);
     cs=xm(8*(size_t)(nd+2));memset(cs,0,8*(size_t)(nd+2));for(long e=0;e<nen;e++)cs[en[e].d+1]++;for(long i=0;i<nd;i++)cs[i+1]+=cs[i];cc=xm(4*(size_t)nen);cw=xm(64*(size_t)nen);long*ps=xm(8*(size_t)(nd+1));memcpy(ps,cs,8*(size_t)(nd+1));
-    for(long e=0;e<nen;e++){long q=ps[en[e].d]++;cc[q]=en[e].c;memcpy(cw+8*q,en[e].w,48);cw[8*q+6]=en2[2*e];cw[8*q+7]=en2[2*e+1];}free(en);free(en2);free(ps);
-    double t1=(double)(clock()-t0)/CLOCKS_PER_SEC;out=calloc((size_t)8*nc*na,8);if(!out)return 2;for(int i=0;i<nba;i++)oddblock(&Ba[i]);
+    for(long e=0;e<nen;e++){long q=ps[en[e].d]++;cc[q]=en[e].c;memcpy(cw+8*q,en[e].w,48);cw[8*q+6]=en2[2*e];cw[8*q+7]=en2[2*e+1];}xf(en);xf(en2);xf(ps);
+    double t1=(double)(clock()-t0)/CLOCKS_PER_SEC;out=xm((size_t)64*nc*na);memset(out,0,(size_t)64*nc*na);for(int i=0;i<nba;i++)oddblock(&Ba[i]);
     FILE*f=fopen(av[p+4],"wb");putstates(f,Bc,nbc,nc);putstates(f,Ba,nba,na);fwrite(out,8,(size_t)8*nc*na,f);fclose(f);
-    printf("V %dx%d J",LX,LY);for(int s=0;s<NS;s++)printf(" %d",J[s]);printf(" EC %d EA %d NM %d b %s: c %d a %d middle %ld entries %ld  %.2f s (even %.2f)\n",EC,EA,NM,av[p+3],nc,na,nd,nen,(double)(clock()-t0)/CLOCKS_PER_SEC,t1);return 0;}
-  if(mode=='F'){int ES=atoi(av[p]),EB=atoi(av[p+1]);int zero[MS]={0};BL*A,*B;int nA,nB,na1=blocks(ES,J,&A,&nA),nb1=blocks(EB<ES?EB:ES,zero,&B,&nB);HU h;uinit(&h,1<<14);
-    for(int i=0;i<na1;i++){int d[ML];for(int l=0;l<NL;l++)d[l]=A[i].k[l];*uget(&h,labkey(d),1)=i;h.n++;}
-    FILE*f=fopen(av[p+2],"wb");putstates(f,A,na1,nA);putstates(f,B,nb1,nB);long cnt=0;long pos=ftell(f);fwrite(&cnt,8,1,f);
-    for(int ia=0;ia<na1;ia++)for(int ib=0;ib<nb1;ib++){if(A[ia].E+B[ib].E>ES)break;TR ta[MS],tb[MS];sitetrees(A[ia].k,J,ta);sitetrees(B[ib].k,zero,tb);int lo[ML],hi[ML],d[ML],l;
+    printf("V %dx%d J",LX,LY);for(int s=0;s<NS;s++)printf(" %d",J[s]);printf(" EC %d EA %d NM %d b %s: c %d a %d middle %ld entries %ld  %.2f s (even %.2f) %.2f GB\n",EC,EA,NM,av[p+3],nc,na,nd,nen,(double)(clock()-t0)/CLOCKS_PER_SEC,t1,peak/1e9);return 0;}
+  if(mode=='F'){int J2[MS],J3[MS];for(int x=0;x<NS;x++)J2[x]=atoi(av[p++]);for(int x=0;x<NS;x++)J3[x]=atoi(av[p++]);int ES=atoi(av[p]),EB=atoi(av[p+1]),ED=atoi(av[p+2]);BL*A,*B,*Dd;int nA,nB,nD,na1=blocks(ES,J,&A,&nA),nb1=blocks(EB<ES?EB:ES,J2,&B,&nB),nd1=blocks(ED,J3,&Dd,&nD);HU h;uinit(&h,1<<14);
+    for(int i=0;i<nd1;i++){int d[ML];for(int l=0;l<NL;l++)d[l]=Dd[i].k[l];*uget(&h,labkey(d),1)=i;h.n++;}
+    FILE*f=fopen(av[p+3],"wb");putstates(f,A,na1,nA);putstates(f,B,nb1,nB);putstates(f,Dd,nd1,nD);long cnt=0;long pos=ftell(f);fwrite(&cnt,8,1,f);
+    for(int ia=0;ia<na1;ia++)for(int ib=0;ib<nb1;ib++){if(A[ia].E+B[ib].E>ES)break;TR ta[MS],tb[MS];sitetrees(A[ia].k,J,ta);sitetrees(B[ib].k,J2,tb);int lo[ML],hi[ML],d[ML],l;
       for(l=0;l<NL;l++){int x=A[ia].k[l],y=B[ib].k[l];
 #ifdef Z2
         lo[l]=hi[l]=(x+y)&1;
@@ -256,10 +264,10 @@ int main(int ac,char**av){if(ac<5)return 1;clock_t t0=clock();fac[0]=1;for(int i
         lo[l]=abs(x-y);hi[l]=x+y;
 #endif
         d[l]=lo[l];}
-      for(;;){int*q=uget(&h,labkey(d),0);if(q){BL*D=&A[*q];TR td[MS];sitetrees(D->k,J,td);MAT*M[MS];double nr=1;for(l=0;l<NL;l++)nr*=(double)DIM(A[ia].k[l])*DIM(B[ib].k[l])/DIM(d[l]);nr=sqrt(nr);
-          for(int s=0;s<NS;s++){int a[4],b[4],c[4];for(int i=0;i<4;i++){int g=leg[s][i];a[i]=A[ia].k[g];b[i]=B[ib].k[g];c[i]=d[g];}M[s]=Fm(a,b,c,J[s]);}
+      for(;;){int*q=uget(&h,labkey(d),0);if(q){BL*D=&Dd[*q];TR td[MS];sitetrees(D->k,J3,td);MAT*M[MS];double nr=1;for(l=0;l<NL;l++)nr*=(double)DIM(A[ia].k[l])*DIM(B[ib].k[l])/DIM(d[l]);nr=sqrt(nr);
+          for(int s=0;s<NS;s++){int a[4],b[4],c[4];for(int i=0;i<4;i++){int g=leg[s][i];a[i]=A[ia].k[g];b[i]=B[ib].k[g];c[i]=d[g];}M[s]=Fm(a,b,c,J[s],J2[s],J3[s]);}
           for(int x=0;x<A[ia].num;x++)for(int y=0;y<B[ib].num;y++)for(int z=0;z<D->num;z++){int rx=x,ry=y,rz=z;double v=nr;for(int s=NS-1;s>=0&&v!=0;s--){int a=rx%ta[s].n,b=ry%tb[s].n,c=rz%td[s].n;rx/=ta[s].n;ry/=tb[s].n;rz/=td[s].n;v*=M[s]->m[(a*tb[s].n+b)*td[s].n+c];}
             if(fabs(v)>1e-15){int o[4]={A[ia].first+x,B[ib].first+y,D->first+z,0};fwrite(o,4,4,f);fwrite(&v,8,1,f);cnt++;}}}
         for(l=0;l<NL;l++){if(d[l]+2<=hi[l]){d[l]+=2;break;}d[l]=lo[l];}if(l==NL)break;}}
-    fseek(f,pos,SEEK_SET);fwrite(&cnt,8,1,f);fclose(f);printf("F J");for(int s=0;s<NS;s++)printf(" %d",J[s]);printf(" ES %d EB %d: A %d B %d entries %ld  %.2f s\n",ES,EB,nA,nB,cnt,(double)(clock()-t0)/CLOCKS_PER_SEC);return 0;}
+    fseek(f,pos,SEEK_SET);fwrite(&cnt,8,1,f);fclose(f);printf("F J");for(int s=0;s<NS;s++)printf(" %d",J[s]);printf(" ES %d EB %d ED %d: A %d B %d D %d entries %ld  %.2f s\n",ES,EB,ED,nA,nB,nD,cnt,(double)(clock()-t0)/CLOCKS_PER_SEC);return 0;}
   return 1;}

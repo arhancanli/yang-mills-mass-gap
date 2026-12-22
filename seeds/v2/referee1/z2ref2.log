@@ -1,0 +1,86 @@
+--- u = 0.15
+ok   class 0: int (W^m)^2 <= int W^2 
+ok   class 0: W_0p, plane 01 0.1539606 <= 0.1539851 <= 0.1540065
+ok   class 0: W_0p, plane 02 0.1539606 <= 0.1539851 <= 0.1540065
+ok   class 0: W_0p, plane 12 0.1539606 <= 0.1539851 <= 0.1540065
+ok   class 0: corner hexagon 0.00727 <= 0.00816
+ok   planted: half of the vacuum term and no rest -> detected 
+ok   class 0: |M|_HS <= sum over 6 groups 0.003401 <= 0.008069; diagonal blocks alone 0.003303
+ok   class 0: E >= 8 in the column 2.879e-08 <= 5.814e-08
+ok   class 0: plaquette part of c^T J c 2.3610e-07 <= 2.3610e-07
+ok   class 0: delta for one flux; two fluxes 4.264e-06 <= 6.642e-05
+ok   class 0: z_k <= bound 1.01390896 <= 1.01392068
+ok   class 1: int (W^m)^2 <= int W^2 
+ok   class 1: W_0p, plane 01 (twisted) 0.1469867 <= 0.1470106 <= 0.1470319
+ok   class 1: W_0p, plane 02 0.1536200 <= 0.1536427 <= 0.1536659
+ok   class 1: W_0p, plane 12 0.1536200 <= 0.1536427 <= 0.1536659
+ok   class 1: corner hexagon 0.00692 <= 0.00784
+ok   class 1: |M|_HS <= sum over 6 groups 0.003387 <= 0.008045; diagonal blocks alone 0.003293
+ok   class 1: E >= 8 in the column 2.498e-08 <= 6.392e-08
+ok   class 1: plaquette part of c^T J c 2.1981e-07 <= 2.5205e-07
+ok   class 1: delta for one flux; two fluxes 4.230e-06 <= 6.615e-05
+ok   class 1: z_k <= bound 1.00561118 <= 1.00562265
+ok   class 2: int (W^m)^2 <= int W^2 
+ok   class 2: W_0p, plane 01 (twisted) 0.1466766 <= 0.1466989 <= 0.1467217
+ok   class 2: W_0p, plane 02 (twisted) 0.1466766 <= 0.1466989 <= 0.1467217
+ok   class 2: W_0p, plane 12 0.1532794 <= 0.1533031 <= 0.1533253
+ok   class 2: corner hexagon 0.00659 <= 0.00784
+ok   class 2: |M|_HS <= sum over 6 groups 0.003373 <= 0.008020; diagonal blocks alone 0.003283
+ok   class 2: E >= 8 in the column 2.152e-08 <= 6.964e-08
+ok   class 2: plaquette part of c^T J c 2.0399e-07 <= 2.6826e-07
+ok   class 2: delta for one flux; two fluxes 4.197e-06 <= 6.589e-05
+ok   class 2: z_k <= bound 0.99740106 <= 0.99741219
+ok   class 3: int (W^m)^2 <= int W^2 
+ok   class 3: W_0p, plane 01 (twisted) 0.1463664 <= 0.1463897 <= 0.1464116
+ok   class 3: W_0p, plane 02 (twisted) 0.1463664 <= 0.1463897 <= 0.1464116
+ok   class 3: W_0p, plane 12 (twisted) 0.1463664 <= 0.1463897 <= 0.1464116
+ok   class 3: corner hexagon 0.00629 <= 0.00784
+ok   class 3: |M|_HS <= sum over 6 groups 0.003359 <= 0.007996; diagonal blocks alone 0.003273
+ok   class 3: E >= 8 in the column 1.840e-08 <= 7.530e-08
+ok   class 3: plaquette part of c^T J c 1.8860e-07 <= 1.8860e-07
+ok   class 3: delta for one flux; two fluxes 4.177e-06 <= 6.562e-05
+ok   class 3: z_k <= bound 0.98927716 <= 0.98928708
+--- u = 0.3
+ok   class 0: int (W^m)^2 <= int W^2 
+ok   class 0: W_0p, plane 01 0.3493105 <= 0.3565054 <= 0.3612829
+ok   class 0: W_0p, plane 02 0.3493105 <= 0.3565054 <= 0.3612829
+ok   class 0: W_0p, plane 12 0.3493105 <= 0.3565054 <= 0.3612829
+ok   class 0: corner hexagon 0.08013 <= 0.09892
+ok   planted: half of the vacuum term and no rest -> detected 
+ok   class 0: |M|_HS <= sum over 6 groups 0.071785 <= 0.145739; diagonal blocks alone 0.059711
+ok   class 0: E >= 8 in the column 4.683e-04 <= 1.532e-03
+ok   class 0: plaquette part of c^T J c 8.5434e-04 <= 8.5434e-04
+ok   class 0: delta for one flux; two fluxes 2.735e-03 <= 2.834e-02
+ok   class 0: z_k <= bound 1.42965785 <= 1.46941753
+ok   class 1: int (W^m)^2 <= int W^2 
+ok   class 1: W_0p, plane 01 (twisted) 0.2805838 <= 0.2861460 <= 0.2904728
+ok   class 1: W_0p, plane 02 0.3337705 <= 0.3395503 <= 0.3457429
+ok   class 1: W_0p, plane 12 0.3337705 <= 0.3395503 <= 0.3457429
+ok   class 1: corner hexagon 0.06073 <= 0.08200
+ok   class 1: |M|_HS <= sum over 6 groups 0.065291 <= 0.137243; diagonal blocks alone 0.056235
+ok   class 1: E >= 8 in the column 2.322e-04 <= 1.571e-03
+ok   class 1: plaquette part of c^T J c 5.8641e-04 <= 8.2965e-04
+ok   class 1: delta for one flux; two fluxes 2.080e-03 <= 2.698e-02
+ok   class 1: z_k <= bound 1.20747544 <= 1.23973798
+ok   class 2: int (W^m)^2 <= int W^2 
+ok   class 2: W_0p, plane 01 (twisted) 0.2702310 <= 0.2750692 <= 0.2801200
+ok   class 2: W_0p, plane 02 (twisted) 0.2702310 <= 0.2750692 <= 0.2801200
+ok   class 2: W_0p, plane 12 0.3182305 <= 0.3247209 <= 0.3302029
+ok   class 2: corner hexagon 0.04834 <= 0.08200
+ok   class 2: |M|_HS <= sum over 6 groups 0.060161 <= 0.129873; diagonal blocks alone 0.053204
+ok   class 2: E >= 8 in the column 1.215e-04 <= 1.604e-03
+ok   class 2: plaquette part of c^T J c 4.0175e-04 <= 8.1062e-04
+ok   class 2: delta for one flux; two fluxes 1.685e-03 <= 2.578e-02
+ok   class 2: z_k <= bound 1.03125289 <= 1.05709089
+ok   class 3: int (W^m)^2 <= int W^2 
+ok   class 3: W_0p, plane 01 (twisted) 0.2598782 <= 0.2651294 <= 0.2697672
+ok   planted: signs of the vertical twists left out -> detected 
+ok   class 3: W_0p, plane 02 (twisted) 0.2598782 <= 0.2651294 <= 0.2697672
+ok   class 3: W_0p, plane 12 (twisted) 0.2598782 <= 0.2651294 <= 0.2697672
+ok   class 3: corner hexagon 0.03971 <= 0.08200
+ok   class 3: |M|_HS <= sum over 6 groups 0.056006 <= 0.123375; diagonal blocks alone 0.050520
+ok   class 3: E >= 8 in the column 6.573e-05 <= 1.631e-03
+ok   class 3: plaquette part of c^T J c 2.7154e-04 <= 2.7154e-04
+ok   class 3: delta for one flux; two fluxes 1.470e-03 <= 2.471e-02
+ok   class 3: z_k <= bound 0.88846751 <= 0.90373296
+RESULT z2ref2: all ok

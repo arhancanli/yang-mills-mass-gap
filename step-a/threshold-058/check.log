@@ -18,3 +18,22 @@ Growth exit=0 time=374s sha256=4482d23e8c2b918a
 Rows exit=0 time=319s sha256=845b688dbb4a3672
 RowsData exit=0 time=616s sha256=7acf4d19566d47cb
 OneBox exit=0 time=876s sha256=c03c5a56f3c01ed8
+Wilson58 exit=0 time=694s sha256=faa7c37cd39c9c52
+Ladder58 exit=0 time=330s sha256=46cd23d2b5326ead
+'QV.LatticeGauge.gap_of_one_box_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_of_one_box_058_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.tail_of_one_box_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_of_one_box_055' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_of_one_box_052' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_of_one_box_049' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_of_box_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_of_one_box_030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.test_double_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_SU_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_SU2_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_SU2_box_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_SU2_030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Growth.start_070_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Growth.start_one_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_of_transport_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.SU2_gap_of_transport_058' depends on axioms: [propext, Classical.choice, Quot.sound]
