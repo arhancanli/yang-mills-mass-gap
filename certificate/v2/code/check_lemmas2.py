@@ -58,6 +58,25 @@ A=cube(o,(0,1,2));
 for name,cx in (("three cubes at one link",A|cube(o,(0,1,3))|cube(o,(0,2,3))),("chain of three cubes",A|cube((0,0,1,0),(0,1,2))|cube((0,1,1,0),(0,1,2)))):
     for t,pi in ((.351,.077),(.5,.077),(.351,.25)):
         c,P,w=lemma2(cx,t,pi); print("comparison lemma, %s (%d plaquettes), t=%.3f pi=%.3f: %d merged polymers, P=%.5f, smallest mu/bound %.4f at |H|=%d |I|=%d (without the site costs %.4f)"%(name,len(cx),t,pi,c,P,*w))
+# partition of the joining sets: every set J of hyperedges that connects the parts lies in exactly one interval [T, T + R(T)], T = the edges kept by the greedy (Kruskal) rule
+random.seed(3); bad=tot=0
+for trial in range(300):
+    m=random.randint(2,5); n=random.randint(1,9); ed=[random.sample(range(m),random.choice([2,2,2,3]) if m>2 else 2) for _ in range(n)]
+    def greedy(J,pick=None):
+        c=list(range(m)); T=0; X=0
+        for k,e in enumerate(ed):
+            joins=len({c[v] for v in e})>1
+            if joins and (J>>k&1):
+                T|=1<<k; r={c[v] for v in e}; c=[min(r) if z in r else z for z in c]
+            elif joins: X|=1<<k
+        return T,X,len(set(c))==1
+    iv={}
+    for J in range(1<<n):
+        T,X,con=greedy(J)
+        if con: iv.setdefault(T,set()).add(J)
+    for T,Js in iv.items():
+        T2,X,_=greedy(T); free=[k for k in range(n) if not (T|X)>>k&1]; tot+=1; bad+=T2!=T or Js!={T|sum(1<<k for a,k in enumerate(free) if r>>a&1) for r in range(1<<len(free))}
+print("joining sets: %d intervals in 300 random hypergraphs, %d wrong"%(tot,bad))
 # covering inequality: Z_2n as a double cover of Z_n, all g; W by listing even sets through the kernel of the boundary map
 def W(n,g,t):
     pl=[(m,i,j) for m in range(n) for i in range(4) for j in range(i+1,4)]; rows=[]

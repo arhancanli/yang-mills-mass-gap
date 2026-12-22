@@ -170,8 +170,10 @@ if __name__ == '__main__':
             p = upper(x4(b), T); p = None if p is None else 2*p-(lower(x4(a)) if a else 0); good = p is not None and p.b < I(THR).a; bad += [not good]; worst = max(worst, float(p.b))
         print('%s: %d cells join up: %s; largest cell bound for b <= %.2f: %.6f < %s: %s' % (name, len(cells), ok, END/1e4, worst, THR, not any(bad)))
     p = 2*upper(x4(7700), T)-lower(x4(7700)); print('P(2;0.77) <= %.6f' % float(p.b))
+    iv.prec = 1200                                                            # rho_n falls below 1e-100: the recursion needs more digits
     for e in ('0.0330', '0.044423', THR):
         g = threshold(e); print('threshold', e, 'propagates:', g is not None, ' gap > %.5f' % float(g.a)); bad += [g is None]
+    iv.prec = 110
     # must-fail inputs
     F = []
     F += [('b = 0.78 at threshold 0.0445', not (2*upper(x4(7800), T)-lower(x4(7800))).b < I(THR).a)]

@@ -158,7 +158,7 @@ for Kt,Kx in ((.05,2.),(.1,2.),(.1,2.5),(.2,1.6)):
     a,b=spec(Kt,Kx,4),spec(Kt,Kx,6); r0=rp(a,2)
     if r0<=.25: at+=1; an+=rp(b,2)>Uf(1.5,r0)*(1+1e-9)
 print("3a. Potts tori: %d checks of the side step and of the time step, violations %d, largest true/bound %.4f; anisotropic couplings (setting violated): %d of %d break the bound"%(tot,bad,wr,an,at))
-bad=0;n=0;mr=9
+bad3=bad;bad=0;n=0;mr=9
 for K in (.2,.4,.6,.8,1.0):
     for w in (3,4,5):
         T=potts(K,K,w); l=np.linalg.eigvalsh(T)[::-1]; T=T/l[0]; l=np.maximum(l/l[0],0)
@@ -171,4 +171,4 @@ print("3b. P/2 <= -log p_1 <= -2 log BC <= I <= entropy of p <= 2 log Z(L/2)-log
 l=np.array([1,.3,-.3]); Pn=lambda n:2*np.log((l**n).sum())-np.log((l**(2*n)).sum())
 print("4.  levels 1, 0.3, -0.3: P(3) = %.2e (negative: step 1 is not available at odd times), P(4) = %.2e"%(Pn(3),Pn(4)))
 print("    recursion with even times only (s -> s+2) at 2t equals the recursion at t:",all(abs(step(dec("0.029"),2*t,2)-step(dec("0.029"),t,1))<SL for t in (7,17,64,256)))
-print("RESULT",("OK" if not(fail or f30 or bad) else "FAIL"),"[%.0f s]"%(time.time()-T0))
+print("RESULT",("OK" if not(fail or f30 or bad or bad3) else "FAIL"),"[%.0f s]"%(time.time()-T0))

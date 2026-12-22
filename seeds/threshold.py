@@ -3,7 +3,7 @@
 # d(r) = 2log(1+r)-log(1+r^2); T_q(r) = 2q log(1+r)-log(1+r^(2q)); step n -> n+1 with q = 1+1/n:
 # rho_{n+1} = [ (d^-1 T_q)^3 (rho_n) ]^q.   Closing for n >= N by the majorant b(r).
 from flint import arb, ctx
-ctx.prec = 200
+ctx.prec = 1200
 one = arb(1); Q = arb(1)/4
 def up(x): return arb(x.upper())
 def d(r): return 2*(1+r).log()-(1+r*r).log()

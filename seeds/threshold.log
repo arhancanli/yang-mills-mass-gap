@@ -5,7 +5,7 @@ s = 4  certified threshold 0.0526  gap at the threshold > 0.0006553
 s = 6  certified threshold 0.0551  gap at the threshold > 0.0009913
 s = 64  certified threshold 0.059  gap at the threshold > 5.041e-5
 s = 256  certified threshold 0.0592  gap at the threshold > 5.128e-6
-s = 2, D <= 0.02 : True gap > 0.330859
-s = 2, D <= 0.03 : True gap > 0.327314
+s = 2, D <= 0.02 : True gap > 0.565606
+s = 2, D <= 0.03 : True gap > 0.328048
 s = 2, D <= 0.035 : True gap > 0.226765
 s = 2, D <= 0.04 : True gap > 0.125949

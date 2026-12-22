@@ -6,3 +6,5 @@ ok   E5 q = 0.90455074
 ok   E6 5.3845947e-07
 ok   E7 [6, 6, 6, 6]
 ok   E8a 94 intervals
+ok   E8b max -0.027143208989 < -0.022615687 (131861266 types)
+RESULT PASS b = 137/200 T = 131072

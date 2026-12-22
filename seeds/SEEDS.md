@@ -6,9 +6,9 @@ Labels: PROVED (paper proof here, numbers in ball arithmetic, second program agr
 ## 0. Answers
 
 1. **PROVED (section 4).** For every b in (0, 0.77]: P(2;b) = 2 log Z(2,4,4,4) - log Z(4,4,4,4) <= 0.044423 < 0.0445. At b = 0.72 the bound is 0.0208, below our older threshold 1/46; at b = 0.77 it is 0.04248.
-2. **PROVED (section 2).** At size T = 2 the threshold is 0.0445 (1/46 = 0.0217 was for all sizes at once). So for every b in (0, 0.77] and all transverse sides a, b', c >= 4, of any aspect ratio, the periodic transfer matrix has gap >= 0.0111 in lattice units; for every b in (0, 0.75], P <= 0.03278 and the gap is >= 0.174.
+2. **PROVED (section 2).** At size T = 2 the threshold is 0.0445 (1/46 = 0.0217 was for all sizes at once). So for every b in (0, 0.77] and all transverse sides a, b', c >= 4, of any aspect ratio, the periodic transfer matrix has gap >= 0.0111 in lattice units; for every b in (0, 0.75], P <= 0.03278 and the gap is >= 0.266.
 3. Cost: 3 seconds of processor time and under 100 MB for the certificate, 20 seconds for the independent check, on one laptop core.
-4. Reach (ESTIMATE, section 3). The test at T = 2 is itself false above b of about 1.3 to 1.4. The same hand method can give perhaps 0.80 to 0.85. With the 3D input computed by a spin-network code, about 1.0 to 1.1, at 10^2 to 10^3 core hours. T = 3 (slice 3^3) has a ceiling near 1.9, but this kind of cut-off fails there from b of about 1.
+4. Reach (ESTIMATE, section 3). The test at T = 2 is itself false above b of about 1.3 to 1.4. The same hand method can give perhaps 0.80 to 0.85. With the 3D input computed by a spin-network code, about 1.0 to 1.1, at 10^2 to 10^3 core hours. T = 3 (slice 3^3) has a ceiling near 1.9, but with this kind of cut-off it is not realistic there above b of about 1.
 5. For comparison, as we read the texts (watch/WATCH_20261222.md, all unrefereed): the same test was shown for b <= 0.6246 on boxes of side at least 4e7 (da Silva Junior); a gap in infinite volume for b <= 0.672487 (Yan) and, for the state with free boundaries, b <= 0.81379 (Rajabu). So 0.77 is not the largest b with a proved lattice gap. No claim of novelty.
 
 ## 1. Francescato's method (three dimensions), in our notation
@@ -54,7 +54,7 @@ These numbers agree with the table quoted for SYLforge (0.030, 0.055, 0.058 at s
 | 1^3 | 3 | 3 (one global SU(2) left) | 3 | trivial |
 | 2^3 | 24 | 17 | 24 | neutral: 54 at E = 4, 368 at 6, 6423 at 8, 74 712 at 10; all sectors: 605 772 at 10 (enumerated twice) |
 | 2 x 2 x 3 | 36 | 25 | 36 | not enumerated |
-| 3^3 | 81 | 55 | 81 | from disjoint plaquettes alone: at least 1.1e4 below E = 14, 1e8 near E = 24 |
+| 3^3 | 81 | 55 | 81 | link-disjoint plaquettes alone give about 5e4 at E = 12, 6e5 at 16, 4e6 at 20, 2e7 at 24 (sampled, cutoff.log); the full number is larger |
 
 Symmetries of 2^3: 8 translations and 48 cube elements, 8 electric sectors (centre), gauge invariance built in.
 
@@ -73,7 +73,7 @@ Symmetries of 2^3: 8 translations and 48 cube elements, 8 electric sectors (cent
 | T = 2, this work | 1.3 to 1.4 at threshold 0.0445 | **0.77 done**, seconds, 100 MB |
 | T = 2, same method refined (section 4.8) | same | ESTIMATE 0.80 to 0.85; hand work, still seconds |
 | T = 2, all overlaps to E = 8 or 10 from a 2 x 2 slice code | same | ESTIMATE 1.0 to 1.1. Vacuum column: 6 845 states (E <= 8) or 81 557 (E <= 10), a few hundred orbits, laptop, hours. The block off the vacuum up to E = 6 or 8 (up to 2e7 pairs before symmetry): 10^2 to 10^3 core hours, a few GB. The lower bound for 4^4 needs a trial vector on 192 links correct to 0.5 percent of log Z |
-| T = 3 (3^3, 81 links) | about 1.9 | At b = 0.9, E of about 14 needed; at 1.2 about 26, more than 1e8 states: out of reach on any machine with this cut-off |
+| T = 3 (3^3, 81 links) | about 1.9 | At b = 0.9, E of about 14 is needed; at 1.2 about 26, with well over 1e7 states, and a dense block of that size: not realistic with this cut-off |
 Beyond b of about 1.1 a new idea is needed: G counts all 24 (or 81) plaquettes of the slice, while the true coupling to high states is far smaller. A cut-off adapted to the vacuum of W, rather than to the electric vacuum, is the natural candidate.
 
 ## 4. The certificate at T = 2
@@ -130,7 +130,7 @@ One flux: the 4 parallel strings form an explicit 4 x 4 block (K = u^2). Against
 
 **Theorem 2. PROVED (paper proof 4.2 to 4.7, ball arithmetic).** For b in (0, 0.77], P(2;b) <= 0.044423; pointwise 0.00085 (b = 0.5), 0.0079 (0.65), 0.0158 (0.7), 0.0208 (0.72), 0.0317 (0.75), 0.04248 (0.77).
 For every b in (0, 0.75]: P(2;b) <= 0.03278 (18 cells).
-**Corollary.** For every b in (0, 0.77] and all transverse sides >= 4: lambda_2/lambda_1 <= exp(-0.0111), and the sum over i >= 2 of (lambda_i/lambda_1)^t is at most exp(-0.0111 t) for t >= half the longest side. Proof: Theorem 1 with s = 2 started at 0.044423 (check.log). From 0.0330, for b in (0, 0.75], the same with 0.174 in place of 0.0111.
+**Corollary.** For every b in (0, 0.77] and all transverse sides >= 4: lambda_2/lambda_1 <= exp(-0.0111), and the sum over i >= 2 of (lambda_i/lambda_1)^t is at most exp(-0.0111 t) for t >= half the longest side. Proof: Theorem 1 with s = 2 started at 0.044423 (check.log). From 0.0330, for b in (0, 0.75], the same with 0.266 in place of 0.0111. At single couplings the gap bound is 1.05 at b = 0.65 and 0.69 at 0.7.
 
 ### 4.8 What stops it at 0.77, and the next steps
 At b = 0.78 the bound is 0.0496: not certified. Losses in P at 0.77 (rough, from cert.log): higher orders missing in the lower bound for 4^4 and in the subtracted flux weights, with the plaquette estimate, together 0.02; pairs of strings 0.005; Z_3 itself 0.004; terms with J 0.005; states with E = 6 0.003; charged sectors 0.0025; E >= 8 0.0015.
