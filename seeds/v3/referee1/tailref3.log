@@ -1,0 +1,13 @@
+b = 0.9, u = 0.2178, s6 = 0.399
+ok    tail c, cut 4 against 8, 617 x 617 pairs, 8 twists largest error/bound 0.06; planted exponent e + 4: 8 violations; planted factor d_p^(-1/2): 0
+ok    tail c, cut 6 against 8, 617 x 617 pairs, 8 twists largest error/bound 0.20; planted exponent e + 4: 2 violations; planted factor d_p^(-1/2): 0
+ok    tail px, cut 3 against 7, 152 x 152 pairs, 8 twists largest error/bound 0.06; planted exponent e + 4: 4 violations; planted factor d_p^(-1/2): 0
+ok    tail px, cut 5 against 7, 152 x 152 pairs, 8 twists largest error/bound 0.05; planted exponent e + 4: 0 violations; planted factor d_p^(-1/2): 0
+ok    tail p2, cut 4 against 6, 207 x 207 pairs, 8 twists largest error/bound 0.05; planted exponent e + 4: 0 violations; planted factor d_p^(-1/2): 0
+ok    tail pd, cut 4 against 6, 360 x 360 pairs, 8 twists largest error/bound 0.06; planted exponent e + 4: 0 violations; planted factor d_p^(-1/2): 0
+ok    E K_I(b) <= 6.2 K_I(1.2 b) at b = 0.90 needs 2.18
+      s6(1.2b)/s6(b) = 3.50, constant e_f = 27.7 (r + 2 <= 8 in place of 6 in the case "I open, both large" needs 15.6)
+ok    E K_I(b) <= 6.2 K_I(1.2 b) at b = 1.80 needs 2.67
+      s6(1.2b)/s6(b) = 6.36, constant e_f = 45.4 (r + 2 <= 8 in place of 6 in the case "I open, both large" needs 25.0)
+ok    sup of the sum over the 30 closed states with E = 4 at most 260 260
+RESULT tailref3: all ok

@@ -1,0 +1,8 @@
+plaquette                                          0.442347 0.000059
+bent hexagon                                       0.102483 0.000063
+corner hexagon                                     0.043277 0.000063
+strings joined by a label 2 link                   0.082683 0.000045
+string x deformed in z (one string of the pair)    0.229767 0.000053
+straight string squared                            1.004715 0.000083
+adjacent strings                                   0.096832 0.000087
+$W/mcref3 0.9 12000000 7  44.23s user 1.23s system 55% cpu 1:22.24 total

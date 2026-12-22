@@ -98,3 +98,8 @@ Next: (1) interval arithmetic for layer.c and for the matrix products of slice3.
 ## 9. Files
 
 layer.c (tables), slice3.py (overlaps and sums), boxes3.py (lower bound, doubling correction), cert3.py (certificate), verify3.py (second program), test3.py (tests), pieces.py (splitting), guard.sh (one run at a time, memory limits), check_all3.sh (everything, about 45 minutes); data/ (sums, small JSON files); cert3.log, cover3.log, verify3.log, test3.log, table3.log, pieces.log.
+
+## Revision 1 (23 Dec 2026, coordinator, after referee1/REPORT.md). This replaces the earlier text where they differ.
+Referee 1 (internal AI, own programs: exact Z_2 theory, strong-coupling orders, Monte Carlo of 7 overlaps): no error found in the proof of P(2;b) <= 0.0443 on [0.85, 0.91], given the rounding allowance; the 1200 cells were rerun from the stored sums (0.0442366). The loop bounds corrected in SEEDS2 Revision 1 are respected. **Rounding was not examined, so the range is still not a certificate** (see interval/). Exact texts for 7 changes are in the report. The two that matter:
+1. **The limit of the method (sections 0 item 4, 6 and 8) was stated wrongly.** It is not only the crude bound for states with E >= 6: with E = 6 removed entirely the program still gives 0.0643 at b = 0.95 (0.0489 with no truncation error at coupling 2b), and 0.19 at b = 1.0 without any loss from E >= 6. The cut at E = 8 at coupling 2b also costs (0.0441 would be 0.0392 at b = 0.91). New blocks (6;6), (6;8) alone cannot reach 0.95.
+2. **The Z_2 test of section 5 had no power for states with vertical links:** test3.py kept d_p = 4 where Z_2 needs 1. With the correct factor columns and blocks pass (at most 0.51 of the stated error). The SU(2) factor is right.

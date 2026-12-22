@@ -1,0 +1,19 @@
+name = "ContinuumGap"
+version = "1.0.0"
+defaultTargets = ["LatticeGap", "ContinuumGap"]
+
+# Mathlib v4.33.1.  Every other dependency is pinned in lake-manifest.json.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+# Finite boxes: LatticeGap.lean and every file in LatticeGap/.
+[[lean_lib]]
+name = "LatticeGap"
+globs = ["LatticeGap.*"]
+
+# The continuum limit: ContinuumGap.lean and every file in ContinuumGap/.
+[[lean_lib]]
+name = "ContinuumGap"
+globs = ["ContinuumGap.*"]

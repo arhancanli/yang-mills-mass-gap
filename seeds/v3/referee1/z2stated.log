@@ -1,0 +1,18 @@
+as in test3.py: 64 per shell, d_p = 4  s6 = 256
+   E = 4: largest error 1.1e-05, stated 1.3e-01, error/stated 8.2e-05
+   E = 6: largest error 2.9e-02, stated 6.4e-02, error/stated 0.45
+   E = 8: largest error 1.2e-02, stated 4.6e-02, error/stated 0.27
+true shells, d_p = 4  s6 = 0.0025
+   E = 4: largest error 1.1e-05, stated 2.1e-05, error/stated 0.51
+   E = 6: largest error 2.9e-02, stated 2.1e-04, error/stated 1.4e+02
+   E = 8: largest error 1.2e-02, stated 3.4e-04, error/stated 36
+64 per shell, d_p = 1  s6 = 256
+   E = 4: largest error 1.1e-05, stated 1.3e-01, error/stated 8.2e-05
+   E = 6: largest error 3.0e-05, stated 5.9e-02, error/stated 0.00051
+   E = 8: largest error 2.7e-05, stated 3.9e-02, error/stated 0.0007
+true shells, d_p = 1  s6 = 0.0025
+   E = 4: largest error 1.1e-05, stated 2.1e-05, error/stated 0.51
+   E = 6: largest error 3.0e-05, stated 1.1e-04, error/stated 0.29
+   E = 8: largest error 2.7e-05, stated 1.7e-04, error/stated 0.16
+true shells, d_p = 4: derivative columns error/stated 20; blocks error/stated 65 (twists (0, 1, 0) sector (0, 0, 1) energies (2, 4))
+true shells, d_p = 1: derivative columns error/stated 0.099; blocks error/stated 0.08 (twists (0, 0, 0) sector (1, 0, 0) energies (2, 4))

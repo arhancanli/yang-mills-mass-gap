@@ -1,0 +1,39 @@
+b = 0.9, Z_3 = 1.017611
+ok    Monte Carlo: plaquette program 0.442382, sampled 0.442347(0.000059), 0.6 standard errors
+ok    Monte Carlo: bent hexagon program 0.102330, sampled 0.102483(0.000063), -2.4 standard errors
+ok    Monte Carlo: corner hexagon program 0.043181, sampled 0.043277(0.000063), -1.5 standard errors
+ok    Monte Carlo: strings joined by a label 2 link program 0.082637, sampled 0.082683(0.000045), -1.0 standard errors
+ok    Monte Carlo: string x deformed in z (one string of the pair) program 0.229604, sampled 0.229767(0.000053), -3.1 standard errors
+ok    Monte Carlo: straight string squared program 1.004670, sampled 1.004715(0.000083), -0.5 standard errors
+ok    Monte Carlo: adjacent strings program 0.096905, sampled 0.096832(0.000087), 0.8 standard errors
+ok    Monte Carlo: plaquette, vertical program 0.442060, sampled 0.442347(0.000059), -4.9 standard errors
+ok    same class sums along different axes, 8 twists 192 comparisons, 5808 states, largest difference of the roots 6.1e-05
+ok    int W Y from derivatives, twists 000 10.804204 against 10.804139
+ok    int W Y from derivatives, twists 100 10.620209 against 10.620193
+ok    int W Y from derivatives, twists 110 10.444221 against 10.444216
+ok    int W Y from derivatives, twists 111 10.275683 against 10.275675
+ok    strong coupling: plaquette = 2 u^1 + 0.5 u^3 + O(u^5) (own count of surfaces) rest/u^5 = 15.01 at b = 0.05, 15.05 at 0.1: the rest scales with the right power
+ok    strong coupling: plaquette, vertical = 2 u^1 + 0.5 u^3 + O(u^5) (own count of surfaces) rest/u^5 = 15.01 at b = 0.05, 15.04 at 0.1: the rest scales with the right power
+ok    strong coupling: bent hexagon = 2 u^2 + 3 u^4 + O(u^6) (own count of surfaces) rest/u^6 = 19.51 at b = 0.05, 19.55 at 0.1: the rest scales with the right power
+ok    strong coupling: corner hexagon = 4 u^3 + 3 u^5 + O(u^7) (own count of surfaces) rest/u^7 = 42.02 at b = 0.05, 42.10 at 0.1: the rest scales with the right power
+ok    strong coupling: strings joined by a label 2 link = 1.732 u^2 + 0 u^4 + O(u^6) (own count of surfaces) rest/u^6 = 15.62 at b = 0.05, 15.64 at 0.1: the rest scales with the right power
+ok    strong coupling: adjacent strings = 2 u^2 + 0 u^4 + O(u^6) (own count of surfaces) rest/u^6 = 30.90 at b = 0.05, 30.94 at 0.1: the rest scales with the right power
+RESULT ovref3: all ok
+b = 0.9, Z_3 = 1.017611
+ok    Monte Carlo: plaquette program 0.442382, sampled 0.442347(0.000059), 0.6 standard errors
+ok    Monte Carlo: bent hexagon program 0.102463, sampled 0.102483(0.000063), -0.3 standard errors
+ok    Monte Carlo: string x deformed in z (one string of the pair) program 0.229807, sampled 0.229767(0.000053), 0.8 standard errors
+ok    Monte Carlo: straight string squared program 1.004670, sampled 1.004715(0.000083), -0.5 standard errors
+ok    Monte Carlo: adjacent strings program 0.096905, sampled 0.096832(0.000087), 0.8 standard errors
+ok    Monte Carlo: plaquette, vertical program 0.442323, sampled 0.442347(0.000059), -0.4 standard errors
+RESULT ovref3: all ok
+b = 0.9, Z_3 = 1.017611
+ok    Monte Carlo: plaquette program 0.442382, sampled 0.442347(0.000059), 0.6 standard errors
+WRONG Monte Carlo: bent hexagon program 0.204661, sampled 0.102483(0.000063), 1621.9 standard errors
+WRONG Monte Carlo: corner hexagon program 0.086361, sampled 0.043277(0.000063), 683.9 standard errors
+WRONG Monte Carlo: strings joined by a label 2 link program 0.143132, sampled 0.082683(0.000045), 1343.3 standard errors
+WRONG Monte Carlo: string x deformed in z (one string of the pair) program 0.459208, sampled 0.229767(0.000053), 4329.1 standard errors
+ok    Monte Carlo: straight string squared program 1.004670, sampled 1.004715(0.000083), -0.5 standard errors
+ok    Monte Carlo: adjacent strings program 0.096905, sampled 0.096832(0.000087), 0.8 standard errors
+WRONG Monte Carlo: plaquette, vertical program 0.884121, sampled 0.442347(0.000059), 7487.7 standard errors
+RESULT ovref3 planted (d_p in place of its root): 5 WRONG

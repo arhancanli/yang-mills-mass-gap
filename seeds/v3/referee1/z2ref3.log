@@ -1,0 +1,26 @@
+neutral states 16384 by E 0:1 4:42 6:224 8:1551 10:3360 12:6028 14:3360 16:1551 18:224 20:42 24:1
+ok    A u = 0.2: layer formula = exact W_0t (16384 states x twists) largest difference 8.4e-15
+ok    A cut and tail bound hold for every t largest error/bound 0.99
+ok    A planted: exponent e + 4 in place of e + 2 is seen 5400 violations
+ok    A planted: centre signs left out is seen difference 0.08
+ok    A u = 0.3: layer formula = exact W_0t (16384 states x twists) largest difference 2.8e-15
+ok    A cut and tail bound hold for every t largest error/bound 0.97
+ok    A planted: exponent e + 4 in place of e + 2 is seen 4608 violations
+ok    A planted: centre signs left out is seen difference 0.20
+   slice 2x2 u 0.1: lambda_1 1.000104, Temple bound 1.000104, loss of (Tr T^2)^2 1.216e-07, recovered from pairs 1.184e-07
+   slice 2x2 u 0.2: lambda_1 1.001898, Temple bound 1.001898, loss of (Tr T^2)^2 3.221e-05, recovered from pairs 2.905e-05
+   slice 2x2 u 0.3: lambda_1 1.012112, Temple bound 1.012119, loss of (Tr T^2)^2 8.611e-04, recovered from pairs 6.882e-04
+   slice 2x2 u 0.4: lambda_1 1.053544, Temple bound 1.053839, loss of (Tr T^2)^2 8.847e-03, recovered from pairs 6.043e-03
+   slice 4x2 u 0.1: lambda_1 1.000008, Temple bound 1.000008, loss of (Tr T^2)^2 2.802e-07, recovered from pairs 2.768e-07
+   slice 4x2 u 0.2: lambda_1 1.000527, Temple bound 1.000527, loss of (Tr T^2)^2 7.269e-05, recovered from pairs 6.840e-05
+   slice 4x2 u 0.3: lambda_1 1.006302, Temple bound 1.006311, loss of (Tr T^2)^2 1.998e-03, recovered from pairs 1.649e-03
+   slice 4x2 u 0.4: lambda_1 1.039540, Temple bound 1.040029, loss of (Tr T^2)^2 2.536e-02, recovered from pairs 1.507e-02
+ok    B Temple bound, derivative formula, recovery by minors: no violation 0 failures
+ok    B planted: mu = 0 is seen; twice the recovered part is seen 16 of 16, 50 of 64
+   b 0.1: exact 0.479234, no shift 0.479233, best shift 0.479233
+   b 0.2: exact 1.909289, no shift 1.909218, best shift 1.909218
+   b 0.3: exact 4.277924, no shift 4.276058, best shift 4.276366
+   b 0.4: exact 7.597971, no shift 7.577926, best shift 7.582711
+ok    C shifted open blocks: no violation 0
+ok    C planted: b + d in place of b + 2d in the last denominator is seen 18 of 24
+RESULT z2ref3: all ok
