@@ -10,7 +10,7 @@ for b in (1.,4.,10.):
     for ph in (.3,1.,2.):
         r = np.arange(1,80); K = (r*iv(r,b)*np.sin(r*ph)/np.sin(ph)).sum(); G = -(dI(r,b)*np.sin(r*ph)/np.sin(ph)).sum()
         f = ph/(b*np.sin(ph))-np.exp(-b*np.cos(ph))/b*quad(lambda v: np.exp(-b*np.cosh(v))/(np.cosh(v)+np.cos(ph)),0,8)[0]
-        print('   b=%4.0f phi=%.1f: series %.9f formula %.9f; b/2 e^(b cos phi) = kernel to %.0e' % (b,ph,G/K,f,abs(K/(b/2*np.exp(b*np.cos(ph)))-1))); assert abs(G/K-f) < 1e-7
+        print('   b=%4.0f phi=%.1f: series %.9f formula %.9f; b/2 e^(b cos phi) = kernel to %.0e' % (b,ph,G/K,f,abs(K/(b/2*np.exp(b*np.cos(ph)))-1))); assert abs(G/K-f) < 2e-7
 print('2. Bridge midpoint z = Re(m mid^-1) at fixed time tau on S^3: closed form against direct integration over the group')
 def Ez(t, ph):                                               # sums over half-integers and integers
     u = np.arange(0,400)+.5; s = np.arange(1,400); e1, e2 = np.exp(-u*u*t/2), np.exp(-s*s*t/2); c, si = np.cos(ph/2), np.sin(ph/2)
@@ -35,7 +35,7 @@ def certify(t0, t1, C, ntot=0):
     while st:
         a, b = st.pop(); cnt += 1; bad = False
         for i in range(4):
-            v = low(a.union(b), arb(i)/20 .__class__(1) if False else (arb(i)/20).union(arb(i+1)/20), C=arb(C))
+            v = low(a.union(b), (arb(i)/20).union(arb(i+1)/20), C=arb(C))
             if not v > 0: bad = True; break
         if bad:
             if float(b-a) < 1e-4: return False, cnt

@@ -9,3 +9,10 @@ B. order [0, 1, 2, 3] Nt=8 Nq=16 A_1(y_0): -0.72804  A_2(y_0): -0.72822  A_3(y_0
 B. order [0, 1, 2, 3] Nt=8 Nq=24 A_1(y_0): -0.71645  A_2(y_0): -0.71653  A_3(y_0): -0.71657  A_0(y_1): -0.71481  A_2(y_1): -0.71641  A_3(y_1): -0.71645  A_3(y_2): -0.71637  A_2(y_3): -0.71491  value at p=0: -1.1e-05  123 s
 B. order [2, 0, 3, 1] Nt=6 Nq=12 A_1(y_0): -0.74436  A_2(y_0): -0.73780  A_3(y_0): -0.74419  A_0(y_1): -0.73787  A_2(y_1): -0.73725  A_3(y_1): -0.73821  A_3(y_2): -0.74468  A_2(y_3): -0.73748  value at p=0: -3.2e-04  139 s
 C. 1 complete steps, Nt=4 Nq=8: 23: -0.78975  classical 1.07901, value at p=0 -8.3e-03  universal per step -0.25751  0 s
+C. 2 complete steps, Nt=4 Nq=8: 23: -1.14002  classical 1.10075, value at p=0 -3.3e-02  universal per step -0.25751  63 s
+D. rescaling, 1 steps, Nt=6 Nq=12: d(shift)/d(eps): 01 (eps +1): -0.6686  02 (eps +0): 0.0079  03 (eps +0): 0.0077  11 s
+D. Weyl type, 1 steps, Nt=6 Nq=12: d(shift)/d(eps): 01 (eps +1): -1.0172  02 (eps -1): 1.0183  03 (eps +0): 0.0001  24 s
+D. rescaling, 1 steps, Nt=6 Nq=12: d(shift)/d(eps): 12 (eps +0): 0.0078  13 (eps +0): 0.0076  10 s
+D. Weyl type, 1 steps, Nt=6 Nq=12: d(shift)/d(eps): 12 (eps +0): 0.0001  13 (eps -1): 1.0183  19 s
+D. rescaling, 1 steps, Nt=6 Nq=12: d(shift)/d(eps): 23 (eps -1): 0.6700  6 s
+D. Weyl type, 1 steps, Nt=6 Nq=12: d(shift)/d(eps): 23 (eps +1): -1.0180  12 s

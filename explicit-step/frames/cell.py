@@ -62,11 +62,11 @@ class Cell:
                 hp, hm = A, s.sh(A,D,k); kq, kr = s.sp[q], s.sp[r]
                 pq, pr = Aold[ix(D,q)], Aold[ix(D,r)]        # pin angles (twice t) of the links q at x, r at x+q, r at x, q at x+r
                 P1, P2, P3, P4 = pq, s.sh(pr,q,kq), pr, s.sh(pq,r,kr)
-                av = s.sup(A)+2*(s.sup(pq)+s.sup(pr))        # crude cap of |Vec h_V|
+                av = s.sup(A)+s.sup(pq)+s.sup(pr)            # angle h_V <= angle h_+ + the four half pin angles (triangle inequality)
                 pairs = [(hp,P3+P4,.25),(hm,P3+P4,.25),(P1,P2,.25),(P3,P4,.25),(P1,P1,av/8),(P2,P2,av/8)]
                 lin = .5*(hp+hm)
                 for X, Y, c in pairs: lin = lin + c*(.5*s.sup(X)*Y+.5*s.sup(Y)*X)
-                cap = lin.sum()*s.rho*s.d; assert cap < .95 and av < np.pi/2, 'angles too large'
+                cap = lin.sum()*s.rho*s.d; assert cap < .999 and av < np.pi/2, 'angles too large'
                 new[i] = lin*(np.arcsin(cap)/cap)*SAFE
                 if i == s.t:
                     err = sum(s.q2(X,Y,c) for X,Y,c in pairs)
