@@ -3,7 +3,7 @@ import LatticeGap.Ladder
 import LatticeGap.YMThreshold
 
 /-!
-# Transport for abstract box families: free doubling, one family where it holds, two where it fails
+# Transport for abstract box families: free doubling, a family where it holds or fails according to the rate, and families where pointwise transport holds but some coupling has no passing box
 
 `BoxFamily` is the structure of `YMThreshold.lean`: a symmetric function of four sides
 with a trace formula.  A family for every coupling, `F : ℝ → BoxFamily`, has the box number

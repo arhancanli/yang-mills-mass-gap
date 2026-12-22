@@ -8,7 +8,7 @@
 #   axioms   scripts/CheckAxioms.lean reads the compiled files: every main theorem is there, and
 #            every declaration rests on propext, Classical.choice and Quot.sound only
 #   kernel   leanchecker (part of Lean) sends every declaration through the kernel again
-#   planted  Lean rejects both false variants in test/Planted.lean
+#   planted  Lean rejects both false variants in test/Planted.lean, because their proofs fail
 #
 # Prints one line per step, the axioms of the main theorems, and a RESULT line.  The exit code is 0
 # only if every step passed.  The full output is in check.log.
@@ -78,10 +78,14 @@ printf '%s\n' $MODULES | grep -vx LatticeGap | xargs -n 1 -P 2 bash -c 'replay "
   fail "$(grep '^leanchecker: exit' $LOG | tr '\n' ' ')(see check.log)"
 ok "kernel   leanchecker on $((COUNT - 1)) compiled files"
 
-# both planted theorems must have an error, and nothing before them
+# Both planted theorems must have an error, and nothing before them.  Only a failed proof counts: any
+# other error (a misspelt name, a syntax error) would mean that the rejection says nothing.
 P=test/Planted.lean
 OUT=$(lake env lean $P 2>&1); r=$?
 printf '%s\n' "$OUT" >> $LOG
+KINDS='linarith failed|Type mismatch|unsolved goals|Not a definitional equality'
+ODD=$(printf '%s\n' "$OUT" | grep -E 'Planted\.lean:[0-9]+:[0-9]+: error' | grep -vE ": error: ($KINDS)" | head -1)
+[ -z "$ODD" ] || fail "planted variants, wrong kind of error: $ODD"
 p1=$(grep -n '^theorem planted_rate' $P | cut -d: -f1)
 p2=$(grep -n '^theorem planted_size' $P | cut -d: -f1)
 e0=0; e1=0; e2=0

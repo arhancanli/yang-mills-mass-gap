@@ -5,10 +5,10 @@ PASS   one plaquette, angle >= 0.0100, b = 251000: eps <= 4e-4  eps = 0.00038451
 PASS   one plaquette, angle >= 0.0300, b = 27900: eps <= 4e-4  eps = 0.00038307
 PASS   one plaquette, angle >= 0.250, b = 404: eps <= 4e-4  eps = 0.00037869
 PASS [planted, refused]   r = 0.03, b = 6000  
-PASS   stage-2 cells, h = 0.220, b = 475 (STAGE2: 889): eps < 0.004  eps = 0.0033606
-PASS   stage-2 cells, h = 0.500, b = 209 (STAGE2: 391): eps < 0.004  eps = 0.0032876
-PASS   stage-2 cells, h = 1.00, b = 105 (STAGE2: 196): eps < 0.004  eps = 0.0027005
-PASS [planted, refused]   stage-2 cells, h = 0.22, b = 420  
+PASS   stage-2 cells, h = 0.220, b = 665 (STAGE2: 889): eps < 0.004  eps = 0.0039526
+PASS   stage-2 cells, h = 0.500, b = 293 (STAGE2: 391): eps < 0.004  eps = 0.0036816
+PASS   stage-2 cells, h = 1.00, b = 147 (STAGE2: 196): eps < 0.004  eps = 0.0031188
+PASS [planted, refused]   stage-2 cells, h = 0.22, b = 600  
 2. Theorem C: one complete step, order of the sub-steps 0,1,2,3; plaquettes of the cell: 148
    plane (0, 1): time direction 1; sum w^2 = 0.5625; sum mu = 66.8, max mu = 3.03; sum Abs = 4.52
    plane (0, 2): time direction 2; sum w^2 = 0.5625; sum mu = 63.0, max mu = 2.72; sum Abs = 4.56

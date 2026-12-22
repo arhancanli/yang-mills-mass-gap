@@ -99,3 +99,4 @@ Version 1: sha256 5d9a340ec4eb. "R n" is the row n of the verdict table in refer
 - Section 8 (R5, R6): referee column updated; new column with the earlier statements of the preprint.
 
 - Version 5, after its completion (coordinator): section 8, "for the set {cell action <= 2}" added to the sentence on b = 26, and "bad cell" defined.
+- Version 5, after its completion: the five replacement texts of step-a/ladder/referee1/REPORT.md (P1 to P5) are applied in sections 6.2, 7.1, 7.2 and 7.3. The finite variant of form 3 follows from form 3 (section 7.2 said that it is not a special case); the range of d for which form 3 is open or false is stated; first-order transitions for SU(N), N >= 5, are added. SUMMARY.md repeats none of the corrected claims and is unchanged.

@@ -79,6 +79,17 @@ def mainTheorems : Array Name := #[
   `QV.Ladder.run_not_transport,
   `QV.Ladder.run_not_rangeTransport,
   `QV.Ladder.point_base_insufficient,
+  -- LadderRemarks.lean
+  `QV.Ladder.Referee.range_vacuous,
+  `QV.Ladder.Referee.range_anti,
+  `QV.Ladder.Referee.range_iff,
+  `QV.Ladder.Referee.rate_lt_of_fail,
+  `QV.Ladder.Referee.not_range_of_no_box,
+  `QV.Ladder.Referee.orbit_of_range,
+  `QV.Ladder.Referee.orbit_of_strict,
+  `QV.Ladder.Referee.conclusion_without_range,
+  `QV.LatticeGauge.Referee.range_trivial,
+  `QV.LatticeGauge.Referee.variant_of_form3,
   -- the theorems for abstract box families and the trace formula
   `QV.YangMills.Transfer.wilson_rect,
   `QV.Threshold.BoxFamily.threshold_P,

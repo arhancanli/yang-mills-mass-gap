@@ -1,0 +1,40 @@
+1. Corollary for the stage-2 cells: how many plaquettes does G_c contain?
+   plaquettes per 4-cell by largest corner: {2: 24.0, 3: 48.0, 4: 24.0}; weight of G_c = 24 x 1 + 96 x 1/2 = 72
+PASS [planted, refused] the exponent of zeta(b-nu)/zeta(b) that Theorem A gives is 48 (as printed)  it is 72
+     h = 0.220, printed b = 475: b h = 104.5 < 1.5 x 72 = 108, so with exponent 72 the bound is 1 (empty)
+PASS h = 0.220 with exponent 72, b = 665  eps = 0.003953
+PASS [planted, refused]    b = 664  
+     h = 0.500, printed b = 209: b h = 104.5 < 1.5 x 72 = 108, so with exponent 72 the bound is 1 (empty)
+PASS h = 0.500 with exponent 72, b = 293  eps = 0.003682
+PASS [planted, refused]    b = 292  
+     h = 1.00, printed b = 105: b h = 105.0 < 1.5 x 72 = 108, so with exponent 72 the bound is 1 (empty)
+PASS h = 1.00 with exponent 72, b = 147  eps = 0.003119
+PASS [planted, refused]    b = 146  
+2. Step 0
+PASS one plaquette, angle >= 0.0600, b = 6980: <= 4e-4 (25 of them < 0.01)  0.0003809
+PASS one plaquette, angle >= 0.120, b = 1745: <= 4e-4 (25 of them < 0.01)  0.0003842
+PASS one plaquette, angle >= 0.0100, b = 251000: <= 4e-4 (25 of them < 0.01)  0.0003845
+PASS one plaquette, angle >= 0.0300, b = 27900: <= 4e-4 (25 of them < 0.01)  0.0003831
+PASS one plaquette, angle >= 0.250, b = 404: <= 4e-4 (25 of them < 0.01)  0.0003787
+PASS [planted, refused] angle >= 0.06, b = 6700  
+3. Theorem C with the referee's M
+PASS angle >= 0.0100, b = 390000: worst q <= 4e-4  q = 0.0003716 (groups, plane (0, 1))
+PASS angle >= 0.0300, b = 54500: worst q <= 4e-4  q = 0.0003588 (groups, plane (0, 1))
+PASS angle >= 0.0600, b = 17700: worst q <= 4e-4  q = 0.0003217 (groups, plane (0, 1))
+PASS angle >= 0.120, b = 6400: worst q <= 4e-4  q = 0.0002849 (groups, plane (0, 1))
+PASS angle >= 0.250, b = 2400: worst q <= 4e-4  q = 7.699e-5 (absolute, plane (0, 1))
+PASS angle >= 0.0600, b = 80000: worst q <= 1e-48 = 0.01^24  q = 1.342e-50 (groups, plane (0, 1))
+PASS angle >= 0.120, b = 29000: worst q <= 1e-48 = 0.01^24  q = 1.344e-50 (absolute, plane (0, 2))
+PASS angle >= 0.250, b = 9500: worst q <= 1e-48 = 0.01^24  q = 1.339e-50 (absolute, plane (2, 3))
+PASS [planted, refused] angle >= 0.06, b = 14000  q = 0.03144
+4. U(1): weights of the nested midpoints, linear recursion
+PASS sigma_j^2 = ((2L^2+1)/(3L^2))^2 for j = 1..6, at most 48 x 16^j plaquettes, all sum w^2 <= 4  largest sum w^2 on the way (plane 01) 2.250
+PASS b = 2300, th = 0.06, j = 2..100: <= 4e-4  
+PASS 16^(b/41) e^(-pi^2 b/72) <= e^(-0.069 b)  
+PASS [planted, refused] j = 1 in the same example  q = 0.001272
+5. 2D SU(2): 4^j-fold convolution against the Haar value 1 - th/pi + sin(2 th)/(2 pi)
+   b = 40, th = 0.25, j = 0..7: 0.475 0.887 0.981 0.996 0.997 0.997 0.997 0.997; Haar 0.997; b/4^j = 1 at j = 2.7
+   b = 400, th = 0.25, j = 0..7: 0.000 0.100 0.664 0.938 0.989 0.996 0.997 0.997; Haar 0.997; b/4^j = 1 at j = 4.3
+6. Inequality (D): a law concentrated at V = -1 (angle pi) has Vec V = 0, so E exp(h . Vec V) = 1 for every h: (D) holds with C = 1 and P(angle >= th) = 1.
+time 11 s
+RESULT OK

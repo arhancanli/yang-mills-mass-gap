@@ -5,8 +5,9 @@ import Mathlib
 
 `P T b` is a number attached to a box of size `T` at coupling `b`; the box *passes* at `b` if
 `P T b ≤ 1/46`.  This file is pure bookkeeping for an arbitrary function `P : ℕ → ℝ → ℝ`.
-The Wilson theory is put in in `YMLadder.lean`, where `P` is computed from the partition
-function and every hypothesis below except the transport statement is proved.
+The Wilson theory is put in in `YMLadder.lean`, where `P` is computed from the partition function
+and `FreeDoubling` and the base range `[0, 1/(8832 T0⁴)]` are proved.  The transport statements, the
+chains and the base windows of length `κ log 2` in section 3 remain hypotheses.
 
 * `Transport P κ b0 T0`: if the box `T = 2^j T0` passes at `b ≥ b0`, then the box `2T` passes
   at `b + κ log 2`.
@@ -14,15 +15,17 @@ function and every hypothesis below except the transport statement is proved.
   `2T` passes at all couplings in `(b, b + κ log 2]`.  In words: doubling the box extends the range
   of couplings on which it passes by at least `κ log 2`.
 
-* `OrbitTransport P κ B M T0`: the pointwise form asked only on the orbits that start in the last
-  window `(B - κ log 2, B]` of a base range `[0, B]`, and only up to the coupling `M`.
+* `OrbitTransport P κ B M T0`: the pointwise form at the size `2^j T0` for
+  `B - κ log 2 < b ≤ B + j κ log 2`, and only up to the coupling `M`.  This contains the orbits that
+  start in the last window `(B - κ log 2, B]` of a base range `[0, B]`.
 
 **Which couplings are reached.**  A step of the pointwise form moves the coupling by exactly
 `κ log 2`.  From a base box that passes on a set `A` it reaches only `A + n κ log 2`:
 
 * from one base coupling `c`, the couplings `c + n κ log 2` (`passes_on_orbit`);
-* all couplings `b ≥ b0` only if the base box passes on a window `[b0, b0 + κ log 2]`
-  (`passes_of_transport`, `passes_of_orbitTransport`), which is then a second hypothesis.
+* all couplings `b ≥ b0` if the base box passes on a window `[b0, b0 + κ log 2]`
+  (`passes_of_transport`, `passes_of_orbitTransport`), which is then a second hypothesis.  A shorter
+  window is not enough in general (`LadderBox.point_base_insufficient`).
 
 The range form reaches all `b ≥ 0` from a base range `[0, b0]` of any length (`passes_boxSize`).
 It follows from the pointwise form one step above `b0` (`rangeTransport_of_transport`).

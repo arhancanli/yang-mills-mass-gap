@@ -25,10 +25,10 @@ for r, b, old in ((Q(3,100), 6980, 9100), (Q(6,100), 1745, 2290)):
 for th, b in ((Q(1,100),251000),(Q(3,100),27900),(Q(1,4),404)):
     s0 = 1-A(th).cos(); e = eps_plain(b, s0, best_lam(b, s0, 1)); need('  one plaquette, angle >= %s, b = %d: eps <= 4e-4' % (f(th,3), b), e < Q(4,10000), 'eps = ' + f(e))
 s0 = 1-(A(Q(6,100))).cos(); need('  r = 0.03, b = 6000', 25*eps_plain(6000, s0, best_lam(6000, s0, 1)) < Q(1,100), planted=True)
-for h, b, old in ((Q(22,100), 475, 889), (Q(1,2), 209, 391), (Q(1), 105, 196)):
-    e = eps_plain(b, h, best_lam(b, A(h), 48), 48)
+for h, b, old in ((Q(22,100), 665, 889), (Q(1,2), 293, 391), (Q(1), 147, 196)):
+    e = eps_plain(b, h, best_lam(b, A(h), 72), 72)
     need('  stage-2 cells, h = %s, b = %d (STAGE2: %d): eps < 0.004' % (f(h,3), b, old), e < Q(4,1000), 'eps = ' + f(e))
-need('  stage-2 cells, h = 0.22, b = 420', eps_plain(420, Q(22,100), best_lam(420, A(Q(22,100)), 48), 48) < Q(4,1000), planted=True)
+need('  stage-2 cells, h = 0.22, b = 600', eps_plain(600, Q(22,100), best_lam(600, A(Q(22,100)), 72), 72) < Q(4,1000), planted=True)
 
 # ---------- Part 2: one complete step (block side 2, nested midpoints).  Exact inequality
 #   |Vec V_c| <= sum_g w_g |Psi_g| + c^T M c,   c_p = 2 sin(angle_p/2) = sqrt(2 s_p),  M >= 0 on the plaquettes of the cell,

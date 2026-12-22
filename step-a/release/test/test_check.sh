@@ -31,6 +31,8 @@ plant() {
     clean) ;;
     recursive_function) printf 'def Stub.f : Nat -> Nat\n  | 0 => 0\n  | n + 1 => Stub.f (n / 2)\ntermination_by n => n\ndecreasing_by omega\n' >> $B ;;
     no_print_line) drop '^#print axioms QV.LatticeGauge.gap_SU2$' ;;
+    no_print_line_no_proof) drop '^#print axioms QV.LatticeGauge.gap_SU2$'
+      sed -i.bak 's/^\(theorem QV.LatticeGauge.gap_SU2 .*\) := .*/set_option warn.sorry false in \1 := by stop rfl/' $M; rm -f $M.bak ;;
     wrong_proof_imported) other 'Nat.zero_le 3' ;;
     wrong_proof_main) sed -i.bak 's/gap_SU2 : 1 + 1 = 2/gap_SU2 : 1 + 1 = 3/' $M; rm -f $M.bak ;;
     file_missing) rm $B ;;
@@ -52,12 +54,15 @@ plant() {
     kernel_off) printf 'set_option debug.skipKernelTC true in\ntheorem Stub.x : 1 = 2 := by decide +kernel\n' >> $B ;;
     root_not_empty) printf 'theorem Stub.x : 1 = 1 := rfl\n' >> LatticeGap.lean ;;
     planted_accepted) sed -i.bak 's/planted_size : 1 = 3/planted_size : 3 = 3/' test/Planted.lean; rm -f test/Planted.lean.bak ;;
+    planted_misspelt) sed -i.bak 's/planted_rate : 1 = 2 := rfl/planted_rate : 1 = 1 := rfll/' test/Planted.lean; rm -f test/Planted.lean.bak ;;
+    planted_bad_syntax) sed -i.bak 's/planted_size : 1 = 3 := rfl/planted_size : 3 = 3 := by exact/' test/Planted.lean; rm -f test/Planted.lean.bak ;;
     *) echo "unknown case $1"; exit 1 ;;
   esac
 }
-CASES="clean recursive_function no_print_line wrong_proof_imported wrong_proof_main file_missing sorry_used sorry_unused
+CASES="clean recursive_function no_print_line no_print_line_no_proof wrong_proof_imported wrong_proof_main file_missing sorry_used sorry_unused
   sorry_on_print_line sorry_by_tactic sorry_silent sorry_file_not_imported axiom_unused axiom_used axiom_by_program
-  native_decide theorem_missing theorem_is_axiom forged_output kernel_off root_not_empty planted_accepted"
+  native_decide theorem_missing theorem_is_axiom forged_output kernel_off root_not_empty planted_accepted
+  planted_misspelt planted_bad_syntax"
 bad=0; n=0
 for c in ${*:-$CASES}; do
   want=1; case $c in clean|recursive_function|no_print_line) want=0 ;; esac

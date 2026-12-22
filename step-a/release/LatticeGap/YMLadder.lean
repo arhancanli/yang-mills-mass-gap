@@ -21,7 +21,9 @@ then `P(2T; b') ≤ 1/46` for all `b'` in `(b, b + κ log 2]`.
 
 `gap_of_transport` turns it into a transfer matrix gap at every `b ≥ 0`, of size at least
 `(0.00545 / T0) exp (-b/κ)`.  It has no other hypothesis: the base case and the doubling at fixed
-coupling are proved.  The transport statement itself is not proved for any `κ > 0`.
+coupling are proved.  For `SU(2)` the transport statement is not proved for any `κ > 0`, and it is
+false for `κ > 0.3715` relative to the construction (`LADDER.md`, Corollary 2).  For `Z_2` and
+`U(1)` it is false for every `κ > 0`, and there the theorem says nothing.
 
 **Couplings.**  The pointwise statement (`P(T;b) ≤ 1/46` implies `P(2T; b + κ log 2) ≤ 1/46`) reaches
 from the proved base range only the couplings `c + n κ log 2`, `0 ≤ c ≤ 1 / (8832 T0⁴)`

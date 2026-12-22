@@ -126,3 +126,12 @@ Weak points, in order: (a) Theorem B: the C-S step for fixed random frames, and 
 
 ## 9. Files
 certificate.py/.log, check.py/.log (check.py imports the matrix M and the plane table from certificate.py, nothing else). Python with numpy, scipy, python-flint. Nothing running, nothing committed.
+
+## Revision 1 (22 Dec 2026, coordinator, after referee1/REPORT.md). This replaces the earlier text where they differ.
+Referee 1 (internal AI, own programs): no error in Theorem A (every torus, all orientations; the quoted Bessel property now has a short proof, R7), in Theorem B after the repair in item 2, in Lemma 1 (the matrix M was recomputed independently), in Theorem C and its certified rows, in b = 6980 and 1745, and in the U(1), free and 2D SU(2) cases. Exact texts R1 to R8 are in the report. Corrections:
+1. **Stage-2 cells: the corollary of section 2 was wrong.** G_c contains 24 class-4 plaquettes with weight 1 and 96 class-3 plaquettes with weight 1/2, so the exponent is 72, not 48. Correct values: **b = 665, 293, 147** at h = 0.22, 1/2, 1 (STAGE2.md: 889, 391, 196), in place of 475, 209, 105. certificate.py is corrected and was run again.
+2. **Domination lemma.** For nu > 0 the factor zeta(b-nu)/zeta(b) is an operator bound, not a pointwise kernel bound. Use the operator inequality first and pointwise domination afterwards (full statement and proof: R2). All constants survive. Theorem B needs 0 <= B_g < (b - nu)/S_g.
+3. **(D) is not the exact missing piece.** A law concentrated at V = -1 satisfies (D) and has P(angle >= th) = 1. Needed for general j: (D) with 2 Vec(V^(1/2)) in place of Vec V, or (D) together with a bound, uniform in j, for block plaquettes far from 1.
+4. **Number of steps reached by the present route:** with the cut of R6 about log(b th) (ESTIMATE); the printed form gives only about log(1/th).
+5. Lemma 1 and Theorem C: the bound angle < 1.5 and the values of d (6.3/sqrt(b), and 16/sqrt(b) for sets) must be stated (R5).
+6. Related earlier work: P. A. Faria da Veiga and M. O'Carroll, arXiv:2005.00899 and 2205.07376 (bounds on plaquette generating functions for U(N); abstracts seen).

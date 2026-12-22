@@ -4,7 +4,8 @@
 # Prints one line per file and a RESULT line (exit 0 = all good); the text is kept in check.log.
 # REUSE=folder takes the .olean files of the older parts from there if the source checksums agree
 # (name.res files as written by this script or by ../final/check_all.sh).
-# Needs LEAN_PROJECT (Lean 4.33.1, compiled Mathlib v4.33.1), only read.
+# Needs a Lake project with Lean 4.33.1 and Mathlib v4.33.1 already built; it is only read.
+# Give its folder in the variable LEAN_PROJECT.
 F=${0:A:h}; A=${F:h}; LOG=$F/check.log; JOBS=${JOBS:-3}
 OUT=$(mktemp -d "${TMPDIR:-/tmp}/qv-ym-ladder.XXXXXX") || exit 1
 : > $LOG
@@ -26,9 +27,10 @@ comp() {  # comp file : writes name.olean, name.log, name.res
   r=$?
   print -r -- "$m exit=$r time=$((SECONDS-s))s sha256=$(sha $f)" > $OUT/$m.res
 }
-cd LEAN_PROJECT || finish "RESULT FAIL: Lean project not found" 1
+[ -d "$LEAN_PROJECT" ] && cd "$LEAN_PROJECT" ||
+  finish "RESULT FAIL: set LEAN_PROJECT to a Lake project with Lean 4.33.1 and Mathlib v4.33.1 built" 1
 say "$(date '+%Y-%m-%d %H:%M %z')  $(~/.elan/bin/lake env lean --version)"
-bad=$(grep -nwE 'sorry|admit|native_decide|axiom|unsafe|implemented_by|skipKernelTC' ${=OLD} ${=NEW} | grep -v '#print')
+bad=$(grep -nwE 'sorry|sorryAx|admit|native_decide|axiom|axiomDecl|addDecl|unsafe|implemented_by|skipKernelTC|run_cmd|run_elab|run_meta|#eval|macro|elab' ${=OLD} ${=NEW})
 [ -z "$bad" ] || finish "RESULT FAIL: forbidden word: $bad" 1
 for st in $OLD $NEW; do
   n=0
@@ -37,15 +39,28 @@ for st in $OLD $NEW; do
     m=${f:t:r}; say "$(cat $OUT/$m.res)"
     grep -q ' exit=0 ' $OUT/$m.res && [ -s $OUT/$m.olean ] ||
       { head -c 3000 $OUT/$m.log | tee -a $LOG; finish "RESULT FAIL: $m" 1 }
+    grep -q 'declaration uses' $OUT/$m.log && finish "RESULT FAIL: $m has an unfinished proof" 1
   done
 done
-want=0; have=0
-for f in $NEW; do
-  m=${f:t:r}; grep 'depends on axioms' $OUT/$m.log | tee -a $LOG
-  want=$((want + $(grep -c '^#print axioms' $f)))
-  have=$((have + $(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]$' $OUT/$m.log)))
+NAMES=(Ladder:Ladder.rangeTransport_of_transport Ladder:Ladder.passes_boxSize
+  Ladder:Ladder.boxSize_le Ladder:Ladder.passes_on_orbit
+  Ladder:Ladder.passes_of_transport Ladder:Ladder.orbitTransport_iff
+  Ladder:Ladder.passes_of_orbitTransport Ladder:Ladder.passes_of_chains
+  Ladder:Ladder.chain_iff
+  LadderBox:Ladder.pass_double LadderBox:Ladder.run_transport
+  LadderBox:Ladder.run_rangeTransport LadderBox:Ladder.run_not_transport
+  LadderBox:Ladder.run_not_rangeTransport LadderBox:Ladder.point_base_insufficient
+  YMLadder:LatticeGauge.boxNumber_eq_wilsonZ YMLadder:LatticeGauge.boxNumber_small
+  YMLadder:LatticeGauge.boxNumber_double YMLadder:LatticeGauge.transport_zero
+  YMLadder:LatticeGauge.gap_of_transport YMLadder:LatticeGauge.tail_of_transport
+  YMLadder:LatticeGauge.gap_on_orbits YMLadder:LatticeGauge.gap_of_orbit_transport
+  YMLadder:LatticeGauge.orbit_transport_iff_ranges YMLadder:LatticeGauge.window_too_short
+  YMLadder:LatticeGauge.gap_of_chains YMLadder:LatticeGauge.chain_iff_box
+  YMLadder:LatticeGauge.SU2Transport_iff YMLadder:LatticeGauge.SU2_gap_of_transport)
+for t in $NAMES; do
+  grep "^'QV.${t#*:}' depends on axioms: \[propext, Classical.choice, Quot.sound\]\$" $OUT/${t%%:*}.log | tee -a $LOG | grep -q . ||
+    finish "RESULT FAIL: axioms of ${t#*:}" 1
 done
-[ $want -gt 0 ] && [ $want -eq $have ] || finish "RESULT FAIL: axioms ($have of $want lines as expected)" 1
 # the planted file must be rejected, with errors inside both planted theorems and none before them
 comp $F/Planted.lean
 p1=$(grep -n '^theorem planted_rate' $F/Planted.lean | cut -d: -f1)
@@ -54,6 +69,7 @@ e0=0; e1=0; e2=0
 for l in $(grep -oE 'Planted.lean:[0-9]+:[0-9]+: error' $OUT/Planted.log | cut -d: -f2); do
   if [ $l -lt $p1 ]; then e0=$((e0+1)); elif [ $l -lt $p2 ]; then e1=$((e1+1)); else e2=$((e2+1)); fi
 done
+grep -qiE 'unknown|unexpected token|expected token' $OUT/Planted.log && finish "RESULT FAIL: Planted.lean is rejected for a wrong reason" 1
 say "Planted: errors before=$e0 in planted_rate=$e1 in planted_size=$e2"
 [ $e0 -eq 0 ] && [ $e1 -gt 0 ] && [ $e2 -gt 0 ] || finish "RESULT FAIL: planted variants" 1
-finish "RESULT OK: all files compile; $want theorems use propext, Classical.choice, Quot.sound only; both planted variants rejected" 0
+finish "RESULT OK: all files compile; ${#NAMES} theorems use propext, Classical.choice, Quot.sound only; both planted variants rejected" 0

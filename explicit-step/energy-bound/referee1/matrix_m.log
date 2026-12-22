@@ -1,0 +1,38 @@
+1. Theorem A: P(all of Y irregular) <= eps^|Y|, any set Y, any torus
+PASS   r = 0.0300, b = 6980 (KERNEL: 9100): 25 eps < 0.01  25 eps = 0.0095220
+PASS   r = 0.0600, b = 1745 (KERNEL: 2290): 25 eps < 0.01  25 eps = 0.0096058
+PASS   one plaquette, angle >= 0.0100, b = 251000: eps <= 4e-4  eps = 0.00038451
+PASS   one plaquette, angle >= 0.0300, b = 27900: eps <= 4e-4  eps = 0.00038307
+PASS   one plaquette, angle >= 0.250, b = 404: eps <= 4e-4  eps = 0.00037869
+PASS [planted, refused]   r = 0.03, b = 6000  
+PASS   stage-2 cells, h = 0.220, b = 475 (STAGE2: 889): eps < 0.004  eps = 0.0033606
+PASS   stage-2 cells, h = 0.500, b = 209 (STAGE2: 391): eps < 0.004  eps = 0.0032876
+PASS   stage-2 cells, h = 1.00, b = 105 (STAGE2: 196): eps < 0.004  eps = 0.0027005
+PASS [planted, refused]   stage-2 cells, h = 0.22, b = 420  
+1. M recomputed at d = 0.08 against certificate.py
+   plane (0, 1): sum M mine 65.85, document 66.75; entrywise mine/document between 0.8609 and 0.9998; sum a_p 4.502 / 4.522; angle factor of the document is safe by 1.0001; tree, weights, 148 plaquettes agree: True
+   plane (0, 2): sum M mine 61.98, document 63.02; entrywise mine/document between 0.8398 and 0.9998; sum a_p 4.544 / 4.560; angle factor of the document is safe by 1.0001; tree, weights, 148 plaquettes agree: True
+   plane (0, 3): sum M mine 45.59, document 46.81; entrywise mine/document between 0.8074 and 0.9998; sum a_p 4.592 / 4.602; angle factor of the document is safe by 1.0001; tree, weights, 148 plaquettes agree: True
+   plane (1, 2): sum M mine 57.08, document 58.06; entrywise mine/document between 0.8420 and 0.9999; sum a_p 4.423 / 4.436; angle factor of the document is safe by 1.0001; tree, weights, 148 plaquettes agree: True
+   plane (1, 3): sum M mine 40.72, document 41.87; entrywise mine/document between 0.8124 and 0.9999; sum a_p 4.469 / 4.477; angle factor of the document is safe by 1.0001; tree, weights, 148 plaquettes agree: True
+   plane (2, 3): sum M mine 27.97, document 29.05; entrywise mine/document between 0.8167 and 0.9999; sum a_p 4.351 / 4.355; angle factor of the document is safe by 1.0001; tree, weights, 148 plaquettes agree: True
+   factor (1 + pv^2/20)/cos^2 of the document against the factor needed, smallest quotient over all uses
+      th 0.01   d = 0.0101: 1.000003 with chord <= angle, 1.000007 with mean chord <= 2 sin(mean angle/2)
+      th 0.03   d = 0.0270: 1.000017 with chord <= angle, 1.000047 with mean chord <= 2 sin(mean angle/2)
+      th 0.06   d = 0.0474: 1.000051 with chord <= angle, 1.000143 with mean chord <= 2 sin(mean angle/2)
+      th 0.12   d = 0.0788: 1.000133 with chord <= angle, 1.000382 with mean chord <= 2 sin(mean angle/2)
+      th 0.25   d = 0.1286: 1.000308 with chord <= angle, 1.000958 with mean chord <= 2 sin(mean angle/2)
+      sets 0.06 d = 0.0566: 1.000072 with chord <= angle, 1.000202 with mean chord <= 2 sin(mean angle/2)
+      sets 0.12 d = 0.0940: 1.000182 with chord <= angle, 1.000534 with mean chord <= 2 sin(mean angle/2)
+      sets 0.25 d = 0.1642: 0.998509 with chord <= angle, 1.001486 with mean chord <= 2 sin(mean angle/2)
+2. Every intermediate inequality on exact fields of the cell (largest ratio left/right; must be <= 1)
+   plane (0, 1): angle 1.0000000, frame deviation 1.0000000, remainder of Vec h 0.991, final inequality 0.092   (share of fields inside c <= d: 0.83)
+   plane (0, 2): angle 1.0000000, frame deviation 1.0000000, remainder of Vec h 0.989, final inequality 0.065   (share of fields inside c <= d: 0.85)
+   plane (0, 3): angle 1.0000000, frame deviation 1.0000000, remainder of Vec h 0.984, final inequality 0.038   (share of fields inside c <= d: 0.84)
+   plane (1, 2): angle 0.9830750, frame deviation 1.0000000, remainder of Vec h 0.986, final inequality 0.238   (share of fields inside c <= d: 0.85)
+   plane (1, 3): angle 0.9824660, frame deviation 1.0000000, remainder of Vec h 0.983, final inequality 0.184   (share of fields inside c <= d: 0.84)
+   plane (2, 3): angle 0.9813456, frame deviation 1.0000000, remainder of Vec h 0.989, final inequality 0.200   (share of fields inside c <= d: 0.83)
+3. Ascent on the final ratio (random directions, 60 restarts x 400 steps), fields of size about 0.02
+   plane (0, 1): largest ratio reached 0.009
+   plane (2, 3): largest ratio reached 0.012
+RESULT OK

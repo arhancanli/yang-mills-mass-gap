@@ -1,0 +1,22 @@
+PASS 1. I_r(x)/I_r(b) decreases in r = 1..24, x < b  
+PASS 2. 2D torus, exact, 400 random sets of couplings: exact/bound <= 1  largest 1.000000000000
+PASS [planted, refused]    bound reduced by 1 per cent  
+PASS 3. 3D torus 1 x 1 x 1, group 2T, b = 2, exact traces, random couplings on all plaquettes  largest log(exact/bound) = -3.60e-01; largest multiplier ratio is the trivial one: True
+PASS 3. 3D torus 1 x 1 x 2, group 2T, b = 2, exact traces, random couplings on all plaquettes  largest log(exact/bound) = -4.85e-01; largest multiplier ratio is the trivial one: True
+PASS 3. 3D torus 1 x 1 x 3, group 2T, b = 4, exact traces, random couplings on all plaquettes  largest log(exact/bound) = -7.14e-01; largest multiplier ratio is the trivial one: True
+PASS 4. domination lemma, 300 random matrix systems (K_t = N^(1/2) W N^(1/2), 0 <= N_t <= C_t K entrywise)  largest log(lhs/rhs) = 8.88e-15
+PASS [planted, refused]    constants C_t reduced by 0.1 per cent  
+PASS [planted, refused]    k_(b-nu) <= [zeta(b-nu)/zeta(b)] k_b pointwise (hypothesis of the lemma as printed), b = 10, nu = 5  needed 22026, printed constant 2.70
+PASS 5. J(x) = 2 I_1(x)/x and c(x) = 1 - 4 I_2(x)/(x I_1(x)) against quadrature  error 1.2e-16
+PASS    given U, U' at angle 0.7, kappa = 3: mean of Ad(g) = c(x) Ad(Umid), weight = G J(2 kappa)  errors 1.6e-03, 1.0e-03
+PASS 6. Theorem B, one time step, uncoupled slice, b = 60, kappa = 0.3 b, B S/b = 0.4  lhs 1.5398 +- 0.0008, rhs 2.1517
+PASS 6. Theorem B, one time step, uncoupled slice, b = 2000, kappa = 0.05 b, B S/b = 0.4  lhs 2.0290 +- 0.0015, rhs 2.1517
+PASS [planted, refused]    S replaced by 0.9 S in the bound (b = 2000)  planted rhs 1.9531
+PASS 7. Theorem A, torus 2^3, b = 3: E exp(0.6 b s), one plaquette and the six of a cube  2.143 <= 2.734, 138.59 <= 417.71; b<s> = 1.03
+PASS    Theorem B on the same fields, kappa = 0.3 b, B S/(b-nu) = 0.5, nu = 0.2 b and 0.15 b  1.725 <= 6.094
+PASS 7. Theorem A, torus 2^4, b = 6: E exp(0.6 b s), one plaquette and the six of a cube  1.711 <= 3.428, 28.22 <= 1622.17; b<s> = 0.75
+PASS    Theorem B on the same fields, kappa = 0.3 b, B S/(b-nu) = 0.5, nu = 0.2 b and 0.15 b  1.530 <= 6.684
+PASS 7. Theorem A, torus 2^4, b = 60: E exp(0.6 b s), one plaquette and the six of a cube  1.704 <= 3.915, 27.19 <= 3599.88; b<s> = 0.73
+PASS    Theorem B on the same fields, kappa = 0.3 b, B S/(b-nu) = 0.5, nu = 0.2 b and 0.15 b  2.134 <= 7.019
+time 62 s
+RESULT OK
