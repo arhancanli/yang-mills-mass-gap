@@ -129,3 +129,13 @@ Next, in order: (1) (K*) on n = 8, 12 and the same ratio for d = 5 and P = 4, 5:
 
 ## 10. Files
 check_form.py/.log (sections A to H, 15 s), mc_form.c, run_mc.py, run_mc1.log (hot/cold, 69 s), run_mc2.log (hypercube and c_n, 68 s). Compile: cc -O3 -o mc_form mc_form.c -lm. Nothing running, nothing committed.
+
+## Revision 1 (22 Dec 2026, coordinator, after referee1/REPORT.md). This replaces the earlier text where they differ.
+Referee 1 (internal AI): Theorems 1, 2, 3 (sides >= 4), 4, 6, 7 correct in d = 4; Theorem 5 correct for the Wilson action. Exact replacement texts are in the report. Corrections:
+1. **Section 0, item 4 was false for Theorem 7.** Theorems 1 to 6 hold in d = 5 (6 becomes 8 in Theorem 4), Theorem 7 does not: the set M of links that meets every plaquette exactly once exists only for d <= 4. (Links of M at one site lie on one axis, so M has at most one link per site, while d/4 are needed. In d = 4 it is a union of straight lines, one through each site.)
+   "No combination of them can exclude a jump in d = 4" is not proved. What can be said: an argument that uses these statements only in a form valid in both dimensions cannot exclude a jump in d = 4, if the transition in d = 5 is real.
+2. **Theorem 5** for non-affine phi: S = sum phi(s_p), and the window is for the mean of phi(s_p), not of s_p. Nothing changes for Wilson. For the Ising model the analogous convergence is due to M. Cho and X. Sun, arXiv 2309.01016; credit it there.
+3. **Section 7.** The maximum over b of b c_n/u_n shows no growth for n = 3, 4, 6 (1.64, 1.45, 1.46), but at fixed b = 2.3 it rises: 0.93, 1.10, 1.34.
+4. **(K) is equivalent to c_n = o(n)** (since R_n <= c_n <= 6 + R_n). Theorem 7 rewrites the condition; it does not weaken it.
+5. **Relation to (Tr).** The form of (Tr) used was the withdrawn one; the corrected form is in ../ladder/LADDER.md, Revision 1. A pass P(T;b) <= 1/46 at one even T gives J(b) = 0 directly: D(2^k T;b) -> 0, then Theorem 6 with cbar <= 6 n^4. The start at b <= 1/3 is quoted, not proved here. No implication from J = 0 to (Tr) is known.
+6. The bound on the slope reads |D'| <= n^2 (384 kap D/b)^(1/2) as long as D <= 24 kap b n^4. Theorem 3 treats stars only. In Theorem 6 h is the solution of h^2 cbar(h) = 8 b_0/n.

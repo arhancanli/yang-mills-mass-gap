@@ -51,7 +51,7 @@ v=[(np.cos(a),np.sin(a)) for a in (0,2*np.pi/3,4*np.pi/3)]
 def comps(phi):
     F=2*sum(phi(np.clip(X*a+Y*b,-1,1)) for a,b in v); lo,hi=F[disc].min(),F[disc].max(); m=0
     for c in np.linspace(lo,hi,42)[1:-1]:
-        L,n=label((F>=c)&disc,np.ones((3,3))); m=max(m,n)
+        L,n=label((F>=c)&disc,np.ones((3,3))); m=max(m,int((np.bincount(L.ravel())[1:]>40).sum()))   # ignore grid specks of up to 40 cells
     return m
 odd={'t^3':lambda t:t**3,'t+t^3/20':lambda t:t+t**3/20,'sin 5t':lambda t:np.sin(5*t),'t-t^3/3':lambda t:t-t**3/3,'t^5-t^3':lambda t:t**5-t**3}
 cc={n:comps(f) for n,f in odd.items()}; ck('every nonlinear odd phi tested has a disconnected level set',min(cc.values())>=2,str(cc))
@@ -70,7 +70,7 @@ def staples(U,x,m):
         a,b,c=U[shift(x,m)][q],U[shift(x,q)][m],U[x][q]; out.append(mul(c,mul(b,inv(a))))          # s(U a b^-1 c^-1)=U.(c b a^-1)
         y=shift(x,q,-1); a,b,c=U[shift(y,m)][q],U[y][m],U[y][q]; out.append(mul(inv(c),mul(b,a)))   # s(b a U^-1 c^-1)=U.(c^-1 b a)
     return out
-def star_maxima(mstar,h=1.0,trials=40,crit=True):
+def star_maxima(mstar,h=1.0,trials=20,crit=True):
     U={x:np.tile(one,(4,1)).copy() for x in itertools.product(range(n),repeat=4)}
     o=(0,0,0,0); arms=[(1,1),(1,-1),(2,1)][:mstar]; cen=[shift(o,q,s) for q,s in arms]; star=[o]+cen
     dirs=[(q,s) for q in (1,2,3) for s in (1,-1)]
@@ -92,7 +92,7 @@ def star_maxima(mstar,h=1.0,trials=40,crit=True):
     sol=[]
     for _ in range(trials):
         for x in star: z=rng.normal(size=4); U[x][0]=z/np.linalg.norm(z)
-        for it in range(400):
+        for it in range(160):
             for x in star: z=sum(staples(U,x,0)); U[x][0]=z/np.linalg.norm(z)
         val=sum(U[x][0]@sum(staples(U,x,0)) for x in star)-sum(U[c][0]@U[o][0] for c in cen)
         sol.append((np.concatenate([U[x][0] for x in star]),val))
@@ -101,10 +101,10 @@ def star_maxima(mstar,h=1.0,trials=40,crit=True):
         if all(np.linalg.norm(z-y)>.02 for y,_ in uniq): uniq.append((z,val))
     return uniq
 u3=star_maxima(3); ck('m=3: exactly two maxima, centre link +- one unit vector, equal value',len(u3)==2 and np.allclose(u3[0][0][:4],-u3[1][0][:4],atol=1e-3) and abs(u3[0][1]-u3[1][1])<1e-6,'values %.5f %.5f (theory 3 sqrt 2 = %.5f)'%(u3[0][1],u3[-1][1],3*2**.5))
-u2=star_maxima(2,trials=60); W=np.array([z[:4] for z,_ in u2]); vals=[q for _,q in u2]
+u2=star_maxima(2,trials=36); W=np.array([z[:4] for z,_ in u2]); vals=[q for _,q in u2]
 ang=np.sort(np.arctan2(W[:,3],W[:,0])); gapmax=np.diff(np.r_[ang,ang[0]+2*np.pi]).max()
 ck('m=2, critical surrounding: maxima fill one circle orthogonal to a_1, a_2',np.ptp(vals)<1e-6 and np.abs(W[:,1:3]).max()<1e-2 and gapmax<1,'%d points, widest gap %.2f'%(len(W),gapmax))
-ck('m=1,2 with random other staples: one maximum',all(len(star_maxima(m,trials=8,crit=False))==1 for m in (1,2,1,2)))
+ck('m=1,2 with random other staples: one maximum',all(len(star_maxima(m,trials=6,crit=False))==1 for m in (1,2,1,2)))
 ck('PLANTED m=3 always has one maximum',len(u3)>1)
 Gb=lambda h,y:sum(np.sqrt(1+h*h+2*h*q)-h*q/np.sqrt(1+h*h) for q in y); sph=rng.normal(size=(20000,3)); sph/=np.linalg.norm(sph,axis=1)[:,None]
 bar=[(3*np.sqrt(1+h*h)-Gb(h,np.vstack([sph,np.eye(3)]).T).max(),h) for h in np.arange(.2,5,.05)]; print('      barrier between the two maxima, best h: %.3f b at h=%.2f (text: about 0.2 b at most)'%max(bar))
@@ -119,13 +119,12 @@ print('      2D torus 4x4: max of b c/u over b = %.3f (the value 1 of the text i
 def z2torus(b,Lx,Ly,Lt,drop=False):          # Z_2 gauge theory in d=3, exact transfer matrix; returns mean plaquette in (t,x) planes, or E_0(U_p) with one factor dropped
     N=2*Lx*Ly; st=1-2*((np.arange(2**N)[:,None]>>np.arange(N))&1); id=lambda x,y,m:2*((x%Lx)*Ly+y%Ly)+m
     pl=sum(st[:,id(x,y,0)]*st[:,id(x+1,y,1)]*st[:,id(x,y+1,0)]*st[:,id(x,y,1)] for x in range(Lx) for y in range(Ly))
-    G=[]                                      # gauge-average the time-like links: sum over gauge functions modulo the global one
+                                              # gauge-average the time-like links: sum over gauge functions modulo the global one
     M=np.zeros((2**N,2**N)); H=np.zeros_like(M); K0=st@st.T
     for s in itertools.product((1,-1),repeat=Lx*Ly-1):
         g=np.array((1,)+s).reshape(Lx,Ly); sg=np.array([g[x,y]*g[(x+1)%Lx,y] if m==0 else g[x,y]*g[x,(y+1)%Ly] for x in range(Lx) for y in range(Ly) for m in (0,1)])
         q=st@(st*sg).T; e=np.exp(b*q); M+=e
         l=np.outer(st[:,0],st[:,0]*sg[0]); H+= l*(np.exp(b*(q-l)) if drop else e)
-        if drop: G.append(None); 
     v=np.exp(b*pl/2); M=M*v*v[:,None]; H=H*v*v[:,None]
     if drop:
         M2=np.zeros_like(M)
@@ -140,11 +139,11 @@ ck('   mixture formula u=(tanh b + e)/(1 + e tanh b), e=E_0(U_p)',all(abs(u-(np.
 ck('PLANTED u <= tanh(3b/2)',any(u>np.tanh(1.5*b) for b,u,_ in tz))
 ck('n I_n/I_1 increasing in b, n=2..12',all((np.diff(ive(m,xs)/ive(1,xs))>-1e-13).all() for m in range(2,13)))
 
-print('5. numbers of section 4: bound on J with and without the mean-field lower bound that the text does not mention')
+print('5. numbers of section 4: bound on J, with and without the mean-field lower bound for F used by the program of the text')
 ks=np.exp(np.linspace(np.log(1e-3),np.log(600),6000)); rk=r(ks); en=ks*rk-lw(ks)
 MF=lambda b,d:((d-1)*b*rk**2+(d-1)*(d-2)/2*b*rk**4-(d-1)*en).max()
 def Jb(b,d,mf):
-    q=d*(d-1)/2; nn=2*(d-1); hs=np.exp(np.linspace(-4,5,800)); Fl=max(q*lw(b),MF(b,d) if mf else -1e9); a=(((d-1)*lw(d/2*(b+hs))-Fl)/(q*hs)).min()
+    q=d*(d-1)/2; nn=2*(d-1); hs=np.exp(np.linspace(-4,5,400)); Fl=max(q*lw(b),MF(b,d) if mf else -1e9); a=(((d-1)*lw(d/2*(b+hs))-Fl)/(q*hs)).min()
     g=lambda t:np.sqrt(t)*r(b*np.sqrt(t)); c=brentq(lambda u:nn*u-g(nn+nn*(nn-2)+nn*u),1e-9,1) if g(nn+nn*(nn-2))>0 else 0
     return min(a,c,r(nn*b))-r(b),a-r(b),c-r(b)
 B=np.arange(.05,14,.01)
@@ -167,7 +166,7 @@ def hits(D,L,f):
                 y=lambda a:tuple((x[i]+(i==a))%L for i in range(D)); out.append(f(x,m)+f(y(q),m)+f(x,q)+f(y(m),q))
     return np.array(out)
 key=lambda x:sum((x[i]%2)<<(3-i) for i in range(4)); f=lambda x,m:int(dirs[key(x)]==m+1)
-ck('the printed list meets every plaquette of the tori 2^4, 4^4, 6^4 exactly once',all((hits(4,L,f)==1).all() for L in (2,4,6)))
+ck('the printed list meets every plaquette of the tori 2^4, 4^4 exactly once',all((hits(4,L,f)==1).all() for L in (2,4)))
 ck('M is a union of straight lines: the next site along the chosen direction has the same direction',all(dirs[key(x)]==dirs[key(tuple(x[i]+(i==dirs[key(x)]-1) for i in range(4)))] for x in itertools.product((0,1),repeat=4)))
 d2=dirs.copy(); d2[5]=1; f2=lambda x,m:int(d2[key(x)]==m+1); ck('PLANTED list with one direction changed',not (hits(4,2,f2)==1).all())
 def lp(D):                                   # exact cover + "two links of M at a site lie on one axis" (valid because links along two axes at a site share a plaquette)

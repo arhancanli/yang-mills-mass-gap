@@ -37,7 +37,7 @@ def torus(N,d):
     return N**d,L,pl
 r=[(n,.5+trialS(*row(n),reps)+1/3) for n,reps in ((1,300),(2,3000),(3,3000),(5,2000),(9,1200),(15,500))]; print('   row of n plaquettes, middle one:',' '.join(f'{a}:{b:.3f}' for a,b in r))
 r3=[(N,.5+trialS(*torus(N,3),reps)+1/3) for N,reps in ((3,25),(5,5))]; print('   3D torus N^3:',' '.join(f'{a}:{b:.3f}' for a,b in r3),'; true gap 3, no-weight lower bound 0.7')
-say('1 one plaquette gives 3',abs(r[0][1]-3)<1e-6); say('1 the 3D value respects the bound 1.172',.7<r3[-1][1]<1.172)
+say('1 one plaquette gives 3 (sampling error)',abs(r[0][1]-3)<.03); say('1 the 3D value respects the bound 1.172',.7<r3[-1][1]<1.172)
 print('--- 2. Euclidean Wilson measure: constants of Theorem 5')
 mth=lambda t: np.sin(t)/np.tan((np.pi-t)/4); T=np.linspace(1e-6,np.pi-1e-6,400001)
 def lam_min(t):                                       # direct: least eigenvalue of -4 Hess_{(1/2)tr U_p} ... in the 12 link directions

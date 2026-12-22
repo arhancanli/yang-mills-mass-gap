@@ -130,32 +130,35 @@ def value(R,pc,al,sg=1):
     M=R.copy(); q=0; gus=[]
     for LB,g,Pg in pc: a=al[q:q+LB.shape[1]]; q+=LB.shape[1]; gu=np.einsum('nkh,k->nh',g,a); M+=sg*(LB@a-(gu**2).sum(1))[:,None,None]*Pg; gus.append(gu)
     return M,gus
-def solve(R,pc,z=None,taus=None,sg=1):                 # damped Newton for the concave soft minimum -tau log sum exp(-eig/tau)
-    N=len(R); K=[p[0].shape[1] for p in pc]; q0=np.concatenate([[0],np.cumsum(K)]); s=np.concatenate([1/np.quantile(np.abs(p[0]),.6,axis=0) for p in pc]); T=q0[-1]
-    LBs=[p[0]*s[q0[i]:q0[i+1]] for i,p in enumerate(pc)]; Gs=[p[1]*s[q0[i]:q0[i+1]][None,:,None] for i,p in enumerate(pc)]; z=np.zeros(T) if z is None else z/s
+def solve(R,pc,z=None,sg=1,tol=2e-3):                    # interior point: maximise mu + tau sum log det(M(u) - mu), damped Newton
+    N=len(R); K=[p[0].shape[1] for p in pc]; q0=np.concatenate([[0],np.cumsum(K)]); s=np.concatenate([1/np.quantile(np.abs(p[0]),.6,axis=0) for p in pc]); T=q0[-1]; I=np.eye(h)
+    LBs=[p[0]*s[q0[i]:q0[i+1]] for i,p in enumerate(pc)]; Gs=[(np.swapaxes(p[1],1,2)*s[q0[i]:q0[i+1]]).reshape(N*h,-1) for i,p in enumerate(pc)]; z=np.zeros(T) if z is None else z/s
     def ev(z):
         M=R.copy(); gus=[]
-        for i,p in enumerate(pc): a=z[q0[i]:q0[i+1]]; gu=np.tensordot(Gs[i],a,(1,0)); M+=sg*(LBs[i]@a-(gu**2).sum(1))[:,None,None]*p[2]; gus.append(gu)
+        for i,p in enumerate(pc): a=z[q0[i]:q0[i+1]]; gu=(Gs[i]@a).reshape(N,h); M+=(LBs[i]@a-(gu**2).sum(1))[:,None,None]*p[2]; gus.append(gu)
         return M,gus
-    def obj(z,tau): e=np.linalg.eigvalsh(ev(z)[0]); mn=e.min(); return mn-tau*np.log(np.exp(-(e-mn)/tau).sum())
-    e0=np.linalg.eigvalsh(ev(z)[0]).min(); ez=np.linalg.eigvalsh(R).min(); z,e0=(np.zeros(T),ez) if ez>e0 else (z,e0); tau=min(max(.3,.1*(3-e0)),3.) if taus is None else taus
-    while tau>=.0009:
-        for it in range(40):
-            M,gus=ev(z); mn=np.linalg.eigvalsh(M)[:,0]; act=mn-mn.min()<32*tau; e,V=np.linalg.eigh(M[act]); lo=e.min(); x=np.exp(-(e-lo)/tau); Z=x.sum(); x/=Z; a=-e/tau
-            da=a[:,:,None]-a[:,None,:]; near0=np.abs(da)<1e-6; Dd=np.where(near0,(x[:,:,None]+x[:,None,:])/2,(x[:,:,None]-x[:,None,:])/np.where(near0,1,da))
-            Pt=[np.swapaxes(V,1,2)@p[2][act]@V for p in pc]; C=[LBs[i][act]-2*np.einsum('nkh,nh->nk',Gs[i][act],gus[i][act]) for i in range(len(pc))]
-            rho=[np.einsum('ni,nii->n',x,q) for q in Pt]; g=np.concatenate([r@c for r,c in zip(rho,C)]); H=np.zeros((T,T))
+    low=lambda z: np.linalg.eigvalsh(ev(z)[0]).min()
+    if low(z)<low(0*z): z=0*z
+    mu=low(z)-.3; tau=1./(N*h)
+    def obj(z,mu,tau):
+        e=np.linalg.eigvalsh(ev(z)[0])-mu
+        return mu+tau*np.log(e).sum() if e.min()>0 else -np.inf
+    while True:
+        for it in range(15):
+            M,gus=ev(z); B=np.linalg.inv(M-mu*I); BP=[B@p[2] for p in pc]; C=[LBs[i]-2*np.einsum('nhk,nh->nk',Gs[i].reshape(N,h,-1),gus[i],optimize=True) for i in range(len(pc))]
+            rho=[np.trace(q,axis1=1,axis2=2) for q in BP]; g=np.concatenate([tau*(r@c) for r,c in zip(rho,C)]+[[1-tau*np.trace(B,axis1=1,axis2=2).sum()]]); H=np.zeros((T+1,T+1)); H[T,T]=tau*(B*B).sum()
             for i in range(len(pc)):
+                a=slice(q0[i],q0[i+1]); H[a,T]=H[T,a]=-tau*((BP[i]*B).sum((1,2))@C[i])
                 for k in range(i,len(pc)):
-                    w=(Dd*Pt[i]*Pt[k]).sum((1,2)); B=(C[i]*w[:,None]).T@C[k]/tau; H[q0[i]:q0[i+1],q0[k]:q0[k+1]]=B; H[q0[k]:q0[k+1],q0[i]:q0[i+1]]=B.T
-                Q=(Gs[i][act]*np.sqrt(np.maximum(rho[i],0))[:,None,None]).transpose(0,2,1).reshape(-1,K[i]); H[q0[i]:q0[i+1],q0[i]:q0[i+1]]+=2*Q.T@Q
-            H-=np.outer(g,g)/tau; d=np.linalg.solve(H+(1e-9*np.trace(H)/T+1e-9)*np.eye(T),g); dec=g@d; f0=obj(z,tau); t=1.
-            while t>1e-4 and obj(z+t*d,tau)<f0+.2*t*dec: t/=2
-            if t<=1e-4: break
-            z=z+t*d
-            if dec<.1*tau: break
-        tau/=2.5
-    return z*s
+                    b_=slice(q0[k],q0[k+1]); w=(BP[i]*np.swapaxes(BP[k],1,2)).sum((1,2)); Q=(C[i]*w[:,None]).T@C[k]*tau; H[a,b_]=Q; H[b_,a]=Q.T
+                Q=Gs[i]*np.repeat(np.sqrt(2*tau*rho[i]),h)[:,None]; H[a,a]+=Q.T@Q
+            sd=1/np.sqrt(np.diag(H)); d=sd*np.linalg.solve(H*sd*sd[:,None]+1e-10*np.eye(T+1),sd*g); dec=g@d; f0=obj(z,mu,tau); t=1.
+            while t>1e-6 and obj(z+t*d[:T],mu+t*d[T],tau)<f0+.1*t*dec: t/=2
+            if t<=1e-6: break
+            z=z+t*d[:T]; mu+=t*d[T]
+            if dec<.3*tau: break
+        if tau*N*h<tol: return z*s
+        tau/=6
 def start(pc,r):                                      # rails start at w = sin(theta) of their own plaquette (exact for n = 1 at g = infinity)
     out=[]
     for gi,p in enumerate(pc):

@@ -1,0 +1,48 @@
+1. Theorem 2 (a): Barta quotients by exact differentiation, and the gap by a polynomial Galerkin method
+ok    both quotients equal the printed closed forms (D=2,3,4,5,8; k up to 30)   max error 1.9e-09
+ok    PLANTED g=-k/(kap+3) also works for functions of the angle
+ok    gap >= D-1 for D=2..5, k=0..40, harmonics l=0,1,2, increasing in l>=1
+      D=4, k: l=0, l=1 : 0: 3.000 3.000  0.5: 3.050 3.033  1: 3.200 3.132  2: 3.794 3.516  5: 7.742 5.746  13.8: 25.480 14.353  40: 77.966 40.516
+ok    PLANTED gap >= 3.05 for all k on S^3
+ok    Theorem 2 (b), P=2: gap falls exponentially   8.97e-01 2.07e-02 1.57e-04 7.88e-07
+ok    (L): x r' <= r, r' > 0, r >= 1-3/(2x); x r(x) concave in x^2
+ok    PLANTED x r' <= r/2
+2. Theorem 1, case 2: number of components of {F>=c} in the disc, three double staples at 120 degrees
+ok    every nonlinear odd phi tested has a disconnected level set   {'t^3': 3, 't+t^3/20': 3, 'sin 5t': 3, 't-t^3/3': 3, 't^5-t^3': 6}
+ok    PLANTED t+t^3/20 is unimodal for these staples
+ok    SU(N) centre: value and Hessian sign, N=3..12; N=2 degenerate
+3. Theorem 3 with actual links: torus 4^4, all links not in the star fixed, zero-temperature sweeps on the star
+ok    m=3: exactly two maxima, centre link +- one unit vector, equal value   values 4.24264 4.24264 (theory 3 sqrt 2 = 4.24264)
+ok    m=2, critical surrounding: maxima fill one circle orthogonal to a_1, a_2   33 points, widest gap 0.60
+ok    m=1,2 with random other staples: one maximum
+ok    PLANTED m=3 always has one maximum
+      barrier between the two maxima, best h: 0.135 b at h=1.55 (text: about 0.2 b at most)
+4. Theorem 4 (a): exact small tori
+ok    2D SU(2) tori 4x4, 4x6, 6x6: r(b) <= u <= r(2b)
+ok    PLANTED u <= r(b) on the 4x4 torus   u-r at b=6: 6.28e-04
+      2D torus 4x4: max of b c/u over b = 0.997 (the value 1 of the text is for infinite volume)
+ok    Z_2 gauge theory, d=3, torus 4x2x2 (reflected side 4): tanh b <= u <= tanh 4b, and E_0(U_p) >= 0 without the factor of p   0.100 0.297 0.542 0.925 0.991 1.000
+ok       mixture formula u=(tanh b + e)/(1 + e tanh b), e=E_0(U_p)
+ok    PLANTED u <= tanh(3b/2)
+ok    n I_n/I_1 increasing in b, n=2..12
+5. numbers of section 4: bound on J, with and without the mean-field lower bound for F used by the program of the text
+      d=4 with mean field: max 0.4690 at b=1.52; b=1: 0.429, 1.5: 0.469, 2.3: 0.404, 4: 0.274, 10: 0.119
+ok       J < 0.47 for all b (with mean-field lower bound for F)
+      d=4 as printed     : max 0.4690 at b=1.52; b=1: 0.429, 1.5: 0.469, 2.3: 0.404, 4: 0.274, 10: 0.119
+ok       J < 0.47 for all b (as printed)
+      d=5 with mean field: max 0.5503 at b=1.25; b=1: 0.534, 1.5: 0.526, 2.3: 0.435, 4: 0.292, 10: 0.126
+      d=5 as printed     : max 0.5503 at b=1.25; b=1: 0.534, 1.5: 0.526, 2.3: 0.435, 4: 0.292, 10: 0.126
+6. Theorem 6 constants
+ok    2 sqrt 8 <= 5.7, 32 = (2 sqrt 8)^2, 2/sqrt 45 <= 0.3, 96*46 = 4416   5.6569 0.2981
+ok    dropped plaquettes per block 6 n^2(2n-1) <= 12 n^3
+7. Theorem 7: the set M
+ok    the printed list meets every plaquette of the tori 2^4, 4^4 exactly once
+ok    M is a union of straight lines: the next site along the chosen direction has the same direction
+ok    PLANTED list with one direction changed
+ok    such a set can exist for d=4 but NOT for d=5 (linear programme with the site constraints: feasible / infeasible)   status 0 2
+ok    PLANTED "all statements proved here hold in d=5" (Theorem 7 needs M)
+8. other quoted numbers
+ok    two links with unit fields: zeros 0.715+2.115i, 0.867+3.639i
+ok    axial mean field jumps near b=1.685 to about 0.71
+ok    Proposition 0 (i): threshold (7+2 sqrt 10)/9
+RESULT: unexpected outcomes 0   time 34 s
