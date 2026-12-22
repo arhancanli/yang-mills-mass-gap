@@ -1,0 +1,19 @@
+ok    exact 2D integrals, plain and twisted, b and 2b largest difference 6.7e-15 (cut of the face labels at 2b included)
+ok    first and second derivative against differences 4.8e-09 5.9e-09
+ok    symmetry of the tables 3.0e-15
+ok    planted wrong 6j sign is seen (exact integrals or symmetry) difference 6.7e-15, asymmetry 4.3e-01
+ok    strong coupling, Z_3 rest/u^8 = 124.3
+ok    Z_2: Z_3 and derivative, 8 twists, within the stated error largest error/bound 1.8e-12, largest error 2.2e-16
+ok    Z_2: numbers of states and of pairs 
+ok    Z_2: column sums E = 4, 6, 8 within the stated error largest error/bound 0.45
+ok    Z_2: derivative column 0.13
+ok    Z_2: blocks (2,4,6,8), all sectors and twists 0.42
+ok    SU(2) b = 0.85: Z_3 inside the refereed interval 1.013809 in [1.013758, 1.013957]
+ok    SU(2) against Monte Carlo: LL 1.01760, sampled 1.0156(0.0010)
+ok    SU(2) against Monte Carlo: adj_xz 0.08787, sampled 0.0859(0.0007)
+ok    SU(2) against Monte Carlo: dia 0.01548, sampled 0.0146(0.0007)
+ok    SU(2) against Monte Carlo: pp 1.10388, sampled 1.1033(0.0010)
+      adjacent strings, twisted plane: 5.31e-18; diagonal elements of string pairs and label 2: [1.017604, 1.02149, 1.025037, 1.025039] (sampled aa 1.0231, DD 1.0193, XX 1.0149)
+ok    SU(2): equivalent twists agree (column E = 6) difference of the roots 7.7e-07, stated error 1.8e-05
+ok    dropped class of states is seen by the counts 6135 in place of 6423
+RESULT tests: all ok

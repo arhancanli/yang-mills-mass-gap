@@ -1,0 +1,6 @@
+manifest: 4 pieces of layer V 2 2 0 0 0 0 8 8 9 0.9
+piece 0: V 2x2 J 0 0 0 0 EC 8 EA 8 NM 9 b 0.9: c 617 a 617 middle 718288 entries 197988  0.56 s (even 0.13) 0.17 GB
+piece 1: V 2x2 J 0 0 0 0 EC 8 EA 8 NM 9 b 0.9: c 617 a 617 middle 750140 entries 200607  0.57 s (even 0.13) 0.17 GB
+piece 2: V 2x2 J 0 0 0 0 EC 8 EA 8 NM 9 b 0.9: c 617 a 617 middle 743285 entries 205578  0.58 s (even 0.13) 0.22 GB
+piece 3: V 2x2 J 0 0 0 0 EC 8 EA 8 NM 9 b 0.9: c 617 a 617 middle 734101 entries 202916  0.54 s (even 0.13) 0.17 GB
+RESULT join: 4 pieces, 617 x 617, asymmetry 3.0e-15, vacuum element 1.002250121416 (exact 1.002250121416), Bessel inequality holds

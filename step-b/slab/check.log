@@ -27,3 +27,11 @@ build    SlabGeom.lean exit=0 time=187s sha256=f999d8c931ef2c7a
 'QV.Continuum.Slab.inv_mp' depends on axioms: [propext, Classical.choice, Quot.sound]
 build    SlabFeature.lean exit=0 time=220s sha256=cc8c974b011c439b
 'QV.YangMills.Transfer.exists_feature' depends on axioms: [propext, Classical.choice, Quot.sound]
+build    SlabKer.lean exit=0 time=223s sha256=f32023e27952cfaa
+'QV.Continuum.Slab.kr_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Slab.kr_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Slab.kr_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+build    SlabWilson.lean exit=0 time=184s sha256=98abac70a500e697
+'QV.Continuum.Slab.slabPicture_wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Slab.slabFormula_wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Slab.slabFormula_SU2' depends on axioms: [propext, Classical.choice, Quot.sound]
