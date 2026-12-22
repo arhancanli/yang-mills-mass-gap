@@ -94,7 +94,7 @@ pi - 0.0529 g^2 + O(g^4). So near weak coupling the test gets slightly worse as 
 2. Is the comparison of two periods in Theorem 3 right for the scalar term, which the published text excludes from its statements?
 3. Is there a known inequality for SU(2) theory with uniform coupling that sees the topological charge and compares a box with its double?
 4. Is Theorem 5 right, in particular the step from finitely many low torus levels to a gap in each phase?
-5. Which parts are new? The one-box test and its doubling, the passage to the continuum under an existence hypothesis, the implication from zero-free regions to the gap, and the 45 degree limit are already in Bhattacharjee et al.,
+5. Which parts are new? The one-box test and its doubling, the passage to the continuum under an existence hypothesis (unique vacuum, one phase, every compact simple group), the implication from zero-free regions to the gap, and the 45 degree limit are already in Bhattacharjee et al.,
 preprints.org 202611.1282 v4 (8 December 2026, not peer reviewed). `prior-art/COMPARISON.md` has the item-by-item comparison.
 
 ## 5. Not settled

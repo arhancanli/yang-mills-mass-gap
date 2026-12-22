@@ -30,7 +30,7 @@ instance : IsTopologicalGroup (SU N) where
   continuous_inv := Continuous.subtype_mk (continuous_star.comp continuous_subtype_val) _
 
 instance : SecondCountableTopology (SU N) := by
-  haveI : SecondCountableTopology (Matrix (Fin N) (Fin N) ℂ) :=
+  have : SecondCountableTopology (Matrix (Fin N) (Fin N) ℂ) :=
     inferInstanceAs (SecondCountableTopology (Fin N → Fin N → ℂ))
   exact Topology.IsInducing.subtypeVal.secondCountableTopology
 
