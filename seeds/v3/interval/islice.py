@@ -1,6 +1,6 @@
 # Overlap sums of the slice 2^3 with a proved bound for every rounding error.  Same formulas and the same output file as ../slice3.py (SEEDS3.md, sections 2, 3);
 # the error analysis is in INTERVAL.md, section 2.  Every number written here is an upper bound, or a value with a radius that contains rounding and truncation.
-# usage: islice.py b outdir ilayer kern.so [largest E of the column] [1: with blocks, 2: doubled coupling only] [NM]
+# usage: islice.py b outdir ilayer kern.so [largest E of the column] [0: no blocks, 1: with blocks, 2: doubled coupling only] [NM] [drop: planted error]
 import sys, os, json, itertools, time, ctypes, subprocess
 import numpy as np, scipy.sparse as sp
 from flint import arb, ctx
@@ -58,8 +58,9 @@ class Slice:
     def __init__(s, bs, tmp, NM):
         s.bs, s.tmp, s.NM = bs, tmp, NM; s.b = b = arb(bs); q, c0 = cert2.U(b); s.u = up(q[1]); s.pre = up((cert2.U(2*b)[1]/c0**2)**4); f = lambda v: np.array([float(x.mid()) for x in v]); s.un, s.du, s.ddu = map(f, weights(b))
         eta = lambda x, m: sum((n+1)**2*cert2.U(x)[0][n] for n in range(m+1, 34)); wm = lambda x: (-x).exp()/cert2.U(x)[1]
-        s.ncut = up(8*eta(b, NM)/wm(b)); s.ncut2 = up(4*eta(2*b, NM)/wm(2*b)); assert s.ncut2 < .1; s6 = lambda x: cert2.hi(sum(cert2.shell('shells2.json', x, None, E, 1) for E in (6, 8, 10, 12))+cert2.tail(x, ('t', 2), 14, 1)); s.s6 = up(s6(b))
-        ef = max(10., (6+6.2*up(s6(b*arb('1.2')))/float(s6(b).lower()))*(1+1e-12)); bl = float(b.lower())*(1-1e-15); s.C1 = (ef/bl+8*(1+s.u))*(1+1e-12); s.C2 = (s.C1**2+ef*(1/bl**2+1)+2)*(1+1e-12); s.D = {}; s.diag = {}; s.str = {}; s.R = {}
+        s.ncut = up((1-eta(b, NM)/wm(b))**-8-1); s.ncut2 = up((1-eta(2*b, NM)/wm(2*b))**-4-1); assert 0 < s.ncut2 < .1        # cut weight W': W <= W'/(1-x)^n for n faces (referee1, item 4)
+        s6 = lambda x: cert2.hi(sum(cert2.shell('shells2.json', x, None, E, 1) for E in (6, 8, 10, 12))+cert2.tail(x, ('t', 2), 14, 1)); s.s6 = up(s6(b))
+        rs = up(s6(b*arb('1.2')))/float(s6(b).lower())*(1+1e-12); ef = max(10., 6+6.2*rs, 8+2.7*rs)*(1+1e-12); bl = float(b.lower())*(1-1e-15); s.C1 = (ef/bl+8*(1+s.u))*(1+1e-12); s.C2 = (s.C1**2+ef*(1/bl**2+1)+2)*(1+1e-12); s.D = {}; s.diag = {}; s.str = {}; s.R = {}; s.perr = {}; s.drop = False
     def K(s, l): return np.prod(s.un[l], axis=1)
     def lg(s, l): return np.sum((s.du/s.un)[l], axis=1)                                   # all terms >= 0 (u_n increases)
     def ddK(s, l, maj=False):
@@ -104,6 +105,7 @@ class Slice:
         u24 = 24*s.un[1]; ep = sum(L.J); Kp = float(np.prod(s.un[list(L.J)])); q2 = L.dp**.5
         for f in range(4):
             a = np.nonzero((L.E <= Emax-ep) & (L.fl == f))[0]
+            if s.drop and L.name == 'p2' and f == 0: a = a[1:]                                # planted error: one state missing
             if not len(a): continue
             sel = L.E[a][:, None]+L.E[a][None, :]+ep <= Emax; key = ((L.ex[a][:, None]+L.ex[a][None, :])*100+L.ey[a][:, None]+L.ey[a][None, :])[sel]; ks, ki = np.unique(key, return_inverse=True); KS = (L.Ka[a][:, None]*L.Ka[a][None, :])[sel]*Kp
             for tw in (0, 1):
@@ -112,6 +114,7 @@ class Slice:
                 for z in range(4):
                     W0 = q2*sum(SG[z, c]*W[c][0] for c in range(4))[sel]; W1 = 2*(q2*sum(SG[z, c]*W[c][1] for c in range(4))[sel]+u24*W0)
                     v = np.stack([np.bincount(ki, y, len(ks)) for y in (KS*W0*W0, KS*W0*W1, KS*W1*W1, np.ones(len(KS)), e0, e1, rr)], 1)*L.mult
+                    s.perr[L.name] = s.perr.get(L.name, 0)+v[:, 4:6].sum(0)
                     for k, row in zip(ks, v): q = (tw, z & 1, z >> 1, int(k)//100, int(k) % 100, ep); s.R[q] = s.R.get(q, 0)+row
     def colsum(s, Emax):
         out = {}
@@ -146,17 +149,17 @@ class Slice:
                         el = lambda x, y: (float(W[x, y]), float((ta1[x]*tb1[y])**.5)*UP); at = lambda r, g: int(np.nonzero(r == g)[0][0]); s.diag.setdefault((tz, es, fs), []).append((*el(at(a1, i), at(b1, j)), Kst))
                         if Es == 2 and fs == (1, 0): s.str.setdefault(tz, []).extend(el(at(a1, x), at(b1, y)) for x, y in S if c.E[x]+c.E[y] == 2 and (c.fx[x]+c.fx[y]) % 2 == 1)
 def main():
-    bs, out, exe, so = sys.argv[1:5]; EC = int(sys.argv[5]); bl = int(sys.argv[6]); NM = int(sys.argv[7]); drop = 'drop' in sys.argv; setup(exe, so); os.makedirs(out, exist_ok=True); t = time.time(); S = Slice(bs, out, NM); ms = list(itertools.product((0, 1), repeat=3)); mk = lambda m: '%d%d%d' % m; R = dict(b=bs, NM=NM, EC=EC, ncut=S.ncut, u=S.u, pre=S.pre); info = []
+    bs, out, exe, so = sys.argv[1:5]; EC = int(sys.argv[5]); bl = int(sys.argv[6]); NM = int(sys.argv[7]); drop = 'drop' in sys.argv; setup(exe, so); os.makedirs(out, exist_ok=True); t = time.time(); S = Slice(bs, out, NM); S.drop = drop; ms = list(itertools.product((0, 1), repeat=3)); mk = lambda m: '%d%d%d' % m; R = dict(b=bs, NM=NM, EC=EC, ncut=S.ncut, u=S.u, pre=S.pre); info = []
     for p in ([('c', (0, 0, 0, 0), 1, 8, 8)] if bl == 2 else S3.PAT):
-        if drop and p[0] == 'p2': continue                                                    # planted error: one class of states missing
         L = Lay(*p, bs, NM, out)
         if p[0] == 'c': S.c = L
         L.Fb = L.F; S.prepare(L)
         if p[0] == 'c': R['Z'] = {mk(m): S.Z(m) for m in ms}
         else: L.V = L.M = None
         if bl < 2: S.column(L, EC)
-        S.blocks(L); info.append((p[0], L.n, len(L.pI), L.NV, float(L.gV), float(L.gW), float(max((L.M[0].max() if L.M is not None else 0), 0)), float(L.rnd.max()))); L.X = L.Xm = L.Fb = None; print('  %s: %d states, %d pairs, roundings N_V %d, gamma_V %.1e, gamma_W %.1e, largest rounding part of tau %.1e, %.0f s' % (*info[-1][:6], info[-1][7], time.time()-t), flush=True)
-    C = S.colsum(EC) if bl < 2 else {}; R['col'] = {mk(m)+'_%d' % E: [float(x) for x in v[:6]] for (m, E), v in C.items()}; R['rnd'] = {mk(m)+'_%d' % E: float(v[6]) for (m, E), v in C.items()}; R['zrnd'] = S.zr
+        if bl: S.blocks(L)
+        info.append((p[0], L.n, len(L.pI), L.NV, float(L.gV), float(L.gW), float(max((L.M[0].max() if L.M is not None else 0), 0)), float(L.rnd.max()))); L.X = L.Xm = L.Fb = None; print('  %s: %d states, %d pairs, roundings N_V %d, gamma_V %.1e, gamma_W %.1e, largest rounding part of tau %.1e, %.0f s' % (*info[-1][:6], info[-1][7], time.time()-t), flush=True)
+    C = S.colsum(EC) if bl < 2 else {}; R['col'] = {mk(m)+'_%d' % E: [float(x) for x in v[:6]] for (m, E), v in C.items()}; R['rnd'] = {mk(m)+'_%d' % E: float(v[6]) for (m, E), v in C.items()}; R['zrnd'] = S.zr; R['perr'] = {k: [float(x) for x in v] for k, v in S.perr.items()}
     if bl == 1:
         fl = [(0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (1, 0, 1), (0, 1, 1)]; R['blk'] = {}
         for m in ms:

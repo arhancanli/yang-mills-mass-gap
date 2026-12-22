@@ -10,7 +10,8 @@ class IRing(B.Ring):
     def __init__(s, LX, LY, ET, b, exe, tmp, NMx):
         z = [0]*(LX*LY); s.LX, s.LY, s.ET, s.b = LX, LY, ET, A(b); s.lab, s.V, s.M, s.gV, s.NV = I.tables(LX, LY, z, ET, NMx, b, tmp); s.n = len(s.lab); s.E = s.lab.sum(1); _, *f = I.fusion(LX, LY, z, z, z, ET, 4, ET, tmp); s.F, s.Fm = f[:4], f[:3]+f[4:]; s.NF = I.nfus(LX*LY)
         q, c0 = U(s.b); s.un = np.array([float(q[k].mid()) for k in range(12)]); s.K = np.prod(s.un[s.lab], axis=1); s.u = I.up(q[1]); nf = LX*LY; s.pre = I.up((U(2*s.b)[1]/c0**2)**nf)
-        eta = lambda x: sum((k+1)**2*U(x)[0][k] for k in range(NMx+1, 34)); wm = lambda x: (-x).exp()/U(x)[1]; s.nc = I.up(nf*eta(s.b)/wm(s.b)); nc2 = I.up(nf*eta(2*s.b)/wm(2*s.b)); assert nc2 < .3; dg = [np.diag(s.V[6+t])+s.gV*np.diag(s.M[3]) for t in (0, 1)]
+        eta = lambda x: sum((k+1)**2*U(x)[0][k] for k in range(NMx+1, 34)); wm = lambda x: (-x).exp()/U(x)[1]; s.nc = I.up((1-eta(s.b)/wm(s.b))**(-4*nf)-1)/2; nc2 = I.up((1-eta(2*s.b)/wm(2*s.b))**-nf-1);          # tr uses 2 nc for the whole ring: at most 4 layers
+        assert nc2 < .3; dg = [np.diag(s.V[6+t])+s.gV*np.diag(s.M[3]) for t in (0, 1)]
         s.T = [s.pre*(1+2*nc2)*(float(s.K @ dg[t])+max(dg[0][0], dg[1][0])*I.up(B.suptail(s.b, LX, LY, ET+2)))*UP for t in (0, 1)]
         X = lambda x, y: x % LX+LX*(y % LY); Y = lambda x, y: nf+X(x, y); s.find = {tuple(l): i for i, l in reversed(list(enumerate(s.lab)))}; lb = lambda *l: tuple(np.bincount(l, minlength=2*nf)); st = [lb(*[Y(x, y) for y in range(LY)]) for x in range(LX)]
         s.plaq = [s.find[lb(X(x, y), Y(x+1, y), X(x, y+1), Y(x, y))] for y in range(LY) for x in range(LX)]; s.str = [s.find[l] for l in st]; s.two = [s.find[tuple(2*v for v in l)] for l in st]; s.memo = {}; s.fy = s.lab[:, nf:nf+LX].sum(1) % 2; s.fx = s.lab[:, :nf:LX].sum(1) % 2

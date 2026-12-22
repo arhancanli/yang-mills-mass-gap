@@ -1,0 +1,49 @@
+clean                      word test on   exit 0  as-expected   RESULT OK: 7 files; all declarations use propext, Classical.choice, Quot.sound only
+recursive_function         word test on   exit 0  as-expected   RESULT OK: 7 files; all declarations use propext, Classical.choice, Quot.sound only
+no_print_line              word test on   exit 0  as-expected   RESULT OK: 7 files; all declarations use propext, Classical.choice, Quot.sound only
+no_print_line_no_proof     word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Main.lean:12:set_option warn.sorry false in theorem QV.LatticeGauge.gap_SU2 : 1 
+no_print_line_no_proof     word test off  exit 1  as-expected   RESULT FAIL: axiom check
+wrong_proof_imported       word test on   exit 1  as-expected   RESULT FAIL: lake build (see check.log)
+wrong_proof_main           word test on   exit 1  as-expected   RESULT FAIL: lake build (see check.log)
+file_missing               word test on   exit 1  as-expected   RESULT FAIL: lake build (see check.log)
+sorry_used                 word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:1:theorem Stub.base : 1 + 1 = 2 := sorry
+sorry_used                 word test off  exit 1  as-expected   RESULT FAIL: a file has an unfinished proof (see check.log)
+sorry_unused               word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:3:theorem Stub.other : 2 + 2 = 4 := sorry
+sorry_unused               word test off  exit 1  as-expected   RESULT FAIL: a file has an unfinished proof (see check.log)
+sorry_on_print_line        word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:4:theorem Stub.x : 1 = 2 := sorry #print axioms Stub.x
+sorry_on_print_line        word test off  exit 1  as-expected   RESULT FAIL: a file has an unfinished proof (see check.log)
+sorry_by_tactic            word test on   exit 1  as-expected   RESULT FAIL: a file has an unfinished proof (see check.log)
+sorry_silent               word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:1:set_option warn.sorry false
+sorry_silent               word test off  exit 1  as-expected   RESULT FAIL: axiom check
+sorry_file_not_imported    word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Extra.lean:1:set_option warn.sorry false
+sorry_file_not_imported    word test off  exit 1  as-expected   RESULT FAIL: axiom check
+axiom_unused               word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:4:axiom Stub.x : 1 = 2
+axiom_unused               word test off  exit 1  as-expected   RESULT FAIL: axiom check
+axiom_used                 word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:1:axiom Stub.x : 1 + 1 = 2
+axiom_used                 word test off  exit 1  as-expected   RESULT FAIL: axiom check
+axiom_by_program           word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:6:run_cmd liftCoreM <| addDecl <| .axiomDecl { name := `Stub.x, levelP
+axiom_by_program           word test off  exit 1  as-expected   RESULT FAIL: axiom check
+native_decide              word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:3:theorem Stub.other : 2 + 2 = 4 := by native_decide
+native_decide              word test off  exit 1  as-expected   RESULT FAIL: axiom check
+theorem_missing            word test on   exit 1  as-expected   RESULT FAIL: axiom check
+theorem_is_axiom           word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Main.lean:12:axiom QV.LatticeGauge.gap_SU2 : 1 + 1 = 2
+theorem_is_axiom           word test off  exit 1  as-expected   RESULT FAIL: axiom check
+forged_output              word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:1:set_option warn.sorry false
+forged_output              word test off  exit 1  as-expected   RESULT FAIL: axiom check
+kernel_off                 word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:4:set_option debug.skipKernelTC true in
+kernel_off                 word test off  exit 1  as-expected   RESULT FAIL: leanchecker: exit 1 on LatticeGap.Base (see check.log)
+root_not_empty             word test on   exit 1  as-expected   RESULT FAIL: LatticeGap.lean may only have import lines
+second_library             word test on   exit 1  as-expected   RESULT FAIL: forbidden word: ContinuumGap/Limit.lean:8:set_option warn.sorry false in
+second_library             word test off  exit 1  as-expected   RESULT FAIL: axiom check
+second_root_not_empty      word test on   exit 1  as-expected   RESULT FAIL: ContinuumGap.lean may only have import lines
+readme_changed             word test on   exit 1  as-expected   RESULT FAIL: README.md does not show Construction as it is in ContinuumGap/Join.lean
+readme_field_missing       word test on   exit 1  as-expected   RESULT FAIL: README.md does not show Construction as it is in ContinuumGap/Join.lean
+readme_theorem_changed     word test on   exit 1  as-expected   RESULT FAIL: README.md does not show mass_gap_of_test_058 as it is in ContinuumGap/Gap58.lean
+readme_block_missing       word test on   exit 1  as-expected   RESULT FAIL: README.md does not show BoxTest058
+planted_accepted           word test on   exit 1  as-expected   RESULT FAIL: test/Planted.lean: errors in planted_rate, should be in planted_rate,planted_size
+planted_accepted_last_file word test on   exit 1  as-expected   RESULT FAIL: test/PlantedGap58.lean: errors in planted_rate_058, should be in planted_rate_058,planted_units
+planted_lost               word test on   exit 1  as-expected   RESULT FAIL: test/PlantedLimit.lean has the planted variants planted_rate and should have planted_kappa,planted_rate
+planted_error_in_control   word test on   exit 1  as-expected   RESULT FAIL: test/PlantedSlab.lean: errors in other,planted_order,planted_time, should be in planted_order,planted_time
+planted_misspelt           word test on   exit 1  as-expected   RESULT FAIL: planted variants, wrong kind of error: test/Planted.lean:3:32: error(lean.unknownIdentifier): Unknown ident
+planted_bad_syntax         word test on   exit 1  as-expected   RESULT FAIL: planted variants, wrong kind of error: test/Planted.lean:5:0: error: unexpected end of input
+RESULT OK: 48 runs, all as expected
