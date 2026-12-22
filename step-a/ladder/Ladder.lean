@@ -14,7 +14,18 @@ function and every hypothesis below except the transport statement is proved.
   `2T` passes at all couplings in `(b, b + κ log 2]`.  In words: doubling the box extends the range
   of couplings on which it passes by at least `κ log 2`.
 
-The second form follows from the first one (`rangeTransport_of_transport`).
+* `OrbitTransport P κ B M T0`: the pointwise form asked only on the orbits that start in the last
+  window `(B - κ log 2, B]` of a base range `[0, B]`, and only up to the coupling `M`.
+
+**Which couplings are reached.**  A step of the pointwise form moves the coupling by exactly
+`κ log 2`.  From a base box that passes on a set `A` it reaches only `A + n κ log 2`:
+
+* from one base coupling `c`, the couplings `c + n κ log 2` (`passes_on_orbit`);
+* all couplings `b ≥ b0` only if the base box passes on a window `[b0, b0 + κ log 2]`
+  (`passes_of_transport`, `passes_of_orbitTransport`), which is then a second hypothesis.
+
+The range form reaches all `b ≥ 0` from a base range `[0, b0]` of any length (`passes_boxSize`).
+It follows from the pointwise form one step above `b0` (`rangeTransport_of_transport`).
 -/
 
 namespace QV.Ladder
@@ -35,6 +46,14 @@ twice the size passes on `(b, b + κ log 2]`. -/
 def RangeTransport (P : ℕ → ℝ → ℝ) (κ b0 : ℝ) (T0 : ℕ) : Prop :=
   ∀ (j : ℕ) (b : ℝ), b0 ≤ b → (∀ b' ∈ Icc 0 b, P (2 ^ j * T0) b' ≤ 1 / 46) →
     ∀ b' ∈ Ioc b (b + κ * log 2), P (2 ^ (j + 1) * T0) b' ≤ 1 / 46
+
+/-- **Transport on the orbits of a base range `[0, B]`, up to the coupling `M`.**  The pointwise form
+for the couplings `B - κ log 2 < b ≤ B + j κ log 2` at the size `2^j T0`, as long as
+`b + κ log 2 ≤ M`.  The range of `b` starts one step below `B`, otherwise the first step from the
+base box would be missing. -/
+def OrbitTransport (P : ℕ → ℝ → ℝ) (κ B M : ℝ) (T0 : ℕ) : Prop :=
+  ∀ (j : ℕ) (b : ℝ), B - κ * log 2 < b → b ≤ B + j * (κ * log 2) → b + κ * log 2 ≤ M →
+    P (2 ^ j * T0) b ≤ 1 / 46 → P (2 ^ (j + 1) * T0) (b + κ * log 2) ≤ 1 / 46
 
 /-- Doubling the box at a fixed coupling.  For the Wilson theory this is a theorem. -/
 def FreeDoubling (P : ℕ → ℝ → ℝ) : Prop :=
@@ -114,34 +133,79 @@ theorem passes_boxSize (hT0 : 1 ≤ T0) (hκ : 0 < κ) (h0 : 0 ≤ b0) (free : F
 Here the base box has to pass on a whole window of length `κ log 2`.
 `LadderBox.point_base_insufficient` shows that this cannot be dropped. -/
 
+/-- **One orbit.**  If the base box passes at the coupling `c ≥ b0`, pointwise transport gives a
+passing box at the couplings `c + n κ log 2`, `n = 0, 1, 2, …`, and at no others. -/
+theorem passes_on_orbit (hκ : 0 ≤ κ) {c : ℝ} (hc : b0 ≤ c) (base : P T0 c ≤ 1 / 46)
+    (H : Transport P κ b0 T0) (n : ℕ) : P (2 ^ n * T0) (c + n * (κ * log 2)) ≤ 1 / 46 := by
+  have hl : 0 ≤ κ * log 2 := mul_nonneg hκ (log_nonneg one_le_two)
+  induction n with
+  | zero => simpa using base
+  | succ n ih =>
+    have h := H n _ (by have := mul_nonneg (Nat.cast_nonneg (α := ℝ) n) hl; linarith) ih
+    convert h using 2
+    push_cast; ring
+
+/-- **All couplings `b ≥ b0`**, if the base box passes on the window `[b0, b0 + κ log 2]`. -/
 theorem passes_of_transport (hκ : 0 < κ)
     (base : ∀ b ∈ Icc b0 (b0 + κ * log 2), P T0 b ≤ 1 / 46) (H : Transport P κ b0 T0)
     (hb : b0 ≤ b) :
     ∃ n : ℕ, P (2 ^ n * T0) b ≤ 1 / 46 ∧
       ((2 ^ n * T0 : ℕ) : ℝ) ≤ T0 * exp ((b - b0) / κ) := by
   have hl : 0 < κ * log 2 := mul_pos hκ (log_pos one_lt_two)
-  have h1 : ∀ n : ℕ, ∀ c ∈ Icc b0 (b0 + κ * log 2),
-      P (2 ^ n * T0) (c + n * (κ * log 2)) ≤ 1 / 46 := by
-    intro n
-    induction n with
-    | zero => intro c hc; simpa using base c hc
-    | succ n ih =>
-      intro c hc
-      have h := H n _ (by nlinarith [hc.1, Nat.cast_nonneg (α := ℝ) n]) (ih c hc)
-      convert h using 2
-      push_cast; ring
   have h2 : 0 ≤ (b - b0) / (κ * log 2) := div_nonneg (sub_nonneg.mpr hb) hl.le
   have h3 := (le_div_iff₀ hl).mp (Nat.floor_le h2)
   have h4 := (div_lt_iff₀ hl).mp (Nat.lt_floor_add_one ((b - b0) / (κ * log 2)))
   refine ⟨⌊(b - b0) / (κ * log 2)⌋₊, ?_, ?_⟩
-  · have h := h1 ⌊(b - b0) / (κ * log 2)⌋₊ (b - ⌊(b - b0) / (κ * log 2)⌋₊ * (κ * log 2))
-      ⟨by linarith, by linarith⟩
+  · have h := passes_on_orbit (c := b - ⌊(b - b0) / (κ * log 2)⌋₊ * (κ * log 2)) hκ.le
+      (by linarith) (base _ ⟨by linarith, by linarith⟩) H ⌊(b - b0) / (κ * log 2)⌋₊
     rwa [sub_add_cancel] at h
   · have h := two_pow_le (b := b - b0) (c := 0) hκ (by simpa using Nat.floor_le h2)
     push_cast
     calc _ ≤ 2 ^ 0 * exp ((b - b0) / κ) * (T0 : ℝ) :=
           mul_le_mul_of_nonneg_right h (Nat.cast_nonneg _)
       _ = _ := by ring
+
+/-- **What transport on the orbits is.**  Let the base box pass on `[0, B]` with `B ≥ κ log 2`.  Then
+transport on the orbits up to `M` holds if and only if, for every `j`, the box `2^j T0` passes on
+the whole range `[0, min (B + j κ log 2) M]`.  So it is a bound on the length at every coupling up
+to `M`, with one prefactor, and not only at the end point `M`. -/
+theorem orbitTransport_iff {B M : ℝ} (hT0 : 1 ≤ T0) (hκ : 0 ≤ κ) (hB : κ * log 2 ≤ B)
+    (free : FreeDoubling P) (base : ∀ b ∈ Icc 0 B, P T0 b ≤ 1 / 46) :
+    OrbitTransport P κ B M T0 ↔
+      ∀ j : ℕ, ∀ b ∈ Icc 0 (min (B + j * (κ * log 2)) M), P (2 ^ j * T0) b ≤ 1 / 46 := by
+  have hl : 0 ≤ κ * log 2 := mul_nonneg hκ (log_nonneg one_le_two)
+  constructor
+  · intro H j
+    induction j with
+    | zero =>
+      intro b hb
+      simpa using base b ⟨hb.1, by simpa using hb.2.trans (min_le_left _ _)⟩
+    | succ j ih =>
+      intro b hb
+      have h1 := hb.2.trans (min_le_left _ _)
+      have h2 := hb.2.trans (min_le_right _ _)
+      have h3 := mul_nonneg (Nat.cast_nonneg (α := ℝ) j) hl
+      push_cast at h1
+      by_cases h : b ≤ B + j * (κ * log 2)
+      · rw [show 2 ^ (j + 1) * T0 = 2 * (2 ^ j * T0) by ring]
+        exact free _ b (Nat.mul_pos (by positivity) hT0) hb.1 (ih b ⟨hb.1, le_min h h2⟩)
+      · have h4 := H j (b - κ * log 2) (by linarith) (by linarith) (by linarith)
+          (ih _ ⟨by linarith, le_min (by linarith) (by linarith)⟩)
+        rwa [sub_add_cancel] at h4
+  · intro H j b h1 h2 h3 _
+    refine H (j + 1) _ ⟨by linarith, le_min ?_ h3⟩
+    push_cast; linarith
+
+/-- **All couplings `0 ≤ b ≤ M`** from transport on the orbits of a base range `[0, B]`,
+`B ≥ κ log 2`. -/
+theorem passes_of_orbitTransport {B M : ℝ} (hT0 : 1 ≤ T0) (hκ : 0 < κ) (hB : κ * log 2 ≤ B)
+    (free : FreeDoubling P) (base : ∀ b ∈ Icc 0 B, P T0 b ≤ 1 / 46)
+    (H : OrbitTransport P κ B M T0) (hb : 0 ≤ b) (hM : b ≤ M) :
+    P (boxSize κ T0 b) b ≤ 1 / 46 := by
+  have hl : 0 < κ * log 2 := mul_pos hκ (log_pos one_lt_two)
+  refine (orbitTransport_iff hT0 hκ.le hB free base).mp H _ b ⟨hb, le_min ?_ hM⟩
+  have h := (div_le_iff₀ hl).mp (Nat.le_ceil (b / (κ * log 2)))
+  linarith
 
 /-! ## 4. Chains: only the average rise of the coupling matters -/
 
@@ -182,7 +246,8 @@ theorem chain_iff (h0 : 0 ≤ b0) (base : ∀ b ∈ Icc 0 b0, P T0 b ≤ 1 / 46)
     (free0 : ∀ j : ℕ, P (2 ^ j * T0) 0 ≤ 1 / 46) {n : ℕ} (hn : 1 ≤ n) :
     Chain P b0 T0 n b ↔ P (2 ^ n * T0) b ≤ 1 / 46 := by
   refine ⟨fun h => h.passes base, fun h => ⟨fun j => if j = n then b else 0, ?_, by simp, ?_⟩⟩
-  · rw [if_neg (by omega)]; exact ⟨le_rfl, h0⟩
+  · change (if 0 = n then b else 0) ∈ Icc 0 b0
+    rw [if_neg (by omega)]; exact ⟨le_rfl, h0⟩
   · intro j hj _
     by_cases e : j + 1 = n
     · subst e; simpa using h
@@ -195,6 +260,9 @@ end QV.Ladder
 #print axioms QV.Ladder.rangeTransport_of_transport
 #print axioms QV.Ladder.passes_boxSize
 #print axioms QV.Ladder.boxSize_le
+#print axioms QV.Ladder.passes_on_orbit
 #print axioms QV.Ladder.passes_of_transport
+#print axioms QV.Ladder.orbitTransport_iff
+#print axioms QV.Ladder.passes_of_orbitTransport
 #print axioms QV.Ladder.passes_of_chains
 #print axioms QV.Ladder.chain_iff

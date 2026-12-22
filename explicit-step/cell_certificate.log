@@ -1,0 +1,30 @@
+PASS 8 free links, 24 inner plaquettes, each with exactly 2 free links
+PASS wall plaquettes contain no free link
+PASS graph Laplacian L(L-6)(L-8)=0, multiplicities 0:1, 6:4, 8:3
+PASS [planted, must be refused] graph gap 13/2 instead of 6
+PASS edge resistance = 7/24 for all 24 edges (weight of an edge in the uniform spanning tree)
+  h = 1/2  convexity [3.8452995 +/- 3.84e-8]   uniqueness [3.7752551 +/- 2.87e-8]
+  h = 1    convexity [2.3670068 +/- 3.82e-8]   uniqueness [2.2679492 +/- 7.58e-9]
+  h = 3/2  convexity 1.0000000   uniqueness [0.87867966 +/- 3.56e-9]
+  h = 9/5  convexity [0.20910977 +/- 2.09e-11]   uniqueness [0.076209992 +/- 2.76e-10]
+PASS h = 3/2: convexity constant >= 1 (exact: 6-3-2) and uniqueness constant > 0.878
+PASS h = 9/5: both > 0
+PASS [planted, must be refused] h = 2: convexity > 0
+  table of the bound eps(b, m) at h = 3/2
+   b=  24 m<=0    0.00127  m<=1/10 0.0140  m<=1/4  0.513  m<=1/2  2.07e+2
+   b=  26 m<=0    0.000146  m<=1/10 0.00197  m<=1/4  0.0974  m<=1/2  64.8
+   b=  28 m<=0    1.59e-5  m<=1/10 0.000261  m<=1/4  0.0174  m<=1/2  19.1
+   b=  30 m<=0    1.63e-6  m<=1/10 3.27e-5  m<=1/4  0.00294  m<=1/2  5.32
+   b=  35 m<=0    4.53e-9  m<=1/10 1.50e-7  m<=1/4  2.86e-5  m<=1/2  0.180
+   b=  40 m<=0    1.02e-11  m<=1/10 5.55e-10  m<=1/4  2.24e-7  m<=1/2  0.00493
+   b=  50 m<=0    3.23e-17  m<=1/10 4.80e-15  m<=1/4  8.67e-12  m<=1/2  2.33e-6
+   b=  60 m<=0    6.69e-23  m<=1/10 2.70e-20  m<=1/4  2.19e-16  m<=1/2  7.15e-10
+   b= 100 m<=0    1.25e-46  m<=1/10 2.75e-42  m<=1/4  8.99e-36  m<=1/2  6.47e-25
+PASS b = 26, m <= 1/10: eps < 0.0030
+PASS b = 30, m <= 1/4 : eps < 0.0040
+PASS b = 40, m <= 1/2 : eps < 0.0070
+PASS b = 50, m <= 1/2 : eps < 1e-5
+PASS bound decreasing for b >= 30 (m<=1/4), b >= 40 (m<=1/2): 10.5/b < h-m
+PASS [planted, must be refused] b = 20, m <= 1/4: eps < 0.0040
+  free energy window, flat walls: 7 log zeta(24b/7) - 7 log zeta(6b) at b = 30: [5.86494 +/- 3.86e-6]  limit 10.5 log(7/4) = [5.87597 +/- 4.23e-6]
+RESULT OK

@@ -22,6 +22,11 @@ then `P(2T; b') ≤ 1/46` for all `b'` in `(b, b + κ log 2]`.
 `gap_of_transport` turns it into a transfer matrix gap at every `b ≥ 0`, of size at least
 `(0.00545 / T0) exp (-b/κ)`.  It has no other hypothesis: the base case and the doubling at fixed
 coupling are proved.  The transport statement itself is not proved for any `κ > 0`.
+
+**Couplings.**  The pointwise statement (`P(T;b) ≤ 1/46` implies `P(2T; b + κ log 2) ≤ 1/46`) reaches
+from the proved base range only the couplings `c + n κ log 2`, `0 ≤ c ≤ 1 / (8832 T0⁴)`
+(`gap_on_orbits`).  It reaches all couplings up to `M` with a second hypothesis, a base box that
+passes on `[0, B]`, `B ≥ κ log 2` (`gap_of_orbit_transport`).
 -/
 
 namespace QV.LatticeGauge
@@ -140,39 +145,67 @@ theorem tail_of_transport (hρ : Continuous ρ) {κ : ℝ} (hκ : 0 < κ) {T0 : 
       ∑' i, (x (i + 1) / x 0) ^ S ≤ 0.9891 ^ 2 ^ k / 90 :=
   tail_of_one_box hρ hb (one_le_boxSize hT0) (gap_of_transport hρ hκ hT0 H hb).2.1 k hx hS
 
-/-- **Pointwise transport.**  Here the test on the base box is needed on a window of couplings of
-length `κ log 2`; it is listed as a second hypothesis. -/
-theorem gap_of_pointwise_transport (hρ : Continuous ρ) {κ b0 : ℝ} (hκ : 0 < κ) (h0 : 0 ≤ b0)
-    {T0 : ℕ} (hT0 : 1 ≤ T0)
-    (base : ∀ b ∈ Icc b0 (b0 + κ * Real.log 2), boxNumber ρ dU T0 b ≤ 1 / 46)
-    (H : Transport (boxNumber ρ dU) κ b0 T0) {b : ℝ} (hb : b0 ≤ b) :
-    ∃ T : ℕ, 1 ≤ T ∧ (T : ℝ) ≤ T0 * Real.exp ((b - b0) / κ) ∧ boxNumber ρ dU T b ≤ 1 / 46 ∧
-    ∀ w : Fin 3 → ℕ, (∀ j, 2 * T ≤ w j) → (∀ i j, w i ≤ 2 * w j) →
+/-- **Pointwise transport, one hypothesis, some couplings.**  Transport for all `b ≥ 0` gives a
+passing box and the gap at the couplings `b = c + n κ log 2` with `c` in the proved base range
+`[0, 1 / (8832 T0⁴)]` and `n = 0, 1, 2, …`.  Other couplings are not covered. -/
+theorem gap_on_orbits (hρ : Continuous ρ) {κ : ℝ} (hκ : 0 < κ) {T0 : ℕ} (hT0 : 1 ≤ T0)
+    (H : Transport (boxNumber ρ dU) κ 0 T0) {c : ℝ}
+    (hc : c ∈ Icc (0 : ℝ) (1 / (8832 * (T0 : ℝ) ^ 4))) (n : ℕ) {b : ℝ}
+    (hbn : b = c + n * (κ * Real.log 2)) :
+    ((2 ^ n * T0 : ℕ) : ℝ) ≤ T0 * Real.exp (b / κ) ∧ boxNumber ρ dU (2 ^ n * T0) b ≤ 1 / 46 ∧
+    ∀ w : Fin 3 → ℕ, (∀ j, 2 * (2 ^ n * T0) ≤ w j) → (∀ i j, w i ≤ 2 * w j) →
       ∀ x, IsTransferWeights ρ dU b w x → ∀ i, 1 ≤ i →
         x i ≤ Real.exp (-(0.0109 / T0 * Real.exp (-(b / κ)))) * x 0 := by
   have hT' : (0 : ℝ) < T0 := by exact_mod_cast hT0
-  obtain ⟨n, h1, h2⟩ := passes_of_transport hκ base H hb
-  have hT : 1 ≤ 2 ^ n * T0 := Nat.mul_pos (by positivity) hT0
-  refine ⟨2 ^ n * T0, hT, h2, h1, fun w hw1 hw2 x hx i hi =>
-    gap_of_size hρ (h0.trans hb) hT' hT (h2.trans ?_) h1 hw1 hw2 hx hi⟩
-  exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr
-    (div_le_div_of_nonneg_right (by linarith) hκ.le)) hT'.le
+  have hl : 0 < κ * Real.log 2 := mul_pos hκ (Real.log_pos one_lt_two)
+  have hb : 0 ≤ b := by
+    rw [hbn]; exact add_nonneg hc.1 (mul_nonneg (Nat.cast_nonneg n) hl.le)
+  have h1 := passes_on_orbit hκ.le hc.1 (boxNumber_small hρ hT0 c hc) H n
+  rw [← hbn] at h1
+  have h2 : ((2 ^ n * T0 : ℕ) : ℝ) ≤ T0 * Real.exp (b / κ) := by
+    have h3 : (n : ℝ) ≤ b / (κ * Real.log 2) + (0 : ℕ) := by
+      rw [Nat.cast_zero, add_zero, le_div_iff₀ hl]; linarith [hc.1]
+    push_cast
+    calc _ ≤ 2 ^ 0 * Real.exp (b / κ) * (T0 : ℝ) :=
+          mul_le_mul_of_nonneg_right (two_pow_le hκ h3) hT'.le
+      _ = _ := by ring
+  exact ⟨h2, h1, fun w hw1 hw2 x hx i hi => gap_of_size hρ hb hT'
+    (Nat.mul_pos (by positivity) hT0) h2 h1 hw1 hw2 hx hi⟩
 
-/-- Pointwise transport alone, when the window fits into the proved base range:
-`b0 + κ log 2 ≤ 1 / (8832 T0⁴)`.  This only covers very small `κ`; see `window_too_short`. -/
-theorem gap_of_pointwise_transport_small (hρ : Continuous ρ) {κ b0 : ℝ} (hκ : 0 < κ)
-    (h0 : 0 ≤ b0) {T0 : ℕ} (hT0 : 1 ≤ T0)
-    (hsmall : b0 + κ * Real.log 2 ≤ 1 / (8832 * (T0 : ℝ) ^ 4))
-    (H : Transport (boxNumber ρ dU) κ b0 T0) {b : ℝ} (hb : b0 ≤ b) :
-    ∃ T : ℕ, 1 ≤ T ∧ (T : ℝ) ≤ T0 * Real.exp ((b - b0) / κ) ∧ boxNumber ρ dU T b ≤ 1 / 46 ∧
-    ∀ w : Fin 3 → ℕ, (∀ j, 2 * T ≤ w j) → (∀ i j, w i ≤ 2 * w j) →
+/-- **Transport on orbits, two hypotheses, all couplings `0 ≤ b ≤ M`.**
+
+* `base`: the box `T0` passes on `[0, B]`, where `B ≥ κ log 2`.  This is a separate hypothesis; the
+  proved base case gives it only for `B ≤ 1 / (8832 T0⁴)`.
+* `H`: pointwise transport at the size `2^j T0` for the couplings `b` with
+  `B - κ log 2 < b ≤ B + j κ log 2` and `b + κ log 2 ≤ M`. -/
+theorem gap_of_orbit_transport (hρ : Continuous ρ) {κ B M : ℝ} (hκ : 0 < κ) {T0 : ℕ}
+    (hT0 : 1 ≤ T0) (hB : κ * Real.log 2 ≤ B)
+    (base : ∀ b ∈ Icc 0 B, boxNumber ρ dU T0 b ≤ 1 / 46)
+    (H : OrbitTransport (boxNumber ρ dU) κ B M T0) {b : ℝ} (hb : 0 ≤ b) (hM : b ≤ M) :
+    (boxSize κ T0 b : ℝ) ≤ 2 * T0 * Real.exp (b / κ) ∧
+    boxNumber ρ dU (boxSize κ T0 b) b ≤ 1 / 46 ∧
+    ∀ w : Fin 3 → ℕ, (∀ j, 2 * boxSize κ T0 b ≤ w j) → (∀ i j, w i ≤ 2 * w j) →
       ∀ x, IsTransferWeights ρ dU b w x → ∀ i, 1 ≤ i →
-        x i ≤ Real.exp (-(0.0109 / T0 * Real.exp (-(b / κ)))) * x 0 :=
-  gap_of_pointwise_transport hρ hκ h0 hT0
-    (fun c hc => boxNumber_small hρ hT0 c ⟨h0.trans hc.1, hc.2.trans hsmall⟩) H hb
+        x i ≤ Real.exp (-(0.0109 / (2 * T0) * Real.exp (-(b / κ)))) * x 0 := by
+  have hT' : (0 : ℝ) < T0 := by exact_mod_cast hT0
+  have h1 := passes_of_orbitTransport hT0 hκ hB (boxNumber_double hρ) base H hb hM
+  exact ⟨boxSize_le hκ hb, h1, fun w hw1 hw2 x hx i hi =>
+    gap_of_size hρ hb (by positivity) (one_le_boxSize hT0) (boxSize_le hκ hb) h1 hw1 hw2 hx hi⟩
+
+/-- **What transport on orbits is, for the Wilson theory.**  Under the same base hypothesis it holds
+if and only if for every `j` the box `2^j T0` passes on the whole range
+`[0, min (B + j κ log 2) M]`. -/
+theorem orbit_transport_iff_ranges (hρ : Continuous ρ) {κ B M : ℝ} (hκ : 0 ≤ κ) {T0 : ℕ}
+    (hT0 : 1 ≤ T0) (hB : κ * Real.log 2 ≤ B)
+    (base : ∀ b ∈ Icc 0 B, boxNumber ρ dU T0 b ≤ 1 / 46) :
+    OrbitTransport (boxNumber ρ dU) κ B M T0 ↔
+      ∀ j : ℕ, ∀ b ∈ Icc 0 (min (B + j * (κ * Real.log 2)) M),
+        boxNumber ρ dU (2 ^ j * T0) b ≤ 1 / 46 :=
+  orbitTransport_iff hT0 hκ hB (boxNumber_double hρ) base
 
 /-- For the rate `κ = 1/4.03` used for `SU(2)` the window has length above `0.17`, far more than
-the proved base range `1/8832`.  So the pointwise form with this rate needs a stronger base case. -/
+the proved base range `1/8832`.  So with this rate the pointwise form reaches all couplings only
+with a stronger base case, which is not proved in these files. -/
 theorem window_too_short {T0 : ℕ} (hT0 : 1 ≤ T0) :
     1 / (8832 * (T0 : ℝ) ^ 4) < 17 / 100 ∧ (17 : ℝ) / 100 < 1 / 4.03 * Real.log 2 := by
   have h1 : (1 : ℝ) ≤ (T0 : ℝ) ^ 4 := one_le_pow₀ (by exact_mod_cast hT0)
@@ -247,8 +280,9 @@ end QV.LatticeGauge
 #print axioms QV.LatticeGauge.transport_zero
 #print axioms QV.LatticeGauge.gap_of_transport
 #print axioms QV.LatticeGauge.tail_of_transport
-#print axioms QV.LatticeGauge.gap_of_pointwise_transport
-#print axioms QV.LatticeGauge.gap_of_pointwise_transport_small
+#print axioms QV.LatticeGauge.gap_on_orbits
+#print axioms QV.LatticeGauge.gap_of_orbit_transport
+#print axioms QV.LatticeGauge.orbit_transport_iff_ranges
 #print axioms QV.LatticeGauge.window_too_short
 #print axioms QV.LatticeGauge.gap_of_chains
 #print axioms QV.LatticeGauge.chain_iff_box

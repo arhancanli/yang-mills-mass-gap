@@ -1,4 +1,26 @@
-# Changes from version 1 to version 2 of PAPER.md (22 December 2026)
+# Changes to PAPER.md (22 December 2026)
+
+## From version 2 to version 3
+
+Version 2: sha256 34ea69094ec8. "R n" is the replacement n of referee2/REPORT.md. All of R1 to R11 are applied. The changes below have not been read again by a referee.
+
+- Status (R3, R8): second referee named; the claim on uniqueness is narrowed to independence of the sequence of periods, for one schedule and one bbar.
+- Section 1, item 3 and step 4 (R4): Remark 2 (p. 88) of the preprint credited: it names this construction as a possible case of its theorem.
+- Section 1, new part "Names and words used below" (R11a): the component documents, the construction in brief, and the words of the text. Added to the referee's list: depth, trajectory, scalar, constituent, path, tie, support exponent, source power, stage constant, forest sum. New guide for reading.
+- Section 2 (R10, R11e): three completions in Proposition 2.1; letters with two meanings in section 5 named; "M a multiple of 4T_0". Section 2.3 shortened: old items 3 and 4 are one item.
+- Section 3 (R3): the sentence on Jaffe and Witten says which non-triviality is meant and that not all generalised free fields are excluded.
+- Section 3 (R11b, R11c): Theorem 3.0 (the 1/46 theorem) stated in full; K(q) defined.
+- Remark 3.3 (R9): its use in place of (a) now has a referee.
+- Section 4, step 2 (R5, R11d): Proposition 4.1 (two periods) stated in full; the false count "only four numbers per step" corrected.
+- Section 4, step 4: a shorter version of the passage to the continuum (continuum-transfer/final/TRANSFER.md) is mentioned, with credit to Lemmas 12 and 14 of the preprint and marked "not refereed"; the refereed B_PROOF stays the reference.
+- Section 5 (R1d, R7, R11e): symbols defined; the precision is written K_kin; power of the sinc factor and the page of the alias bound corrected.
+- Section 6 (R1, R6): items 7a (locality of a step), 7b (array recursion), 7c (where the coupling enters) added; the gap under (a) or (b) uses items 1, 2, 3, 7 and 7a; graph and table updated; one quotation corrected; pages 50-51 added to item 8.
+- Section 6.2: the Lean entry rewritten from step-a/final (check_all.log ends with RESULT OK), with its limits: weights and not the transfer operator, the test itself only for b <= 1/8832, no independent referee for two files, no infinite volume and no continuum.
+- Section 7, item 2 (R2): the ladder restated as chains with free couplings; credit to Definitions 19 and 21 (pp. 238, 241-242); said not to be weaker than (c); present status added from ladder/LADDER.md with its Revision 1.
+- Section 7, item 8, and section 8 (R8): brought up to date.
+- Shortened for length: the text on the limits of Remark 3.2 in step 2, Remark 3.3, the checks in sections 5 and 8, items 3, 4 and 7 of section 7.
+
+## From version 1 to version 2
 
 Version 1: sha256 5d9a340ec4eb. "R n" is the row n of the verdict table in referee1/REPORT.md. No item below has been read again by a referee.
 

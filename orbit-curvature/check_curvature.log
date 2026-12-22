@@ -1,0 +1,46 @@
+--- A. cycle graphs: Q against the exact answer from the measure sin^2(theta) d theta
+PASS A1  |X|^2=1 Q=0.314862 exact=0.314862 S=0.314862
+PASS A3  |X|^2=3 Q=5.833755 exact=5.833755 S=5.833755
+PASS A4  |X|^2=4 Q=11.037787 exact=11.037787 S=11.037787
+PASS A7  |X|^2=7 Q=36.428224 exact=36.428224 S=36.428224
+--- B. Bochner: vertical part of Hess f for a gauge-invariant f, by finite differences
+PASS B one site, 3 loops  S=1.800156/1.800156 Q=1.967585/1.967585 |D*X|=7.1e-13
+PASS B two sites, 4 links  S=2.603134/2.603134 Q=4.227737/4.227737 |D*X|=4.5e-13
+--- C. one site, two links: Ric_B - Hess log(orbit volume) in trace coordinates against Ric_M + Q
+PASS C weighted Ricci  max diff 3.5e-14, size 0.3806
+PASS C plain Ricci (O'Neill)  max diff 1.2e-14
+PASS PLANTED plain Ricci used in place of the weighted one is rejected  difference 0.252
+--- D. bounds of Theorem 1 in 3D
+   G0(0)=0.252731 G0(1)=0.086064: upper constant for S 0.338795, for Q 0.677591; lower constant for S 0.2
+PASS D box 7^3 frozen boundary, flat  S/|X|^2 per link in [0.22767, 0.28994]
+PASS PLANTED lower constant 0.4 is rejected  
+PASS PLANTED upper constant 0.2 is rejected  
+PASS D box 7^3 frozen boundary, Haar  S/|X|^2 per link in [0.21795, 0.25347]
+PASS D box 7^3 frozen boundary, rough  S/|X|^2 per link in [0.21832, 0.25584]
+PASS D torus 4^3 full gauge group, Haar  S 0.2504..0.2507  Q 0.4585..0.4600
+PASS D torus 4^3 full gauge group, weak 0.3  S 0.3372..0.3374  Q 0.6324..0.6331
+PASS D near a U(1)-reducible field Q grows like distance^-2  Q/|X|^2 = 3.329 11.821 45.786
+--- E. flow of Theorem 3: Haar measure picks up exactly sin^2
+PASS E Jacobian  z=-0.83
+PASS PLANTED "the flow preserves Haar measure" is rejected  z=-858.6
+--- F. one plaquette, gauge group pinned at one site: quotient = unit 3-sphere, Ric_M+Q = 2
+   g^2= 8.0  gap of L   3.0008  pointwise inf      1.916  scalar average   2.0009  one weight   1.9991  sup|grad_l phi| g^4 1.333 (bound 8)  E0 0.494793/0.494793
+   g^2= 4.0  gap of L   3.0124  pointwise inf      1.653  scalar average   2.0150  one weight   1.9862  sup|grad_l phi| g^4 1.331 (bound 8)  E0 0.958512/0.958512
+   g^2= 2.0  gap of L   3.1816  pointwise inf      0.458  scalar average   2.2216  one weight   1.7911  sup|grad_l phi| g^4 1.297 (bound 8)  E0 1.686720/1.686720
+   g^2= 1.0  gap of L   4.5012  pointwise inf     -5.556  scalar average   3.8591  one weight  -0.2224  sup|grad_l phi| g^4 1.081 (bound 8)  E0 2.333236/2.333236
+   g^2= 0.5  gap of L   8.3330  pointwise inf    -33.548  scalar average   7.9485  one weight -12.2145  sup|grad_l phi| g^4 0.711 (bound 8)  E0 2.669484/2.669484
+PASS F pointwise <= average <= gap; one weight <= average  
+PASS F the averaged criterion is positive at every coupling, the pointwise one is not  
+PASS F gradient estimate  
+PASS PLANTED "pointwise curvature is >= 0 at all couplings" is rejected  
+--- G. curvature without the potential decides nothing: V = -lam (tr U)^2, g^2 = 1
+   gap on class functions: 1.50e+00 2.14e-01 5.79e-04 1.83e-07 ; weighted Ricci 2/sin^2 >= 2 for all, so the bound without Hess F would be 1
+PASS PLANTED "gap >= (g^2/2) inf(Ric_M+Q)" is rejected for a double well  
+--- H. 1+1 dimensions: N-cycle, V = 0
+   N=4: true gap of L (all class functions) 3.00, curvature bound inf N/(2 sin^2) = 2.00, with the dimension factor 3/2: 3.00
+   N=16: true gap of L (all class functions) 12.00, curvature bound inf N/(2 sin^2) = 8.00, with the dimension factor 3/2: 12.00
+--- I. one-loop logarithms (lattice momentum sums, slope in log N)
+PASS I gauge theory  curvature 11.998 (12), moving frequencies 1.0000 (1), difference 10.998 (11), unit C_A/(24 pi^2)
+PASS I O(4) spins  Ricci x fluctuation slope 2.00000, known N-2 = 2
+PASS PLANTED normal-coordinate factor 1/3 is rejected  3.00 and 0.67
+RESULT OK 61 s
