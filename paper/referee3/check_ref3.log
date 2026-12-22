@@ -1,0 +1,54 @@
+ok   C_0, 3/2 C_0 for SU(2) (2.69171, 4.037565)
+ok   C_0, 3/2 C_0 for SU(3) (1.196316, 1.794474)
+exact bar 3C_0/2 = 4.037565436809283  kappa_min = 0.24767400445904791  d_min = 0.17167453788878037  one-loop drop = 0.25751180683317054
+ok   4.038 is above the exact bar (unsafe rounding of a sufficient condition) 0.00043456319071744076
+ok   0.1717 and 0.2477 are above the exact bounds (safe rounding) 
+room at drop 0.172: 0.190 per cent
+room at drop 0.18: 4.850 per cent
+ok   P=0.0217391: 90 s=0.989091 0.01097
+ok   P=0.00012207: 90 s=0.005493 5.20419
+caught PLANTED: threshold 1/45 also gives rate 0.0109
+ok   doubling keeps P<=1/46 0.02162271711440545
+ok   three sides: factor squared <= 90 87.6363820167211
+ok   Lemma 3.1: k=10 below 2^-13 1.6207004944169368e-05
+ok   k=7 first with e^(-g 2^k)/45<=1/108 
+30*2401*exp(-gamma 2^10) = 0.9724252967545257
+30*2401*exp(-gamma 2^11) = 1.3128015518091456e-05
+ok   finite form: 2^11 enough, 2^10 not, for D<=2^-14 
+K = [2, 10, 51, 164560]
+q=1 TRANSFER / paper v4: B=2 log10 A=3.59 log10 tau=-22.14
+q=1 COVER / paper v3: B=8 log10 A=9.32 log10 tau=-56.49
+ok   q=1: B>=q+1 and the K nodes B-K+1..B start at q 
+ok   q=1: sum|l_j(m)| <= 9^B on (B,2B] ('5', '81')
+ok   q=1: A^-3 <= 2^-q/(q+1)! 
+ok   q=1: smaller B only weakens the test 
+q=2 TRANSFER / paper v4: B=11 log10 A=14.21 log10 tau=-87.07
+q=2 COVER / paper v3: B=16 log10 A=18.98 log10 tau=-115.70
+ok   q=2: B>=q+1 and the K nodes B-K+1..B start at q 
+ok   q=2: sum|l_j(m)| <= 9^B on (B,2B] ('6.16e+07', '3.14e+10')
+ok   q=2: A^-3 <= 2^-q/(q+1)! 
+ok   q=2: smaller B only weakens the test 
+q=3 TRANSFER / paper v4: B=53 log10 A=56.57 log10 tau=-342.55
+q=3 COVER / paper v3: B=53 log10 A=56.57 log10 tau=-342.55
+ok   q=3: B>=q+1 and the K nodes B-K+1..B start at q 
+ok   q=3: sum|l_j(m)| <= 9^B on (B,2B] ('5.84e+44', '3.76e+50')
+ok   q=3: A^-3 <= 2^-q/(q+1)! 
+ok   q=3: smaller B only weakens the test 
+Lean q=2: B = 28  log10 threshold = -187.26963904528367
+ok   q=1 test implies 1/46: P=-log(1-2X) at X=tau_1 
+q=1, scalar m^2=2, L=3: rho=1.04, R on the enlarged side=1.54, A rho=4.04e+03
+ok   step lemma q=1 on this family 
+two equal sectors, m^2=8, L=3, w=1,2: r_2 = [0.0019796367657860616, 0.015092811236603767]  r_1 = [0.2539444681513936, 0.2793135560595733]
+ok   two equal sectors: r_2 small, r_1 near 1/4 (cannot pass a one-level test) 
+caught PLANTED: two equal sectors also have small r_1
+ok   8*2+4*2+2*2+2 = 30 
+ok   192*46 = 8832 
+ok   (0.515-0.3626)/0.172 < 1 0.8860465116279073
+Corollary, bound at T=65536: 0.000271927823554761
+ok   STEP: lambda_4(2)>0.454, nu_4(2)>0 (0.45453094574170727, 0.3144422797170323)
+caught PLANTED: lambda_4(9/4)>0
+theta=4: bar 1+4/(4+theta) = 1.5000
+theta=2: bar 1+4/(4+theta) = 1.6667
+theta=0: bar 1+4/(4+theta) = 2.0000
+text p.212, 215: e<=1/50, nu=1/50: exponent of the sum aa/zeta = 1.06
+RESULT OK

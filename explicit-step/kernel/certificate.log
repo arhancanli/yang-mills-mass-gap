@@ -1,0 +1,26 @@
+PASS 1 omega_4 = 1-cos+2 sin(th/2) = -(eigenvalue), 62 angles
+PASS 2 star action h = 0.38: 4(1-sqrt h-h) > 0: 0.014234
+PASS (planted, refused) 2 h = 0.39
+     h: lower bound of D: 0.010: 3.56, 0.050: 2.91, 0.10: 2.34, 0.20: 1.41, 0.30: 0.609
+3 caps: pin angle 2r, block plaquette cap tau, D >= Lambda, K = 4 + b Lambda; irregular links <= 25 eps < 0.01 for b >= b* (Wilson input)
+PASS   r = 0.0200: tau 0.04247, Lambda 2.943, b* = 20500.0, 25 eps = 0.00716
+PASS   r = 0.0300: tau 0.06562, Lambda 2.338, b* = 9100.00, 25 eps = 0.00718
+PASS   r = 0.0400: tau 0.09010, Lambda 1.679, b* = 5150.00, 25 eps = 0.00646
+PASS   r = 0.0500: tau 0.1159, Lambda 0.9632, b* = 3300.00, 25 eps = 0.00630
+PASS   r = 0.0550: tau 0.1294, Lambda 0.5836, b* = 2720.00, 25 eps = 0.00656
+PASS   r = 0.0600: tau 0.1432, Lambda 0.1890, b* = 2290.00, 25 eps = 0.00635
+PASS (planted, refused)   Lambda > 0 at r = 0.063: -0.05511
+PASS (planted, refused)   b* = 3000 at r = 0.05: 0.0262
+4 decay per block spacing: 26(cosh m - 1) <= Lambda/2; |xi| <= C sin(tau_e), C = 2 sqrt3 coth(m)^2/(Lambda - 26(cosh m - 1))
+PASS   r = 0.0100, m = 0.350: Lambda left 1.887, C = 16.22 < 17
+PASS   r = 0.0300, m = 0.270: Lambda left 1.384, C = 36.01 < 37
+PASS   r = 0.0400, m = 0.220: Lambda left 1.047, C = 70.58 < 71
+PASS (planted, refused)   m = 0.45 at r = 0.03
+PASS 5 one sub-step: angle factor <= 1+2.2 th: at th = 0.0260
+PASS   inside a cycle (1+2.2*5.2 T)^4 <= 1.3: 1.2492
+PASS   all cycles exp(4*2.2*5.2*(2/3) delta) <= 2
+PASS   energy factor of one sub-step <= 1+7 th: 0.1621 < 0.1820
+PASS   total 4*7*5.2*(2/3) <= 98
+PASS (planted, refused)   total <= 90
+PASS   all fields: kappa(1+kappa)/2 + 2 pi^2 < 21.5: 21.446
+RESULT OK

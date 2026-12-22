@@ -1,0 +1,8 @@
+1. complete factor-2 step in one shot, 45 variables per block
+   flat, fine side 4: smallest eigenvalue 1.5279 (PROVED lower bound 8/9 = 0.889); in the metric counting fine links (multiplicities [2, 4, 8]) 0.7639 (PROVED 2/7 = 0.286)
+   flat, fine side 8: smallest eigenvalue 1.5279 (PROVED lower bound 8/9 = 0.889); in the metric counting fine links (multiplicities [2, 4, 8]) 0.7639 (PROVED 2/7 = 0.286)
+   b=   6: action check 3e-14, smallest eigenvalue -2.398, with the measure -1.731; fine-link metric -0.820
+   b=   8: action check 6e-14, smallest eigenvalue -0.864, with the measure -0.364; fine-link metric -0.288
+   b=  12: action check 2e-13, smallest eigenvalue 0.210, with the measure 0.543; fine-link metric 0.069
+   b=  16: action check 2e-13, smallest eigenvalue 0.666, with the measure 0.916; fine-link metric 0.242
+   b=  24: action check 2e-13, smallest eigenvalue 0.927, with the measure 1.093; fine-link metric 0.370
