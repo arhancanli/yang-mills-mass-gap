@@ -1,0 +1,20 @@
+b = 0.85: bound of W_tt: straight string 1.02083, own 1.04224; at 2b: 2.5059, own 3.3937
+b = 0.80: P <= 0.0182303 with the change, 0.0182101 in the document
+b = 0.85: P <= 0.0428369 with the change, 0.0426568 in the document
+b = 0.856: P <= 0.0483212 with the change, 0.0480840 in the document
+ok   all 21 cells with the change, joined up from 0 to 0.8500 largest 0.0442667
+b = 0.04: [log Z(4^4) bound - 4096 u^6]/u^10 = 18418.1 (true series 36864); [log Z(2,4,4,4) bound - 2048 u^6]/u^8 = 1735.5 (true series 240); P bound/u^8 = 3469.2 (true 480)
+b = 0.08: [log Z(4^4) bound - 4096 u^6]/u^10 = 18376.4 (true series 36864); [log Z(2,4,4,4) bound - 2048 u^6]/u^8 = 1742.1 (true series 240); P bound/u^8 = 3476.8 (true 480)
+b = 0.16: [log Z(4^4) bound - 4096 u^6]/u^10 = 18208.8 (true series 36864); [log Z(2,4,4,4) bound - 2048 u^6]/u^8 = 1769.6 (true series 240); P bound/u^8 = 3510.2 (true 480)
+b = 0.32: [log Z(4^4) bound - 4096 u^6]/u^10 = 17528.6 (true series 36864); [log Z(2,4,4,4) bound - 2048 u^6]/u^8 = 1892.4 (true series 240); P bound/u^8 = 3673.7 (true 480)
+ok   series: 4^4 bound below, 2 x 4^3 bound above 
+ok   coefficient 18432 of u^10 
+b = 0.04: [log z_k bound - 8(3-2k)u^4 - 512u^6]/u^8 = 849.9 337.9 -46.2 -302.0
+    [Z_3 - 1 - 4(3-2k)u^4 - 32u^6... ]/u^6, lower and upper: -59975.99/-59975.99 -19970.67/-19970.66 20034.66/20034.67 60040.00/60040.00
+b = 0.08: [log z_k bound - 8(3-2k)u^4 - 512u^6]/u^8 = 851.7 339.3 -44.5 -299.8
+    [Z_3 - 1 - 4(3-2k)u^4 - 32u^6... ]/u^6, lower and upper: -14975.95/-14975.95 -4970.66/-4970.65 5034.65/5034.66 15039.98/15040.00
+b = 0.16: [log z_k bound - 8(3-2k)u^4 - 512u^6]/u^8 = 859.4 345.4 -37.9 -291.1
+    [Z_3 - 1 - 4(3-2k)u^4 - 32u^6... ]/u^6, lower and upper: -3725.81/-3725.79 -1220.66/-1220.61 1284.60/1284.65 3789.93/3789.98
+gap: {'0.02157': 0.204806, '0.0217': 0.204806, '0.0444': 0.012306, '0.0445': 0.007016, '0.0446': None}
+FAIL gap constants 0.0123 and 0.519, 0.0446 rejected 
+RESULT series_gap: 1 failures

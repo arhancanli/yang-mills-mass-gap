@@ -45,3 +45,5 @@ CUBE n=3 b=2.000 u_n=0.510180 u_2n=0.501238 dD/db=69.533 err=1.216 ratio=57.2  p
 CUBE n=3 b=2.200 u_n=0.588655 u_2n=0.569120 dD/db=151.905 err=0.981 ratio=154.9  pred_large_b=18.87  sweeps=178574,25463
 CUBE n=3 b=2.400 u_n=0.639434 u_2n=0.631497 dD/db=61.712 err=0.887 ratio=69.5  pred_large_b=16.51  sweeps=170248,24636
 CUBE n=3 b=2.800 u_n=0.702933 u_2n=0.699626 dD/db=25.719 err=0.427 ratio=60.3  pred_large_b=13.24  sweeps=177939,25200
+CUBE n=3 b=3.500 u_n=0.769886 u_2n=0.767992 dD/db=14.730 err=0.339 ratio=43.4  pred_large_b=9.85  sweeps=176694,25911
+CUBE n=3 b=5.000 u_n=0.843437 u_2n=0.842469 dD/db=7.526 err=0.213 ratio=35.4  pred_large_b=6.36  sweeps=182495,26591

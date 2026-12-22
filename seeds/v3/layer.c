@@ -160,7 +160,7 @@ static int EC,EA;
 static int fl_e[8][4],fl_o[8][4];
 static int cost(const int*d,int(*fl)[4],int f){int m=1000;for(int n=0;n<=NM;n++){int c=0;for(int i=0;i<4;i++)c+=abs(d[fl[f][i]]-n);if(c<m)m=c;}return m;}
 typedef struct{int d;double w[4][2];}LOC;static LOC*loc;static int nloc,cloc;
-static void addloc(int d,int par,const double*w,double v){for(int i=0;i<nloc;i++)if(loc[i].d==d){for(int q=0;q<4;q++)loc[i].w[q][par]+=w[q]*v;return;}
+static void addloc(int d,int par,const double*w,double v){
   if(nloc==cloc){cloc=cloc?2*cloc:1024;loc=xr(loc,cloc*sizeof(LOC));}memset(&loc[nloc],0,sizeof(LOC));loc[nloc].d=d;for(int q=0;q<4;q++)loc[nloc].w[q][par]=w[q]*v;nloc++;}
 static void fw(const int*n,double*w){double a=1,a1=0,a2=0,c=1;for(int f=0;f<NF;f++){double x=wt[0][n[f]],y=wt[1][n[f]],z=wt[2][n[f]];a2=a2*x+2*a1*y+a*z;a1=a1*x+a*y;a*=x;c*=wt[3][n[f]];}w[0]=a;w[1]=a1;w[2]=a2;w[3]=c;}
 /* even half applied to all states c of one label set */
