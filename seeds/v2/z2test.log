@@ -1,0 +1,103 @@
+--- u = 0.1
+ok   twist average, 3D: Z(4,4,2) <= (z0^2+z1^2)/2 1.0000322 <= 1.0000327 (without twists 1.0008337)
+ok   second doubling 
+ok   flux weights from twists 1.000016e+00 4.004835e-04
+ok   open blocks, 3D 0.000064 <= 0.000064
+ok   class 0: lambda and remainder 1.00063412 <= 1.00063412, 4.26e-07 <= 4.33e-07
+ok   class 0: block inequality for one flux 4.043e-08 <= 4.050e-08 (square of the trace 1.613e-07)
+ok   class 0: Z_3 = sum of signed squares 
+ok   class 0: bounds of Z_3 1.00060906 <= 1.00060912 <= 1.00060913
+ok   class 0: flux rule, no term with two E = 2 states 
+ok   class 0: adjacent strings, plane xz plain 0.02003 <= 0.02003
+ok   class 0: hexagon 0.01032 <= 0.01032
+ok   class 1: lambda and remainder 1.00023282 <= 1.00023282, 4.26e-07 <= 4.32e-07
+ok   class 1: block inequality for one flux 4.026e-08 <= 4.033e-08 (square of the trace 1.609e-07)
+ok   class 1: Z_3 = sum of signed squares 
+ok   class 1: bounds of Z_3 1.00020824 <= 1.00020831 <= 1.00020832
+ok   class 1: flux rule, no term with two E = 2 states 
+ok   class 1: adjacent strings, plane xz plain 0.02001 <= 0.02001
+ok   class 1: hexagon 0.01031 <= 0.01032
+ok   class 2: lambda and remainder 0.99983185 <= 0.99983185, 4.26e-07 <= 4.32e-07
+ok   class 2: block inequality for one flux 4.010e-08 <= 4.017e-08 (square of the trace 1.605e-07)
+ok   class 2: Z_3 = sum of signed squares 
+ok   class 2: bounds of Z_3 0.99980770 <= 0.99980783 <= 0.99980784
+ok   class 2: flux rule, no term with two E = 2 states 
+ok   class 2: adjacent strings, plane xz twisted 0.00000 <= 0.00002
+ok   class 2: hexagon 0.01010 <= 0.01032
+ok   class 3: lambda and remainder 0.99943122 <= 0.99943122, 4.25e-07 <= 4.31e-07
+ok   class 3: block inequality for one flux 4.003e-08 <= 4.010e-08 (square of the trace 1.603e-07)
+ok   class 3: Z_3 = sum of signed squares 
+ok   class 3: bounds of Z_3 0.99940755 <= 0.99940768 <= 0.99940769
+ok   class 3: flux rule, no term with two E = 2 states 
+ok   class 3: adjacent strings, plane xz twisted 0.00000 <= 0.00002
+ok   class 3: hexagon 0.00989 <= 0.01032
+ok   planted: twisted classes left out in the wrong way (z1 alone) is below the exact value 
+--- u = 0.2
+ok   twist average, 3D: Z(4,4,2) <= (z0^2+z1^2)/2 1.0021195 <= 1.0022348 (without twists 1.0153039)
+ok   second doubling 
+ok   flux weights from twists 1.001095e+00 6.527395e-03
+ok   open blocks, 3D 0.004096 <= 0.004115
+ok   class 0: lambda and remainder 1.01225073 <= 1.01225430, 1.20e-04 <= 1.35e-04
+ok   class 0: block inequality for one flux 1.241e-05 <= 1.287e-05 (square of the trace 4.721e-05)
+ok   class 0: Z_3 = sum of signed squares 
+ok   class 0: bounds of Z_3 1.01038845 <= 1.01041065 <= 1.01042020
+ok   class 0: flux rule, no term with two E = 2 states 
+ok   class 0: adjacent strings, plane xz plain 0.08185 <= 0.08204
+ok   class 0: hexagon 0.04611 <= 0.04659
+ok   class 1: lambda and remainder 1.00548698 <= 1.00549005, 1.18e-04 <= 1.31e-04
+ok   class 1: block inequality for one flux 1.149e-05 <= 1.190e-05 (square of the trace 4.517e-05)
+ok   class 1: Z_3 = sum of signed squares 
+ok   class 1: bounds of Z_3 1.00377028 <= 1.00379026 <= 1.00379813
+ok   class 1: flux rule, no term with two E = 2 states 
+ok   class 1: adjacent strings, plane xz plain 0.08072 <= 0.08087
+ok   class 1: hexagon 0.04545 <= 0.04589
+ok   class 2: lambda and remainder 0.99882649 <= 0.99882911, 1.16e-04 <= 1.27e-04
+ok   class 2: block inequality for one flux 1.069e-05 <= 1.105e-05 (square of the trace 4.325e-05)
+ok   class 2: Z_3 = sum of signed squares 
+ok   class 2: bounds of Z_3 0.99722917 <= 0.99726781 <= 0.99727582
+ok   class 2: flux rule, no term with two E = 2 states 
+ok   class 2: adjacent strings, plane xz twisted 0.00000 <= 0.00112
+ok   class 2: hexagon 0.04140 <= 0.04589
+ok   class 3: lambda and remainder 0.99226470 <= 0.99226692, 1.15e-04 <= 1.23e-04
+ok   class 3: block inequality for one flux 1.041e-05 <= 1.075e-05 (square of the trace 4.212e-05)
+ok   class 3: Z_3 = sum of signed squares 
+ok   class 3: bounds of Z_3 0.99079455 <= 0.99083909 <= 0.99084422
+ok   class 3: flux rule, no term with two E = 2 states 
+ok   class 3: adjacent strings, plane xz twisted 0.00000 <= 0.00112
+ok   class 3: hexagon 0.03798 <= 0.04589
+ok   planted: twisted classes left out in the wrong way (z1 alone) is below the exact value 
+--- u = 0.3
+ok   twist average, 3D: Z(4,4,2) <= (z0^2+z1^2)/2 1.0257898 <= 1.0290770 (without twists 1.1019263)
+ok   second doubling 
+ok   flux weights from twists 1.013798e+00 3.592890e-02
+ok   open blocks, 3D 0.046639 <= 0.047710
+ok   class 0: lambda and remainder 1.09294952 <= 1.09397387, 4.77e-03 <= 7.96e-03
+ok   class 0: block inequality for one flux 9.080e-04 <= 1.114e-03 (square of the trace 2.603e-03)
+ok   class 0: Z_3 = sum of signed squares 
+ok   class 0: bounds of Z_3 1.06178241 <= 1.06271225 <= 1.06335230
+ok   class 0: flux rule, no term with two E = 2 states 
+ok   class 0: adjacent strings, plane xz plain 0.20471 <= 0.20795
+ok   class 0: hexagon 0.13328 <= 0.14067
+ok   class 1: lambda and remainder 1.04787496 <= 1.04855003, 4.20e-03 <= 6.09e-03
+ok   class 1: block inequality for one flux 5.241e-04 <= 6.566e-04 (square of the trace 1.898e-03)
+ok   class 1: Z_3 = sum of signed squares 
+ok   class 1: bounds of Z_3 1.02334377 <= 1.02398229 <= 1.02443664
+ok   class 1: flux rule, no term with two E = 2 states 
+ok   class 1: adjacent strings, plane xz plain 0.18928 <= 0.19125
+ok   class 1: hexagon 0.12261 <= 0.12852
+ok   class 2: lambda and remainder 1.00742547 <= 1.00787463, 3.76e-03 <= 4.87e-03
+ok   class 2: block inequality for one flux 3.398e-04 <= 4.267e-04 (square of the trace 1.448e-03)
+ok   class 2: Z_3 = sum of signed squares 
+ok   class 2: bounds of Z_3 0.98724229 <= 0.98848807 <= 0.98895859
+ok   class 2: flux rule, no term with two E = 2 states 
+ok   class 2: adjacent strings, plane xz twisted 0.00000 <= 0.01416
+ok   class 2: hexagon 0.09567 <= 0.12852
+ok   class 3: lambda and remainder 0.97062975 <= 0.97092752, 3.40e-03 <= 4.03e-03
+ok   class 3: block inequality for one flux 2.909e-04 <= 3.598e-04 (square of the trace 1.237e-03)
+ok   class 3: Z_3 = sum of signed squares 
+ok   class 3: bounds of Z_3 0.95414284 <= 0.95568540 <= 0.95601562
+ok   class 3: flux rule, no term with two E = 2 states 
+ok   class 3: adjacent strings, plane xz twisted 0.00000 <= 0.01416
+ok   class 3: hexagon 0.07761 <= 0.12852
+ok   planted: twisted classes left out in the wrong way (z1 alone) is below the exact value 
+RESULT z2test: all ok

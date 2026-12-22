@@ -2,3 +2,7 @@
 words    OK
 build    step-a: compiled files reused; the 11 sources match step-a/final/check_all.log
 build    Torus.lean exit=0 time=159s sha256=5f9e7c472ecba018
+build    Limit.lean exit=0 time=128s sha256=56788ad4e34ca10d
+build    Hilbert.lean exit=0 time=179s sha256=6214871cfec15687
+build    Model.lean exit=0 time=109s sha256=4b1d0a029385912a
+build    Box.lean exit=0 time=319s sha256=632d487ce1b1dca7

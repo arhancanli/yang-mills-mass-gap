@@ -1,1 +1,11 @@
 START Wed Dec 23 00:56:23 +04 2026
+planted: Ising in the ordered phase, the sign must fail
+O(1) n=16 b=0.480 u=0.839030 dD/db=0.1469 err=0.4162 ratio=0.4 sweeps=754282,311667
+O(4) n=4 b=1.000 u=0.295690 dD/db=3.3424 err=0.0720 ratio=46.4 sweeps=517381,344867
+O(4) n=8 b=1.000 u=0.269713 dD/db=0.4377 err=0.1724 ratio=2.5 sweeps=457333,213701
+O(4) n=16 b=1.000 u=0.269092 dD/db=-0.4596 err=0.5219 ratio=-0.9 sweeps=275590,109432
+O(4) n=32 b=1.000 u=0.269047 dD/db=-0.6588 err=1.1079 ratio=-0.6 sweeps=183764,70628
+O(4) n=4 b=1.500 u=0.493992 dD/db=7.0006 err=0.1067 ratio=65.6 sweeps=542000,329423
+O(4) n=8 b=1.500 u=0.439625 dD/db=5.4135 err=0.2057 ratio=26.3 sweeps=432318,198914
+O(4) n=16 b=1.500 u=0.428776 dD/db=0.5615 err=0.5340 ratio=1.1 sweeps=260935,103419
+O(4) n=32 b=1.500 u=0.428490 dD/db=0.6511 err=1.4620 ratio=0.4 sweeps=175254,65999

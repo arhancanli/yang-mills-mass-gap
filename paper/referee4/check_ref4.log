@@ -1,0 +1,32 @@
+OK   end of the method p* = 0.0594 0.059425721973733185
+OK   gap at p = 0.058 is >= 0.035 0.0353481385614236
+OK   gap at p = 0.0217391 is >= 1.3 1.308442655755905
+OK   gap at p = 0.00012207 is >= 6.7 6.7019476065076615
+OK   e^-0.058 = 0.9436 0.9436499474367985
+OK   planted: 0.036 at 0.058 is refused 
+OK   planted: threshold 0.0595 is refused 
+OK   0.058 with gap 0.01/L closes for L = 17..400 []
+OK   0.058 does not close at L = 16 
+OK   0.030 closes for L = 1..400 []
+OK   0.052 closes for L = 4..63 []
+OK   30 e^-12.5 < 2^-13 (0.00011179959516236013, 0.0001220703125)
+OK   1/46 gives s <= 0.01099, 90 s <= e^-0.01095 (0.010989900656587141, 0.9890910590928427)
+OK   2431/2025 e^(-0.01095*1024) < 2^-13 1.6207004944169368e-05
+OK   n/L from which 0.058 gives P(n) <= 1/46: 2 e^(-0.01 n/L) 452.17885770490403
+OK   tv 1/70 0.057554949808398224
+OK   information 0.029 
+OK   gap under (c): at 2^-14 above 6.70 (value) 7.396087872765293
+OK   0.058 at L >= 256 gives P(n) <= 1/46 for n >= 453 L 
+OK   closing conditions at L = 256: r, b, c as in the text 
+OK   C_0, 3/2 C_0, one loop drop (2.6917102912061885, 4.037565436809283, 0.25751180683317054)
+OK   2/(3 C_0) = 0.2477, d = 0.1717 (0.24767400445904791, 0.17167453788878037)
+OK   room 0.19 and 4.9 per cent (1.0018958088673027, 1.048495613930898)
+OK   1/8832 = 1/(46*192) 
+OK   log10 tau_1 -22.14041752885338
+OK   log10 tau_2 -87.07417555415454
+OK   X_1 < tau_1 forces P far below 0.058 
+OK   ranges 0.3626 to 0.8138 within three steps of 0.1717 2.627839254513687
+OK   665 -> 2.2 in steps of 0.2575: about 2570 2573.9805825242715
+OK   0.0445 at size 2 > 0.044; e^-P for 0.77 
+OK   Maloney: 1-e^-P = 1/48 0.02105340919783238
+RESULT check_ref4: OK
