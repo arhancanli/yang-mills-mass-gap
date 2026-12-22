@@ -24,8 +24,14 @@ def mk(group,b,steps=2000):
     return None,out
 for G,bs in (('SU2',(1,2.3,3,4,6)),('U1',(0.8,1.2,1.5,2.0))):
     for b in bs:
-        k,o=mk(G,b); print(f"  {G} b={b}: c_1 < 0.05 after {k} steps; c_1 at steps 1,2,5: {[round(x,4) for x in o[:2]+o[4:5]]}")
-print("  (U(1) has a massless phase for b above about 1.01, quoted; a flow to zero there is a false signal)")
+        k,o=mk(G,b); print(f"  {G} b={b}: c_1 < 0.05 after {k} steps; c_1 at steps 1,2,5: {[round(float(x),4) for x in o[:2]+o[4:5]]}")
+def fmk(b):
+    J=60; X=np.array([np.sin((n+1)*th)/np.sin(th) for n in range(J)]); w=2/np.pi*np.sin(th)**2*(np.pi/4000); d=np.arange(1,J+1); f=np.exp(b*np.cos(th)); tot=0
+    for k in range(1,14):
+        g=f**4; c=(X*(g*w)).sum(1)/d; tot+=6/16**k*4*np.log(c[0]); c=(c/c[0])**4; f=np.maximum((d[:,None]*c[:,None]*X).sum(0),0)
+    return tot
+print("  F1b SU(2), b=2.3: upper bound for (log Z)/site %.3f ; true value <= 6 b u(b) = %.3f with u = 0.6023 (Monte Carlo, 8^4). Loss per site at least %.2f"%(fmk(2.3),6*2.3*0.6023,fmk(2.3)-6*2.3*0.6023))
+print("  (U(1) has a massless phase for b above about 1.01, quoted; a flow to zero there would be a false signal; none is seen in 2000 steps, Ito proves it, quoted)")
 print("F2 minimise  b*sum s(U'_p) - kappa*sum s(U'_l)  on the periodic 2^4 cell, b=1 (U = V* U')")
 rng=np.random.default_rng(1)
 def mul(a,b):

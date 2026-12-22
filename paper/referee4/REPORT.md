@@ -139,7 +139,7 @@ Own program: check_ref4.py, check_ref4.log (standard library, double precision w
 >
 > The first bracket is phi(r), r the parameter at time s of the section with the side 2s. The second is step 3 for the direction that is lengthened, at time s, with the same r because the directions are equivalent. So the new parameter is at most U_v(r) = phi^(-1)(2v log(1+r) - log(1+r^(2v))), which increases in v and r.
 >
-> *5. Induction.* Let r_s be the largest parameter at time s over integer w in [2L,2s]^3. Sides up to 2s+2 come from sides up to 2s by at most three steps 4, one for each direction; then step 2 leads to time s+1. So r_(s+1) <= (U_u(U_u(U_u(r_s))))^u, and r_L = phi^(-1)(P(L)), because for s = L there is only the cube (2L)^3.
+> *5. Induction.* Let r_s be the largest parameter at time s over integer w in [2L,2s]^3. Sides up to 2s+2 come from sides up to 2s by at most three steps 4, one for each direction; then step 2 gives time s+1. So r_(s+1) <= (U_u(U_u(U_u(r_s))))^u, and r_L = phi^(-1)(P(L)), because for s = L there is only the cube (2L)^3.
 >
 > *6. Closing.* Let C(b) = ((1+b)/(1-b)) [(1+b^2) log(1+b)/b - b log b], which increases for b <= 1/4. The derivative of log U_v in v is a quotient whose numerator 2 log(1+r) + 2 r^(2v) log(1/r)/(1+r^(2v)) falls with v and whose denominator w phi'(w), w = U_v, rises for w <= 1/4; at v = 1 it equals C(r). So U_v(r) <= r exp((v-1) C(b)) as long as the output is at most b, and by continuity in v it stays below b if r exp((u-1) C(b)) < b. Put c = 3 C(b) and z_s = -log r_s. Then z_(s+1) >= (1+1/s)(z_s - c/s). If z_L >= mL + c(1+1/L) with m > 0 and r_L e^(c/L) < b, then z_s >= ms + c(1+1/s) for all s >= L by induction, z_s increases, and b is never reached. So S(s;w) <= r_s <= e^(-ms) for w in [2L,2s]^3. For a fixed w let s -> infinity: lambda_2/lambda_1 <= e^(-m).
 >
@@ -189,7 +189,11 @@ The folder seeds/v2 has logs of two programs for b <= 0.85 on the same box (P <=
 
 ## 4. The two new Lean folders (state of the logs when this report was finished)
 
-LEANSTATE
+Read on 23 December 2026, 01:16 (+04). **Neither log has a RESULT line, so nothing from either folder may be quoted as checked.** Both runs were still going.
+- step-a/threshold-058/check.log: the older files and three of the seven new ones (Purity, Growth, Rows) have exit=0. RowsData, OneBox, Wilson58 and Ladder58 are missing, and with them every theorem on the Wilson theory, the axiom check and the rejection of the planted variants. What has compiled so far are the abstract steps on sequences and the program that reads the table.
+- step-b/check.log: Torus, Limit, Hilbert, Model and Box have exit=0. Join (the final theorem), Trivial, the axiom check and the planted variants are missing. What has compiled so far are the two lemmas for one torus, the limit theorem, the Hilbert space with its semigroup, the model and the Wilson box.
+
+So the sentences on both folders in PAPER, 6.2, and in SUMMARY are true as printed at this time.
 
 **step-a/threshold-058, what its theorems say** (statements read by me, proofs not read). For a compact second countable group, a continuous unitary representation, b >= 0 and the weights of 6.2 (numbered from 0 in these files, so x_0 is the largest), with P(L) as in the paper:
 - P(L) <= 0.058 gives x_i <= e^(-0.01/L) x_0 for i >= 1 at every L >= 20, and with 0.001 in place of 0.01 at L >= 17, on **every** box with transverse sides at least 2L (no "factor two").
