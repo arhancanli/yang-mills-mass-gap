@@ -79,7 +79,9 @@ lemma next_comm (μ : Fin 4) (x : Site n) : next μ (next 0 x) = next 0 (next μ
   by_cases h1 : i = μ
   · subst h1
     by_cases h0 : i = 0 <;> simp [next, h0]
-  · by_cases h0 : i = 0 <;> simp [next, h0, h1]
+  · by_cases h0 : i = 0
+    · subst h0; simp [next, h1]
+    · simp [next, h0, h1]
 
 lemma next_later (μ : Fin 4) (s : ℕ) (x : Site n) : next μ (later s x) = later s (next μ x) := by
   induction s with
@@ -381,7 +383,7 @@ lemma ratio_of_weights {q : ℝ} (hq : 0 < q) (h : ∀ i, 1 ≤ i → x i ≤ q 
   have h1 : P.l i ^ T + x 0 ^ T ≤ ∑' j, P.l j ^ T := by
     have h2 := (P.trace T hT).summable.sum_le_tsum ({i, P.o hρ hβ} : Finset P.ι)
       fun j _ => pow_nonneg (P.nonneg j) T
-    rwa [Finset.sum_pair hi, htop] at h2
+    rwa [Finset.sum_pair (show i ≠ P.o hρ hβ from hi), htop] at h2
   have h3 : ∑' j, P.l j ^ T = x 0 ^ T + ∑' j, x (j + 1) ^ T := by
     rw [(P.trace T hT).tsum_eq, ← (hx.trace T hT).tsum_eq,
       (hx.trace T hT).summable.tsum_eq_zero_add]

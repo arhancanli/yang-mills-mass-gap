@@ -16,4 +16,4 @@ def integ(mode,sides,upd,seed,kind,nodes=6):
 J=dict(z222=('all',(2,2,2),1.2e8,'z'),z2222=('all',(2,2,2,2),3e8,'z'),z4222=('all',(4,2,2,2),4e8,'z'),z4422=('all',(4,4,2,2),6e8,'z'),z2444=('all',(2,4,4,4),1.6e9,'z'),z4444=('all',(4,4,4,4),1.6e9,'z'),
   slab222=('slab',(2,2,2,2),4e8,'slab'),slab444=('slab',(2,4,4,4),6e8,'slab'),tw1=('tw 2',(2,2,2,2),4e8,'tw'),tw3=('tw 6',(2,2,2,2),4e8,'tw'),tw7=('tw 14',(2,2,2,2),4e8,'tw'),tw422=('tw 4',(2,4,2,2),5e8,'tw'),tw442=('tw 8',(2,4,4,2),6e8,'tw'))
 for k,j in enumerate(sys.argv[3:]):
-    v,e=integ(*J[j][:3],k+1+int(1000*b),J[j][3]); print('b=%.2f %-8s %.6f +- %.6f'%(b,j,v,e),flush=True)
+    v,e=integ(*J[j][:3],k+1+int(1000*b)+10**4*int(os.environ.get('SEED','0')),J[j][3]); print('b=%.2f %-8s %.6f +- %.6f'%(b,j,v,e),flush=True)

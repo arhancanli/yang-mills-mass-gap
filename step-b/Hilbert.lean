@@ -70,15 +70,15 @@ lemma spectrum_of_gap {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ 
     have h1 : ((1 : V →L[ℂ] V) - z⁻¹ • P) * (1 + (z - 1)⁻¹ • P) = 1 := by
       have : ((1 : V →L[ℂ] V) - z⁻¹ • P) * (1 + (z - 1)⁻¹ • P)
           = 1 + ((z - 1)⁻¹ - z⁻¹ - z⁻¹ * (z - 1)⁻¹) • P := by
-        rw [sub_mul, mul_add, one_mul, mul_one, one_mul, smul_mul_smul_comm, hPP, sub_smul,
-          sub_smul]
+        simp only [sub_mul, mul_add, one_mul, mul_one, smul_mul_smul_comm, hPP]
+        rw [sub_smul, sub_smul]
         abel
       rw [this, h0, zero_smul, add_zero]
     have h2 : ((1 : V →L[ℂ] V) + (z - 1)⁻¹ • P) * (1 - z⁻¹ • P) = 1 := by
       have : ((1 : V →L[ℂ] V) + (z - 1)⁻¹ • P) * (1 - z⁻¹ • P)
           = 1 + ((z - 1)⁻¹ - z⁻¹ - z⁻¹ * (z - 1)⁻¹) • P := by
-        rw [add_mul, mul_sub, one_mul, mul_one, one_mul, smul_mul_smul_comm, hPP, sub_smul,
-          sub_smul, mul_comm (z - 1)⁻¹ z⁻¹]
+        simp only [add_mul, mul_sub, one_mul, mul_one, smul_mul_smul_comm, hPP]
+        rw [sub_smul, sub_smul, mul_comm (z - 1)⁻¹ z⁻¹]
         abel
       rw [this, h0, zero_smul, add_zero]
     exact ⟨⟨_, _, h1, h2⟩, rfl⟩

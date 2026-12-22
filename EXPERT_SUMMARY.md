@@ -1,3 +1,5 @@
+> **Superseded (23 December 2026).** The current statement, with the looser threshold 0.058 and fuller credit to others, is in paper/SUMMARY.md and paper/PAPER.md. This page is kept for the record.
+
 # A one-box criterion for the mass gap of the constructed 4D Yang-Mills theory, and what a proof of it must do
 
 Draft of 22 December 2026.

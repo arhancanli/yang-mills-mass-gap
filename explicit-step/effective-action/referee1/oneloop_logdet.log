@@ -6,3 +6,7 @@ complete step Nt=6 Nq=12, wave along 1: plane 01 -0.73780  plane 12 -0.74420  pl
 complete step Nt=6 Nq=12, wave along 2: plane 02 -0.73749  plane 12 -0.73810  plane 23 -0.74403  (constant V: -6.3e-04)  51 s
 complete step Nt=8 Nq=16, wave along 0: plane 01 -0.72804  plane 02 -0.72822  plane 03 -0.72831  (constant V: -2.3e-05)  63 s
 $P -I oneloop_logdet.py p 8 16 0  21.01s user 1.20s system 35% cpu 1:03.35 total
+complete step Nt=8 Nq=24, wave along 0: plane 01 -0.71645  (constant V: -2.3e-05)  80 s
+complete step Nt=8 Nq=16, wave along 2: plane 23 -0.72786  (constant V: -2.3e-05)  33 s
+complete step Nt=8 Nq=24, wave along 2: plane 23 -0.71637  (constant V: -2.3e-05)  86 s
+complete step Nt=10 Nq=16, wave along 2: plane 23 -0.72786  (constant V: -7.8e-07)  53 s
