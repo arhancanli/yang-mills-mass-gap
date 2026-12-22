@@ -9,3 +9,16 @@ YMWeakBox exit=0 time=432s sha256=95bf3948fa752140
 Reorder exit=0 time=397s sha256=a5e465a9e53f086b
 Shapes exit=0 time=433s sha256=4bd91b154df27b9c
 Wilson exit=0 time=337s sha256=be60bd1a7ff47312
+YMFinal exit=0 time=435s sha256=f26d88b10183f333
+'QV.LatticeGauge.weights_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.weights_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_of_one_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.tail_of_one_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_all_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.tail_all_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_of_two_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_of_weak_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.small_beta_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_SU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_SU2' depends on axioms: [propext, Classical.choice, Quot.sound]
+RESULT OK: all files compile; the 11 theorems use propext, Classical.choice, Quot.sound only
