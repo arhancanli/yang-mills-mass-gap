@@ -1,0 +1,34 @@
+A corner model d=2: P(2^k)=[1, 3, 7, 15, 31, 63]  = (2^(k+1)-1)^1 P(1) exactly; P(2)/P(1)=3
+A corner model d=3: P(2^k)=[1, 9, 49, 225, 961, 3969]  = (2^(k+1)-1)^2 P(1) exactly; P(2)/P(1)=9
+A corner model d=4: P(2^k)=[1, 27, 343, 3375, 29791, 250047]  = (2^(k+1)-1)^3 P(1) exactly; P(2)/P(1)=27
+A corner model d=4: P(2T)/P(T) at T=1,2,4,8: [27.0, 12.7, 9.84, 8.83] | line model: [8.0, 8.0, 8.0]
+A PLANT 'P(2T) <= 8 P(T) for one doubling' caught: True | corner model Phi(2^4)/X(1) = 15  PLANT constant 14 instead of 16 caught: True
+A solutions counted by rank over GF(2): 50 boxes, mismatches 0
+A transfer matrix of the corner model >= 0 and Tr T^a = q^F: ok (widths 2,3,4; also at finite coupling)
+B Kaufman against brute force, max error: 7.105427357601002e-15
+B 70 (K,T) pairs, violations: {'T1': 0, 'L1i': 0, 'L1ii': np.int64(0), 'L1iii': np.int64(0), 'slope': 0, 'plantslope': np.int64(6)} (plantslope = factor 1/2 in the upper slope bound, must be > 0)
+B K_c: D, P at n=128: 1.9198 0.785 | rises of D from n=4 at 1.005, 1.03 K_c: [np.float64(0.136), np.float64(0.082)] | dD/dK at 1.03 K_c, n=64: -0.196
+B plane model 12 n^2 p_2D: [np.float64(156.1), np.float64(603.8), np.float64(2334.1), np.float64(8823.0), np.float64(34160.4)]
+C box (1, 1, 1, 1): rank H generic 6 (9V-3=6), at the central point 0 (9V-9=0), gauge zero modes 1, |JG|=8e-16, change of log(|m|^4 x density) over a factor 4 in m: +0.0001, predicted slope of b^((9V-3)/2) Z in log b: 0.012665
+C box (2, 1, 1, 1): rank H generic 15 (9V-3=15), at the central point 9 (9V-9=9), gauge zero modes 1, |JG|=1e-05, change of log(|m|^4 x density) over a factor 4 in m: -0.0003, predicted slope of b^((9V-3)/2) Z in log b: 0.00028431
+C box (2, 2, 1, 1): rank H generic 33 (9V-3=33), at the central point 27 (9V-9=27), gauge zero modes 1, |JG|=1e-05, change of log(|m|^4 x density) over a factor 4 in m: -0.0010, predicted slope of b^((9V-3)/2) Z in log b: 6.3314e-09
+C box (2, 2, 2, 1): rank H generic 69 (9V-3=69), at the central point 63 (9V-9=63), gauge zero modes 1, |JG|=9e-06, change of log(|m|^4 x density) over a factor 4 in m: -0.0006, predicted slope of b^((9V-3)/2) Z in log b: 4.1122e-20
+C box (2, 2, 2, 2): rank H generic 141 (9V-3=141), at the central point 135 (9V-9=135), gauge zero modes 1, |JG|=2e-11, change of log(|m|^4 x density) over a factor 4 in m: -0.0007, predicted slope of b^((9V-3)/2) Z in log b: 2.8392e-45
+C box (3, 2, 1, 1): rank H generic 51 (9V-3=51), at the central point 45 (9V-9=45), gauge zero modes 1, |JG|=1e-05, change of log(|m|^4 x density) over a factor 4 in m: -0.0019, predicted slope of b^((9V-3)/2) Z in log b: 1.1465e-12
+C one site: predicted slope x 8 pi^2 = 1.0  PLANT rank 9V instead of 9V-3 caught: True
+D one site, b^3 Z: ['0.12433(0.0005)', '0.1555(0.0006)', '0.18524(0.0007)', '0.21586(0.0008)', '0.24475(0.0009)', '0.3016(0.001)'] | slope in log b (b>=1e4) 0.012651(0.0001) predicted 0.012665, ratio 0.9989; form slope x (log b + c), c = 5.48 | PLANT no logarithm caught: True; PLANT twice the slope caught: True
+D 2x1x1x1, b^7.5 Z: ['0.0012392(8e-06)', '0.0018729(1e-05)', '0.0025106(1e-05)', '0.0031711(2e-05)', '0.0038257(2e-05)', '0.0051402(2e-05)'] | slope in log b (b>=1e4) 0.00028548(3e-06) predicted 0.00028431, ratio 1.0041; form slope x (log b + c), c = -0.41 | PLANT no logarithm caught: True; PLANT twice the slope caught: True
+D p(1;1^3) - 1.5 log b - log log b: [0.996, 0.625, 0.395, 0.244, 0.125, -0.04] | PLANT without log log b: [2.524, 2.558, 2.615, 2.687, 2.751, 2.873]
+E 1+t <= 1/(pi c^2) with the best q,r: violations 0  PLANT without pi: violations 60
+E counterexample n=1000: 1+t=23.39 (so P <= 2 log(1+t) = 6.30); for m=8 the values of U with affinity >= 1/2 have total probability <= 0.729 (1/2 is asked)
+E counterexample n=10000: 1+t=28.81 (so P <= 2 log(1+t) = 6.72); for m=8 the values of U with affinity >= 1/2 have total probability <= 0.283 (1/2 is asked)
+E counterexample n=1000000: 1+t=31.66 (so P <= 2 log(1+t) = 6.91); for m=8 the values of U with affinity >= 1/2 have total probability <= 0.229 (1/2 is asked)
+F D(M)-D(M/L)+E = -1.2e-17  PLANT sign of E reversed: -0.016 | D(M) with n a = M against same M one cutoff finer: 1.2e-11 | b_1 = 0.3715 = 11 C_A/(24 pi^2) with C_A = 8; with C_A = 2 it is 0.0929
+F Gaussian pair rho=0.9, m=8: affinity 0.7757, limit m^-1/2 = 0.3536
+F Gaussian pair rho=0.99, m=8: affinity 0.5498, limit m^-1/2 = 0.3536
+F Gaussian pair rho=0.9999, m=8: affinity 0.4225, limit m^-1/2 = 0.3536
+G same J, L near the top, stationary alpha off by +0.0 c_beta: b+ - b = 1.0000 b_1 log L (document: 1.0000)
+G same J, L near the top, stationary alpha off by +0.8 c_beta: b+ - b = 0.8000 b_1 log L (document: 1.0000)
+G same J, L near the top, stationary alpha off by -0.8 c_beta: b+ - b = 1.2000 b_1 log L (document: 1.0000)
+G PLANT 'the displayed bounds give b+ > b for every K' caught: allowed alphas that differ on 6 top levels give b+ - b = -2.25 b_1 log L
+time 16.3 s

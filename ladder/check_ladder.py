@@ -182,7 +182,7 @@ def PN(T,b): return 2*FN(T,2*T,b)-FN(2*T,2*T,b)
 dN=kN*l2; mx={}
 for T in (2,4,8,16,32,64,128):
     vals=[(PN(2*T,b)-PN(T,b-dN),round(b,2)) for b in np.arange(0.2,2.01,0.1)]
-    mx[T]=max(vals); 
+    mx[T]=max(vals)
 pr("N O(inf): drop 0.668 c1 log2=%.4f: largest P(2T;b)-P(T;b-d) (per N), and b:"%dN,{T:(float("%.2e"%x[0]),float(x[1])) for T,x in mx.items()})
 dF=1.0*cN*l2; dW=1.3*cN*l2
 pr("N same with full one-loop drop:",{T:float("%.2e"%max(PN(2*T,b)-PN(T,b-dF) for b in np.arange(0.2,2.01,0.1))) for T in (8,32,64)})
@@ -190,4 +190,21 @@ pr("N PLANTED drop 1.3 c1 log2, b=2:",{T:float("%.3e"%(PN(2*T,2.0)-PN(T,2.0-dW))
 pr("N weak coupling: b dP/db at T=16:",[round(b*(PN(16,b*1.001)-PN(16,b/1.001))/(b*(1.001-1/1.001)),4) for b in (2.,8.,32.)],"limit 1/2 (zero mode, per N)")
 bj=[0.3+j*dN for j in range(10)]
 pr("N chain from T=4,b=0.3: (b,P/N):",[(round(b,3),float("%.2e"%PN(4*2**j,b))) for j,b in enumerate(bj[:8])])
+# slope of log(length) in b, O(N) at N=infinity: b(m)=int 1/(Delta+m^2)
+from math import pi
+def bofm(m):   # one integral analytic: int dq/2pi 1/(A-2cos q)=1/sqrt(A^2-4)
+    p,w=panels(0,1,400,8); p=pi*p**3; w=w*3*(p/pi)**(2/3)    # clustering at p=0
+    A=4+m*m-2*np.cos(p); return float((w/np.sqrt(A*A-4)).sum())
+ms=np.exp(np.linspace(math.log(6.0),math.log(1e-3),240)); bs=np.array([bofm(m) for m in ms])
+sl=np.diff(-np.log(ms))/np.diff(bs); 
+pr("N slope -dlog m/db: at b=%.2f %.2f, b=%.2f %.2f, b=%.2f %.2f ; max %.3f ; one-loop 2 pi=%.3f ; allowed 1.5x=%.3f"%(bs[25],sl[25],bs[80],sl[80],bs[-2],sl[-1],sl.max(),2*pi,3*pi))
+pr("N largest slope for b>=0.1: %.2f"%sl[bs[1:]>=0.1].max())
+# 4D SU(2): coarse rung T=2->4 from the Monte Carlo table of ../box-number/check_mc.log (statistical errors only)
+b2=[1.0,1.5,1.9,2.2,2.6]; d2=[-.26,.68,21.79,26.06,3.74]; e2=[.18,.20,.46,.43,.21]
+b4=[2.0,2.2,2.3,2.4,2.6]; d4=[-2.81,-.03,55.58,39.49,6.81]; e4=[3.6,4.68,6.06,4.11,2.37]
+def I4(b,d,e,B):
+    x=[t for t in b if t<B]+[B]; y=np.interp(x,b,d); er=np.interp(x,b,e); h=np.diff(x); w=np.zeros(len(x)); w[:-1]+=h/2; w[1:]+=h/2
+    return float((w*y).sum()),float(np.sqrt(((w*er)**2).sum()))
+for nm,dr in (("0.172",.172),("0.2575",.2575),("PLANTED 0.6",.6)):
+    x=I4(b4,d4,e4,2.6); y=I4(b2,d2,e2,2.6-dr); pr("M 4D SU(2) rung T=2->4, b=2.6, drop %s: P(4;2.6)=%.1f(%.1f), P(2;2.6-d)=%.1f(%.1f), holds: %s"%(nm,*x,*y,x[0]<=y[0]))
 pr("time %.1f s"%(time.time()-t0))

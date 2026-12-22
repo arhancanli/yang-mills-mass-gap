@@ -1,0 +1,17 @@
+1 s=0.010990 90s=0.989091 e^-g=0.989110 ok=True planted g=.01097 ok=False
+1 P(L6)<=1/108: False P(L7): True  D(L9)=4.41e-03 D(L10)=1.621e-05 2^-13=1.221e-04
+1 smallest finite-R constant times R0, k=10,11,12,14: [-0.01945, -0.00425, 0.00335, 0.00715, 0.00905, 0.01047]
+2 failures above 2^11: 0  successes just below 2^11 (must be 0): 0
+3 S from tv=1/200: 0.010076 <=.01099 True; planted tv=1/180: 0.011204 False
+4 c1=0.371511 c1 log2=0.25751 (2/3)c1=0.24767 drop=0.17167 1/4.03 log2=0.17200 1.5/c1=4.03757
+4 budget 3.4863e-5+1.6e-4=1.9486e-04 < 1/4160=2.4038e-04
+4 chain drops .30,.05: mean 0.175 >= .172 True; every step >= .172 False
+5 u=1.1 rel. change to deep limit, ratios per level: [8.05, 8.12, 8.2, 8.36, 9.31]
+5 u=7.3 rel. change to deep limit, ratios per level: [9.88, 8.32, 8.23, 8.37, 9.31]
+5 u=13.0 rel. change to deep limit, ratios per level: [16.62, 8.79, 8.28, 8.37, 9.31]
+5 power of sinc(u/2M) in f f^*: 20; printed bound J_m+K-m = 10; printed bound holds: False
+5 planted, no adjoint: ratios [3.0, 3.0, 3.0, 3.0, 3.0]
+6 bbar=1e+02  int bound b^(1-p)/(.408(p-1)) = 25.365
+6 bbar=1e+04  int bound b^(1-p)/(.408(p-1)) = 18.376
+6 bbar=1e+06  int bound b^(1-p)/(.408(p-1)) = 13.312
+6 exponent with r_i=(log b)^2: 1/10-nu=0.09 <1: diverges

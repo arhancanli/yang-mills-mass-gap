@@ -121,3 +121,12 @@ Next, in order: (1) referee Theorems 1, 5, 6; (2) (E) for the box with one short
 ## 8. Files
 check_boxnumber.py/.log (Lemma 1, Theorem 1, Ising, one-site SU(2), 2D SU(2), Theorem 4; planted wrong statements caught: constants 3 and 7 in place of 16 and 8, slope 1/(4 pi^2), Theorem 4 without pi): python -I check_boxnumber.py, 10 s. check_mc.c/.log (heat bath; planted: acceptance step dropped, u = 0.5764 against 0.6022 at b = 2.3, 8^4;
 known value 0.602, from memory). Nothing running, nothing committed.
+
+## Revision 1 (22 Dec 2026, coordinator, after referee1/REPORT.md)
+Referee 1: no error in Lemma 1, Theorem 1, the bound of Theorem 2, Theorem 3, Theorem 4, the identity of Theorem 5, Theorem 6 and its corollaries (relative to TWO_CUTOFFS Theorem A, ML1, P1, B2). Corrections:
+1. Theorem 5, "Increment": the text bounds the coupling step only up to O(1) per level (p. 196), so "b_1 log L + o(1)" does not follow. Repair (report): constant J and L on the top C log bh levels, one more delay in S*; then b+ - b = b_1 log L (1 + O(J^-2)) + o(1) > 0.
+   The identity, (E) and Theorem 6 do not use it; every statement "with the sign" does.
+2. FALSE as worded: "8 is the best factor per doubling". For one doubling the best factor is 27 (Theorem 2 is an equality in an exact model); 8 is the long-run rate.
+3. "Bounded iff a bounded amount of information": "if" is correct; the converse is false with a prescribed affinity. The sentence on stiffness is MODEL.
+4. Credit: both halves of P = (3/2) log b + log log b + O(1) for SU(2) are in Bhattacharjee et al., preprints.org 202611.1282 v4, Prop. 99 (c), p. 227.
+5. (E) is open and sufficient; only its summed form along chains is shown necessary.
