@@ -77,7 +77,7 @@ local to one hypercube that we construct for almost every field; a second intern
 which gives an exponent twice the true one, outside the margin of Theorem 7 (expected, not proved: it uses an unproved bound on the string tension). (ii) A variance inequality for the total action between a box and its double is equivalent to
 the lattice gap at every coupling, so it is a restatement, not a simplification.
 
-**A partial positive result (lattice).** On a fixed small l x l torus with 't Hooft twist -1, times Z^2, SU(2) Wilson theory has a transfer gap for beta >= beta_0(l).
+**A partial positive result (lattice).** On a fixed small l x l torus with 't Hooft twist -1, times Z^2, SU(2) Wilson theory has a transfer gap for beta >= beta_0(l). (Not new: T. Misumi, arXiv:2612.00849, is earlier and stronger.)
 
 **Theorem 6 (a gap that survives the continuum limit, compactified case; SU(2)).** On R^2 x (twisted torus of side R), 't Hooft twist -1, at unit-scale inverse coupling bhat >= bhat_0 for the unit blocks into which R is cut
 (their number grows like a power of log bhat), the transfer gap in each electric-flux sector is at least 0.78/R uniformly in the lattice cutoff, and limits of the e = 0 sector measures cluster at that rate for bounded block observables.
@@ -94,8 +94,8 @@ pi - 0.0529 g^2 + O(g^4). So near weak coupling the test gets slightly worse as 
 2. Is the comparison of two periods in Theorem 3 right for the scalar term, which the published text excludes from its statements?
 3. Is there a known inequality for SU(2) theory with uniform coupling that sees the topological charge and compares a box with its double?
 4. Is Theorem 5 right, in particular the step from finitely many low torus levels to a gap in each phase?
-5. Which parts are new? The one-box reduction for SU(2) on the same pair of tori (threshold 1/4097 there, 1/46 here), the passage to the continuum under an existence hypothesis, and the implication from zero-free regions
-to the gap are already in Bhattacharjee et al., preprints.org 202611.1282 v4 (8 December 2026, not peer reviewed), which we could read only on 22 December, after writing our versions. A detailed comparison is in preparation.
+5. Which parts are new? The one-box test and its doubling, the passage to the continuum under an existence hypothesis, the implication from zero-free regions to the gap, and the 45 degree limit are already in Bhattacharjee et al.,
+preprints.org 202611.1282 v4 (8 December 2026, not peer reviewed). `prior-art/COMPARISON.md` has the item-by-item comparison.
 
 ## 5. Not settled
 

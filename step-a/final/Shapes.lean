@@ -131,8 +131,10 @@ theorem free (hn : 1 ≤ n) (hw : ∀ j, 1 ≤ w j) (μ : Fin 3) (h1 : n ≤ v) 
         (one_le_pow₀ (by linarith [t_nonneg (F := F) (a := 4 * n) p1]))
         (by linarith [t_nonneg (F := F) (a := 2 * n) p4])
     have hc4' : 0 ≤ c ^ (4 * n) := by positivity
-    calc c ^ (4 * n) ≤ c ^ (4 * n) * _ := le_mul_of_one_le_right hc4' g1
-      _ = _ := by rw [← mul_assoc]; exact e.symm
+    calc c ^ (4 * n) ≤ c ^ (4 * n) * ((1 + F.t (4 * n) (Function.update w μ n)) ^ 2 *
+          (1 + F.t (2 * n) (Function.update w μ (4 * n)))) := le_mul_of_one_le_right hc4' g1
+      _ = (1 + F.t n (Function.update w μ (4 * n))) ^ 2 *
+          (1 + F.t (4 * n) (Function.update w μ (2 * n))) := by rw [e]; ring
       _ ≤ _ := by
           refine mul_le_mul (pow_le_pow_left₀ ?_ (by linarith) 2) (by linarith) ?_ (by positivity)
           · linarith [t_nonneg (F := F) (a := n) p4]
@@ -314,13 +316,15 @@ theorem shapes (hL : 1 ≤ L) (h : F.t L (fun _ => 2 * L) ≤ 1 / 90) (k : ℕ)
   rw [ec] at ht
   rw [e1, e3] at hw
   have h1 : (90 * s) ^ 2 ^ k ≤ 1 := pow_le_one₀ (by positivity) (by linarith)
-  have h2 := shapes_step (F := F) hM (ht.trans (by linarith)) (hw 0) (hw 1) (hw 2)
-  rw [← ew, ← e1] at h2
+  have h2 : F.t (2 ^ (k + 1) * L) w ≤ (90 * F.t (2 ^ k * L)
+      ![2 * (2 ^ k * L), 2 * (2 ^ k * L), 2 * (2 ^ k * L)]) ^ 2 := by
+    rw [ew, e1]
+    exact shapes_step (F := F) hM (ht.trans (by linarith)) (hw 0) (hw 1) (hw 2)
   refine h2.trans ?_
   have m2 : 1 ≤ 2 * (2 ^ k * L) := by omega
-  calc _ ≤ ((90 * s) ^ 2 ^ k) ^ 2 := by
-        refine pow_le_pow_left₀ (mul_nonneg (by norm_num) (t_nonneg (vec_pos m2 m2 m2))) ?_ 2
-        linarith
+  have h3 : 0 ≤ F.t (2 ^ k * L) ![2 * (2 ^ k * L), 2 * (2 ^ k * L), 2 * (2 ^ k * L)] :=
+    t_nonneg (vec_pos m2 m2 m2)
+  calc _ ≤ ((90 * s) ^ 2 ^ k) ^ 2 := pow_le_pow_left₀ (by linarith) (by linarith) 2
     _ = _ := by rw [← pow_mul, ← pow_succ]
 
 /-- The second weight for every shape in the window. -/

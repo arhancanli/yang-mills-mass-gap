@@ -7,7 +7,7 @@ LAST=$F/check_all.log; : > $LAST; trap 'rm -rf $OUT' EXIT
 say() { print -r -- "$*" | tee -a $LAST }
 fail() { say "RESULT FAIL: $*"; exit 1 }
 FILES=($A/YMBox.lean $A/transfer/{Trace,Fock,Lattice,Wilson}.lean $A/threshold/YMThreshold.lean
-  $A/weak-test/YMWeakBox.lean $F/Reorder.lean $F/Shapes.lean $F/YMFinal.lean)
+  $A/weak-test/YMWeakBox.lean $F/Reorder.lean $F/Shapes.lean $F/SUN.lean $F/YMFinal.lean)
 cd LEAN_PROJECT || fail "Lean project not found"
 say "$(date '+%Y-%m-%d %H:%M %z')  $(~/.elan/bin/lake env lean --version)"
 if grep -nwE 'sorry|admit|native_decide|axiom|unsafe|implemented_by|skipKernelTC' $FILES | grep -v '#print' | tee -a $LAST | grep .

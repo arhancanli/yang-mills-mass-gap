@@ -204,3 +204,4 @@ Referee 1: no error that breaks Lemma 1, Theorem 2, its Corollary, Theorems A, A
 6. **Verdict 2** needs "for b >= b_0" (exact D(2) = 0.080 at b = 2).
 7. **Charge, second check (referee2/REPORT.md, 22 Dec 13:1x):** the construction in referee1/REPORT.md 1.3 is correct. The unproved "measurable choice on a transversal" is replaced by an explicit choice (proof there, itself unrefereed).
    Theorem 2 (when Z(pi) != 0) and the Corollary hold for the plain Wilson action at every beta >= 0. "Almost every field" cannot be improved to "every field".
+8. **Credit:** Theorem T (lattice gap at a fixed twisted torus) is contained in T. Misumi, arXiv:2612.00849 (1 December 2026), which is earlier and proves more. It is not claimed as new here.

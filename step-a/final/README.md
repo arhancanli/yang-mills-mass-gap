@@ -4,7 +4,7 @@
 
     ./check_all.sh
 
-It compiles ten files in order into a new temporary folder, checks the axioms of the final theorems, prints a RESULT line and keeps a copy in `check_all.log`.
+It compiles eleven files in order into a new temporary folder, checks the axioms of the final theorems, prints a RESULT line and keeps a copy in `check_all.log`.
 
 - Lean 4.33.1, Mathlib v4.33.1 (project `LEAN_PROJECT`, only read).
 - Axioms: `propext`, `Classical.choice`, `Quot.sound`. No `sorry`, no `native_decide`.
@@ -46,9 +46,10 @@ It compiles ten files in order into a new temporary folder, checks the axioms of
 
 | File | Content |
 |---|---|
-| `YMFinal.lean` | definitions, weights, the join, final theorems, SU(N) |
+| `YMFinal.lean` | definitions, weights, the join, final theorems |
 | `Reorder.lean` | decreasing rearrangement of a summable sequence; uniqueness from power sums |
 | `Shapes.lean` | from cubes to other shapes, for the abstract family |
+| `SUN.lean` | SU(N) is a compact second countable group; its Haar measure |
 | `../YMBox.lean`, `../transfer/` | trace formula for the Wilson action (`wilson_rect`) |
 | `../threshold/YMThreshold.lean` | threshold 1/46 for the abstract family |
 | `../weak-test/YMWeakBox.lean` | weaker test for the abstract family |

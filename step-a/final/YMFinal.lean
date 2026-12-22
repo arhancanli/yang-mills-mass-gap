@@ -8,6 +8,7 @@ import YMThreshold
 import YMWeakBox
 import Reorder
 import Shapes
+import SUN
 
 /-!
 # One-box criteria for the mass gap of four-dimensional Wilson lattice gauge theory
@@ -133,7 +134,7 @@ section Bridge
 lemma finRotate_val (n : ℕ) (a : Fin n) : ((finRotate n a : Fin n) : ℕ) = (a + 1) % n := by
   cases n with
   | zero => exact a.elim0
-  | succ k => rw [finRotate_succ_apply, Fin.val_add, Fin.val_one', Nat.add_mod_mod]
+  | succ k => rw [finRotate_apply, Fin.val_add, Fin.val_one', Nat.add_mod_mod]
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [SecondCountableTopology G] [BorelSpace G] [IsProbabilityMeasure dU] in
@@ -183,7 +184,7 @@ theorem weights_exist (w : Fin 3 → ℕ) : ∃ x, IsTransferWeights ρ dU β w 
     funext i
     refine Fin.cases ?_ (fun j => ?_) i
     · simp
-    · simp [Function.update_of_ne (Fin.succ_ne_zero j)]
+    · simp
   have h := hq T hT
   rwa [e, ← Z_eq] at h
 
@@ -211,9 +212,9 @@ def boxT (m : ℕ) (hm : 1 ≤ m) : Threshold.BoxFamily where
   symm σ a := Z_symm hρ hβ σ fun i => a i * m
   pos _ _ := Z_pos hρ hβ _
   x w i := weights ρ dU β (fun j => w j * m) i ^ m
-  nonneg w _ i := pow_nonneg ((weights_spec hρ hβ _).nonneg i) m
-  summable w _ := ((weights_spec hρ hβ _).trace m hm).summable
-  anti w _ i j hij := pow_le_pow_left₀ ((weights_spec hρ hβ _).nonneg j)
+  nonneg _ _ i := pow_nonneg ((weights_spec hρ hβ _).nonneg i) m
+  summable _ _ := ((weights_spec hρ hβ _).trace m hm).summable
+  anti _ _ _ j hij := pow_le_pow_left₀ ((weights_spec hρ hβ _).nonneg j)
     ((weights_spec hρ hβ _).decreasing hij) m
   trace a w ha _ := trace_mul hρ hβ hm a w ha
 
@@ -223,14 +224,15 @@ def boxW (m : ℕ) (hm : 1 ≤ m) : WeakBox.BoxFamily where
   symm σ a := Z_symm hρ hβ σ fun i => a i * m
   pos _ _ := Z_pos hρ hβ _
   x w i := weights ρ dU β (fun j => w j * m) i ^ m
-  nonneg w _ i := pow_nonneg ((weights_spec hρ hβ _).nonneg i) m
-  summable w _ := ((weights_spec hρ hβ _).trace m hm).summable
-  anti w _ i j hij := pow_le_pow_left₀ ((weights_spec hρ hβ _).nonneg j)
+  nonneg _ _ i := pow_nonneg ((weights_spec hρ hβ _).nonneg i) m
+  summable _ _ := ((weights_spec hρ hβ _).trace m hm).summable
+  anti _ _ _ j hij := pow_le_pow_left₀ ((weights_spec hρ hβ _).nonneg j)
     ((weights_spec hρ hβ _).decreasing hij) m
   trace a w ha _ := trace_mul hρ hβ hm a w ha
 
 /-! ## 4. The theorems -/
 
+omit [dU.IsMulLeftInvariant] in
 /-- The first weight is positive. -/
 theorem first_weight_pos {w : Fin 3 → ℕ} {x : ℕ → ℝ} (hx : IsTransferWeights ρ dU β w x) :
     0 < x 0 := by
@@ -438,11 +440,11 @@ lemma log_Z_bounds (n : Fin 4 → ℕ) :
   · rw [← Real.exp_le_exp, Real.exp_log hZ]
     have h := integral_mono (integrable_const _) hint
       fun U => Real.exp_le_exp.mpr (neg_le_neg (hS U).2)
-    simpa using h
+    unfold Z; simpa using h
   · refine Real.log_nonpos hZ.le ?_
     have h := integral_mono hint (integrable_const (1 : ℝ))
       fun U => Real.exp_le_one_iff.mpr (neg_nonpos.mpr (hS U).1)
-    simpa using h
+    unfold Z; simpa using h
 
 /-- **Check.**  For `0 ≤ β ≤ 1/8832` the test of Theorem 1 holds at `L = 1`, so the gap holds on
 all boxes with transverse sides `2^(k+1)`, with no hypothesis left.  (This is a very small part
@@ -460,61 +462,15 @@ theorem small_beta_gap (hβ' : β ≤ 1 / 8832) (k : ℕ) {x : ℕ → ℝ}
 
 end
 
-/-! ### The group `SU(N)` with its Haar measure -/
+/-! ### The group `SU(N)`
+
+`SU N`, its inclusion `SU.incl N` in `U(N)` and its normalised Haar measure `SU.haar N` are
+defined in `SUN.lean`, where the hypotheses on the group are proved. -/
 
 section SUN
 
-variable (N : ℕ)
-
-/-- `SU(N)`. -/
-abbrev SU := Matrix.specialUnitaryGroup (Fin N) ℂ
-
-/-- The defining representation of `SU(N)`. -/
-def SU.incl : SU N →* Matrix.unitaryGroup (Fin N) ℂ :=
-  Submonoid.inclusion Matrix.specialUnitaryGroup_le_unitaryGroup
-
-lemma SU.incl_cont : Continuous (SU.incl N) :=
-  Continuous.subtype_mk continuous_subtype_val _
-
-instance : IsTopologicalGroup (SU N) where
-  continuous_inv := Continuous.subtype_mk (continuous_star.comp continuous_subtype_val) _
-
-instance : SecondCountableTopology (SU N) :=
-  haveI : SecondCountableTopology (Matrix (Fin N) (Fin N) ℂ) :=
-    inferInstanceAs (SecondCountableTopology (Fin N → Fin N → ℂ))
-  inferInstance
-
-instance : CompactSpace (SU N) := by
-  rw [← isCompact_iff_compactSpace]
-  have hK : IsCompact (Set.univ.pi fun _ : Fin N => Set.univ.pi fun _ : Fin N =>
-      Metric.closedBall (0 : ℂ) 1) :=
-    isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_closedBall _ _
-  refine IsCompact.of_isClosed_subset (X := Matrix (Fin N) (Fin N) ℂ) hK ?_ ?_
-  · have h : ((Matrix.specialUnitaryGroup (Fin N) ℂ : Submonoid _) :
-        Set (Matrix (Fin N) (Fin N) ℂ)) = {A | A * star A = 1} ∩ {A | A.det = 1} := by
-      ext A
-      simp only [SetLike.mem_coe, Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff,
-        Set.mem_inter_iff, Set.mem_setOf_eq]
-    rw [h]
-    exact (isClosed_eq (continuous_id.mul continuous_star) continuous_const).inter
-      (isClosed_eq (Continuous.matrix_det continuous_id) continuous_const)
-  · intro A hA i _ j _
-    rw [mem_closedBall_zero_iff]
-    exact entry_norm_bound_of_unitary (Matrix.mem_specialUnitaryGroup_iff.mp hA).1 i j
-
-instance : MeasurableSpace (SU N) := borel _
-instance : BorelSpace (SU N) := ⟨rfl⟩
-
-/-- The Haar measure of `SU(N)` with total mass one. -/
-def SU.haar : Measure (SU N) := Measure.haarMeasure ⊤
-
-instance : IsProbabilityMeasure (SU.haar N) :=
-  ⟨by simpa [SU.haar] using Measure.haarMeasure_self (K₀ := (⊤ : TopologicalSpace.PositiveCompacts (SU N)))⟩
-
-instance : (SU.haar N).IsMulLeftInvariant := by unfold SU.haar; infer_instance
-
 /-- **Theorem 1 for `SU(N)`** with the usual Wilson action. -/
-theorem gap_SU {β : ℝ} (hβ : 0 ≤ β) {L : ℕ} (hL : 1 ≤ L)
+theorem gap_SU (N : ℕ) {β : ℝ} (hβ : 0 ≤ β) {L : ℕ} (hL : 1 ≤ L)
     (test : 2 * Real.log (Z (SU.incl N) (SU.haar N) β ![L, 2 * L, 2 * L, 2 * L])
       - Real.log (Z (SU.incl N) (SU.haar N) β ![2 * L, 2 * L, 2 * L, 2 * L]) ≤ 1 / 46) (k : ℕ) :
     ∃ x, IsTransferWeights (SU.incl N) (SU.haar N) β (fun _ => 2 ^ (k + 1) * L) x ∧
