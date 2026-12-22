@@ -13,7 +13,7 @@ s=bis(f,0,.1); g=.01095
 print("1 s=%.6f 90s=%.6f e^-g=%.6f ok=%s planted g=.01097 ok=%s"%(s,90*s,exp(-g),90*s<=exp(-g),90*s<=exp(-.01097)))
 P=lambda k: exp(-g*2**k)/45
 print("1 P(L6)<=1/108:",P(6)<=1/108,"P(L7):",P(7)<=1/108," D(L9)=%.2e D(L10)=%.3e 2^-13=%.3e"%(2431*P(8)**2,2431*P(9)**2,2**-13))
-print("1 smallest finite-R constant times R0, k=10,11,12,14:",[round(g-log(2401)/2**k,5) for k in(8,9,10,11,12,14)])
+print("1 bound times R0, 0.01095-log(2401)/2^k, at k=8,9,10,11,12,14:",[round(g-log(2401)/2**k,5) for k in(8,9,10,11,12,14)])
 # 2. range of periods: for R/R0>=2^11 is there k>=10 with 2^k in [R/4,R/2]
 bad=[r for r in [2**11+0.25*i for i in range(200000)] if not any(r/4<=2**k<=r/2 for k in range(10,40))]
 bad2=[r for r in [2**11-1-0.25*i for i in range(4000)] if any(r/4<=2**k<=r/2 for k in range(10,40))]
@@ -48,7 +48,6 @@ import cmath
 ph=[abs(cmath.exp(-1j*1.1/(2*3**k))-1) for k in range(2,8)]
 print("5 planted, no adjoint: ratios",[round(ph[i]/ph[i+1],2) for i in range(5)])
 # 6. S34 sum: with the disk radius it is small for large bbar; with (log b)^2 it is not summable
-def tail(bb,h,n=2000000): return sum(h(bb+.0929*1.0986*0+.3715*1.0986*i) for i in range(1,n))
 for bb in (1e2,1e4,1e6): 
     p=1.1-.02-.01; print("6 bbar=%.0e  int bound b^(1-p)/(.408(p-1)) = %.3f"%(bb,bb**(1-p)/(.408*(p-1))))
 print("6 exponent with r_i=(log b)^2: 1/10-nu=0.09 <1: diverges")
