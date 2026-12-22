@@ -24,3 +24,4 @@ n=2 g^2=1 class R deg 3 local - params 223 rails 2 | no weights -3.238 | mu fit 
 n=3 g^2=2 class R deg 2 local 1 params 147 rails 0 | no weights 1.002 | mu fit 2.452 pool 2.391 untouched 2.198 (1e-3: 2.249) [25s]
 n=2 g^2=2 class R trial degree 2 K 30 gamma 0.000 | start 4.434 | upper bound fit 3.3548, fresh 3.3548 (finer quadrature) [5s]
 n=3 g^2=2 class R trial degree 1 K 28 gamma 0.054 | start 4.657 | upper bound fit 3.2836, fresh 3.3292 +- 0.0085 [15s]
+n=2 g^2=1 class R trial degree 2 K 30 gamma 0.000 | start 7.649 | upper bound fit 6.1344, fresh 6.1344 (finer quadrature) [5s]

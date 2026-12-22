@@ -1,0 +1,18 @@
+row of 3: trace bound 3.670 +- 0.043, dim h 6
+row of 4: trace bound 3.107 +- 0.021, dim h 9
+row of 6: trace bound 2.673 +- 0.013, dim h 15
+row of 10: trace bound 2.485 +- 0.015, dim h 27
+row of 16: trace bound 2.347 +- 0.015, dim h 45
+torus (4, 4, 4), gauge transformations 1 at one site: trace bound 0.947 +- 0.000 (proved pointwise bound 1.895)
+box (3, 3) sites, all gauge transformations: trace bound 2.783 +- 0.027, dim h 9 [6s]
+box (5, 5) sites, all gauge transformations: trace bound 1.857 +- 0.010, dim h 45 [6s]
+box (9, 9) sites, all gauge transformations: trace bound 1.583 +- 0.008, dim h 189 [9s]
+torus (3, 3) sites, all gauge transformations: trace bound 1.378 +- 0.003, dim h 27 [9s]
+torus (6, 6) sites, all gauge transformations: trace bound 1.376 +- 0.003, dim h 108 [9s]
+box (2, 2, 2) sites, all gauge transformations: trace bound 2.185 +- 0.011, dim h 12 [10s]
+box (3, 3, 3) sites, all gauge transformations: trace bound 1.361 +- 0.002, dim h 81 [10s]
+box (4, 4, 4) sites, all gauge transformations: trace bound 1.205 +- 0.003, dim h 240 [12s]
+torus (3, 3, 3) sites, all gauge transformations: trace bound 0.958 +- 0.001, dim h 162 [13s]
+torus (4, 4, 4) sites, all gauge transformations: trace bound 0.958 +- 0.000, dim h 384 [17s]
+box (4, 4, 4) sites, interior gauge transformations: trace bound 0.551 +- 0.000, dim h 408 [17s]
+box (5, 5, 5) sites, interior gauge transformations: trace bound 0.587 +- 0.000, dim h 819 [25s]

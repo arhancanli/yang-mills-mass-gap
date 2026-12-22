@@ -55,7 +55,7 @@ phi solves, up to constants, K phi = +-x sum tr U_p - |grad phi|^2, and ||tr U_p
 Hence N <= 64 e x + 2 (2/sqrt 3)(1/3) N^2, and the iteration converges if 197.1 e x <= 1, i.e. g^4 >= 2143, with N <= 128 e x. The limit gives e^(-phi) > 0, an eigenfunction, so it is the vacuum.
 |Hess phi_j(X,X)| <= ||phi_j|| (sum j_l |X_l|)^2 <= ||phi_j|| (sum j) sum_l j_l |X_l|^2. At both ends of l the other spins add up to at least j_l, so j_l <= |j|/6, and sum j <= (2/3) K(j). So |Hess phi| <= sup_(n >= 4) (n/9) r^(-n) N |X|^2 = (4/(9e)) N |X|^2, and |Hess F| <= 113.8 x |X|^2 = 455.2/g^4 |X|^2. Use w = 1. QED
 
-**Theorem 7 (g = infinity). PROVED.** (a) Row of any number of plaquettes: mu* >= 1. (b) 3D box with frozen boundary and an interior plaquette: mu* <= 1.172; and mu* >= 0.7 on the torus, period >= 3. The gap is 3 in all cases.
+**Theorem 7 (g = infinity). PROVED.** (a) Row of any number of plaquettes: mu* >= 1. (b) 3D box with frozen boundary and an interior plaquette: mu* <= 1.172; and mu* >= 0.7 on the torus, period >= 3. The gap is 3 for rows and on the torus. (Corrected 22 Dec: with a frozen boundary it is not 3 in general; a link between two frozen sites gives 3/4.)
 Proof. (a) w = 1; each link has at most 4 further links at its ends, so S >= 1/2 as in Theorem 1 (b) of CURVATURE.md. (b) X = grad t_p: |X_l| = (1/2) sin(theta) on four links, so sum_l |grad |X_l||^2 = cos^2(theta), |X|^2 = sin^2(theta), Haar means 1/4 and 3/4. The trial value is 1/2 + <S> + 1/3, and S <= 0.3388 |X|^2. QED
 CHECKED, value for a middle plaquette: rows of 1, 2, 3, 5, 9, 15: 2.99, 2.56, 2.12, 1.84, 1.73, 1.72 (sampling error about 0.01). 3D torus, all gauge transformations: 1.08.
 

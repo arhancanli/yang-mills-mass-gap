@@ -19,3 +19,20 @@ PASS 3 trace identity sum_l k_l = 3 tr G - (number of free sites)/4
    N=20: trial value / gap = 0.625   (lower bound 0.5)
    N=40: trial value / gap = 0.561   (lower bound 0.5)
 PASS 4 ratio tends to 1/2  
+--- 5. double well on two plaquettes: F = -kap (a^2+b^2) given, matrix weights must stay below the small gap
+   kap=0.0: gap 3.0000; matrix weights: fit 2.804, untouched 2.781; trial upper bound 2.9890; planted sign +B^2 would claim 2.823
+PASS 5 kap=0.0 criterion does not exceed the gap  
+   kap=2.0: gap 1.4005; matrix weights: fit 1.183, untouched 1.159; trial upper bound 1.3953; planted sign +B^2 would claim 1.200
+PASS 5 kap=2.0 criterion does not exceed the gap  
+   kap=5.0: gap 0.3032; matrix weights: fit 0.049, untouched 0.015; trial upper bound 1.6032; planted sign +B^2 would claim 0.052
+PASS 5 kap=5.0 criterion does not exceed the gap  
+   kap=8.0: gap 0.0421; matrix weights: fit -0.765, untouched -1.296; trial upper bound 8.4705; planted sign +B^2 would claim -0.981
+PASS 5 kap=8.0 criterion does not exceed the gap  
+PASS 5 the gap is small at the last kap  
+PASS 5 one plaquette, g = infinity: criterion returns 3  2.9992
+PASS 5 PLANTED +B^2 in place of -B^2 is refused: it would claim more than the true gap 3  10.00, correct sign gives -417636239.7
+--- 6. U(1): two plaquettes, compact; constant one-form along a cycle of the orbit torus: value 0 for every matrix weight
+PASS 6 x=0.0: harmonic form gives an upper bound for mu near 0  1.3e-27
+PASS 6 x=1.0: harmonic form gives an upper bound for mu near 0  4.4e-15
+PASS 6 x=3.0: harmonic form gives an upper bound for mu near 0  4.1e-06
+RESULT OK [45s]
