@@ -6,3 +6,31 @@ ok    B2 Lemma B exact, G_c <= 1/10: kappa = 289/200, 1/200 : True   (7 s)
 ok    [planted] B2 kappa = 1.05 for 1.03 at h = 0.22
 ok    [planted] B2 h = 0.23 for 0.22
 ok    [planted] B2 cross term 5/4 too large (blocks only)
+  B3 lowest 2 x eigenvalue found: {0.1: 3.525, 0.22: 3.2457, 0.25: 3.1838, 0.5: 2.4238, 0.8: 1.3567, 1.0: 0.5649, 1.1: 0.1426}  lane: .1: 3.5250, .25: 3.1839, .5: 2.4238, .8: 1.3567, 1: 0.5649   (30 s)
+ok    B3 search stays above Lemma B
+ok    [planted] B3 constant 3.4 at h = 0.22
+  B4 m(W) = 0.0005: 2 x lowest eigenvalue of Hess m(W) = -0.0271; critical to 7e-18; action 0.0005; lowest y-eigenvalue 5.98; largest s [0. 0. 0. 0. 0.]   (30 s)
+  B4 m(W) = 0.0050: 2 x lowest eigenvalue of Hess m(W) = -0.0899; critical to 3e-17; action 0.0050; lowest y-eigenvalue 5.93; largest s [0.002 0.002 0.002 0.    0.   ]   (31 s)
+  B4 m(W) = 0.0500: 2 x lowest eigenvalue of Hess m(W) = -0.3440; critical to 8e-17; action 0.0500; lowest y-eigenvalue 5.77; largest s [0.036 0.002 0.002 0.001 0.001]   (31 s)
+  B4 m(W) = 0.2000: 2 x lowest eigenvalue of Hess m(W) = -0.8852; critical to 2e-16; action 0.2000; lowest y-eigenvalue 5.46; largest s [0.145 0.006 0.006 0.006 0.006]   (31 s)
+  B4 m(W) = 0.2200: 2 x lowest eigenvalue of Hess m(W) = -0.9511; critical to 1e-16; action 0.2200; lowest y-eigenvalue 5.43; largest s [0.159 0.006 0.006 0.006 0.006]   (32 s)
+  B4 m(W) = 0.2500: 2 x lowest eigenvalue of Hess m(W) = -1.0491; critical to 2e-16; action 0.2500; lowest y-eigenvalue 5.38; largest s [0.182 0.007 0.007 0.007 0.007]   (33 s)
+  B4 m(W) = 0.5000: 2 x lowest eigenvalue of Hess m(W) = -1.8615; critical to 2e-16; action 0.5000; lowest y-eigenvalue 4.99; largest s [0.374 0.013 0.013 0.013 0.013]   (33 s)
+  B4 m(W) = 1.0000: 2 x lowest eigenvalue of Hess m(W) = -3.6653; critical to 5e-16; action 1.0000; lowest y-eigenvalue 4.27; largest s [0.8  0.02 0.02 0.02 0.02]   (34 s)
+  B4 loss / sqrt(m): {0.0005: np.float64(1.214), 0.005: np.float64(1.272), 0.05: np.float64(1.538)}  loss / m: {0.05: np.float64(6.88), 0.2: np.float64(4.43), 0.25: np.float64(4.2), 0.5: np.float64(3.72), 1.0: np.float64(3.67)}
+ok    B4 eta_0 < 0.95 fails at m(W) = 0.25
+ok    [planted] B4 already below -1.2 at 0.25
+  B4 explicit triangle of equal plaquettes: (m, 2 x lowest eigenvalue) [(0.1, -0.5059), (0.2, -0.8072), (0.25, -0.9464), (0.3, -1.0817), (0.5, -1.6054), (1.0, -2.9273)]
+  B4 explicit square of equal plaquettes: (m, 2 x lowest eigenvalue) [(0.1, -0.4588), (0.2, -0.7132), (0.25, -0.8278), (0.3, -0.9377), (0.5, -1.3515), (1.0, -2.3316)]
+ok    B4 CERTIFIED: a wall with m(W) < 1/4 and 2 x Hess m < -1.04: (True, '0.249946', '-1.04889')
+ok    [planted] B4 the same wall with -1.06
+ok    C1 sigma_f <= 1.03 S_3/2
+ok    [planted] C1 the same with 1.02
+ok    C1 1.0097 and 0.229
+ok    C1 lam = 1.07
+ok    [planted] C1 lam = 1.05
+  C1 level on the path 0.483027
+ok    C1 path below 0.4831
+  C1 random cells at G_c = 0.22: largest value on the path 0.2200 (bound 0.4831)
+ok    C1 path test
+RESULT OK 38 s

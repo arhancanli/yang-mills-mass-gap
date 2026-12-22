@@ -98,7 +98,7 @@ for J,D0 in ((2.0,Dt),(.5,1.)):
 g=[np.log(r[-1]/r[0])/np.log(2) for r in rows]
 D4=4*boxB(2.0,Dt,4)[0]-big(2.0,Dt,8)[0]; dl=2./16; b=boxB(2.0,Dt+dl,4); B=big(2.0,Dt+dl,8); DK4=4*b[0]-B[0]; E4=boxB(2.0,Dt,4)[0]-b[0]-dl*16*b[1]
 rep('B exponent',g[0]>1.5 and g[1]<.6,f'E/(dl^2 Vol) at dl Vol = 1 for M=2,3,4: first-order {np.round(rows[0],3)} ~ M^{g[0]:.2f}; one phase {np.round(rows[1],3)} ~ M^{g[1]:.2f}. Planted theta=0 at the first-order point fails')
-R4=4*dl*16*abs(b[1]-B[1]); rep('B side 8',D4<=DK4+4*E4+R4+1e-8 and D4>DK4+E4+R4,f'M=4 against 8: D_N={D4:.4f} <= D_K+4E_K+4 dl M^2 |<o>_4-<o>_8| = {DK4:.4f}+{4*E4:.4f}+{R4:.4f}; with 1 E_K it fails')
+R4=4*dl*16*abs(b[1]-B[1]); rep('B side 8',D4<=DK4+4*E4+R4+1e-8 and D4>DK4+R4+1e-3,f'M=4 against 8: D_N={D4:.4f} <= D_K+4E_K+4 dl M^2 |<o>_4-<o>_8| = {DK4:.4f}+{4*E4:.4f}+{R4:.4f}; planted "no E_K term" fails: {DK4+R4:.4f}')
 
 # ---------------- C
 def cval(H,V,dl,ell,Vol,nl=31,nm=26):

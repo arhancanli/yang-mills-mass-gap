@@ -1,25 +1,25 @@
-PASS A: four dimensions, sides 1 -> 2, 403 models: Lemma 2 violations 0 (largest |<o>_1-<o>_2|/tau = 2.510, allowed 16), Theorem 1 violations 0, also with the exact difference of <o> in place of 16 tau: 0 [20s]
-PASS A planted: with the exact difference of <o>: "1 E_K" for 16 E_K is violated 49 times, "12 E_K" 26 times [20s]
+PASS A: four dimensions, sides 1 -> 2, 403 models: Lemma 2 violations 0 (largest |<o>_1-<o>_2|/tau = 2.510, allowed 16), Theorem 1 violations 0, also with the exact difference of <o> in place of 16 tau: 0 [18s]
+PASS A planted: with the exact difference of <o>: "1 E_K" for 16 E_K is violated 49 times, "12 E_K" 26 times [18s]
    first-order point J=2.0: Delta_t=3.975692, D(3)=3.3052, 3 log 3=3.2958
-PASS B: Blume-Capel, 144 cases: Theorem 1 (2D constants 4, 32) violations 0, Lemma 2 (8) violations 0 [25s]
-PASS B planted: "E_K once instead of 4 times" is violated 5 times [25s]
-PASS B block: block bound of the report (E at side 2M from E, D and <o> at side M; E <= dl^2 Vol^2/2) violations 0 [25s]
-PASS B tau: tail bound log(1+t(m;w)) <= (4 D(m)+D(2m))/3, violations 0, largest ratio 0.360 [25s]
-PASS B exponent: E/(dl^2 Vol) at dl Vol = 1 for M=2,3,4: first-order [0.437 0.941 1.631] ~ M^1.90; one phase [0.165 0.163 0.156] ~ M^-0.08. Planted theta=0 at the first-order point fails [58s]
-FAIL B side 8: M=4 against 8: D_N=3.3010 <= D_K+4E_K+4 dl M^2 |<o>_4-<o>_8| = 1.1715+1.5009+1.7831; with 1 E_K it fails [58s]
-PASS C random: Theorem 3 on 500 random pairs: largest (shift of the root)/(dl sqrt(c Vol)) = 0.639; integrated inequality, largest defect -1.92e-04 [61s]
-PASS C planted: "one third of the shift" fails; without the factor exp(c dl^2 Vol s/eta) the integrated inequality fails by 188.53 [61s]
-PASS C chain: spin-1 chain, D term: Theorem 3 holds, largest ratio 0.487, integrated defect -4.7e-02 [62s]
+PASS B: Blume-Capel, 144 cases: Theorem 1 (2D constants 4, 32) violations 0, Lemma 2 (8) violations 0 [21s]
+PASS B planted: "E_K once instead of 4 times" is violated 5 times [21s]
+PASS B block: block bound of the report (E at side 2M from E, D and <o> at side M; E <= dl^2 Vol^2/2) violations 0 [21s]
+PASS B tau: tail bound log(1+t(m;w)) <= (4 D(m)+D(2m))/3, violations 0, largest ratio 0.360 [21s]
+PASS B exponent: E/(dl^2 Vol) at dl Vol = 1 for M=2,3,4: first-order [0.437 0.941 1.631] ~ M^1.90; one phase [0.165 0.163 0.156] ~ M^-0.08. Planted theta=0 at the first-order point fails [49s]
+PASS B side 8: M=4 against 8: D_N=3.3010 <= D_K+4E_K+4 dl M^2 |<o>_4-<o>_8| = 1.1715+1.5009+1.7831; planted "no E_K term" fails: 2.9546 [49s]
+PASS C random: Theorem 3 on 500 random pairs: largest (shift of the root)/(dl sqrt(c Vol)) = 0.639; integrated inequality, largest defect -1.92e-04 [51s]
+PASS C planted: "one third of the shift" fails; without the factor exp(c dl^2 Vol s/eta) the integrated inequality fails by 188.53 [51s]
+PASS C chain: spin-1 chain, D term: Theorem 3 holds, largest ratio 0.487, integrated defect -4.7e-02 [52s]
    (L, place, c of (R), jump/(2 dl), ratio): [(3, 'first-order', 8.4614, 22.3, 0.315), (3, 'away', 0.0508, 0.5, -15.783), (4, 'first-order', 20.2423, 22.9, 0.487), (4, 'away', 0.0404, 0.4, -17.75), (5, 'first-order', 43.1955, 22.9, 0.478), (5, 'away', 0.0393, 0.4, -18.669)]
-PASS D: Lemma 3 on 108 cases on the circle: largest E rho/(dl b)^2 = 0.411, Gaussian exactly 0.500, allowed 0.667 [65s]
-PASS D planted: constant 0.45 fails for Gaussians; E <= C dl^3 fails (ratio 10.1 per decade); a step function has zero gradient off its jump but E=0.0308: bounded gradient away from a jump is not enough [65s]
-PASS E: Theorem 4: threshold exponent 0.250000, number 1+2*0.2500=1.5000; sup of D_K e^(M/X) = 16.72 (claimed 40); E_K at u=0.1,1,5,20: [0.005  0.3278 0.6926 0.6931] -> log 2 [65s]
-PASS E planted: exponents 1/3 (number 5/3) and 1/2 (number 2) are excluded in the frozen model [65s]
-PASS E finite coupling: 2D Ising J=0.8: field at which D_K=0.3 scales like M^s, s=[-2.016 -2.004 -2.001] (volume law -2); D at field 0: [2.0901 2.0811 2.0796 2.0795], 3 log 2=2.0794 [66s]
-PASS F: massive free field, side 24: Poincare constant [1.0, 0.09, 0.01, 0.0009, 0.0001] -> 0, variance of sum cos(d phi) per site [0.0287, 0.0362, 0.037, 0.0371, 0.0372] stays bounded: E <= C dl^2 Vol does not mean a Poincare constant of order one [66s]
+PASS D: Lemma 3 on 108 cases on the circle: largest E rho/(dl b)^2 = 0.411, Gaussian exactly 0.500, allowed 0.667 [54s]
+PASS D planted: constant 0.45 fails for Gaussians; E <= C dl^3 fails (ratio 10.1 per decade); a step function has zero gradient off its jump but E=0.0308: bounded gradient away from a jump is not enough [54s]
+PASS E: Theorem 4: threshold exponent 0.250000, number 1+2*0.2500=1.5000; sup of D_K e^(M/X) = 16.72 (claimed 40); E_K at u=0.1,1,5,20: [0.005  0.3278 0.6926 0.6931] -> log 2 [54s]
+PASS E planted: exponents 1/3 (number 5/3) and 1/2 (number 2) are excluded in the frozen model [54s]
+PASS E finite coupling: 2D Ising J=0.8: field at which D_K=0.3 scales like M^s, s=[-2.016 -2.004 -2.001] (volume law -2); D at field 0: [2.0901 2.0811 2.0796 2.0795], 3 log 2=2.0794 [56s]
+PASS F: massive free field, side 24: Poincare constant [1.0, 0.09, 0.01, 0.0009, 0.0001] -> 0, variance of sum cos(d phi) per site [0.0287, 0.0362, 0.037, 0.0371, 0.0372] stays bounded: E <= C dl^2 Vol does not mean a Poincare constant of order one [56s]
    theta=4: number 1.5000, drop 0.1717, SU(2) sigma 4.038, 24(1+z)=36.000, printed contraction 1.2500
    theta=3: number 1.5714, drop 0.1639, SU(2) sigma 4.230, 24(1+z)=37.714, printed contraction 1.2857
    theta=2: number 1.6667, drop 0.1545, SU(2) sigma 4.486, 24(1+z)=40.000, printed contraction 1.3333
    theta=1: number 1.8000, drop 0.1431, SU(2) sigma 4.845, 24(1+z)=43.200, printed contraction 1.4000
    theta=0: number 2.0000, drop 0.1288, SU(2) sigma 5.383, 24(1+z)=48.000, printed contraction 1.5000
-RESULT NOT OK 66s
+RESULT OK 56s

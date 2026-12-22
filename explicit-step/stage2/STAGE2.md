@@ -147,3 +147,12 @@ Weak points, in order: (a) Theorem C uses Bakry-Emery on a domain with convex bo
 
 ## 9. Files
 convexity_certificate.py/.log, coupling_certificate.py/.log (reads lmi_solution.json), lmi_solve.py (proposes that file; needs cvxpy), stage2_check.py/.log, stage2_search.py/.log. Python with numpy, scipy, python-flint. Nothing running, nothing committed.
+
+## Revision 1 (22 Dec 2026, coordinator, after referee1/REPORT.md). This replaces the earlier text where they differ.
+Referee 1 (internal AI, three own programs): no false theorem. Part A (Theorem A, all 19 certified bounds, stage-1 table), Lemma B with its three constants, and Theorem D are correct; Lemma C1 and Theorem C are correct after the repairs below. Exact texts are in the report.
+1. **Connectedness (R1).** The proof used, without proof, that the smoothed set {V <= v} is connected. Repair with the same constants: the sets C_beta = {V <= N e^(beta h)} decrease in beta to R_h, and the component containing R_h gives that R_h is connected; since all strict inequalities have a margin, the same argument for a slightly larger h_1 shows that {V <= v} itself is connected for beta large.
+2. **Hypotheses (R2).** The box is a torus with even sides, each at least 4. (With an open boundary the constant is 2 + 1.03 b.) R_0.22 must have positive Haar measure.
+3. **Scope.** Stage 1 alone holds from b = 13 for walls of minimal action <= 1. The rows b = 11 and 12 are for smaller walls, which most, respectively many, thermal walls exceed. **Stages 1 and 2 together hold from b = 889 on, and only outside bad cells**; nothing is said about links inside bad cells.
+4. **The literal coupling lemma** of STEP.md is false at m(W) = 1/4 for b large (now PROVED for one certified wall; no finite b is given). The loss is of order sqrt(m(W)) for small walls, not 4 m(W). With the new room 1.90 it may still hold up to m(W) of about 1/2; it is not proved there and not needed.
+5. **Missing for a complete step:** (a) the partition function of stage 2 as a function of the class-2 links, bad cells included; (b) the tail of stage 3; (c) decay of covariances with a rate; (d) an averaged kernel and a class of actions that the step reproduces; (e) the inequality of STEP.md, section 2, to which nothing here contributes yet. Theorem D is for the Wilson action only and does not carry over to a second step.
+6. Numbers: 65.5/h in place of 63/h; search values 1.812 and 1.361 in place of 1.807 and 1.324. For U(1) the analogues have K = 2.06 b (no Ricci term) and other tail numbers.
