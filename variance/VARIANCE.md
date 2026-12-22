@@ -136,3 +136,10 @@ Next attacks, in order:
 - Theorem 4 depends on the generality of a quoted theorem (see its caution). Theorems 1 to 3 do not use it.
 - The dimension count in 1 and at the end of 3 is MODEL. No literature search on 3.3 was made: variational bounds of this type (Markov or Bethe approximation) are classical, and (a) may be known.
 Files: check_variance.py/.log (51 s, 7 sections), su2mc.c/.log, tab.py, su2mc_table.log. No jobs running, nothing committed.
+
+## Revision 1 (22 Dec 2026, coordinator, after referee1/REPORT.md)
+Referee 1: no error in Theorem 3 (a)-(f), Theorems 1 and 2 with the exact window, 3.1, 3.2, or the proved part of section 5. So **mutual information <= 1/100 between two opposite slices of ONE torus n x (2n)^3 forces the gap.** Corrections:
+1. "(V) is equivalent to the gap at every coupling" is proved only when "gap" means that the box test passes, sense (i). (V) => (i) => spectral gap is proved; spectral gap => (i) is not.
+2. Theorem 4: delete (E) of FLOW from the list of statements that give (i); it gives only the spectral gap. The quoted theorem's trace is unnormalised and the coupling match is b -> 2b/P; the filter survives. Its source only sketches U(1), d = 3.
+3. Theorem 3 (a): assume KL(J~||J) finite; (f) needs one Jensen step; 27 can replace 72.
+4. "The bootstrap does not close" refers to the inputs listed there only. "One input: dimension 4" is MODEL and incomplete: first-order transitions must be excluded too.

@@ -50,9 +50,9 @@ theorem exists_reorder {q : ℕ → ℝ} (h0 : ∀ i, 0 ≤ q i) (hs : Summable 
   have hinj : Function.Injective e := by
     intro m n hmn
     rcases lt_trichotomy m n with h | h | h
-    · exact absurd (hmn ▸ hlt m n h) (hg1 (S n))
+    · exact absurd (hmn ▸ hlt m n h : e n ∈ S n) (hg1 (S n))
     · exact h
-    · exact absurd (hmn ▸ hlt n m h) (hg1 (S m))
+    · exact absurd (hmn ▸ hlt n m h : e m ∈ S m) (hg1 (S m))
   have hrange : ∀ n, ∀ j ∈ S n, j ∈ Set.range e := by
     intro n
     induction n with

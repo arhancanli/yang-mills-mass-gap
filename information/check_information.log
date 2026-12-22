@@ -1,0 +1,81 @@
+A. Theorems 1, 2 on 400 random positive kernels (T entrywise > 0 and positive semidefinite)
+   [ok] log(1+t) <= H(nu) <= min(I, 3 log(1+t)); beta bounds; log(1+t) <= H(q) for random q
+   [ok] trial pair laws: log(1+t) <= H(marginal) <= I(J~)+KL(J~||J)
+   [ok] cylinder test S_A(n,a) >= log(1+t), decreasing in a
+   [ok] log(1+t) <= p <= 2 log(1+t)
+   largest H(nu)/log(1+t) = 2.548
+   [caught] planted wrong: log(1+t) <= H(nu)/2
+   [caught] planted wrong: beta <= log(1+t)
+   [caught] planted wrong: H(nu) <= log(1+t)
+   [ok] two slabs: beta <= 3 (sqrt tau + tau), tau = t at circumference n - 2 slab widths
+   [caught] planted wrong: beta of slabs <= tau
+B. 2D gauge theories, torus n x 2n: b, n, log(1+t), H(nu), I, beta
+   [ok] SU2 b=  4.0 least even n with t<=1/90:   4  L=0.00000 H=0.00000 I=0.00000 beta=0.00089 b^-1/2 n=2.00
+   [ok] SU2 b= 16.0 least even n with t<=1/90:   6  L=0.00095 H=0.00095 I=0.00189 beta=0.02215 b^-1/2 n=1.50
+   [ok] SU2 b= 64.0 least even n with t<=1/90:  10  L=0.00884 H=0.00888 I=0.01747 beta=0.06766 b^-1/2 n=1.25
+   [ok] U1 b=  4.0 least even n with t<=1/90:   6  L=0.00005 H=0.00005 I=0.00010 beta=0.00647 b^-1/2 n=3.00
+   [ok] U1 b= 16.0 least even n with t<=1/90:  10  L=0.00313 H=0.00313 I=0.00625 beta=0.05028 b^-1/2 n=2.50
+   [ok] U1 b= 64.0 least even n with t<=1/90:  20  L=0.00367 H=0.00367 I=0.00731 beta=0.05439 b^-1/2 n=2.50
+C. 2D Ising, torus n x 2n, exact transfer matrix
+   [ok] K=0.2500 n=4 L=0.0526 (Kaufman 0.0526) H=0.0528 I=0.1031 beta=0.1832
+      cylinder test with free ends, a=0,n,2n: 0.2115 0.0526 0.0526   two-tori test p=0.1042
+   [ok] K=0.3500 n=2 L=0.4731 (Kaufman 0.4731) H=0.4740 I=0.7597 beta=0.4994
+   [ok] K=0.3500 n=4 L=0.2644 (Kaufman 0.2644) H=0.2695 I=0.4550 beta=0.3902
+      cylinder test with free ends, a=0,n,2n: 0.6787 0.2660 0.2644   two-tori test p=0.4859
+   [ok] K=0.3500 n=6 L=0.1392 (Kaufman 0.1392) H=0.1417 I=0.2571 beta=0.2902
+   [ok] K=0.4407 n=2 L=0.6277 (Kaufman 0.6277) H=0.6285 I=0.8900 beta=0.5257
+   [ok] K=0.4407 n=4 L=0.5953 (Kaufman 0.5953) H=0.5979 I=0.7798 beta=0.5125
+      cylinder test with free ends, a=0,n,2n: 1.6472 0.6286 0.5968   two-tori test p=0.8135
+   [ok] K=0.4407 n=6 L=0.5869 (Kaufman 0.5869) H=0.5905 I=0.7547 beta=0.5079
+   [ok] K=0.5000 n=4 L=0.6826 (Kaufman 0.6826) H=0.6844 I=0.7856 beta=0.5133
+      cylinder test with free ends, a=0,n,2n: 2.4640 0.7419 0.6843   two-tori test p=0.7708
+D. least size with log(1+t)<=1/91 and slope d/db log(1+t) there
+   Ising n=  16: (Kc-K*) n = 1.2216, slope = 0.7267, slope/n = 0.04542, at Kc log(1+t) = 0.5822
+   Ising n=  32: (Kc-K*) n = 1.2557, slope = 1.3699, slope/n = 0.04281, at Kc log(1+t) = 0.5817
+   Ising n=  64: (Kc-K*) n = 1.2734, slope = 2.6615, slope/n = 0.04159, at Kc log(1+t) = 0.5816
+   Ising n= 128: (Kc-K*) n = 1.2824, slope = 5.2470, slope/n = 0.04099, at Kc log(1+t) = 0.5816
+   Ising n= 256: (Kc-K*) n = 1.2869, slope = 10.4191, slope/n = 0.04070, at Kc log(1+t) = 0.5816
+   [ok] critical Ising never passes (0.5 < log(1+t) at Kc)
+   [caught] planted wrong: Ising slope <= C log n
+   4D scalar n=  4: M*n = 11.148, slope in -M^2 = 0.003 = 0.0002 n^2;  photons, nonzero modes only: log(1+t) >= 1.6520
+   4D scalar n=  8: M*n = 7.769, slope in -M^2 = 0.031 = 0.0005 n^2;  photons, nonzero modes only: log(1+t) >= 1.1015
+   4D scalar n= 16: M*n = 7.163, slope in -M^2 = 0.155 = 0.0006 n^2;  photons, nonzero modes only: log(1+t) >= 1.0114
+   4D scalar n= 32: M*n = 7.037, slope in -M^2 = 0.652 = 0.0006 n^2;  photons, nonzero modes only: log(1+t) >= 0.9912
+   [ok] photon gas on n x (2n)^3 stays above 1/91
+   gluon count (6 polarisations, no zero modes, n=32): kappa^2 = l_2^n = 0.0433; log(1+t(n)) = 2.974; log(1+t(n/2)) = 37.53
+   2D SU2: n=4 b*/n^2=0.6969 slope=4.63e-03; n=8 b*/n^2=0.6744 slope=1.16e-03; n=16 b*/n^2=0.6686 slope=2.90e-04; n=32 b*/n^2=0.6671 slope=7.25e-05
+   [ok] slope bounded
+   2D U1: n=4 b*/n^2=0.2303 slope=1.92e-02; n=8 b*/n^2=0.2007 slope=4.64e-03; n=16 b*/n^2=0.1945 slope=1.16e-03; n=32 b*/n^2=0.1931 slope=2.89e-04
+   [ok] slope bounded
+E. Free fields: I and H from modes; sum of two-block informations
+   [ok] one mode: L<=H<=min(I,3L), I = L + log(1+e^-x)
+   massless 4D scalar, field d_1 phi, slices of n x (2n)^3: n=4: pair sum 1.5712, total I 0.9679; n=8: pair sum 0.2949, total I 0.5772; n=16: pair sum 0.0687, total I 0.5170; n=32: pair sum 0.0169, total I 0.5039
+   [caught] planted wrong: I <= sum over pairs of blocks of their mutual information (up to factor 2)
+F. Free scalar in 2D, mass m per block length, torus nb x wb blocks, M fine sites per block, block means + noise
+   M= 1: L=0.000457 I_fine=0.000915 | I_block(l=0..3) 0.000822 0.003877 0.031482 0.359863 | eps1 1.8e-01 3.4e-04 6.3e-07 1.2e-09 | eps2 1.1e-14
+   [ok] I_fine <= I_block + 2 eps1 + eps2, all l
+   M= 3: L=0.000417 I_fine=0.000835 | I_block(l=0..3) 0.001037 0.004892 0.042193 0.510717 | eps1 2.4e-02 1.4e-04 1.8e-06 2.1e-08 | eps2 1.3e-15
+   [ok] I_fine <= I_block + 2 eps1 + eps2, all l
+   M= 5: L=0.000414 I_fine=0.000829 | I_block(l=0..3) 0.001059 0.005020 0.043522 0.531213 | eps1 1.8e-02 1.5e-04 2.4e-06 3.8e-08 | eps2 -2.7e-15
+   [ok] I_fine <= I_block + 2 eps1 + eps2, all l
+   M= 9: L=0.000413 I_fine=0.000826 | I_block(l=0..3) 0.001067 0.005072 0.044072 0.539803 | eps1 1.5e-02 1.5e-04 2.5e-06 4.5e-08 | eps2 1.8e-15
+   [ok] I_fine <= I_block + 2 eps1 + eps2, all l
+(local path) RuntimeWarning: divide by zero encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+(local path) RuntimeWarning: overflow encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+(local path) RuntimeWarning: invalid value encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+   M=15: L=0.000413 I_fine=0.000826 | I_block(l=0..3) 0.001070 0.005088 0.044232 0.542328 | eps1 1.5e-02 1.4e-04 2.5e-06 4.6e-08 | eps2 -1.8e-15
+   [ok] I_fine <= I_block + 2 eps1 + eps2, all l
+   [ok] I_fine converges as M grows
+   [ok] eps1(l) falls by > 25 per block layer from l=1 on, M=15
+   [caught] planted wrong: I_fine <= I_block(l=0)
+G. Ising cylinder, width w: layer-by-layer maximal coupling against the optimal beta and the gap
+   K=0.200: layer w=4 0.975 (0.0002/0.0001); layer w=6 0.906 (0.0003/0.0001); layer w=8 0.832 (0.0007/0.0001); site w=4 1.000 (0.0002/0.0001); site w=6 1.000 (0.0003/0.0001);  [rate/gap (P(not met)/beta at distance 7)]
+   K=0.300: layer w=4 0.992 (0.0056/0.0035); layer w=6 0.953 (0.0095/0.0040); layer w=8 0.882 (0.0155/0.0042); site w=4 1.000 (0.0088/0.0035); site w=6 1.000 (0.0140/0.0040);  [rate/gap (P(not met)/beta at distance 7)]
+   K=0.400: layer w=4 0.998 (0.0663/0.0530); layer w=6 0.988 (0.1139/0.0814); layer w=8 0.964 (0.1554/0.0974); site w=4 1.000 (0.0844/0.0530); site w=6 1.004 (0.1489/0.0814);  [rate/gap (P(not met)/beta at distance 7)]
+   K=0.441: layer w=4 0.999 (0.1273/0.1094); layer w=6 0.994 (0.2177/0.1793); layer w=8 0.984 (0.2876/0.2280); site w=4 1.000 (0.1493/0.1094); site w=6 1.005 (0.2541/0.1793);  [rate/gap (P(not met)/beta at distance 7)]
+   [ok] every coupling gives an upper bound for beta
+RESULT all_ok=True time=53.9s
+python3 -I check_information.py  15.92s user 6.54s system 40% cpu 55.424 total

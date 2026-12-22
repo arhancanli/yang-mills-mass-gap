@@ -7,6 +7,7 @@ import Wilson
 import YMThreshold
 import YMWeakBox
 import Reorder
+import Shapes
 
 /-!
 # One-box criteria for the mass gap of four-dimensional Wilson lattice gauge theory
@@ -240,6 +241,17 @@ theorem first_weight_pos {w : Fin 3 → ℕ} {x : ℕ → ℝ} (hx : IsTransferW
   simp only [hz, pow_one] at h1
   exact absurd (h1.unique hasSum_zero) (Z_pos hρ hβ _).ne'
 
+/-- The tail of the abstract family, written with ratios of weights. -/
+lemma tail_ratio {w : Fin 3 → ℕ} {x : ℕ → ℝ} {T : ℕ} (hT : 1 ≤ T)
+    (hx : IsTransferWeights ρ dU β w x) {c : ℝ}
+    (h : (boxT hρ hβ (dU := dU) 1 le_rfl).t T w ≤ c) :
+    Summable (fun i => (x (i + 1) / x 0) ^ T) ∧ ∑' i, (x (i + 1) / x 0) ^ T ≤ c := by
+  simp only [Threshold.BoxFamily.t, boxT, mul_one, pow_one] at h
+  rw [weights_unique (weights_spec hρ hβ _) hx] at h
+  have hs : Summable fun i => x (i + 1) ^ T := (summable_nat_add_iff 1).mpr (hx.trace T hT).summable
+  simp only [div_pow]
+  exact ⟨hs.div_const _, by rwa [tsum_div_const]⟩
+
 /-- **Theorem 1 (test on one pair of boxes).**  Suppose that at one integer `L ≥ 1`
 
   `2 log Z(L, 2L, 2L, 2L) - log Z(2L, 2L, 2L, 2L) ≤ 1/46`.
@@ -259,28 +271,65 @@ theorem gap_of_one_box {L : ℕ} (hL : 1 ≤ L)
   refine (hx.decreasing hi).trans (h.trans (le_of_eq ?_))
   norm_num
 
-/-- **Theorem 1, sum over all higher weights.**  Under the same test the sum of all other terms
-of `Z(2^k L, 2^(k+1) L, 2^(k+1) L, 2^(k+1) L) = ∑ x i ^ T`, `T = 2^k L`, is at most
-`0.9891^(2^k) / 90` times the first term. -/
+/-- **Theorem 1, sum over all higher weights.**  Under the same test, for every `k` and every
+time `T ≥ 2^k L`, on the box with transverse sides `2^(k+1) L` the sum over all weights after the
+first of `(x i / x 0) ^ T` converges and is at most `0.9891^(2^k) / 90`. -/
 theorem tail_of_one_box {L : ℕ} (hL : 1 ≤ L)
     (test : 2 * Real.log (Z ρ dU β ![L, 2 * L, 2 * L, 2 * L])
       - Real.log (Z ρ dU β ![2 * L, 2 * L, 2 * L, 2 * L]) ≤ 1 / 46)
-    (k : ℕ) {x : ℕ → ℝ} (hx : IsTransferWeights ρ dU β (fun _ => 2 ^ (k + 1) * L) x) :
-    ∑' i, x (i + 1) ^ (2 ^ k * L) ≤ 0.9891 ^ 2 ^ k / 90 * x 0 ^ (2 ^ k * L) := by
+    (k : ℕ) {x : ℕ → ℝ} (hx : IsTransferWeights ρ dU β (fun _ => 2 ^ (k + 1) * L) x)
+    {T : ℕ} (hT : 2 ^ k * L ≤ T) :
+    Summable (fun i => (x (i + 1) / x 0) ^ T) ∧
+      ∑' i, (x (i + 1) / x 0) ^ T ≤ 0.9891 ^ 2 ^ k / 90 := by
+  have hN : 1 ≤ 2 ^ k * L := Nat.mul_pos (by positivity) hL
   have h := Threshold.BoxFamily.threshold_P (F := boxT hρ hβ (dU := dU) 1 le_rfl) hL
     (by simpa only [Threshold.BoxFamily.P, boxT, mul_one] using test)
   have h0 : 0 ≤ (boxT hρ hβ (dU := dU) 1 le_rfl).t L (fun _ => 2 * L) :=
     Threshold.BoxFamily.t_nonneg fun _ => show 1 ≤ 2 * L by omega
-  have h1 := (h.2 k).1
+  have h1 := (Threshold.BoxFamily.t_anti hN hT fun _ => Nat.mul_pos (by positivity) hL).trans
+    (h.2 k).1
   have h2 : (90 * (boxT hρ hβ (dU := dU) 1 le_rfl).t L (fun _ => 2 * L)) ^ 2 ^ k / 90 ≤
       0.9891 ^ 2 ^ k / 90 := by
     have := h.1
     refine div_le_div_of_nonneg_right (pow_le_pow_left₀ (by positivity) ?_ _) (by norm_num)
     norm_num at this ⊢; linarith
-  have h3 := h1.trans h2
-  simp only [Threshold.BoxFamily.t, boxT, mul_one, pow_one] at h3
-  rw [weights_unique (weights_spec hρ hβ _) hx] at h3
-  exact (div_le_iff₀ (pow_pos (first_weight_pos hρ hβ hx) _)).mp h3
+  exact tail_ratio hρ hβ (hN.trans hT) hx (h1.trans h2)
+
+/-- **Theorem 1, all shapes.**  Under the test of Theorem 1 the same bound holds on every box
+whose transverse sides `w 0, w 1, w 2` are at least `2L` and differ from each other by a factor
+of at most two.  (The sides need not be multiples of `L`.) -/
+theorem gap_all_shapes {L : ℕ} (hL : 1 ≤ L)
+    (test : 2 * Real.log (Z ρ dU β ![L, 2 * L, 2 * L, 2 * L])
+      - Real.log (Z ρ dU β ![2 * L, 2 * L, 2 * L, 2 * L]) ≤ 1 / 46)
+    {w : Fin 3 → ℕ} (h1 : ∀ j, 2 * L ≤ w j) (h2 : ∀ i j, w i ≤ 2 * w j)
+    {x : ℕ → ℝ} (hx : IsTransferWeights ρ dU β w x) {i : ℕ} (hi : 1 ≤ i) :
+    x i ≤ Real.exp (-0.0109 / L) * x 0 := by
+  have h := Threshold.BoxFamily.gap_shapes (F := boxT hρ hβ (dU := dU) 1 le_rfl) hL
+    (by simpa only [Threshold.BoxFamily.P, boxT, mul_one] using test) h1 h2
+  simp only [boxT, mul_one, pow_one] at h
+  rw [weights_unique (weights_spec hρ hβ _) hx] at h
+  refine (hx.decreasing hi).trans (h.trans (le_of_eq ?_))
+  norm_num
+
+/-- **Theorem 1, all shapes, sum over all higher weights.**  Under the same test, if all
+transverse sides lie between `2^(k+1) L` and `2^(k+3) L` and `T ≥ 2^(k+1) L`, then the sum over
+all weights after the first of `(x i / x 0) ^ T` is at most `0.9891^(2^(k+1))`. -/
+theorem tail_all_shapes {L : ℕ} (hL : 1 ≤ L)
+    (test : 2 * Real.log (Z ρ dU β ![L, 2 * L, 2 * L, 2 * L])
+      - Real.log (Z ρ dU β ![2 * L, 2 * L, 2 * L, 2 * L]) ≤ 1 / 46)
+    (k : ℕ) {w : Fin 3 → ℕ} (hw : ∀ j, 2 ^ (k + 1) * L ≤ w j ∧ w j ≤ 2 ^ (k + 3) * L)
+    {x : ℕ → ℝ} (hx : IsTransferWeights ρ dU β w x) {T : ℕ} (hT : 2 ^ (k + 1) * L ≤ T) :
+    Summable (fun i => (x (i + 1) / x 0) ^ T) ∧
+      ∑' i, (x (i + 1) / x 0) ^ T ≤ 0.9891 ^ 2 ^ (k + 1) := by
+  have hN : 1 ≤ 2 ^ (k + 1) * L := Nat.mul_pos (by positivity) hL
+  have h := Threshold.BoxFamily.t_of_P (F := boxT hρ hβ (dU := dU) 1 le_rfl) hL
+    (by simpa only [Threshold.BoxFamily.P, boxT, mul_one] using test)
+  have h0 : 0 ≤ (boxT hρ hβ (dU := dU) 1 le_rfl).t L (fun _ => 2 * L) :=
+    Threshold.BoxFamily.t_nonneg fun _ => show 1 ≤ 2 * L by omega
+  have h1 := (Threshold.BoxFamily.t_anti hN hT fun j => hN.trans (hw j).1).trans
+    (Threshold.BoxFamily.shapes hL (h.trans (by norm_num)) k hw)
+  refine tail_ratio hρ hβ (hN.trans hT) hx (h1.trans (pow_le_pow_left₀ (by positivity) ?_ _))
+  norm_num at h ⊢; linarith
 
 /-- **Theorem 2 (test on two cubes).**  The same conclusion if at one integer `L ≥ 1`
 
@@ -473,6 +522,18 @@ theorem gap_SU {β : ℝ} (hβ : 0 ≤ β) {L : ℕ} (hL : 1 ≤ L)
   obtain ⟨x, hx⟩ := weights_exist (dU := SU.haar N) (SU.incl_cont N) hβ fun _ => 2 ^ (k + 1) * L
   exact ⟨x, hx, fun i hi => gap_of_one_box (SU.incl_cont N) hβ hL test k hx hi⟩
 
+/-- **`SU(2)`** with its defining representation, Haar measure and the usual Wilson action: under
+the test at one `L`, on every box with transverse sides at least `2L` and within a factor two of
+each other, all weights after the first are at most `exp(-0.0109/L)` times the first. -/
+theorem gap_SU2 {β : ℝ} (hβ : 0 ≤ β) {L : ℕ} (hL : 1 ≤ L)
+    (test : 2 * Real.log (Z (SU.incl 2) (SU.haar 2) β ![L, 2 * L, 2 * L, 2 * L])
+      - Real.log (Z (SU.incl 2) (SU.haar 2) β ![2 * L, 2 * L, 2 * L, 2 * L]) ≤ 1 / 46)
+    {w : Fin 3 → ℕ} (h1 : ∀ j, 2 * L ≤ w j) (h2 : ∀ i j, w i ≤ 2 * w j) :
+    ∃ x, IsTransferWeights (SU.incl 2) (SU.haar 2) β w x ∧
+      ∀ i, 1 ≤ i → x i ≤ Real.exp (-0.0109 / L) * x 0 := by
+  obtain ⟨x, hx⟩ := weights_exist (dU := SU.haar 2) (SU.incl_cont 2) hβ w
+  exact ⟨x, hx, fun i hi => gap_all_shapes (SU.incl_cont 2) hβ hL test h1 h2 hx hi⟩
+
 end SUN
 
 end QV.LatticeGauge
@@ -481,7 +542,10 @@ end QV.LatticeGauge
 #print axioms QV.LatticeGauge.weights_unique
 #print axioms QV.LatticeGauge.gap_of_one_box
 #print axioms QV.LatticeGauge.tail_of_one_box
+#print axioms QV.LatticeGauge.gap_all_shapes
+#print axioms QV.LatticeGauge.tail_all_shapes
 #print axioms QV.LatticeGauge.gap_of_two_cubes
 #print axioms QV.LatticeGauge.gap_of_weak_test
 #print axioms QV.LatticeGauge.small_beta_gap
 #print axioms QV.LatticeGauge.gap_SU
+#print axioms QV.LatticeGauge.gap_SU2

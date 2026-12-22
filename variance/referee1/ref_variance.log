@@ -1,0 +1,87 @@
+
+## 1. Theorem 3(a): identity for trial laws, inequality; 3(c) chain and its constant [0.0s]
+   Ising w=5 b=0.2: log(1+t)=6.26e-05 I=0.000125 2(r+osc r^2)=0.0304 max log a/osc=0.01
+   Ising w=5 b=0.4: log(1+t)=0.119 I=0.21 2(r+osc r^2)=14.6 max log a/osc=0.07
+   Ising w=5 b=0.6: log(1+t)=0.623 I=0.678 2(r+osc r^2)=127 max log a/osc=0.07
+   Potts3 w=4 b=0.5: log(1+t)=4.44e-05 I=8.9e-05 2(r+osc r^2)=0.0333 max log a/osc=0.01
+   Potts3 w=4 b=0.9: log(1+t)=0.094 I=0.185 2(r+osc r^2)=19.3 max log a/osc=0.10
+   Potts3 w=4 b=1.1: log(1+t)=0.534 I=0.798 2(r+osc r^2)=154 max log a/osc=0.13
+   Z2 gauge 3D slice 2x2 b=0.2: log(1+t)=2.67e-11 I=5.34e-11 2(r+osc r^2)=1.97e-05 max log a/osc=0.00
+   Z2 gauge 3D slice 2x2 b=0.5: log(1+t)=0.000572 I=0.00115 2(r+osc r^2)=0.271 max log a/osc=0.00
+   Z2 gauge 3D slice 2x2 b=0.8: log(1+t)=0.342 I=0.6 2(r+osc r^2)=292 max log a/osc=0.05
+   largest defect of the identity 4.1e-15; smallest bracket or I-log(1+t) -4.4e-15
+   [ok] identity for 6 trial laws x 36 cases, also non-symmetric and with zeros
+   [ok] 0 <= bracket, log(1+t) <= I
+   [ok] chain of 3(c): I <= 2E log a, density bound, 2[r + max(log a) r^2]
+   [ok] sup log a and sup|i| <= 8 osc (= 72 b|w| in 4D)
+   [ok] referee: sup log a <= 3 osc already (= 27 b|w| in 4D)
+   [ok] planted wrong: bracket without the factor 2 -> rejected
+   [ok] planted wrong: log(1+t(n/2)) <= I (wrong circumference) -> rejected
+   [ok] planted wrong: log(1+t) <= I/2 -> rejected
+   [ok] planted wrong: I <= t(n) -> rejected
+
+## 2. Theorem 3(d) and (f) [0.7s]
+   [ok] I' = 2Cov(H,i) against 4th-order differences, Var H = Cov(S1,S2): largest relative error 1.7e-06
+   [ok] |I'| <= 2 (Var H Var i)^(1/2)
+   [ok] (f) for a = 0, a = optimal, a = random; last bracket = KL(J~||J_{b+h})
+   [ok] planted wrong: I' = Cov(H,i) -> rejected
+   [ok] planted wrong: H with full instead of half weight on the two cuts -> rejected
+   [ok] planted wrong: (f) with the sign of the last bracket reversed -> rejected
+
+## 3. Theorem 3(b): 4D free scalar, exact. I = sum_k log((1+q)/(1-q)), q = exp(-n w_k), torus n x (2n)^3 [1.3s]
+   [ok] mode formula: -1/2 log(1-rho^2) = log((1+q)/(1-q))
+   n=2: I=1/100 at nM=20.516, t=0.005013 (<= 0.0101), t(4)=3.13e-06<=9.20e-03, t(8)=1.54e-13<=7.62e-03, t(n;(4n)^3)/t(n;(2n)^3)=8.142
+   n=4: I=1/100 at nM=13.137, t=0.005013 (<= 0.0101), t(8)=5.31e-07<=9.20e-03, t(16)=1.62e-15<=7.62e-03, t(n;(4n)^3)/t(n;(2n)^3)=8.142
+   n=8: I=1/100 at nM=8.955, t=0.005013 (<= 0.0101), t(16)=2.17e-06<=9.20e-03, t(n;(4n)^3)/t(n;(2n)^3)=8.142
+   [ok] I <= 1/100 on n x (2n)^3 gives the stated bounds at 2n, 4n
+   [ok] one side: t <= 2u(1+2u); three sides: factor <= 9.4 (measured up to 8.142)
+   [ok] planted wrong: factor for three sides 7.5 instead of 9.4 -> rejected
+   dI/db (b=-M^2) at I=1/100, n=4,8,16,32: 0.002355, 0.02364, 0.1246, 0.5289; divided by n^2: 0.000147, 0.000369, 0.000487, 0.000516
+   [ok] planted wrong: I' <= C log n for the 4D free scalar (ratio n=32 to n=8 below 2 log32/log8) -> rejected
+   free scalar border D=eta: n=16 nM=15.410 D'/n^2=3.124e-06 D''/n^4=8.741e-08; n=32 nM=14.761 D'/n^2=3.621e-06 D''/n^4=1.155e-07; n=64 nM=14.608 D'/n^2=3.755e-06 D''/n^4=1.237e-07
+   [ok] document's border numbers for the 4D scalar
+   2D SU(2) Wilson at I=1/100: n=4 b/n^2=0.5973 n^2 I'=0.0922 t(n)=0.00505 t(2n)=6.5e-10; n=8 b/n^2=0.5750 n^2 I'=0.0924 t(n)=0.00505 t(2n)=6.5e-10; n=16 b/n^2=0.5692 n^2 I'=0.0924 t(n)=0.00505 t(2n)=6.5e-10
+   [ok] 2D SU(2): test passes, I' ~ 0.0924/n^2, t <= 0.0101, t(2n) small
+
+## 4. Thresholds: which I must not be accepted [7.7s]
+   [ok] Kaufman against dense: t(6;4) at K=.35
+   2D Ising AT K_c, torus n x 2n: n=2 I=0.8900 t=0.8732; n=4 I=0.7798 t=0.8135; n=6 I=0.7547 t=0.7984; t(16),t(64) = 0.7901, 0.7889
+   [ok] critical I stays far above 1/100
+   [ok] planted wrong: threshold I <= 0.95 (met by critical 2D Ising at every size) gives t(2^k n) -> 0 -> rejected
+   [ok] two exact vacua, any dimension: t = 1 at every size, I = log 2 = 0.6931, log(1+t) = I
+   [ok] planted wrong: threshold I <= 0.7 in d = 4 (two vacua, Z = 2 exp(cV), T >= 0, symmetric sides, t = 1 for ever) -> rejected
+   largest I accepted by the proof: log(1+1/90) = 0.01105; 1/100 is inside
+   [ok] e^(1/100)-1 = 0.010050 <= 0.0101 < 1/90
+
+## 5. Theorem 1, 2: border steps, 2D Ising (Kaufman, 40 digits), D = 4F_n - F_2n [16.0s]
+   n(Kc-K*), D''/n^2, D''/log^2 n at the border: 8: 2.1836 5.920e-03 0.088; 16: 2.5085 3.057e-03 0.102; 32: 2.6795 2.314e-03 0.197; 64: 2.7672 2.034e-03 0.482
+   D''/n^2 at K_c, n=32: -7.1150
+   [ok] window step >= (sqrt eta - sqrt d)(2/K_k)^(1/2); measured/bound 6.60, 7.22, 7.51
+   [ok] step bound is attained by D = (sqrt d + sqrt(K/2) x)^2, constant 0.6435 >= 0.643
+   [ok] planted wrong: step constant 0.66 instead of 0.643 -> rejected
+   [ok] planted wrong: (V), D'' <= C log^2 n in the window (n=16 to 64, factor 2) -> rejected
+   Theorem 1(ii): at K*(8), D'' at n=16,32,64,128: 1.95e-05, 8.29e-15, 0.00e+00, 0.00e+00
+   [ok] derivative at the border of n_0 falls faster than n^-6 from 32 to 128
+   [ok] telescoped series of Theorem 4 = Onsager free energy (diff 7.8e-26)
+
+## 6. Section 3.1: torus against cylinder; count at b = 0 [20.4s]
+./variance/referee1/ref_variance.py:204: RuntimeWarning: overflow encountered in scalar power
+  T,dT=m.T(b,True); l,U=np.linalg.eigh(T); l0=l[-1]; psi=U[:,-1]; d=U.T@dT@psi; chi=np.sum(d[:-1]**2/(l0-l[:-1])**2); g=[np.sum(d[:-1]**2*l[:-1]**(s-1))/l0**(s+1) for s in range(1,400)]
+   Potts3 w=4: Var_torus-Var_cyl=1.354855, 2chi_F=1.354855, 2 sum t g(t)=1.354855, 2g(1)=1.1318
+   Ising w=5: Var_torus-Var_cyl=9.295280, 2chi_F=9.295168, 2 sum t g(t)=9.295168, 2g(1)=6.6661
+   Z2 gauge 3D slice 2x2: Var_torus-Var_cyl=3.831952, 2chi_F=3.831945, 2 sum t g(t)=3.831945, 2g(1)=3.5517
+   [ok] difference = 2chi_F = 2 sum t g(t), chi_F >= g(1)
+   [ok] planted wrong: difference = chi_F -> rejected
+   [ok] 4D SU(2), b=0: count = 1.5n^3 - 0.375n^2 for n=2,3,4,5
+
+## 7. Theorem 4: energy against entropy in d dimensions (support for the quoted theorem beyond its d = 3 sketch) [20.6s]
+   d=2: rank density per plaquette 1.000 = 1: plaquettes are independent, no competition, no transition by this mechanism
+   [ok] d=2 is excluded
+   d=3: rank per site 2.000, plaquettes per site 3.0, 74 mixed patterns, least rank excess per 2^d cell 1.333
+   [ok] d=3: every mixed period-2 pattern tried is suppressed (excess > 0)
+   d=4: rank per site 3.000, plaquettes per site 6.0, 1184 mixed patterns, least rank excess per 2^d cell 2.000
+   [ok] d=4: every mixed period-2 pattern tried is suppressed (excess > 0)
+   trace normalisation in the source: L = Tr(U+U*) = 4s for SU(2), so (1+L)/2 runs over [-1.5, 2.5], not [0,1]
+
+## END [22.5s]
+RESULT unexpected: none
