@@ -29,6 +29,7 @@ drop() { grep -vE "$1" $M > m.tmp; mv m.tmp $M; }
 plant() {
   case $1 in
     clean) ;;
+    recursive_function) printf 'def Stub.f : Nat -> Nat\n  | 0 => 0\n  | n + 1 => Stub.f (n / 2)\ntermination_by n => n\ndecreasing_by omega\n' >> $B ;;
     no_print_line) drop '^#print axioms QV.LatticeGauge.gap_SU2$' ;;
     wrong_proof_imported) other 'Nat.zero_le 3' ;;
     wrong_proof_main) sed -i.bak 's/gap_SU2 : 1 + 1 = 2/gap_SU2 : 1 + 1 = 3/' $M; rm -f $M.bak ;;
@@ -53,12 +54,12 @@ plant() {
     *) echo "unknown case $1"; exit 1 ;;
   esac
 }
-CASES="clean no_print_line wrong_proof_imported wrong_proof_main file_missing sorry_used sorry_unused
+CASES="clean recursive_function no_print_line wrong_proof_imported wrong_proof_main file_missing sorry_used sorry_unused
   sorry_on_print_line sorry_by_tactic sorry_silent sorry_file_not_imported axiom_unused axiom_used axiom_by_program
   native_decide theorem_missing theorem_is_axiom forged_output kernel_off planted_accepted"
 bad=0; n=0
 for c in ${*:-$CASES}; do
-  want=1; case $c in clean|no_print_line) want=0 ;; esac
+  want=1; case $c in clean|recursive_function|no_print_line) want=0 ;; esac
   for words in on off; do
     rm -rf $W/run; cp -R $S $W/run; cd $W/run || exit 1
     plant $c

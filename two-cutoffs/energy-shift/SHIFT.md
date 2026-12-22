@@ -128,3 +128,12 @@ Other sources, from memory: exponential moments from a Poincare inequality (Grom
 1. (G): first-order comparison of the signed sums, from (6.2), (6.3) of TC, with the finite-size difference.
 2. Can a uniform infrared bound (theta = 2) be derived at depth K from reflection positivity in all axes plus the length bound? The zero-momentum mode is the difficulty; the frozen model shows that uniqueness of the vacuum must enter quantitatively.
 3. Ask the curvature and spectral-gap lanes which theta their method would give if it worked.
+
+## Revision 1 (22 Dec 2026, coordinator, after referee1/REPORT.md). This replaces the earlier text where they differ.
+Referee 1 (internal AI, own program): no error in Theorem 1 (constants 16, 256), Lemma 2, Lemma 3 and its table, Theorem 3, the averaging remark, Theorem 4 (i)-(iv) and (a)-(d), and the SU(N) numbers. Corrections (exact texts in the report):
+1. **Hypothesis (G) of section 5, as printed, already contains (E)**, so E_K did no work in Theorem A' and Corollary B'. Replace it by: (G1) |16 FO(M) - FO(2M)| <= eps_G; (G2) log(Z_N/Z_K)(M) <= FO(M) + E_K(M;h) + eps_G; (G3) log(Z_N/Z_K)(2M) >= FO(2M) - eps_G, with eps_G -> 0; and 18 eps_G in Theorem A'. (G2) is a new hypothesis on the signed large-field part; none of the three was found in the text.
+2. **Gradients are not bounded in the real setting.** The terms of the text carry hard good-set indicators [p.45], so Lemma 3 (the route through a Poincare constant, hence the table) applies only to the part with a smooth cut-off. Theorem 1 and E_K are not affected.
+3. **Scope of the obstruction.** Theorem 4 excludes proofs that use only its list: positive, reflection positive, lattice-symmetric unit-scale densities that differ by O(a^2) per cell, and box numbers obeying the length bound. "Only what Theorem A uses" was too wide: Theorem A also uses a finite coupling and the gauge field.
+   The referee gives a version with finite coupling (Ising type; checked by nobody else). **Arguments that use the gauge field itself are not excluded.**
+4. theta = 0 read as a Poincare constant is much stronger than the assumption R <= c lambda^2 Vol; the two must be kept apart. Theorem 3 says nothing at a first-order point.
+5. The proofs of the block claim and of the bound on tau_K were missing; they are in the report.

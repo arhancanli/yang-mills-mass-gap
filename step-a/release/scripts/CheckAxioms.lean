@@ -11,7 +11,9 @@ build, so nothing that a source file prints, or fails to print, can change the r
 
 It exits with an error unless
 1. every module named on the command line has a compiled file;
-2. no module of the release declares an axiom, or an unsafe or partial constant;
+2. no module of the release declares an axiom, and no safe declaration uses an unsafe or partial
+   one (for its compiler Lean adds unsafe helper copies, `f._unsafe_rec`, of recursive functions
+   `f`; they are allowed as long as no safe declaration uses them);
 3. everything that is reachable from any declaration of the release, through the whole of Mathlib,
    rests on `propext`, `Classical.choice` and `Quot.sound` only (`sorry` is the axiom `sorryAx`,
    `native_decide` adds an axiom of its own);
@@ -95,6 +97,8 @@ def uses (ci : ConstantInfo) : Array Name :=
   | .recInfo v => t ++ v.rules.toArray.flatMap fun r => r.rhs.getUsedConstants
   | .axiomInfo _ | .quotInfo _ => t
 
+def notSafe (ci : ConstantInfo) : Bool := ci.isUnsafe || ci.isPartial
+
 /-- All constants reachable from `start`: their number, the axioms among them, and the names that
 are not in the environment. -/
 def reachable (env : Environment) (start : Array Name) : Nat × Array Name × Array Name := Id.run do
@@ -136,14 +140,14 @@ def main (args : List String) : IO UInt32 := do
     let some ci := env.constants.find? c | bad := bad + 1; IO.println s!"unknown constant: {c}"
     if ci matches .axiomInfo _ then
       bad := bad + 1; IO.println s!"axiom declared in the release: {c}"
-    if ci.isUnsafe || ci.isPartial then
-      bad := bad + 1; IO.println s!"unsafe or partial constant: {c}"
     for d in uses ci do
+      if !notSafe ci && (env.constants.find? d).any notSafe then
+        bad := bad + 1; IO.println s!"the safe declaration '{c}' uses the unsafe or partial {d}"
       if let some (.axiomInfo _) := env.constants.find? d then
         unless allowed.contains d do
           bad := bad + 1; IO.println s!"'{c}' uses the axiom {d}"
   let (n, axs, missing) := reachable env own
-  IO.println s!"{own.size} declarations in {modules.size} modules; {n} constants reachable; axioms: {axs}"
+  IO.println s!"{own.size} declarations in {modules.size} modules; {n} constants reachable; axioms: {axs.toList}"
   unless axs.all allowed.contains && missing.isEmpty do
     bad := bad + 1; IO.println s!"not allowed: {axs.filter (!allowed.contains ·)}; unknown: {missing}"
   for t in mainTheorems do
@@ -152,7 +156,7 @@ def main (args : List String) : IO UInt32 := do
       let a := ((collectAxioms t : StateM Environment (Array Name)).run' env).run
       let ok := ownSet.contains t && a.all allowed.contains
       unless ok do bad := bad + 1
-      IO.println s!"{if ok then "ok  " else "BAD "}'{t}' depends on axioms: {a}"
+      IO.println s!"{if ok then "ok  " else "BAD "}'{t}' depends on axioms: {a.toList}"
     | some _ => bad := bad + 1; IO.println s!"BAD '{t}' is not a theorem"
     | none => bad := bad + 1; IO.println s!"BAD '{t}' does not exist"
   if bad == 0 then
