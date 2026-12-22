@@ -235,7 +235,7 @@ theorem two_phases {m : ℝ} (hm : 0 < m) :
     have e3 : two.var S₂ (1, -1) = 1 := by rw [TimeOrdered.var, S₂_re, e1]; norm_num
     rw [e1, e2, e3] at h1
     have h3 : m * (1 / m) = 1 := by field_simp
-    have h2 : Real.exp (-1 : ℝ) < 1 := Real.exp_lt_one (by norm_num)
+    have h2 : Real.exp (-1 : ℝ) < 1 := Real.exp_lt_one_iff.mpr (by norm_num)
     rw [h3] at h1
     norm_num at h1
     linarith

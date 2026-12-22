@@ -5,7 +5,7 @@ rho=0.9850 rplus=1.0235: FAIL E5 contraction q < 1 cubes 0.017624840, q = 1.3539
 P=0.01150 skip_site=1: FAIL E2 P <= Pbar difference 0.00079934595 < 0.00079733295, log R = 0.0081848541 RESULT REJECT b = 137/200 T = 131072 
 psi1=0.002143 skip_site=1: FAIL E1 free energy of the helical torus at t1 <= psi1 0.002143040500 RESULT REJECT b = 137/200 T = 131072 
 rplus=1.0216 skip_site=1: FAIL E4 rplus - 1 >= rho^10 S_n S 0.038529988 S_n 0.027197517, 0.021706280 < 0.0 RESULT REJECT b = 137/200 T = 131072 
-wH=0.13 skip_site=1: RESULT PASS b = 137/200 T = 131072 
+wH=0.10 skip_site=1: FAIL E3 local costs alpha_H 0.0067850667 alpha_D 0.019072151 alpha_X 0.027140267 RESULT REJECT b = 137/200 T = 131072 
 nu=0.0009 skip_site=1: FAIL E6 |D(T;b)| <= bound 0.00037392 < 1/1000000 RESULT REJECT b = 137/200 T = 131072 
 T=65536 skip_site=1: FAIL E2 P <= Pbar difference 0.00081978424 < 0.00080418295, log R = 0.0081848541 FAIL E6 |D(T;b)| <= bound 5.7279e+6 < 1/1000000 RESULT REJECT b = 137/200 T = 65536 
 plant=1 skip_site=1: FAIL E1 free energy of the helical torus at t1 <= psi1 0.013292441219 RESULT REJECT b = 137/200 T = 131072 

@@ -1,1 +1,16 @@
-(eval):2: command not found: timeout
+  (D) j=1 plane 10 d=0.02 S=63: largest log E - 1.08 h^2 s^2/(2b) = 3.05 2.85 0.04 (log 27 = 3.30)  0 s
+  (D) j=1 plane 20 d=0.02 S=58: largest log E - 1.08 h^2 s^2/(2b) = 3.05 2.82 0.03 (log 27 = 3.30)  0 s
+  (D) j=1 plane 30 d=0.02 S=55: largest log E - 1.08 h^2 s^2/(2b) = 3.04 2.79 0.03 (log 27 = 3.30)  0 s
+  (D) j=1 plane 21 d=0.02 S=62: largest log E - 1.08 h^2 s^2/(2b) = 3.05 2.85 0.04 (log 27 = 3.30)  0 s
+  (D) j=1 plane 31 d=0.02 S=58: largest log E - 1.08 h^2 s^2/(2b) = 3.05 2.82 0.03 (log 27 = 3.30)  1 s
+  (D) j=1 plane 32 d=0.02 S=62: largest log E - 1.08 h^2 s^2/(2b) = 3.05 2.85 0.04 (log 27 = 3.30)  1 s
+  (D) j=2 plane 10 d=0.005 S=1704: largest log E - 1.08 h^2 s^2/(2b) = 3.00 3.00 2.37 (log 27 = 3.30)  1 s
+  (D) j=2 plane 20 d=0.005 S=1621: largest log E - 1.08 h^2 s^2/(2b) = 3.00 3.00 2.31 (log 27 = 3.30)  1 s
+  (D) j=2 plane 30 d=0.005 S=1540: largest log E - 1.08 h^2 s^2/(2b) = 3.00 3.00 2.23 (log 27 = 3.30)  2 s
+  (D) j=2 plane 21 d=0.005 S=1693: largest log E - 1.08 h^2 s^2/(2b) = 3.00 3.00 2.36 (log 27 = 3.30)  2 s
+  (D) j=2 plane 31 d=0.005 S=1612: largest log E - 1.08 h^2 s^2/(2b) = 3.00 3.00 2.30 (log 27 = 3.30)  2 s
+  (D) j=2 plane 32 d=0.005 S=1686: largest log E - 1.08 h^2 s^2/(2b) = 3.00 3.00 2.36 (log 27 = 3.30)  3 s
+  (D) j=3 plane 10 d=0.001 S=33253: largest log E - 1.08 h^2 s^2/(2b) = 3.00 3.00 2.98 (log 27 = 3.30)  8 s
+  (D) j=3 plane 21 d=0.001 S=33094: largest log E - 1.08 h^2 s^2/(2b) = 3.00 3.00 2.98 (log 27 = 3.30)  14 s
+  (D) j=3 plane 32 d=0.001 S=32999: largest log E - 1.08 h^2 s^2/(2b) = 3.00 3.00 2.98 (log 27 = 3.30)  21 s
+RESULT OK 21 s

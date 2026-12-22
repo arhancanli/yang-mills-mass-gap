@@ -1,4 +1,19 @@
-# Changes to PAPER.md (22 December 2026)
+# Changes to PAPER.md (22 and 23 December 2026)
+
+## From version 5 to version 6
+
+Version 5 is kept as PAPER_v5.md (sha256 077c80e70418). Version 6 has not been read as a whole by a referee. "Report" means prior-art/overlap/referee1/REPORT.md. No new mathematics: every changed constant is taken from a file named here.
+
+- **Hypothesis (a): 0.058 in place of 1/46** (SYLforge; OVERLAP, Theorems 1 and 3; Report 5.2). Gap 0.035/R_0 at 0.058, 1.30/R_0 at 1/46 (before 0.0109/R_0), 6.70/R_0 at 2^-13 (before 5.2/R_0). Changed with it: Theorem 3.0 (new statement for L >= 256, the finite range from L = 17, the old statement kept as the earlier version), the formula for the constants in the continuum, Lemma 3.1 (second part), steps 1, 4 (periods from 2R_0 on) and 5 (2^11 R_0), the table 6.2, Form 1, and the sentence in 6.1 on a direct lattice proof. "Passes" in forms 2 and 3 keeps 1/46, as in Lean.
+- *Under (c): 6.70/M in place of 5.2/M.* The Report does not mention this line. It follows from the line for (a) with 2^-13, because step 6 gives (a) with that bound; the referee has not seen it.
+- Remark 3.3: total variation 1/70 (before 1/200), and mutual information 0.029 (SYLforge).
+- 7.3: at theta = pi also P > 0.058 at every even L >= 512 (Report, Proposition H), so the remark is no longer restricted to the D form of (a).
+- **Credit:** Status, sections 1, 3, 8 and 10 with the replacement texts of OVERLAP section 7 as corrected by Report section 5. Added to them: version 5 of the preprint, Section 13.3, has not been read by us; the Lean proof that transport gives a lattice gap in the list of what we did not find elsewhere. New Appendix F, a dated list of who had what and how we know it. The three-dimensional counter-model of Francescato in 7.3. The nLab sheet on perturbation theory in Status.
+- 6.2: what is in our Lean files and what is not, with the state of the files at the time of writing.
+- **Section 8:** new box 2 x 4^3 for b <= 0.77 (@@SEEDS@@); ranges by others; the sentence that 0.3626 was the largest range found elsewhere is removed. Weak coupling is now one table; the statements on the first two stages moved to Appendix G, with the results of kernel, energy-bound, frames and effective-action. The bad-cell bound starts at b = 665 (energy-bound, Revision 1), before 889.
+- **Section 9:** the two-ended plan, the independence bound and the logarithmic-time test are added.
+- SUMMARY.md: rewritten; question 3 of version 5 is answered by the literature found on 22 December and is replaced; questions 1 and 2 kept, the second with the counter-model.
+- README.md of the project: the paragraph on prior art.
 
 ## From version 4 to version 5
 

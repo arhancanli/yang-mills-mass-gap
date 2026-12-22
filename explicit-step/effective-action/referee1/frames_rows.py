@@ -3,7 +3,7 @@
 own Chernoff function and own optimiser.  Nothing is imported from the folder under review.  Usage: frames_rows.py 1 | 2 | 3 | sets | D"""
 import numpy as np, sys, time
 from scipy.optimize import minimize
-P6=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]; num=lambda a,b:P6.index((min(a,b),max(a,b)))
+P6=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]; EXPLICIT=False; num=lambda a,b:P6.index((min(a,b),max(a,b)))
 class Rec:
     def __init__(s,j,e,m,d,rot=1.):
         N=2**(j+1); s.N=N; s.d=d; s.rho=2*np.arcsin(d/2)/d; s.rot=rot; k1,k2=[a for a in range(4) if a not in (e,m)]
@@ -14,29 +14,32 @@ class Rec:
             for D in range(4): ang,dev,w,R=s.step(D,int(sp[D]),sp,ang,dev,w,R); sp[D]*=2
         big=s.cap(ang[s.t]); R=R+s.prod(ang[s.t],ang[s.t],big/8)
         # frames taken in the middle of the time step: rotation by half the electric angle phi_i, |change of w x_l| <= w phi_i |x_l| <= w rho c_i c_l
-        for Y in np.argwhere(w>0):
-            c=.5*s.rho*w[tuple(Y)]*rot
-            for i in (1,2,3):
-                q=s.path[i]; n=Y[q]
-                if n: R[(num(e,q),)+s.line(Y,i,n)]+=c; R[(s.t,)+tuple(Y)]+=c*n
+        for i in (1,2,3): s.sweep(R,num(e,s.path[i]),i,.5*s.rho*rot*w); R[s.t]+=.5*s.rho*rot*w*np.indices(sh)[s.path[i]]
         s.R,s.w,s.ang=R*(1+1e-9),w,ang[s.t]; g=np.indices(sh); s.len=sum(g[q] for q in s.path[1:])
-    def line(s,Y,i,n):                     # links number 0..n-1 in direction path[i], after the earlier directions have been walked
-        x=[0]*4
-        for r in s.path[:i]: x[r]=Y[r]
-        x[s.path[i]]=slice(0,n); return tuple(x)
+    def sweep(s,out,plane,i,v,D=None,k=1):
+        """add v_l to the plaquettes `plane` at the links number 0..Y_q-1 in direction q = path[i] walked by the path to l (times k places in direction D)"""
+        if EXPLICIT:                       # link by link
+            for Y in np.argwhere(v>0):
+                x=[0]*4
+                for r in s.path[:i]: x[r]=Y[r]
+                x[s.path[i]]=slice(0,Y[s.path[i]])
+                if D is not None: x[D]=slice(0,k)
+                out[(plane,)+tuple(x)]+=v[tuple(Y)]
+            return
+        q=s.path[i]; u=v.sum(axis=tuple(s.path[i+1:]),keepdims=True) if i<3 else v
+        for n in range(1,s.N):             # all l with Y_q = n at once
+            g=np.take(u,[n],axis=q); x=[slice(None)]*4; x[q]=slice(0,n)
+            for r in s.path[i+1:]: x[r]=slice(0,1)
+            if D is not None: x[D]=slice(0,k)
+            out[(plane,)+tuple(x)]+=g
     def cap(s,a): return a.sum()*s.rho*s.d
     def prod(s,a,b,c): return .5*c*s.rho**2*(a*b.sum()+b*a.sum())
     def mv(s,a,D,k):
         r=np.roll(a,k,axis=a.ndim-4+D); ix=[slice(None)]*a.ndim; ix[a.ndim-4+D]=slice(0,k); assert not r[tuple(ix)].any(); return r
     def back(s,D,k,T,c,w):                 # c w_l x_l is moved by k in direction D: price of returning to the standard path
         out=T*(c*s.rho*w.sum())*s.rot; own=np.zeros_like(w); i0=s.path.index(D)
-        for Y in np.argwhere(w>0):
-            Y=tuple(Y); v=c*s.rho*w[Y]*s.rot; area=0
-            for i in range(i0):
-                q=s.path[i]; n=Y[q]
-                if n:
-                    x=list(s.line(Y,i,n)); x[D]=slice(0,k); out[(num(q,D),)+tuple(x)]+=v; area+=n*k
-            own[Y]=v*(area+T.sum())
+        v=c*s.rho*w*s.rot; own=v*T.sum()
+        for i in range(i0): s.sweep(out,num(s.path[i],D),i,v,D,k); own=own+v*k*np.indices(w.shape)[s.path[i]]
         out[s.t]+=s.mv(own,D,k); return out
     def step(s,D,k,sp,ang,dev,w,R):
         new=np.zeros_like(ang); t=s.t
@@ -88,6 +91,11 @@ if __name__=='__main__':
         for th,b in SINGLE[j]:
             r=[q(j,e,m,b,th,(5.8,6.3,6.8,7.4) if j<3 else (6.6,7.4)) for e,m in pl]; w=max(x[0] for x in r); ok&=w<=4e-4
             print('  th=%.2f b=%d: q by plane %s  worst %.2e %s'%(th,b,' '.join('%.1e'%x[0] for x in r),w,'ok' if w<=4e-4 else 'FAILED'),' %.0f s'%(time.time()-t0),flush=True)
+        if j<3:
+            globals()['EXPLICIT']=True; r=[]
+            for e,m in pl[::3]:
+                C=Rec(j,e,m,d); globals()['EXPLICIT']=False; E=Rec(j,e,m,d); globals()['EXPLICIT']=True; r.append(abs(C.R-E.R).max())
+            globals()['EXPLICIT']=False; ok&=max(r)<1e-9; print('  paths walked link by link against the summed form: largest difference in R %.1e'%max(r))
         if j==1:
             for th,b in ((.06,9000),(.12,4200)): w=max(q(1,e,m,b,th,(5.8,6.3,6.8))[0] for e,m in pl); ok&=w>4e-4; print('  [planted] th=%.2f b=%d: %.1e %s'%(th,b,w,'refused' if w>4e-4 else 'NOT refused'))
         if j==2: w=max(q(2,e,m,110000,.06,(6.3,6.8))[0] for e,m in pl); ok&=w>4e-4; print('  [planted] th=0.06 b=110000: %.1e %s'%(w,'refused' if w>4e-4 else 'NOT refused'))

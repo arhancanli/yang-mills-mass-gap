@@ -1,1 +1,10 @@
-(eval):2: command not found: timeout
+b at which 6 q^(1/24) <= 0.01 (all six planes for j < 3)
+  j=1 th=0.01: 1.95e+06 (factor 1.30)  1 s
+  j=1 th=0.03: 2.47e+05 (factor 1.30)  2 s
+  j=1 th=0.06: 7.8e+04 (factor 1.30)  3 s
+  j=1 th=0.12: 3.5e+04 (factor 1.25)  3 s
+  j=2 th=0.01: 3e+06 (factor 1.25)  5 s
+  j=2 th=0.03: 7.12e+05 (factor 1.25)  5 s
+  j=2 th=0.06: 5.88e+05 (factor 1.25)  6 s
+  j=3 th=0.06: 1.15e+07 (factor 1.25)  12 s
+RESULT OK 12 s

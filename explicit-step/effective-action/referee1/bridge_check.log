@@ -1,0 +1,12 @@
+(a) 1 - D along the axis, across the axis, times b (claimed at most 2.04); total mass against e^(b cos phi)
+  b=   6 phi=0.02: 0.9293 0.9293  mass 1.00000000
+  b=   6 phi=0.30: 0.9489 0.9455  mass 1.00000000
+  b=  20 phi=0.02: 0.9792 0.9791  mass 1.00000000
+  b=  20 phi=0.30: 1.0010 0.9973  mass 1.00000000
+  b=  60 phi=0.02: 0.9931 0.9931  mass 1.00000000
+  b=  60 phi=0.30: 1.0156 1.0118  mass 1.00000000
+  b= 150 phi=0.02: 0.9973 0.9973  mass 1.00000000
+  b= 150 phi=0.30: 1.0199 1.0161  mass 1.00000000
+  [planted] 0.9/b instead of 2.04/b: refused
+(b) rotation of the centre / (|y| phi/2): largest 1.0036 (claimed about 1, the program of the document allows 2); [planted] 0.5: refused
+RESULT OK

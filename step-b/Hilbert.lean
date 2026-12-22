@@ -125,7 +125,8 @@ lemma vec_sub_smul (F : T.pos) (c : ℂ) :
 
 /-- The vectors of functions are dense. -/
 lemma vec_dense : DenseRange (vec hS) :=
-  Completion.denseRange_coe.comp (toPre hS).surjective.denseRange Completion.continuous_coe
+  Completion.denseRange_coe.comp (toPre hS).surjective.denseRange
+    (Completion.continuous_coe _)
 
 /-- `S F = ⟨Ω, F⟩`. -/
 lemma inner_Ω_vec (F : T.pos) : ⟪Ω hS, vec hS F⟫_ℂ = S (F : W) := by
@@ -144,10 +145,13 @@ def shift (T : TimeOrdered W) (t : ℝ≥0) : T.pos →ₗ[ℂ] T.pos :=
 
 @[simp] lemma shift_coe (t : ℝ≥0) (F : T.pos) : (shift T t F : W) = T.τ t F := rfl
 
+include hS in
 /-- moving both functions by `s` and `t` is moving the second one by `s + t` -/
 lemma S_shift (s t : ℝ≥0) (F H : T.pos) :
     S (T.prod (T.τ s (F : W)) (T.τ t (H : W))) = S (T.prod (F : W) (T.τ (s + t : ℝ) (H : W))) := by
-  rw [T.prod_τ s.2 F.2 (T.τ_mem t.2 H.2), hS.transl, T.τ_add]
+  have h := T.prod_τ (t := (s : ℝ)) (F := (F : W)) (H := T.τ (t : ℝ) (H : W)) s.coe_nonneg F.2
+    (T.τ_mem t.coe_nonneg H.2)
+  rw [h, hS.transl, T.τ_add]
 
 lemma shift_norm_le (t : ℝ≥0) (F : T.pos) :
     ‖toPre hS (shift T t F)‖ ≤ 1 * ‖toPre hS F‖ := by
@@ -178,9 +182,10 @@ lemma E_norm_le (t : ℝ≥0) (v : Hil hS) : ‖E hS t v‖ ≤ ‖v‖ := by
   refine (vec_dense hS).induction_on v
     (isClosed_le ((E hS t).continuous.norm) continuous_norm) fun F => ?_
   rw [E_vec]
-  have := shift_norm_le hS t F
-  rw [one_mul, ← Completion.norm_coe, ← Completion.norm_coe] at this
-  exact this
+  have h := shift_norm_le hS t F
+  rw [one_mul] at h
+  rw [vec, vec, Completion.norm_coe, Completion.norm_coe]
+  exact h
 
 lemma E_zero (v : Hil hS) : E hS 0 v = v := by
   refine (vec_dense hS).induction_on v (isClosed_eq (E hS 0).continuous continuous_id) fun F => ?_
@@ -263,8 +268,10 @@ lemma E_continuous (v : Hil hS) : Continuous fun t : ℝ≥0 => E hS t v := by
 /-- The part of `v` orthogonal to the vacuum. -/
 def perp (v : Hil hS) : Hil hS := v - ⟪Ω hS, v⟫_ℂ • Ω hS
 
-lemma perp_continuous : Continuous (perp hS) :=
-  continuous_id.sub ((continuous_const.inner continuous_id).smul continuous_const)
+lemma perp_continuous : Continuous (perp hS) := by
+  have h1 : Continuous fun v : Hil hS => ⟪Ω hS, v⟫_ℂ := continuous_const.inner continuous_id
+  have h2 : Continuous fun v : Hil hS => ⟪Ω hS, v⟫_ℂ • Ω hS := h1.smul continuous_const
+  exact continuous_id.sub h2
 
 lemma perp_of_orth {v : Hil hS} (hv : ⟪Ω hS, v⟫_ℂ = 0) : perp hS v = v := by
   rw [perp, hv, zero_smul, sub_zero]
@@ -326,7 +333,7 @@ theorem vacuum_unique (hm : 0 < m) (hd : T.Decay S m) {t : ℝ≥0} (ht : 0 < t)
   have h1 := gap_perp hS hd t v
   rw [E_perp, hv] at h1
   change ‖perp hS v‖ ≤ _ at h1
-  have h2 : Real.exp (-(m * t)) < 1 := Real.exp_lt_one (by
+  have h2 : Real.exp (-(m * t)) < 1 := Real.exp_lt_one_iff.mpr (by
     have : 0 < m * (t : ℝ) := mul_pos hm (by exact_mod_cast ht)
     linarith)
   have h3 : ‖perp hS v‖ = 0 := by nlinarith [norm_nonneg (perp hS v)]
@@ -357,27 +364,38 @@ theorem spectrum_E (hd : T.Decay S m) (t : ℝ≥0) :
     rw [inner_self_eq_norm_sq_to_K, norm_Ω]; simp
   have hBP : B * P = 0 := by
     ext v
-    rw [ContinuousLinearMap.mul_apply, hB, hP, perp, inner_smul_right, hΩ, mul_one, sub_self,
-      map_zero]; rfl
+    change B (P v) = 0
+    rw [hB, hP, perp, inner_smul_right, hΩ, mul_one, sub_self, map_zero]
   have hPP : P * P = P := by
     ext v
-    rw [ContinuousLinearMap.mul_apply, hP, hP, inner_smul_right, hΩ, mul_one]
+    change P (P v) = P v
+    rw [hP (P v), hP v, inner_smul_right, hΩ, mul_one]
   have hres : IsUnit (algebraMap ℂ (Hil hS →L[ℂ] Hil hS) z - B) := by
-    have : z ∈ resolventSet ℂ B := by
-      refine spectrum.mem_resolventSet_of_norm_lt_mul (lt_of_le_of_lt ?_ hz2)
-      refine (mul_le_mul_of_nonneg_left ContinuousLinearMap.norm_id_le (norm_nonneg _)).trans ?_
+    have h1 : ‖(1 : Hil hS →L[ℂ] Hil hS)‖ ≤ 1 := ContinuousLinearMap.norm_id_le
+    have h2 : ‖B‖ * ‖(1 : Hil hS →L[ℂ] Hil hS)‖ < ‖z‖ := by
+      refine lt_of_le_of_lt ?_ hz2
+      refine (mul_le_mul_of_nonneg_left h1 (norm_nonneg _)).trans ?_
       rwa [mul_one]
-    exact this
+    have h3 : z ∈ resolventSet ℂ B := spectrum.mem_resolventSet_of_norm_lt_mul h2
+    exact h3
   have hz1' : z - 1 ≠ 0 := sub_ne_zero.mpr hz1
   have hu2 : IsUnit ((1 : Hil hS →L[ℂ] Hil hS) - z⁻¹ • P) := by
-    refine IsUnit.of_mul_eq_one (1 + (z - 1)⁻¹ • P) ?_ 
-    have : ((1 : Hil hS →L[ℂ] Hil hS) - z⁻¹ • P) * (1 + (z - 1)⁻¹ • P)
-        = 1 + ((z - 1)⁻¹ - z⁻¹ - z⁻¹ * (z - 1)⁻¹) • P := by
-      rw [sub_mul, mul_add, one_mul, mul_one, one_mul, smul_mul_smul_comm, hPP, sub_smul, sub_smul]
-      abel
-    rw [this]
     have h0 : (z - 1)⁻¹ - z⁻¹ - z⁻¹ * (z - 1)⁻¹ = 0 := by field_simp; ring
-    rw [h0, zero_smul, add_zero]
+    have h1 : ((1 : Hil hS →L[ℂ] Hil hS) - z⁻¹ • P) * (1 + (z - 1)⁻¹ • P) = 1 := by
+      have : ((1 : Hil hS →L[ℂ] Hil hS) - z⁻¹ • P) * (1 + (z - 1)⁻¹ • P)
+          = 1 + ((z - 1)⁻¹ - z⁻¹ - z⁻¹ * (z - 1)⁻¹) • P := by
+        rw [sub_mul, mul_add, one_mul, mul_one, one_mul, smul_mul_smul_comm, hPP, sub_smul,
+          sub_smul]
+        abel
+      rw [this, h0, zero_smul, add_zero]
+    have h2 : ((1 : Hil hS →L[ℂ] Hil hS) + (z - 1)⁻¹ • P) * (1 - z⁻¹ • P) = 1 := by
+      have : ((1 : Hil hS →L[ℂ] Hil hS) + (z - 1)⁻¹ • P) * (1 - z⁻¹ • P)
+          = 1 + ((z - 1)⁻¹ - z⁻¹ - z⁻¹ * (z - 1)⁻¹) • P := by
+        rw [add_mul, mul_sub, one_mul, mul_one, one_mul, smul_mul_smul_comm, hPP, sub_smul,
+          sub_smul, mul_comm (z - 1)⁻¹ z⁻¹]
+        abel
+      rw [this, h0, zero_smul, add_zero]
+    exact ⟨⟨_, _, h1, h2⟩, rfl⟩
   have hfac : algebraMap ℂ (Hil hS →L[ℂ] Hil hS) z - E hS t
       = (algebraMap ℂ (Hil hS →L[ℂ] Hil hS) z - B) * (1 - z⁻¹ • P) := by
     have e1 : E hS t = B + P := (sub_add_cancel _ _).symm
@@ -385,6 +403,7 @@ theorem spectrum_E (hd : T.Decay S m) (t : ℝ≥0) :
       Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul, smul_smul, inv_mul_cancel₀ hz0,
       one_smul]
     abel
+  change IsUnit (algebraMap ℂ (Hil hS →L[ℂ] Hil hS) z - E hS t)
   rw [hfac]
   exact hres.mul hu2
 

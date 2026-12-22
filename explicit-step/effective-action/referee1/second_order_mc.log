@@ -1,0 +1,11 @@
+A. 16^4, 90 samples, small-field limit: b^2 E|Q|^2
+  j=1: 30 0.836(1)  10 0.795(1)  32 0.891(2)  mean 0.841(1)   b x variance 0.235
+  j=2: 30 0.929(6)  10 0.887(5)  32 1.040(6)  mean 0.952(4)   b x variance 0.171
+  j=3: 30 1.010(27)  10 1.014(26)  32 1.181(31)  mean 1.068(16)   b x variance 0.111
+  increments of the mean: 0.111(4), 0.116(16)  35 s
+A. 32^4, 9 samples, small-field limit: b^2 E|Q|^2
+  j=1: 30 0.839(2)  10 0.794(1)  32 0.891(1)  mean 0.841(1)   b x variance 0.235
+  j=2: 30 0.940(4)  10 0.884(5)  32 1.028(4)  mean 0.951(2)   b x variance 0.172
+  j=3: 30 1.084(28)  10 1.015(23)  32 1.145(26)  mean 1.082(15)   b x variance 0.155
+  j=4: 30 1.172(150)  10 1.100(65)  32 1.211(108)  mean 1.161(79)   b x variance 0.113
+  increments of the mean: 0.109(2), 0.131(14), 0.079(73)  82 s

@@ -1,8 +1,9 @@
 j=2: sum of R, N at d=0.02 by plane: 10 2205.9 4048  20 2051.1 4048  30 1972.3 4048  21 2043.3 4048  31 1964.3 4048  32 1983.3 4048
   sum w = 16.0, sum w^2 - ((2L^2+1)/(3L^2))^2 = 0.0e+00
-  th=0.01 b=900000: q by plane 4.4e-05 6.7e-06 2.4e-06 2.7e-05 5.0e-06 2.0e-05  worst 4.38e-05 ok  5 s
-  th=0.03 b=275000: q by plane 3.6e-06 1.8e-06 1.8e-06 1.9e-06 1.8e-06 1.8e-06  worst 3.63e-06 ok  9 s
+  th=0.01 b=900000: q by plane 4.4e-05 6.7e-06 2.4e-06 2.7e-05 5.0e-06 2.0e-05  worst 4.38e-05 ok  4 s
+  th=0.03 b=275000: q by plane 3.6e-06 1.8e-06 1.8e-06 1.9e-06 1.8e-06 1.8e-06  worst 3.63e-06 ok  8 s
   th=0.06 b=145000: q by plane 1.8e-06 1.8e-06 1.8e-06 1.8e-06 1.8e-06 1.8e-06  worst 1.85e-06 ok  13 s
   th=0.12 b=88000: q by plane 1.0e-04 1.0e-04 1.0e-04 1.0e-04 1.0e-04 1.0e-04  worst 9.99e-05 ok  16 s
+  paths walked link by link against the summed form: largest difference in R 3.6e-14
   [planted] th=0.06 b=110000: 1.6e+00 refused
-RESULT OK 18 s
+RESULT OK 20 s

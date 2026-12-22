@@ -4,7 +4,8 @@
         Prints per bin: M = <grad O_i . grad O_j>, Lap = <Lap O_i>, dA, dB = <G . grad O_i>, q = <G_A . G_B>, O; G = exact grad log(block density), by a
         chain at FIXED block field, two halves A and B separated by gap sweeps.
    block C terms.tab L . . . b kr ntherm ncfg nsep nstep noiseeach nbin seed : nstep sub-steps, directions 0,1,2,3 in turn (no G; Schwinger-Dyson only)
-   block H terms.tab l0 l1 l2 l3 coeffile ntherm ntraj nlf eps nbin seed : hybrid Monte Carlo for the list exp(sum k_i O_i) on a block lattice
+   block H terms.tab l0 l1 l2 l3 coeffile ntherm ntraj nlf eps nbin seed : hybrid Monte Carlo for the list exp(sum k_i O_i) on a block lattice;
+        T lines: squared Polyakov loop and the O_i of the list, table order, one line per trajectory
    block L terms.tab l0 l1 l2 l3 b kE kM nsample nsw seed : hard sub-step; one block link moved to a fresh draw (plaquette action kE, kM): exact change
         of log(block density), by integrating the exact gradient along the geodesic, and the changes of all O_i
    block S terms.tab l0 l1 l2 l3 kr nsw fieldfile seed : A(V;b) = -log(block density) at given fields, by integrating <S> over b */
@@ -118,7 +119,7 @@ int main(int c,char**v){rd(v[2]);int l[4];for(int d=0;d<4;d++)l[d]=atoi(v[3+d]);
     for(int it=0;it<nth+nc;it++){if(it>=nth&&(it-nth)%(nc/nb)==0)memset(A,0,sizeof(Acc));memcpy(old,B.U,nl*sizeof(Q));double E,E1,K=0;for(int j=0;j<nl;j++){p[j]=(V3){gau(),gau(),gau()};}K=dot(p,p,nl)/2;FRC(E);double e=eps*(0.8+0.4*R());
       for(int s=0;s<nlf;s++){for(int j=0;j<nl;j++){ad(p+j,e/2,FO[j]);B.U[j]=nrm(mm(B.U[j],ex((V3){e*p[j].x,e*p[j].y,e*p[j].z})));}FRC(E1);for(int j=0;j<nl;j++)ad(p+j,e/2,FO[j]);}
       double dH=E1+dot(p,p,nl)/2-E-K;if(it>=nth){edh+=exp(-dH);tot++;}if(it<nth/2||R()<exp(-dH)){if(it>=nth)acc++;}else memcpy(B.U,old,nl*sizeof(Q));
-      if(it>=nth){for(int i=0;i<NT;i++)act[i]=1;compute(&B,O,Lp,G);memset(FO,0,nl*sizeof(V3));for(int i=0;i<NT;i++)if(kap[i]!=0)for(int j=0;j<nl;j++)ad(FO+j,kap[i],G[(size_t)i*nl+j]);accum(A,&B,O,Lp,G,FO,FO);if((it-nth)%(nc/nb)==nc/nb-1)out(A,nl,B.V);}}
+      if(it>=nth){for(int i=0;i<NT;i++)act[i]=1;compute(&B,O,Lp,G);memset(FO,0,nl*sizeof(V3));for(int i=0;i<NT;i++)if(kap[i]!=0)for(int j=0;j<nl;j++)ad(FO+j,kap[i],G[(size_t)i*nl+j]);accum(A,&B,O,Lp,G,FO,FO);{double P[4];poly(&B,P);printf("T %.6g",(P[1]+P[2]+P[3])/3);for(int i=0;i<NT;i++)if(kap[i]!=0)printf(" %.7g",O[i]/B.V);printf("\n");}if((it-nth)%(nc/nb)==nc/nb-1)out(A,nl,B.V);}}
     printf("RESULT acc %.3f <exp(-dH)> %.4f\n",(double)acc/tot,edh/tot);}
   if(v[1][0]=='S'){double kr=atof(v[7]);int nsw=atoi(v[8]);int fl[4]={2*l[0],l[1],l[2],l[3]};Lat F=mk(fl),T=mk(fl),B=mk(l),Wb=mk(l);int nl=4*B.V;prep(&B);V3*G=malloc((size_t)NT*nl*sizeof(V3));Q*u=malloc(nl*sizeof(Q));
     static const double ed[6]={0,2.3,3,4,6,10};static const int ng[5]={7,2,2,2,3};static const double gx[4][7]={{-0.5773502691896257,0.5773502691896257},{-0.7745966692414834,0,0.7745966692414834},{0},{-0.9491079123427585,-0.7415311855993945,-0.4058451513773972,0,0.4058451513773972,0.7415311855993945,0.9491079123427585}};

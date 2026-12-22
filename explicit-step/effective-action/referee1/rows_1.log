@@ -5,6 +5,7 @@ j=1: sum of R, N at d=0.02 by plane: 10 62.5 148  20 58.5 148  30 54.5 148  21 6
   th=0.06 b=12000: q by plane 5.8e-05 2.5e-05 1.4e-05 3.8e-05 2.1e-05 3.5e-05  worst 5.78e-05 ok  3 s
   th=0.12 b=5400: q by plane 5.5e-05 9.5e-06 5.9e-06 9.8e-06 5.7e-06 6.9e-06  worst 5.47e-05 ok  3 s
   th=0.25 b=3500: q by plane 7.7e-05 7.7e-05 7.7e-05 7.7e-05 7.7e-05 7.7e-05  worst 7.68e-05 ok  4 s
+  paths walked link by link against the summed form: largest difference in R 4.4e-16
   [planted] th=0.06 b=9000: 1.9e-02 refused
   [planted] th=0.12 b=4200: 2.3e-02 refused
-RESULT OK 4 s
+RESULT OK 5 s

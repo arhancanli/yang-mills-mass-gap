@@ -399,7 +399,7 @@ theorem grow (hs : 1 ≤ s) (hw : ∀ j, 1 ≤ w j) (μ : Fin 3) (hμ : w μ = 2
     have : (m : ℝ) ≤ 2 * s + 2 := by exact_mod_cast hm2
     rw [hv, sub_le_iff_le_add, div_le_iff₀ (by positivity)]
     calc (m : ℝ) ≤ 2 * s + 2 := this
-      _ = _ := by field_simp
+      _ = _ := by field_simp; ring
   have v3 : v * (2 * s) = m := by rw [hv]; field_simp
   push_cast at n1 z1
   have n2 : 2 * log (F.Z (Matrix.vecCons s (Function.update w μ m))) ≤
