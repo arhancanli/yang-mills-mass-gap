@@ -1,6 +1,6 @@
 # From one box test on the lattice to a mass gap in the continuum
 
-22 December 2026. Paper proof. This version has not been refereed. Most parts come from notes that had one internal (AI) referee each; section 8, item 7, says which parts have not been read by anyone else.
+22 December 2026. Paper proof. One internal (AI) referee has read this version in full and found no error in sections 3 to 6, given C0 to C6 (final/referee1/REPORT.md). There has been no external review.
 No claim of novelty is made. Section 7 says what an earlier preprint already contains and what is borrowed from it.
 
 **The mass gap is not proved here.** The text proves an implication: a box test, which is an open hypothesis, implies the gap for the theory built in the source paper.
@@ -23,7 +23,7 @@ For integers n_1,...,n_4 >= 2 and b >= 0, Z_b(n_1,n_2,n_3,n_4) is the Wilson par
 
 By 3.2(d) below 0 <= P_b(n) <= D_b(n). So a bound on D is also a bound on P.
 
-S denotes a continuum hierarchy of the construction: the iterated limit (3.6) of [p.18], first N -> infinity at fixed R, then R = R_j -> infinity. Every increasing sequence of admitted periods contains such a sequence R_j [p.22, Theorem 4.2(2)].
+S denotes a continuum hierarchy of the construction: the iterated limit (3.6) of [p.18], first N -> infinity at fixed R, then R = R_j -> infinity. Every increasing sequence of admitted periods contains such a sequence R_j [p.22, Theorem 4.2(2)]. If the facts C3 to C6 need a further subsequence of the R_j, S does not change, because the limit along the R_j already exists.
 H_0 is the reflection-positive Hilbert space of S, Omega its vacuum, H >= 0 its Hamiltonian, E_t = exp(-tH) [p.19, 352, 377]; it is rebuilt in 5.3. The phases S_alpha are those of [p.381, (44.1)].
 
 ### 1.2 Theorem 1 (one level)
@@ -35,7 +35,7 @@ Let R_0 be a positive integer and 𝓡 an unbounded set of admitted periods. Sup
 Put m_* = 0.0109/R_0. If the bound in (T) is 2^-13 instead of 1/46, in particular if D_b(R_0/a_N) <= 2^-13, put m_* = 5.2/R_0.
 Let S be extracted along periods R_j -> infinity in 𝓡. Then:
 
-1. **Gap and vacuum.** spec(H) is contained in {0} u [m_*, infinity) and ker H = C Omega, on the whole of H_0. Moreover [m_*, infinity) contains a point of spec(H), so the mass is finite.
+1. **Gap and vacuum.** spec(H) is contained in {0} u [m_*, infinity) and ker H = C Omega, on the whole of H_0. Moreover [m_*, infinity) contains a point of spec(H), so the mass is finite. H_0 is the closed span of all positive-time words of the local gauge-invariant fields. Nothing is said about states that these fields do not generate from the vacuum.
 2. **One phase.** The construction gives exactly one phase for S, and it is S itself.
 3. **Clustering.** For any two clusters A, B of fields at distinct points there are C, b_0 with |S(A tau_b B) - S(A)S(B)| <= C exp(-m_* |b|) for all b in R^4 with |b| >= b_0.
 4. **Spectrum.** The relativistic theory of S [p.23, Theorem 4.2(4)] has a unique vacuum, and its joint energy-momentum spectrum lies in {0} u {p : p^0 > 0, p^2 >= m_*^2}.
@@ -73,8 +73,8 @@ PUB: part of the statement that the release compares. INT: a theorem inside the 
 |---|---|---|---|---|
 | C0 | The set-up of 1.1: Wilson measure (3.1), 1/a_N an integer, unbounded list of integer periods, and beta_N(R) > 0 for N large, uniformly in R | 14; 22, (4.1) with m = N | all | Oct PUB: `wilsonLaw`, `WilsonFamily` (PublicWilson.lean:29, 35), `running` (ChallengeSpec.lean:13) |
 | C1 | **Convergence.** For every finite list of labels and every smooth test with compact support in configurations of distinct points, the limit (3.6) exists: the full sequence N -> infinity at each fixed R, then R_j -> infinity. It is given by a smooth kernel S on configurations of distinct points | 18-19; 22, Theorem 4.2(2) | all | Oct PUB: `WilsonFamily.Converges` (PublicWilson.lean:85), `JointExistence` (ChallengeSpec.lean:186), `Reconstructed.smooth` (ChallengeSpec.lean:129). Nov PUB: `FixedPointReturns.tested` (YangMills/FiniteVolume.lean:35), `ContinuumLimit.smeared` (YangMills/Existence.lean:23) |
-| C2 | **Exact symmetries of the lattice fields.** O_N(v;x) is a bounded function of the links in a fixed finite stencil at x, a literal translate of one cylinder. For a signed coordinate permutation sigma, U_sigma O_N(v;x) = O_N(rho(sigma)v; sigma x), and the complex conjugate of O_N(v;x) is O_N(v-bar;x). The unit label gives a constant | 16, 18; 247-248, Lemma 22.2; 260; 270 | all | Oct INT: `Family.translation`, `reality`, `rotated`, `constant`, `localO` (YM/Source/Construction.lean:71, 74, 88, 100, 109), `reflectedK` (YM/Extraction/Pairs.lean:17) |
-| C3 | **Euclidean covariance.** S and every S_alpha are covariant under a continuous action of SO(4) on positions and labels | 22-23, Theorem 4.2(3); 376; 381 | clustering in all directions only | Nov PUB: `StressWardLaws.covariance` (YangMills/StressTensor.lean:71), for S and all phases. Oct INT: field `sym` of `Selection.Certificate` (YM/Phase/Mixture.lean:142) |
+| C2 | **Exact symmetries of the lattice fields.** O_N(v;x) is a bounded function of the links in a fixed finite stencil at x (continuous, hence bounded, since the group is compact), a literal translate of one cylinder. For a signed coordinate permutation sigma, U_sigma O_N(v;x) = O_N(rho(sigma)v; sigma x), and the complex conjugate of O_N(v;x) is O_N(v-bar;x). The unit label gives a constant | 16, 18; 247-248, Lemma 22.2; 260; 270 | all | Oct PUB: `continuous` (hence bounded), `invariant`, `localSupport` (ChallengeSpec.lean:15, 16, 19). Oct INT: `Family.translation`, `reality`, `rotated`, `constant`, `localO` (YM/Source/Construction.lean:71, 74, 88, 100, 109), `reflectedK` (YM/Extraction/Pairs.lean:17) |
+| C3 | **Euclidean covariance.** S is invariant under all translations of R^4 [p.19, 270]. S and every S_alpha are covariant under a continuous action of SO(4) on positions and on the field classes W_{<=d}; S and S_alpha depend on a label only through its class | 22-23, Theorem 4.2(3); 376; 381 | clustering in all directions only | Nov PUB: `StressWardLaws.covariance` (YangMills/StressTensor.lean:71), for S and all phases. Oct INT: field `sym` of `Selection.Certificate` (YM/Phase/Mixture.lean:142) |
 | C4 | **Phases.** A commutative C*-algebra A_0 of operators on K = ker H has Omega as a cyclic vector. Its characters alpha give the phases S_alpha(A) = alpha(M_A), where S(A) = (Omega, M_A Omega). S is the average of the S_alpha for a probability measure mu that charges every nonempty open set. Each S_alpha has a smooth kernel, its own space H_alpha and a contraction semigroup exp(-tH_alpha) | 379-382 | 1(2), 1(4); 2(1)-(3) | Oct INT: `ground` (YM/OS/Core.lean:14), `algebra`, `Out`, `barycenter` (YM/Phase/Mixture.lean:54, 78, 113), `full` (YM/Ground/Compress.lean:145). Oct PUB: `mixture`, `fullSupport` (ChallengeSpec.lean:133, 125) |
 | C5 | **Relativistic boundary of a phase.** Its Hilbert space carries a unitary representation of the proper orthochronous Poincare group with joint translation spectrum in the closed forward cone, and is unitarily H_alpha with the same vacuum and translations. For every alpha, ker H_alpha = C Omega_alpha | 388-390, Theorem 46.1 | 1(4); 2(2), 2(3) | Oct INT: `WightmanAxioms`, `Reconstruction.characters` (YM/Nonperturbative/HeadlineSpec.lean:52, 79), `Completed.into_onto`, `euclid`, `mink` (YM/EveryPhase/Extension.lean:53-55), `links` (YM/EveryPhase/Pack.lean:128). Oct PUB for one selected phase: `Reconstructed.axioms` (ChallengeSpec.lean:118) |
 | C6 | **The theory is not trivial.** A label whose field vanishes in a phase is zero, and the field spaces have the ranks (3.8) of the free comparison | 19, (3.8); 23; 389 | "the mass is finite" only | Oct INT: `retains` (field of `Selection.Certificate`, YM/Phase/Mixture.lean:143). Oct PUB: `TraceTest.centered`, `shortDistance` (ChallengeSpec.lean:169, 173) give the same conclusion, see 5.6 |
@@ -197,9 +197,9 @@ They are Lemma 14 (p. 40) and Lemma 12 (p. 36) of BH. The idea of using them to 
 Setting: one torus with M time steps, normalised operator T^ = T/λ_1 with eigenvectors φ_i and eigenvalues r_1 = 1 > r_2 >= ... >= 0, Ω = φ_1, Z' = Tr T^^M = 1 + κ. For a slab function G on [0,w] let X_G now be normalised by λ_1^{-w}. Torus state: ω. Vacuum value: ω^0(G) = <Ω, X_G Ω>; it does not change if the slab is enlarged or G is shifted, because T^Ω = Ω.
 By (3.1), ω^0(F^θ τ_s H) = <X_F Ω, T^^s X_H Ω>.
 
-**Lemma A (BH Lemma 14).** If M >= 2w+1, then |ω(G) - ω^0(G)|^2 <= κ (ω(G^θ G) - |ω(G)|^2).
+**Lemma A (BH Lemma 14).** If w >= 1 and M >= 2w+1 (BH: M >= 2w+2), then |ω(G) - ω^0(G)|^2 <= κ (ω(G^θ G) - |ω(G)|^2).
 
-Proof. Let p_i = r_i^M/Z', a probability vector with p_1 = 1/(1+κ), and a_i = r_i^{-w}<φ_i, X_G φ_i> where r_i > 0. By (3.1), ω(G) = sum p_i a_i, the mean of a, and
+Proof. X_G is Hilbert-Schmidt, because its kernel is bounded, so the sums below converge. Let p_i = r_i^M/Z', a probability vector with p_1 = 1/(1+κ), and a_i = r_i^{-w}<φ_i, X_G φ_i> where r_i > 0. By (3.1), ω(G) = sum p_i a_i, the mean of a, and
  ω(G^θG) = (1/Z') sum_i r_i^{M-2w} ||X_G φ_i||^2 >= sum_i p_i |a_i|^2. So the variance of a under p is at most ω(G^θG) - |ω(G)|^2.
 Let ā be the mean and split off i = 1: the variance is at least p_1|a_1 - ā|^2 + (1-p_1)|ā' - ā|^2, where ā' is the mean over i >= 2 and (1-p_1)(ā' - ā) = -p_1(a_1 - ā). This equals |a_1 - ā|^2 p_1/(1-p_1), and p_1/(1-p_1) = 1/κ. Finally a_1 = ω^0(G). QED
 
@@ -254,7 +254,7 @@ By 5.4 the difference from S(A)S(B) is at most exp(-m_*t)||ψ_{F_g}|| ||ψ_{H_g}
 
 ### 5.6 The mass is finite
 
-If H_0 = CΩ, all fields of the theory act as numbers on the vacuum domain. So for every label v some v - c·1 has a vanishing field, and by C6 it is zero: the field spaces would have dimension 1. The ranks (3.8) say otherwise, because the Wick square of the free curvature is a nonzero nonunit label of weight 4 [p.19]. Hence H has spectrum in [m_*,infinity). QED
+If H_0 = CΩ, all fields of the theory act as numbers on the vacuum domain. So for every label v some v - c·1 has a vanishing field, and by C6 it is zero: the field spaces would have dimension 1. The ranks (3.8) say otherwise, because the Wick square of the free curvature has weight 4, vanishing expectation and a nonzero free two-point function with itself, so it is a nonzero class different from the unit in the free space of [p.19]. Hence H has spectrum in [m_*,infinity). QED
 In Lean the same follows from public statements: the centred trace field has zero vacuum expectation (`TraceTest.centered`) and a two-point function that is not zero at short distance (`TraceTest.shortDistance`).
 
 ## 6. Proof of Theorem 2
@@ -283,7 +283,7 @@ c_ij does not depend on σ, is a sesquilinear form of rank at most one, and |c_i
 ### 6.2 The limit
 
 By (a), (c) and (5.1), S(F^θτ_tF) <= S(F^θF) for t in 𝔻, hence for all t >= 0. So 5.3 applies word for word and gives H_0, E_t, H.
-Let 𝔉 be a countable set of positive combinations, containing the constant 1, built from bases of the label spaces, rational coefficients and a countable set of tests that is uniformly dense on each compact set of configurations. The Gram numbers of S and of every S_α are continuous in the test, so the vectors of 𝔉 are dense in H_0 and in every H_α. Choose R_k in the sequence R_j and N_k in 𝒩(R_k) such that all correlations of F^θτ_σH and of Q^θQ, for F, H in 𝔉 and integers σ >= 0, converge along (N_k,R_k) to their values under S. This is a diagonal choice for countably many limits (5.1).
+Let 𝔉 be a countable set of positive combinations, containing the constant 1, built from bases of the label spaces, rational coefficients and a countable set of tests that is uniformly dense on each compact set of configurations. The Gram numbers of S and of every S_α are continuous in the test, so the vectors of 𝔉 are dense in H_0 and in every H_α. Choose R_k in the sequence R_j, increasing to infinity, and N_k in 𝒩(R_k), so large that (I_q) holds at (N_k,R_k), such that all correlations of F^θτ_σH and of Q^θQ, for F, H in 𝔉 and integers σ >= 0, converge along (N_k,R_k) to their values under S. This is a diagonal choice for countably many limits (5.1).
 Pass to a subsequence along which I_R is a constant set I, ε_j -> e_j in [0,infinity] for j <= q, and c_ij(F,H) converges for F, H in 𝔉. For i in I, ε_i -> 0. So for F, H in 𝔉 and σ >= 1
 
     S(F^θτ_σH) = sum_{j<=q, e_j<infinity} C_j(F,H) exp(-e_jσ) + δ_σ,    |δ_σ| <= exp(-mσ) ||ψ_F|| ||ψ_H||,        (6.3)
@@ -314,11 +314,11 @@ Theorem 15 (p. 87) with Proposition 30 (p. 89): the same gap and unique vacuum i
 
 | Item | BH | Here |
 |---|---|---|
-| Exchange of directions, one long side | Lemmas 31, 32, Theorem 11 (pp. 78-81) | Lemma 3.2, the same statement in substance |
-| Test on the box (2L)^3 x L | psi <= 1/4097 (Theorem 12); the finer steps of Corollary 36 (p. 254) accept about 1/247 | P <= 1/46 |
+| Exchange of directions, one long side | Lemmas 31, 32, Theorem 11 (pp. 78-81); Lemma 34 (p. 79) has the better factor 3 instead of 4 for h itself when a side is doubled from 2T to 4T | Lemma 3.2, in substance Lemmas 31, 32, stated for p |
+| Test on the box (2L)^3 x L | psi <= 1/4097 (Theorem 12). Iterating the doubling accepts every pressure X below 1/4160 (Theorem 13), and the finer steps of Corollary 36 (p. 254) accept X <= 2.0336e-3; by Lemma 35 these are psi up to about 1/2080 and 1/247 (our conversion), with a smaller gap | P <= 1/46 |
 | Tests on wider boxes | (24T)^3 x T with psi <= log(3/2) (Theorem 63, p. 287); every fixed psi < log 2 on wide enough boxes (Theorem 67, p. 293). Stronger than ours on such boxes | none |
 | Hypothesis on the limit | (W), or only the existence of the limits | C1 of the construction, a theorem of the source paper, with C2 checked in it |
-| q near-degenerate levels | not found by our search | Theorem 2 |
+| q near-degenerate levels | not found by our search as a test. BH treat near-degenerate flux sectors by projecting on zero electric flux (Propositions 90 to 92, pp. 218-221), a different device | Theorem 2 |
 | Clustering in all directions, joint spectrum | phases coincide, spectrum of H, unique vacuum | derived from C3 and C5 |
 
 "Not found" means that a search of the text and a reading of the relevant sections did not find it. It is not a claim that it is new.
@@ -335,7 +335,7 @@ Lemma 3.1 is a standard fact (Osterwalder-Seiler, Luescher; cited at [p.260, 265
 5. **Groups that are not simply connected.** The theorems hold for them as implications, but (T) is expected to fail for some of them although there is a gap: finitely many almost degenerate flux sectors on the torus spoil a one-level test (for SU(2) x Z_2 this follows from the standard low-temperature expansion of Z_2 gauge theory, not written out here). So (T) is sufficient, not necessary.
 6. **Classical facts used without proof:** the spectral theorem for symmetric contraction semigroups, Descartes' rule for sums of exponentials, uniqueness of the Hausdorff moment problem, characters of finite-dimensional commutative C*-algebras.
 7. **Refereeing.** Read by one internal (AI) referee in earlier notes: Proposition 1 up to (3.2), the bound |λ_j| <= |l_j(m)| in (L4), (L1) to (L3), the Step Lemma for integer ratios, sections 5.4 (one phase) and 5.5 (joint spectrum), and the earlier forms of 6.3 and 6.4.
-   Written by a referee as a replacement for our earlier proof, with Lemmas A and B, and not read by a second one: 5.1, 5.2 and the clustering part of 5.5.
-   New in this version and not refereed: Lemma 3.2 in the form given, (3.3), the constant 5.2, the Step Lemma for real ratios and Proposition 2 in this form, section 5.3, and sections 6.1 to 6.4 in the form without spatial momenta.
+   Written by a referee as a replacement for our earlier proof, with Lemmas A and B, and read by a second one for this version: 5.1, 5.2 and the clustering part of 5.5.
+   New in this version, read once by the referee of this version: Lemma 3.2 in the form given, (3.3), the constant 5.2, the Step Lemma for real ratios and Proposition 2 in this form, section 5.3, and sections 6.1 to 6.4 in the form without spatial momenta.
 
 **Numerical check.** check_transfer.py (output check_transfer.log): constants of Proposition 1 in rational arithmetic; Lemma 3.2 on a 4D massive lattice scalar, 288 cases, largest ratio 0.9989; Lemmas A and B and bound 6.1(a) on 3000 random positive operators; (L4) with real m; K(q). No violation. With half the constant Lemma 3.2 is violated, as it should be. This is a sanity check, not part of the proof.

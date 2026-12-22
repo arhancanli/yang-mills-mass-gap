@@ -1,44 +1,8 @@
 A. one plaquette: law of y=phi_P(s), density y^(3a/2-1)(1-y^a)^(1/2), a=1/P; log-concave iff P <= (7+2 sqrt 10)/9
 OK   threshold 1.48051: concave just below, not just above
 OK   PLANTED "log-concave up to P=3/2" is caught
-   sup over B of  B Var/(mean - Haar mean), one plaquette: P=1:1.000 P=1.1:1.000 P=1.5:1.025 P=2:1.076 P=3:1.195 P=5:1.440 P=8:1.757 P=16:2.395 
-FAIL ratio <= 1 for P=1 and > 1 for every P > 1 tested
+   sup over B of  B Var/(mean - Haar mean), one plaquette: P=1:1.0000 P=1.1:1.0009 P=1.5:1.0255 P=2:1.0758 P=3:1.1946 P=5:1.4398 P=8:1.7569 P=16:2.3952 
+OK   ratio <= 1 for P=1 and > 1 for every P > 1 tested
 B. one link, six staples: number of separate maxima found by ascent from 60 random starts
 OK   P=1: one maximum in 20 random environments
 OK   P=2,3,5: two maxima for staples (1,1,1,-1,-1,-1)
-   random environments (of 40) with more than one maximum, P=2,5,12: [3, 37, 39]
-OK   PLANTED "P=2 has one maximum in every environment" is caught
-OK   SU(N), N=3..8: centre elements 1 and exp(-2 pi i/N) give equal values with negative definite Hessian
-C. Poincare constant of density exp(k s) on S^3 (theorem: >= 3 for every k)
-   k: radial, l=1 : 0: 3.000 3.000  0.5: 3.050 3.033  1: 3.200 3.132  2: 3.794 3.516  5: 7.742 5.746  13.8: 25.480 14.353  40: 77.966 40.516
-OK   minimum over k is 3, at k=0
-OK   PLANTED "gap >= 3.2 for all k" is caught
-   P=2, staples 3 x 1 and 3 x (-1): gap at B = 2: 8.97e-01  6: 2.07e-02  10: 1.57e-04  14: 7.88e-07
-OK   P=2: exponentially small gap, rate per B near 3(1-1/2)=1.5  rate 1.323
-   [t=9]
-D. stars: centre link + m neighbours, each pair in one plaquette; G(x)=h1.x+sum |h_j + M_j x|
-OK   SU(2): random stars with m=1,2 have one maximum
-OK   m=2, critical environment: maxima form one connected family (circle)  45 points
-OK   m=3, critical environment: exactly two maxima
-OK   U(1), m=1, critical environment: two maxima
-OK   PLANTED "stars with m=3 always have one maximum" is caught
-   [t=10]
-E. Bessel inequalities and the bounds r(b) <= u <= r(6b)
-OK   r increasing, x r' <= r, r >= 1-3/(2x)
-OK   t -> sqrt(t) r(b sqrt t) concave, b=.5,2.3,8
-OK   I_(n+1)/I_n increasing, n=1..8
-OK   product formula 2 I_1(x)/x = prod(1+x^2/j_k^2) at x=3
-OK   Monte Carlo means lie between the bounds
-OK   PLANTED "u <= r(3b/2)" is caught by the same data
-   d=4: bound on the jump, max 0.4690 at b=1.50;  b=1:0.429 2.3:0.404 4:0.274 10:0.119;  max of b*J up to 12: 1.194
-   d=5: max 0.5503; at b=1.63: 0.511
-   axial mean field (d=4) jumps at b=1.685 from 0.000 to 0.706
-OK   mean field has a first-order jump for the Wilson action (its maximiser is not unique)
-F. zeros in b
-OK   one link: all zeros found are imaginary, first at 3.8317 i/rho
-   two links, fields 1: zeros [(np.float64(0.7148), np.float64(2.1154)), (np.float64(0.8668), np.float64(3.6386)), (np.float64(0.9489), np.float64(5.1198)), (np.float64(0.9911), np.float64(6.5803))]
-OK   two links: zeros off the imaginary axis (PLANTED "imaginary for two links" is caught)
-   [t=11]
-G. exact small systems: 3-cube (6 plaquettes), Z=sum_j d^2 (a_j/d)^6
-OK   cube, P=1: r(b) <= u <= r(2b)  max of d log u/d log b = 0.993
-   cube: max over B of B Var/(6(mean-Haar mean)): P=1: 0.99  

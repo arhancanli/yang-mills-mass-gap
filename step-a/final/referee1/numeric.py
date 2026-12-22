@@ -137,8 +137,24 @@ for be in (1 / 8832, .01, .05, .08, .1, .11, .12, .15, .2, .3, .44, .6, 1., 1.5)
     test = P <= 1 / 46; good = (not test) or (tail <= .9891 / 90 and tail <= math.exp(-.0109))
     if not good: BAD.append(f"implication at {be}")
     print(f"  {be:<9.5g} {P:<10.4g} {str(test):6s} {tail:<12.5g} {'conclusion holds' if good and test else ('no claim' if not test else 'VIOLATED')}   D(1) = {-math.log(z2):.4g}")
-lo, hi = .05, .3
+lo, hi = .01, .05
 for _ in range(25):
     m = (lo + hi) / 2; S.set(m); lo, hi = (m, hi) if 2 * math.log(S.tr1()) - math.log(S.tr2()) <= 1 / 46 else (lo, m)
 S.set(lo); print(f"largest beta with P(1) <= 1/46 on this branch: {lo:.5f} (1/8832 = {1/8832:.5f});  tail there {S.tr1()/S.top()-1:.5f}  bound {.9891/90:.5f}")
+# ---------------------------------------------------------------- D: a transverse box that is not a cube, sides (3,2,2)
+if "shape" in sys.argv:                                                         # 2^25 states, about 1.5 GB
+    print("Z2, L = 1, transverse (3,2,2): all sides in [2L, 8L], so for T >= 2 the sum over i >= 2 is claimed <= 0.9891^2 = 0.97832")
+    S = Slice((3, 2, 2)); be = .03; S.set(be); S.D = S.D.astype(np.float32); S.L = S.L.astype(np.float32); del S.len, S.frus
+    z1 = float(S.D.mean(dtype=float) * S.L.sum(dtype=float)); lam = S.top(6, 1e-6); tail = z1 / lam - 1
+    sl[2, 2, 2].set(be); P = 2 * math.log(sl[2, 2, 2].tr1()) - math.log(sl[2, 2, 2].tr2())
+    print(f"  beta = {be}: P(1) = {P:.5f} (test {P <= 1/46});  Z(1;3,2,2)/x_1 - 1 = {tail:.5f}, which bounds x_2/x_1 (claimed <= e^-0.0109 = {math.exp(-.0109):.5f}) and the sum at T = 2")
+    if not (P <= 1/46 and tail <= .97): BAD.append("shape")
+# ---------------------------------------------------------------- E: constants of the q-level test
+print("q-level test: r = e_(q+1)/Z^(q+1) must be below tau = (2q)^-(q+1) A^-6 on all w in {1..B}^3 (log10 tau; boxes up to permutation)")
+for q, K in ((1, 2), (2, 10), (3, 51)):
+    row = []
+    for nm, B, lA in (("paper", max(q + K - 1, 8 * q), 0), ("Lean ", q + (q + 1) ** (q + 1) - 1, math.log10(q + 1))):
+        lA += math.log10(3) + B * math.log10(9) + (q + 1) * math.log10(2 * q * (q + 1))
+        row.append(f"{nm} B={B:<4d} log10 A={lA:7.2f} log10 tau={-(q+1)*math.log10(2*q) - 6*lA:9.2f} boxes={math.comb(B+2,3)}")
+    print(f"  q={q}: " + "  |  ".join(row))
 print("RESULT", "ALL AS EXPECTED" if not BAD else "FAILED " + "; ".join(BAD), f"time {time.time()-t0:.0f}s")

@@ -3,28 +3,58 @@ PASS wall plaquettes contain no free link
 PASS graph Laplacian L(L-6)(L-8)=0, multiplicities 0:1, 6:4, 8:3
 PASS [planted, must be refused] graph gap 13/2 instead of 6
 PASS edge resistance = 7/24 for all 24 edges (weight of an edge in the uniform spanning tree)
-  h = 1/2  convexity [3.8452995 +/- 3.84e-8]   uniqueness [3.7752551 +/- 2.87e-8]
-  h = 1    convexity [2.3670068 +/- 3.82e-8]   uniqueness [2.2679492 +/- 7.58e-9]
-  h = 3/2  convexity 1.0000000   uniqueness [0.87867966 +/- 3.56e-9]
-  h = 9/5  convexity [0.20910977 +/- 2.09e-11]   uniqueness [0.076209992 +/- 2.76e-10]
-PASS h = 3/2: convexity constant >= 1 (exact: 6-3-2) and uniqueness constant > 0.878
-PASS h = 9/5: both > 0
-PASS [planted, must be refused] h = 2: convexity > 0
-  table of the bound eps(b, m) at h = 3/2
-   b=  24 m<=0    0.00127  m<=1/10 0.0140  m<=1/4  0.513  m<=1/2  2.07e+2
-   b=  26 m<=0    0.000146  m<=1/10 0.00197  m<=1/4  0.0974  m<=1/2  64.8
-   b=  28 m<=0    1.59e-5  m<=1/10 0.000261  m<=1/4  0.0174  m<=1/2  19.1
-   b=  30 m<=0    1.63e-6  m<=1/10 3.27e-5  m<=1/4  0.00294  m<=1/2  5.32
-   b=  35 m<=0    4.53e-9  m<=1/10 1.50e-7  m<=1/4  2.86e-5  m<=1/2  0.180
-   b=  40 m<=0    1.02e-11  m<=1/10 5.55e-10  m<=1/4  2.24e-7  m<=1/2  0.00493
-   b=  50 m<=0    3.23e-17  m<=1/10 4.80e-15  m<=1/4  8.67e-12  m<=1/2  2.33e-6
-   b=  60 m<=0    6.69e-23  m<=1/10 2.70e-20  m<=1/4  2.19e-16  m<=1/2  7.15e-10
-   b= 100 m<=0    1.25e-46  m<=1/10 2.75e-42  m<=1/4  8.99e-36  m<=1/2  6.47e-25
-PASS b = 26, m <= 1/10: eps < 0.0030
-PASS b = 30, m <= 1/4 : eps < 0.0040
-PASS b = 40, m <= 1/2 : eps < 0.0070
-PASS b = 50, m <= 1/2 : eps < 1e-5
-PASS bound decreasing for b >= 30 (m<=1/4), b >= 40 (m<=1/2): 10.5/b < h-m
-PASS [planted, must be refused] b = 20, m <= 1/4: eps < 0.0040
-  free energy window, flat walls: 7 log zeta(24b/7) - 7 log zeta(6b) at b = 30: [5.86494 +/- 3.86e-6]  limit 10.5 log(7/4) = [5.87597 +/- 4.23e-6]
+PASS d=2: L(L-2)(L-4) = 0
+PASS d=3: L(L-4)(L-6) = 0
+  d = 4  h = 1     convexity 2.95279  uniqueness 2.85374
+  d = 4  h = 3/2   convexity 1.69722  uniqueness 1.57590
+  d = 4  h = 2     convexity 0.454531  uniqueness 0.314442
+  d = 4  h = 21/10 convexity 0.207627  uniqueness 0.0640793
+  d = 3  h = 1/2   convexity 2.22727  uniqueness 2.15722
+  d = 3  h = 1     convexity 0.952793  uniqueness 0.853736
+  d = 3  h = 5/4   convexity 0.323477  uniqueness 0.212727
+  d = 2  h = 1/4   convexity 0.902727  uniqueness 0.853198
+  d = 2  h = 1/2   convexity 0.227265  uniqueness 0.157221
+PASS d=4: convexity >= 1.69 at h=3/2, >= 0.454 at h=2; uniqueness > 0 at h=2
+PASS d=3: convexity >= 0.95 at h=1, uniqueness > 0
+PASS d=2: convexity >= 0.22 at h=1/2, uniqueness > 0
+PASS [planted, must be refused] d=4, h = 9/4: convexity > 0
+  d = 4, h = 3/2: bound eps(b, m)
+   b= 24 m<=0    0.00127   m<=1/4  0.513     m<=1/2  2.07e+2 
+   b= 26 m<=0    0.000146  m<=1/4  0.0974    m<=1/2  64.8    
+   b= 30 m<=0    1.63e-6   m<=1/4  0.00294   m<=1/2  5.32    
+   b= 35 m<=0    4.53e-9   m<=1/4  2.86e-5   m<=1/2  0.180   
+   b= 40 m<=0    1.02e-11  m<=1/4  2.24e-7   m<=1/2  0.00493 
+   b= 50 m<=0    3.23e-17  m<=1/4  8.67e-12  m<=1/2  2.33e-6 
+  d = 4, h = 2: bound eps(b, m)
+   b= 16 m<=0    0.0203    m<=1/4  1.11      m<=1/2  60.6      m<=3/4  3.31e+3 
+   b= 18 m<=0    0.00128   m<=1/4  0.115     m<=1/2  10.4      m<=3/4  9.33e+2 
+   b= 19 m<=0    0.000305  m<=1/4  0.0352    m<=1/2  4.07      m<=3/4  4.71e+2 
+   b= 21 m<=0    1.59e-5   m<=1/4  0.00304   m<=1/2  0.579     m<=3/4  1.10e+2 
+   b= 23 m<=0    7.57e-7   m<=1/4  0.000238  m<=1/2  0.0747    m<=3/4  23.5    
+   b= 26 m<=0    6.79e-9   m<=1/4  4.51e-6   m<=1/2  0.00300   m<=3/4  2.00    
+   b= 32 m<=0    3.68e-13  m<=1/4  1.10e-9   m<=1/2  3.27e-6   m<=3/4  0.00974 
+   b= 40 m<=0    4.30e-19  m<=1/4  9.46e-15  m<=1/2  2.08e-10  m<=3/4  4.59e-6 
+   b= 50 m<=0    9.20e-27  m<=1/4  2.47e-21  m<=1/2  6.63e-16  m<=3/4  1.78e-10
+  d = 3, h = 1: bound eps(b, m)
+   b= 24 m<=0    0.0197    m<=1/8  0.396     m<=1/4  7.96    
+   b= 27 m<=0    0.00237   m<=1/8  0.0693    m<=1/4  2.03    
+   b= 32 m<=0    5.70e-5   m<=1/8  0.00311   m<=1/4  0.170   
+   b= 38 m<=0    5.11e-7   m<=1/8  5.91e-5   m<=1/4  0.00683 
+   b= 50 m<=0    2.45e-11  m<=1/8  1.27e-8   m<=1/4  6.58e-6 
+  d = 2, h = 1/2: bound eps(b, m)
+   b= 30 m<=0    0.0392    m<=1/16 0.256     m<=1/8  1.67    
+   b= 35 m<=0    0.00642   m<=1/16 0.0573    m<=1/8  0.510   
+   b= 40 m<=0    0.000960  m<=1/16 0.0117    m<=1/8  0.142   
+   b= 48 m<=0    3.98e-5   m<=1/16 0.000800  m<=1/8  0.0161  
+   b= 60 m<=0    2.69e-7   m<=1/16 1.14e-5   m<=1/8  0.000486
+PASS d=4, h=2, all b >= 18, walls with min S <= 0: eps < 0.004
+PASS d=4, h=2, all b >= 21, walls with min S <= 1/4: eps < 0.004
+PASS d=4, h=2, all b >= 26, walls with min S <= 1/2: eps < 0.004
+PASS d=4, h=2, all b >= 32, walls with min S <= 3/4: eps < 0.010
+PASS d=4, h=2, all b >= 40, walls with min S <= 3/4: eps < 5e-6
+PASS d=4, h=3/2, all b >= 30, walls with min S <= 1/4: eps < 0.003
+PASS d=3, h=1, all b >= 32, walls with min S <= 1/8: eps < 0.004
+PASS d=2, h=1/2, all b >= 48, walls with min S <= 1/16: eps < 0.001
+PASS [planted, must be refused] d=4, h=2, b = 14, m <= 1/4: eps < 0.004
+  width of the two-sided bound on log Z per cell: 10.5 log(7/4) = 5.87597
 RESULT OK

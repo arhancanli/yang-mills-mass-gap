@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Certificate for STEP.md, Theorems 1-3 (one 2^4 hypercube, 4D SU(2)). Integer and ball (arb) arithmetic only.
+# Certificate for STEP.md, Theorems 1-3 (one 2^d cell, SU(2), d = 2, 3, 4). Integer and ball (arb) arithmetic only.
 import sys
 from fractions import Fraction as Q
 from flint import arb, ctx
@@ -46,31 +46,34 @@ L2 = mul(L, L); Lp = [[alpha * L[i][j] + beta * L2[i][j] for j in range(N)] for 
 R = {Lp[i][i] + Lp[j][j] - 2 * Lp[i][j] for (i, j) in edges}
 check("edge resistance = 7/24 for all 24 edges (weight of an edge in the uniform spanning tree)", R == {Q(7, 24)})
 
-lam = lambda h: 6 - 2 * arb(h) - (arb(8) * h / 3).sqrt()     # convexity (Theorem 1)
-uni = lambda h: 6 - 2 * arb(h) - (arb(3) * h).sqrt()         # uniqueness (Theorem 2)
+for d in (2, 3):
+    N = 2 * d; L = [[(2 * d - 2) if i == j else (0 if i ^ 1 == j else -1) for j in range(N)] for i in range(N)]
+    M = mul(mul(L, shift(L, 2 * d - 2)), shift(L, 2 * d)); check("d=%d: L(L-%d)(L-%d) = 0" % (d, 2 * d - 2, 2 * d), all(v == 0 for r in M for v in r))
+# constants for the d-dimensional cell (2d spokes, graph K_{2,..,2} with d pairs, E = 2d(d-1) plaquettes, n = 2d-1 free group elements)
 def A(q): return arb(q.numerator) / q.denominator if isinstance(q, Q) else arb(q)
-for h in (Q(1, 2), Q(1), Q(3, 2), Q(9, 5)):
-    print("  h = %-4s convexity %s   uniqueness %s" % (h, lam(A(h)).str(8), uni(A(h)).str(8)))
-check("h = 3/2: convexity constant >= 1 (exact: 6-3-2) and uniqueness constant > 0.878", 6 - 3 - 2 == 1 and Q(8, 3) * Q(3, 2) == 4 and uni(A(Q(3, 2))) > arb("0.878"))
-check("h = 9/5: both > 0", lam(A(Q(9, 5))) > 0 and uni(A(Q(9, 5))) > 0)
-check("h = 2: convexity > 0", lam(arb(2)) > 0, planted=True)
+lam = lambda d, h: 2 * d - 1 - A(h) - (1 + A(h) ** 2).sqrt() - (8 * A(h) / 3).sqrt()   # convexity (Theorem 1)
+uni = lambda d, h: 2 * d - 1 - A(h) - (1 + A(h) ** 2).sqrt() - (3 * A(h)).sqrt()       # uniqueness (Theorem 2)
+for d, hs in ((4, (Q(1), Q(3, 2), Q(2), Q(21, 10))), (3, (Q(1, 2), Q(1), Q(5, 4))), (2, (Q(1, 4), Q(1, 2)))):
+    for h in hs: print("  d = %d  h = %-5s convexity %s  uniqueness %s" % (d, h, lam(d, h).str(6, radius=False), uni(d, h).str(6, radius=False)))
+check("d=4: convexity >= 1.69 at h=3/2, >= 0.454 at h=2; uniqueness > 0 at h=2", lam(4, Q(3, 2)) > arb("1.69") and lam(4, Q(2)) > arb("0.454") and uni(4, Q(2)) > 0)
+check("d=3: convexity >= 0.95 at h=1, uniqueness > 0", lam(3, Q(1)) > arb("0.95") and uni(3, Q(1)) > 0)
+check("d=2: convexity >= 0.22 at h=1/2, uniqueness > 0", lam(2, Q(1, 2)) > arb("0.22") and uni(2, Q(1, 2)) > 0)
+check("d=4, h = 9/4: convexity > 0", lam(4, Q(9, 4)) > 0, planted=True)
 
 def g(x):  # sqrt(2 pi x) e^-x I_1(x), increasing to 1
     x = arb(x); return (2 * arb.pi() * x).sqrt() * (-x).exp() * x.bessel_i(arb(1))
-def eps(b, m, h):  # bound of Theorem 3 on P(S >= h | walls), min S <= m
-    b, m, h = A(b), A(m), A(h)
-    return (arb("10.5") - b * (h - m)).exp() * (b * h / 6) ** arb("10.5") * g(6 * b) ** (-7)
-print("  table of the bound eps(b, m) at h = 3/2")
-H = Q(3, 2)
-for b in (24, 26, 28, 30, 35, 40, 50, 60, 100):
-    print("   b=%4d " % b + "  ".join("m<=%-4s %s" % (m, eps(b, m, H).str(3, radius=False)) for m in (Q(0), Q(1, 10), Q(1, 4), Q(1, 2))))
-check("b = 26, m <= 1/10: eps < 0.0030", eps(26, Q(1, 10), H) < arb("0.0030"))
-check("b = 30, m <= 1/4 : eps < 0.0040", eps(30, Q(1, 4), H) < arb("0.0040"))
-check("b = 40, m <= 1/2 : eps < 0.0070", eps(40, Q(1, 2), H) < arb("0.0070"))
-check("b = 50, m <= 1/2 : eps < 1e-5", eps(50, Q(1, 2), H) < arb("1e-5"))
-# monotone in b: d/db log = -(h-m) + 10.5/b - 7 (log g)' with g increasing
-check("bound decreasing for b >= 30 (m<=1/4), b >= 40 (m<=1/2): 10.5/b < h-m", Q(21, 60) < Q(5, 4) and Q(21, 80) < 1)
-check("b = 20, m <= 1/4: eps < 0.0040", eps(20, Q(1, 4), H) < arb("0.0040"), planted=True)
-def zeta(x): x = arb(x); return (-x).exp() * 2 * x.bessel_i(arb(1)) / x
-print("  free energy window, flat walls: 7 log zeta(24b/7) - 7 log zeta(6b) at b = 30:", (7 * (zeta(arb(720) / 7) / zeta(180)).log()).str(6), " limit 10.5 log(7/4) =", (arb("10.5") * (arb(7) / 4).log()).str(6))
+def eps(d, b, m, h):  # bound of Theorem 3 on P(S >= h | walls), min S <= m
+    n = 2 * d - 1; D = A(Q(3 * n, 2)); b, m, h = A(b), A(m), A(h)
+    return (D - b * (h - m)).exp() * (A(Q(2 * d - 1, d)) * b * h / D) ** D * g((2 * d - 2) * b) ** (-n)
+for d, h, ms, bs in ((4, Q(3, 2), (0, Q(1, 4), Q(1, 2)), (24, 26, 30, 35, 40, 50)), (4, Q(2), (0, Q(1, 4), Q(1, 2), Q(3, 4)), (16, 18, 19, 21, 23, 26, 32, 40, 50)),
+                     (3, Q(1), (0, Q(1, 8), Q(1, 4)), (24, 27, 32, 38, 50)), (2, Q(1, 2), (0, Q(1, 16), Q(1, 8)), (30, 35, 40, 48, 60))):
+    print("  d = %d, h = %s: bound eps(b, m)" % (d, h))
+    for b in bs: print("   b=%3d " % b + "  ".join("m<=%-4s %-8s" % (m, eps(d, b, m, h).str(3, radius=False)) for m in ms))
+T = [(4, 18, 0, 2, "0.004"), (4, 21, Q(1, 4), 2, "0.004"), (4, 26, Q(1, 2), 2, "0.004"), (4, 32, Q(3, 4), 2, "0.010"), (4, 40, Q(3, 4), 2, "5e-6"), (4, 30, Q(1, 4), Q(3, 2), "0.003"),
+     (3, 32, Q(1, 8), 1, "0.004"), (2, 48, Q(1, 16), Q(1, 2), "0.001")]
+for (d, b, m, h, e) in T:
+    # bound decreasing in b as soon as D/b < h-m, because g increases
+    check("d=%d, h=%s, all b >= %d, walls with min S <= %s: eps < %s" % (d, h, b, m, e), eps(d, b, m, h) < arb(e) and Q(3 * (2 * d - 1), 2) / b < Q(h) - Q(m))
+check("d=4, h=2, b = 14, m <= 1/4: eps < 0.004", eps(4, 14, Q(1, 4), 2) < arb("0.004"), planted=True)
+print("  width of the two-sided bound on log Z per cell: 10.5 log(7/4) =", (arb("10.5") * (arb(7) / 4).log()).str(6, radius=False))
 print("RESULT", "OK" if ok else "FAILED"); sys.exit(0 if ok else 1)

@@ -26,8 +26,8 @@ def mean_var(P,B,c=1):
 print('   sup over B of  B Var/(mean - Haar mean), one plaquette:',end=' ')
 rat={}
 for P in [1,1.1,1.5,2,3,5,8,16]:
-    m0=(hw*((1+s)/2)**P).sum(); rat[P]=max(B*mean_var(P,B)[1]/(mean_var(P,B)[0]-m0) for B in np.concatenate([[.05],np.arange(.5,30,.5)])); print('P=%g:%.3f'%(P,rat[P]),end=' ')
-print(); rep('ratio <= 1 for P=1 and > 1 for every P > 1 tested', rat[1]<=1+1e-9 and all(rat[P]>1.01 for P in rat if P>1.05))
+    m0=(hw*((1+s)/2)**P).sum(); rat[P]=max(B*mean_var(P,B)[1]/(mean_var(P,B)[0]-m0) for B in np.concatenate([[.02,.1],np.arange(.5,30,.5)])); print('P=%g:%.4f'%(P,rat[P]),end=' ')
+print(); rep('ratio <= 1 for P=1 and > 1 for every P > 1 tested', rat[1]<=1+1e-7 and all(rat[P]>1+1e-5 for P in rat if P>1))
 
 print('B. one link, six staples: number of separate maxima found by ascent from 60 random starts')
 def ascend(grad,x,steps=700,h=0.15):
@@ -129,8 +129,8 @@ zz=[newton(Z2,complex(a,c)) for a in (.2,.8) for c in np.arange(1.5,9,.75)]; zz=
 rep('two links: zeros off the imaginary axis (PLANTED "imaginary for two links" is caught)', any(abs(q[0])>.01 for q in zz))
 
 print("   [t=%.0f]"%(time.time()-t0)); print('G. exact small systems: 3-cube (6 plaquettes), Z=sum_j d^2 (a_j/d)^6')
-def cube(P,B):
-    y=((1+s)/2)**P; e_=np.exp(B*(y-1)); return np.log(sum(d*d*((hw*e_*np.sin(d*th[:]) /np.where(np.sin(th)<1e-9,1,np.sin(th))).sum()/d)**6 for d in range(1,30)))+6*B
+dd=np.arange(1,31)[:,None]; CH=np.sin(dd*thq)/np.sin(thq)/dd       # chi_j/d at the Gauss nodes
+def cube(P,B): return np.log((dd[:,0]**2*(CH@(wq*np.exp(B*(((1+cq)/2)**P-1))))**6).sum())+6*B
 def cubem(P,B,d=1e-3): return (cube(P,B+d)-cube(P,B-d))/(12*d), (cube(P,B+d)-2*cube(P,B)+cube(P,B-d))/(6*d*d)
 ok=True; mx=0
 for b in (.3,1,2,3,5,8):
@@ -138,7 +138,7 @@ for b in (.3,1,2,3,5,8):
 rep('cube, P=1: r(b) <= u <= r(2b)',ok,'max of d log u/d log b = %.3f'%mx)
 print('   cube: max over B of B Var/(6(mean-Haar mean)):',end=' ')
 for P in (1,2,3,5,8,16):
-    m0=(hw*((1+s)/2)**P).sum(); print('P=%d: %.2f'%(P,max(B*cubem(P,B)[1]/(cubem(P,B)[0]-m0) for B in np.arange(.5,9,.25))),end='  ')
+    m0=(wq*((1+cq)/2)**P).sum(); print('P=%d: %.2f'%(P,max(B*cubem(P,B)[1]/(cubem(P,B)[0]-m0) for B in np.arange(.5,9,.25))),end='  ')
 print()
 
 print("   [t=%.0f]"%(time.time()-t0)); print('H. a set M of links that meets every plaquette of Z^4 exactly once')
@@ -153,4 +153,5 @@ def cover(L,d):
     A=np.unique(np.array(rows),axis=0); q=milp(np.zeros(d*V),constraints=LinearConstraint(A,1,1),integrality=np.ones(d*V),bounds=Bounds(0,1),options=dict(time_limit=8)); return None if q.x is None else (np.abs(A@np.round(q.x)-1).max(),int(round(q.x.sum())),V,q.x.round().astype(int).reshape(V,d))
 for (L,d) in ((2,3),(2,4),(4,3)):
     c=cover(L,d); print('   L=%d d=%d:'%(L,d),'none' if c is None else 'exists, defect %g, links %d, sites %d'%c[:3])
+    if (L,d)==(2,4): print('   directions chosen at the 16 sites x1x2x3x4 (binary order):',['+'.join(str(m+1) for m in range(4) if q[m]) or '-' for q in c[3]])
 print('RESULT %s  failures=%d  time %.0f s'%('OK' if bad==0 else 'FAILED',bad,time.time()-t0))

@@ -17,6 +17,7 @@ GF=[(2.3,1.3593,.0028),(2.43,2.1023,.0030),(2.51,2.7590,.0073),(2.574,3.4103,.00
 SF=[(2.037,3.4564,.0032,3.7425,.0083),(2.380,3.1898,.0043,3.5000,.011),(2.840,2.9568,.0056,3.2433,.016),(3.550,2.7124,.010,3.0071,.023)] # gbar^2, b(L=5), err gbar^2, b(L=10), err
 SF2=[(6,12,2.5752,.0028,2.8485,.0032),(7,14,2.6376,.0020,2.9102,.0062)]
 PR={5:[(.6926,.00116),(.7341,.0020),(.7799,.00331),(.8301,.00519),(.885,.00812),(.945,.01314),(.9934,.02284)],6:[(.6828,.00109),(.7278,.00179),(.7768,.00294),(.8301,.00471),(.8881,.00766),(.9507,.01274),(.9953,.02068)],8:[(.7967,.00271),(.8248,.0036),(.8841,.00601),(.9474,.01066),(.9931,.01779)]}
+BOX4=[(2.0,-3.,4.),(2.2,0.,5.),(2.3,56.,6.)] # dP/db at T=4 from ../box-number/check_mc.log (another program)
 c1=11/(3*math.pi**2); c2=32*17/(96*math.pi**4)
 def two_loop_shift(b): # b' with ln(a(b)/a(b'))=ln2
     g=lambda x:(x-c2/c1*math.log(c1*x+c2))/c1
@@ -65,7 +66,7 @@ def parts(T,s,m0=None,lat=True):
     for (nl,nr,mu) in ((0,0,1),(1,0,4),(1,1,4)):
         q=nl-nr; E2=l*l+4*math.pi*(nl+nr-1/6)+(2*math.pi*q/l)**2
         w+=3*mu*np.exp(-T*Ep(math.sqrt(max(E2,1e-9))*s,k2,lat)).sum()
-    w+=6*np.exp(-T*Ep(math.sqrt(2*l*l-2*math.pi/3)*s,modes(L,1,lat),lat)).sum()*1.5
+    w+=6*np.exp(-T*Ep(math.sqrt(max(2*l*l-2*math.pi/3,1e-9))*s,modes(L,1,lat),lat)).sum()*1.5
     return g,w
 def Pm(T,s,m0=None,lat=True,fac=1.): g,w=parts(T,s,m0,lat); return 2*(g+w)*fac
 xs=brentq(lambda x:Pm(x,1.,lat=False)-TH,1.6,3.5); g,w=parts(xs,1.,lat=False)
@@ -90,15 +91,15 @@ for b,s,ds in AT3[-2:]+[(2.85,.0636,.0012)]:
 rows=[r for r in rows if r[0]>=2.2]; B=np.array([r[0] for r in rows]);LT=np.log2([r[1] for r in rows]);LL=np.log2([r[3] for r in rows]);LH=np.log2([r[4] for r in rows]);LE=np.array([r[2]/r[1]/math.log(2) for r in rows])
 from numpy.polynomial import polynomial as Po
 def bstar(y,T):
-    c=np.polyfit(B-2.5,y,3,w=1/np.maximum(LE,.004)); return brentq(lambda b:np.polyval(c,b-2.5)-math.log2(T),2.0,3.0)
+    c=np.polyfit(B-2.5,y,3,w=1/np.maximum(LE,.004)); return brentq(lambda b:np.polyval(c,b-2.5)-math.log2(T),2.12,2.95)
 # ---------- 4. direct small boxes ----------
 u=lambda b:iv(2,b)/iv(1,b)
 MC={}
 if len(sys.argv)>1:
     for l in open(sys.argv[1]):
         m=re.match(r'STEP T=(\d) b=([\d.]+).*dPdb=(-?[\d.]+) err=([\d.]+).*fac=1.000',l)
-        if m and float(m[3])>-.2: MC.setdefault(int(m[1]),{}).setdefault(float(m[2]),[]).append((float(m[3]),float(m[4])))
-LEAD={1:(24,2),2:(480,8),3:(1296,12)}
+        if m and not(m[1]=='1' and float(m[3])<0): MC.setdefault(int(m[1]),{}).setdefault(float(m[2]),[]).append((float(m[3]),float(m[4])))
+LEAD={1:(24,2),2:(480,8),3:(1296,12),4:(3072,16)}
 def fitP(T,nc):
     A,n=LEAD[T];bb=np.array(sorted(MC[T]));d=[];e=[]
     for b in bb: w=np.array([1/x[1]**2 for x in MC[T][b]]);v=np.array([x[0] for x in MC[T][b]]);d.append((w*v).sum()/w.sum());e.append(w.sum()**-.5)
@@ -109,24 +110,24 @@ def fitP(T,nc):
     c=one(d);chi=(((D(bb,c)-d)/e)**2).sum();cs=[one(d+e*rng.standard_normal(len(d))) for _ in range(60)]
     f=lambda c:brentq(lambda b:P(b,c)-TH,.02,2.6)
     bs=[f(k) for k in cs];return f(c),np.std(bs),chi,len(bb)-nc,lambda b:P(b,c),lambda b:np.std([P(b,k) for k in cs])
+for b,d,e in BOX4: MC.setdefault(4,{}).setdefault(b,[]).append((d,e))
 bst={}
 print('--- 4. direct: P = A u^n exp(c1 u^2+...), A u^n = leading strong-coupling term, c fitted to Monte Carlo dP/db')
-for T,nc in ((1,2),(2,2),(3,1),(3,2)):
+for T,nc in ((1,3),(2,2),(2,3),(3,2),(3,1),(4,1),(4,2)):
     if T in MC and len(MC[T])>=nc:
         f=fitP(T,nc);print(f'T={T} ({nc} coefficients): b*={f[0]:.4f}({f[1]:.4f}) chi2/dof {f[2]:.1f}/{f[3]}; P(1/3)={f[4](1/3):.2e} P(0.161)={f[4](.161):.2e}'); bst.setdefault(T,(f[0],f[1]))
-if 4 in MC:
-    pass
 sg=np.poly1d(np.polyfit([p[0]-2.4 for p in TEP[1:]+AT4],np.log([p[1] for p in TEP[1:]+AT4]),3,w=[p[1]/p[2] for p in TEP[1:]+AT4])); mg=np.poly1d(np.polyfit([p[0]-2.4 for p in TEP[1:]+AT4],np.log([p[3] for p in TEP[1:]+AT4]),2,w=[p[3]/p[4] for p in TEP[1:]+AT4]))
 Pmb=lambda T,b:Pm(T,math.exp(sg(b-2.4)),math.exp(mg(b-2.4)))
 for T in (3,4):
     for b in sorted(MC.get(T,{})): print(f'model against Monte Carlo T={T} b={b}: dP/db model {(Pmb(T,b+.01)-Pmb(T,b-.01))/.02:.2f}  MC '+' '.join(f'{x[0]:.2f}({x[1]:.2f})' for x in MC[T][b])+f'   P model {Pmb(T,b):.4f}')
-for T in (3,4,5): 
-    try: print(f'model b*({T}) = {brentq(lambda b:Pmb(T,b)-TH,1.95,2.6):.4f}')
-    except ValueError: pass
+mod={}
+for T in (4,5):
+    mod[T]=[brentq(lambda b:f*Pmb(T,b)-TH,1.9,2.5) for f in (1.,1.4,.7)]; print(f'model b*({T}) = {mod[T][0]:.4f} (factor 1.4 .. 0.7: {mod[T][1]:.4f} .. {mod[T][2]:.4f})')
 # ---------- 5. b*(T) and shifts ----------
 print('--- 5. b*(T) and drop per doubling')
 val={}
-for T in (4,5,6,8,10,12,16,20,24,32):
+for T in (4,5): val[T]=(mod[T][0],.03,mod[T][1],mod[T][2])
+for T in (6,8,10,12,16,20,24,32):
     v=bstar(LT,T); boot=[bstar(LT+LE*rng.standard_normal(len(LT)),T) for _ in range(200)]; lo,hi=bstar(LH,T),bstar(LL,T); val[T]=(v,np.std(boot),lo,hi)
 for T in (1,2,3):
     if T in bst: val[T]=(bst[T][0],bst[T][1],bst[T][0]-2*bst[T][1],bst[T][0]+2*bst[T][1])
@@ -145,21 +146,34 @@ def lT(b):
     if b<=val[1][0]: return 0.
     if b<=val[2][0]: return 1.
     if b<=val[3][0]: return math.log2(3)
-    if b<=2.80: return max(math.log2(3),math.log2(math.ceil(2**np.polyval(np.polyfit(B-2.5,LT,3,w=1/np.maximum(LE,.004)),b-2.5))))
+    if b<=val[4][0]: return 2.
+    if b<=val[5][0]: return math.log2(5)
+    if b<=2.80: return max(math.log2(6),math.log2(math.ceil(2**np.polyval(np.polyfit(B-2.5,LT,3,w=1/np.maximum(LE,.004)),b-2.5))))
     g=lambda x:(x-c2/c1*math.log(c1*x+c2))/c1/math.log(2); return Lt+g(b)-g(bt)
 if 3 in val:
     G=np.concatenate([np.arange(1/3,2.86,.01),np.arange(2.9,12,.1)])
     for K in (K1,K2):
-        slack=np.array([(b-1/3)/K+1-lT(b) for b in G]); i=int(slack.argmin()); print(f'drop {K}: S0=2, slack in doublings: min {slack[i]:.2f} at b={G[i]:.3f}; '+' '.join(f'b={b}: {(b-1/3)/K+1-lT(b):.1f}' for b in (1.0,1.5,2.0,2.3,2.6,2.85,4,10))+'; monotone after b=1.3: '+str(bool((np.diff(slack[G>2.35])>0).all())))
+        slack=np.array([(b-1/3)/K+1-lT(b) for b in G]); i=int(slack.argmin()); print(f'drop {K}: S0=2, slack in doublings: min {slack[i]:.2f} at b={G[i]:.3f}; '+' '.join(f'b={b}: {(b-1/3)/K+1-lT(b):.1f}' for b in (1.0,1.5,2.0,2.3,2.6,2.85,4,10)))
+        sl=[(val[T][0]-1/3)/K-math.log2(T/2) for T in sorted(val) if T>=2]; print(f'  slack at b=b*(T), T='+' '.join(f'{T}:{v:.2f}' for T,v in zip([t for t in sorted(val) if t>=2],sl)))
     print('T=1 passes only to b =',round(val[1][0],3),'< 0.161, so S0=1 fails at the start; S0=2 passes at 1/3')
     print('end-point mean drop from b down to 1/3:',{f'S0={S}':{b:round((b-1/3)/max(lT(b)-math.log2(S),1e-9),3) if lT(b)>math.log2(S)+.2 else 'inside' for b in (2.3,2.6,2.85,4,6,10,100,1000)} for S in (2,1012)})
     bb=brentq(lambda b:lT(b)-math.log2(1012),2.9,8);print(f'b*(1012) (two-loop continuation from 2.80) = {bb:.2f}, drop there {two_loop_shift(bb):.3f}')
     for lab,(p,q) in {'4->32':(4,32),'2->32':(2,32),'5->20':(5,20)}.items(): print(f'mean drop {lab}: {(val[q][0]-val[p][0])/math.log2(q/p):.3f}',end='; ')
     print()
-# ---------- 7. planted ----------
+for lab,(p,q) in {'8->32':(8,32),'6->24':(6,24)}.items(): print(f'mean drop {lab}: {(val[q][0]-val[p][0])/math.log2(q/p):.3f}',end='; ')
+print()
+print('--- 7. (Tr) at the tightest coupling b*(T): size of P(2T; b*(T)+drop) in units of 1/46 (model; T=2 from the Monte Carlo fit at T=4)')
+f4=fitP(4,2); print('  T=2:',' '.join(f'{K}: {f4[4](val[2][0]+K)/TH:.4f}({f4[5](val[2][0]+K)/TH:.4f})' for K in (K1,K2)))
+def bmod(T): return brentq(lambda b:math.log(Pmb(T,b)/TH),1.95,2.6)
+tab={}
+for T in (4,5,6,8,10,12):
+    b0=bmod(T); tab[T]={K:Pmb(2*T,b0+K)/TH for K in (K1,K2,.2575)}; print(f'  T={T} b*={b0:.4f}: '+' '.join(f'{K}: {v:.3f}' for K,v in tab[T].items()))
+# ---------- 8. planted ----------
 def verdict(pts,K,bs): s,e,_,_=shift_curve(pts,3,bs,nb=60); return bool(np.nanmin(s-2*e)>K)
 q=np.arange(2.30,2.45,.02)
 chk('[AT] tension drop > 0.172 by 2 sigma',verdict(AT3,K1,q)); chk('[AT] tension drop > 0.18 by 2 sigma',verdict(AT3,K2,q))
+chk('(Tr) with drop 0.172 and 0.18 on T=4..12 (model)',all(v[K]<1 for v in tab.values() for K in (K1,K2)))
+chk('(Tr) with the one-loop drop 0.2575 on T=4..12',all(v[.2575]<1 for v in tab.values()),planted=True)
 chk('sigma used in place of sqrt(sigma)',verdict([(b,s*s,2*s*d) for b,s,d in AT3],K1,q),planted=True)
 chk('scale falling 1.25 times faster below b=2.6',verdict([(b,.1328*(s/.1328)**1.25,d) for b,s,d in AT3],K1,q),planted=True)
 chk('published pressure within 45% of the free glueball sum for T/Tc<0.79',all(abs(math.log(p/phat(t)))<.45 for r in PR.values() for t,p in r if t<.79))
