@@ -78,7 +78,7 @@ def logs(x,J,lap,idx):                                # u = log(1-t^2)/2
 Ntr,Nte={1:(1500,4000),2:(2600,9000),3:(2200,5000)}[n]; tr=geometry(fields(Ntr)); te=geometry(fields(Nte))
 # geometry self-test by finite differences on one field
 U0=haar(1,Lk); X0=rng.normal(size=(Lk,3)); ee=1e-3
-def sh(e): a=e*X0; r=np.linalg.norm(a,axis=1,keepdims=True); return mul(np.concatenate([np.cos(r/2),np.sin(r/2)*a/r],1)[None],U0)
+def sh(e): a=e*X0; r=np.linalg.norm(a,axis=1,keepdims=True); return mul(np.concatenate([np.cos(r/2),np.sinc(r/2/np.pi)*a/2],1)[None],U0)
 def full_h(U):
     x,dx=geometry(U,False); return x[0]
 fd2=(full_h(sh(ee))+full_h(sh(-ee))-2*full_h(sh(0)))/ee**2; fd1=(full_h(sh(ee))-full_h(sh(-ee)))/(2*ee); g0=geometry(U0,False)[1][0]@X0.ravel()
@@ -103,15 +103,16 @@ def hessphi(G,c):
     x,J,lap,A,_,_=G; _,g,hs=poly(x,exf); cc=c[:-1]*sc; H=np.einsum('nki,k,nihj->nhj',g,cc,A)
     for (i,j),q in hs.items(): z=(q@cc)[:,None,None]*J[:,i,:,None]*J[:,j,None,:]; H+=z if i==j else z+np.swapaxes(z,1,2)
     return H,np.einsum('nki,k,nih->nh',g,cc,J)
-def gap(c,exg,N=30000):                               # Rayleigh-Ritz on Haar samples
-    x,dx=geometry(haar(N,Lk),False); v_,g,_=poly(x,exg); fv=poly(x,exf)[0]@(c[:-1]*sc); w=np.exp(-2*(fv-fv.min())); w/=w.sum()
-    v_=v_-w@v_; gr=np.einsum('nki,nij->nkj',g,dx) if False else None; G=np.einsum('nia,nja->nij',dx,dx); K=np.zeros((len(exg),)*2)
-    gG=np.einsum('nki,nij->nkj',g,G); K=np.einsum('n,nki,nli->kl',w,gG,g,optimize=True); Mm=np.einsum('n,nk,nl->kl',w,v_,v_,optimize=True)
-    s=1/np.sqrt(np.diag(Mm)); e=np.linalg.eigvalsh(Mm*s*s[:,None]); return geigh(K*s*s[:,None],Mm*s*s[:,None]+1e-10*np.eye(len(s)),eigvals_only=True)[:2]
+GH=geometry(haar({1:4000,2:9000,3:6000}[n],Lk))
+def gap(c,exg):                                       # strong form <B_k, L B_l>: no sampling error on an exact eigenfunction
+    x,J,lap=GH[:3]; f=poly(x,exf)[0]@(c[:-1]*sc); w=np.exp(-2*(f-f.min())); w/=w.sum(); gp=hessphi(GH,c)[1]
+    a,g=feats(x,J,lap,exg); LB=-a+2*np.einsum('nkh,nh->nk',g,gp); B=poly(x,exg)[0]; B=B-w@B; s_=1/np.sqrt(w@B**2); B=B*s_; LB=LB*s_
+    U_,e_,V_=np.linalg.svd(np.sqrt(w)[:,None]*B,full_matrices=False); k=e_>1e-6*e_[0]; T=U_[:,k].T@(np.sqrt(w)[:,None]*LB)@V_[k].T/e_[k]
+    return np.sort(np.linalg.eigvals(T).real)[:4]
 cls=[[*range(0)] for _ in range(0)]
-cap=lambda i:[b(i),t(i)]; groups=[cap(i) for i in range(n)]+[[v(i)] for i in range(n+1)]          # rails of plaquette i, rungs
+cap=lambda i:[b(i),t(i)]; groups=[cap(i) for i in range(n)]+[[v(i)] for i in range(1,n)]; groups[0]=groups[0]+[v(0)]; groups[n-1]=groups[n-1]+[v(n)]   # links joined at sites of degree 2 share a weight
 if n==1: groups=[[0,1,2,3]]
-own=[[i] for i in range(n)]+[[q for q in (i-1,i) if 0<=q<n] for i in range(n+1)]
+own=[[i] for i in range(n)]+[[i-1,i] for i in range(1,n)]
 if n==1: own=[[0]]
 def near(o,r): lo,hi=max(min(o)-r,0),min(max(o)+r,n-1); return list(range(lo,hi+1))
 loopsupp=[[i] for i in range(n)]+[list(range(i,j+1)) for i in range(n) for j in range(i+1,n)]+([[0,1,2]] if n==3 else [])
@@ -128,18 +129,27 @@ def value(R,pc,al,sg=1):
     M=R.copy(); q=0; gus=[]
     for LB,g,Pg in pc: a=al[q:q+LB.shape[1]]; q+=LB.shape[1]; gu=np.einsum('nkh,k->nh',g,a); M+=sg*(LB@a-(gu**2).sum(1))[:,None,None]*Pg; gus.append(gu)
     return M,gus
-def solve(R,pc,al=None,taus=(.5,.15,.05,.02),maxit=250):
-    K=sum(p[0].shape[1] for p in pc); s=np.concatenate([1/np.sqrt((p[0]**2).mean(0)) for p in pc]); al=np.zeros(K) if al is None else al/s
-    for tau in taus:
-        def f(z):
-            M,gus=value(R,pc,z*s); e,V=np.linalg.eigh(M); mn=e.min(); p=np.exp(-(e-mn)/tau); Z=p.sum(); p/=Z; gr=np.zeros(K); q=0
-            for (LB,g,Pg),gu in zip(pc,gus):
-                rho=np.einsum('ni,nai,nab,nbi->n',p,V,Pg,V,optimize=True); k=LB.shape[1]; gr[q:q+k]=rho@LB-2*np.einsum('n,nh,nkh->k',rho,gu,g,optimize=True); q+=k
-            return -(mn-tau*np.log(Z)),-gr*s
-        al=minimize(f,al,jac=True,method='L-BFGS-B',options=dict(maxiter=maxit,maxcor=30)).x
-    return al*s
+def solve(R,pc,al=None,taus=(.5,.1,.03,.01,.003),maxit=300,sg=1):
+    N=len(R); K=[p[0].shape[1] for p in pc]; q0=np.concatenate([[0],np.cumsum(K)]); s=np.concatenate([1/np.quantile(np.abs(p[0]),.6,axis=0) for p in pc])
+    LBs=[p[0]*s[q0[i]:q0[i+1]] for i,p in enumerate(pc)]; Gs=[(np.swapaxes(p[1],1,2)*s[q0[i]:q0[i+1]]).reshape(N*h,-1) for i,p in enumerate(pc)]
+    z=np.zeros(q0[-1]) if al is None else al/s
+    def f(z,tau):
+        M=R.copy(); gus=[]
+        for i,p in enumerate(pc): a=z[q0[i]:q0[i+1]]; gu=(Gs[i]@a).reshape(N,h); M+=sg*(LBs[i]@a-(gu**2).sum(1))[:,None,None]*p[2]; gus.append(gu)
+        e,V=np.linalg.eigh(M); mn=e.min(); q=np.exp(-(e-mn)/tau); Z=q.sum(); B=(V*(q/Z)[:,None,:])@np.swapaxes(V,1,2); gr=np.zeros(len(z))
+        for i,p in enumerate(pc): rho=(B*p[2]).sum((1,2)); gr[q0[i]:q0[i+1]]=sg*(rho@LBs[i]-2*((rho[:,None]*gus[i]).ravel()@Gs[i]))
+        return -(mn-tau*np.log(Z)),-gr
+    for tau in taus: z=minimize(f,z,args=(tau,),jac=True,method='L-BFGS-B',options=dict(maxiter=maxit,maxcor=40)).x
+    return z*s
+def start(pc,r):                                      # rails start at w = sin(theta) of their own plaquette (exact for n = 1 at g = infinity)
+    out=[]
+    for gi,p in enumerate(pc):
+        a=np.zeros(p[0].shape[1]); pl=near(own[gi],r)
+        for q in own[gi]: a[len(a)-len(pl)+pl.index(q)]=.98 if len(own[gi])==1 else .3
+        out.append(a)
+    return np.concatenate(out)
 if __name__=='__main__':
-    deg={1:8,2:5,3:3}[n]; g2s={1:(1e6,8,4,2,1,.5),2:(1e6,8,4,2,1.4,1),3:(1e6,4,2)}[n]; c=np.zeros(len(exf)+1); xo=0.
+    deg={1:8,2:5,3:3}[n]; g2s={1:(1e6,8,4,2,1,.5),2:(1e6,8,4,2,1.4,1),3:(1e6,4,2)}[n]; c=np.zeros(len(exf)+1); xo=0.; warm={}
     if len(sys.argv)>2: g2s=[float(z) for z in sys.argv[2].split(',')]
     WFr={r:(weightfeats(tr,r,deg),weightfeats(te,r,deg)) for r in range(n)}
     for g2 in g2s:
@@ -147,7 +157,7 @@ if __name__=='__main__':
         for z in np.linspace(xo,xc,1+int(np.ceil((xc-xo)/.5)))[1:]: c,rs=vacuum(z,c)
         xo=xc; lam=gap(c,exps({1:6,2:3,3:2 if n<3 else 3}[n],range(m),cost)); s=f'g^2={g2:9.4g} x={xc:.4g} residual {rs:.1e} e0 {c[-1]:.5f} gap {lam[0]:.4f},{(lam[1] if len(lam)>1 else 0):.3f} |'
         for r in range(n):
-            R,pc=pieces(tr,c,WFr[r][0]); Rt,pt=pieces(te,c,WFr[r][1]); al=solve(R,pc); a=np.linalg.eigvalsh(value(R,pc,al)[0]).min(); bt=np.linalg.eigvalsh(value(Rt,pt,al)[0]).min(axis=1)
+            R,pc=pieces(tr,c,WFr[r][0]); Rt,pt=pieces(te,c,WFr[r][1]); al=warm[r]=solve(R,pc,warm.get(r,start(pc,r)),(.5,.1,.03,.01,.003) if r not in warm else (.03,.01,.003)); a=np.linalg.eigvalsh(value(R,pc,al)[0]).min(); bt=np.linalg.eigvalsh(value(Rt,pt,al)[0]).min(axis=1)
             s+=f' range {r}: mu {a:.3f} fresh {bt.min():.3f} (0.1% {np.quantile(bt,.001):.3f})'
             if r==0: s=s.replace('|',f'| no weights {np.linalg.eigvalsh(Rt).min():.3f};',1)
         print(s,f'[{time.time()-t00:.0f}s]',flush=True)

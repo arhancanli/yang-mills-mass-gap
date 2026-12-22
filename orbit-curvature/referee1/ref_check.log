@@ -1,0 +1,50 @@
+--- A. Lemma 1 on two graphs
+PASS (i) two plaquettes, all gauge transformations  S 68.5466517/68.5466517  Q 79.6188853/79.6188853  |D*X| 4.7e-11
+PASS planted: M without the 1/2; Q=2S; Q=S  ratios 4.000 1.722 0.861
+PASS trace of vertical Hess f = <grad log v, grad f>  
+PASS (iii) - Hess log v = (ii)  2.652267 = 2.652267; plain Ricci 0.884325
+PASS planted: + Hess log v; plain Ricci  errors 3.5359 1.7679, against 1.7e-07 for the true statement
+PASS (i) K4, one frozen site  S 1.7341013/1.7341013  Q 3.1458399/3.1458399  |D*X| 9.5e-12
+PASS planted: M without the 1/2; Q=2S; Q=S  ratios 4.000 1.102 0.551
+PASS trace of vertical Hess f = <grad log v, grad f>  
+PASS (iii) - Hess log v = (ii)  1.168902 = 1.168902; plain Ricci 1.162109
+PASS planted: + Hess log v; plain Ricci  errors 0.0136 0.0068, against 5.1e-08 for the true statement
+--- B. Theorem 1
+PASS constants  G0 0.252731 0.086064 S 0.338795 Q 0.677591
+PASS (d) heat kernel factor and tail at the flat field  sup 1.3080, l x tail 0.0925
+PASS torus 3^3 Haar  S per link 0.2364..0.2651; one link S 0.2573 Q 0.4299; tail l=2 0.0000
+PASS torus 3^3 weak  S per link 0.3245..0.4029; one link S 0.3644 Q 0.6073; tail l=2 0.0000
+PASS box 6^3 Haar  S per link 0.2176..0.2540; one link S 0.2215 Q 0.3753; tail l=2 0.0000
+PASS box 6^3 flat  S per link 0.2276..0.2775; one link S 0.2276 Q 0.3859; tail l=2 0.0009
+PASS box 6^3 weak  S per link 0.2179..0.2546; one link S 0.2210 Q 0.3744; tail l=2 0.0000
+PASS planted: lower 0.25, upper 0.30  
+   random descent, period 3: smallest S on one link 0.2229 (bound 0.2)
+PASS lower constant survives descent  
+   random descent, period 2: smallest S on one link 0.1667 (bound 0.2, hypothesis period >= 3 not met)
+--- C. Theorem 3, the flow
+PASS axis returns after one turn, angle moves by 2t  
+PASS Haar goes to Haar x sin^2(theta-2t)/sin^2(theta)  z=-1.40
+PASS planted: flow preserves Haar measure  z=-346.3
+   step (2): exact 4(1/2+Qmax)(2pi)^2/2 = 92.979, printed 93.1, used 93; 8 pi^2 = 78.957
+   step (4): ball constant 0.0252 (used 0.0243); -2 log Z <= |P|(22.87 + 6 log(1/g^2)), so E_0 <= |P|(23.62 + 6 log); printed 47 + 12 log
+--- D. one plaquette, one frozen site: quotient = unit 3-sphere
+PASS 1/2+Q=2 on the quotient  S radial 0.8750..0.8750, tangential 0.8750..0.8750
+PASS   Hess F at U_p=-1 is (4/3g^2)(E_0-8/g^2) and <= -16/(3g^4)  -0.0842, direct -0.0842, bound -0.0833
+PASS g^2=8  lambda_1 3.0008; scalar form with Q 2.0009 (pointwise 1.916), with S 1.3759 (pointwise 1.291); my weights with S 1.3674; Thm 2: 0.001 <= 1.002
+PASS   Hess F at U_p=-1 is (4/3g^2)(E_0-8/g^2) and <= -16/(3g^4)  -0.3472, direct -0.3471, bound -0.3333
+PASS g^2=4  lambda_1 3.0124; scalar form with Q 2.0150 (pointwise 1.653), with S 1.3900 (pointwise 1.028); my weights with S 1.3444; Thm 2: 0.013 <= 1.029
+PASS   Hess F at U_p=-1 is (4/3g^2)(E_0-8/g^2) and <= -16/(3g^4)  -1.5422, direct -1.5417, bound -1.3333
+PASS g^2=2  lambda_1 3.1816; scalar form with Q 2.2216 (pointwise 0.458), with S 1.5966 (pointwise -0.167); my weights with S 1.4357; Thm 2: 0.196 <= 1.426
+PASS   Hess F at U_p=-1 is (4/3g^2)(E_0-8/g^2) and <= -16/(3g^4)  -7.5557, direct -7.5481, bound -5.3333
+PASS g^2=1  lambda_1 4.5012; scalar form with Q 3.8591 (pointwise -5.556), with S 3.2341 (pointwise -6.181); my weights with S 2.3630; Thm 2: 1.923 <= 4.538
+PASS   Hess F at U_p=-1 is (4/3g^2)(E_0-8/g^2) and <= -16/(3g^4)  -35.5480, direct -35.3949, bound -21.3333
+PASS g^2=0.5  lambda_1 8.3330; scalar form with Q 7.9485 (pointwise -33.548), with S 7.3235 (pointwise -34.173); my weights with S -7.2101; Thm 2: 6.301 <= 12.654
+--- D2. short proof of Theorem 3: links +-1 with every plaquette -1, and |E| <= 2|P|
+PASS field exists, |E|<=2|P|  
+--- E. Theorem 4, the per-link integration by parts, by finite differences
+PASS link 1  int |nabla_i X_l|^2 6.035065 = int (Lw/w)|X_l|^2 0.279669 + remainder 5.755396
+PASS link 2  int |nabla_i X_l|^2 4.589838 = int (Lw/w)|X_l|^2 -0.391082 + remainder 4.980919
+PASS link 3  int |nabla_i X_l|^2 4.589838 = int (Lw/w)|X_l|^2 0.268734 + remainder 4.321104
+PASS link 4  int |nabla_i X_l|^2 6.035065 = int (Lw/w)|X_l|^2 -0.134049 + remainder 6.169114
+PASS planted: opposite sign of Lw/w breaks the identity  
+RESULT OK 38 s

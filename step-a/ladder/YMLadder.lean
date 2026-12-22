@@ -100,7 +100,7 @@ theorem transport_zero (hρ : Continuous ρ) {T0 : ℕ} (hT0 : 1 ≤ T0) :
 
 /-- The gap from a passing box of size at most `C exp (b/κ)`, on every box with transverse sides
 at least `2T` that differ by a factor of at most two; the bound does not depend on the sides. -/
-theorem gap_of_size (hρ : Continuous ρ) {b : ℝ} (hb : 0 ≤ b) {κ C : ℝ} (hC : 0 < C)
+theorem gap_of_size (hρ : Continuous ρ) {b : ℝ} (hb : 0 ≤ b) {κ C : ℝ}
     {T : ℕ} (hT : 1 ≤ T) (hTC : (T : ℝ) ≤ C * Real.exp (b / κ))
     (h : boxNumber ρ dU T b ≤ 1 / 46) {w : Fin 3 → ℕ} (h1 : ∀ j, 2 * T ≤ w j)
     (h2 : ∀ i j, w i ≤ 2 * w j) {x : ℕ → ℝ} (hx : IsTransferWeights ρ dU b w x)
@@ -128,11 +128,10 @@ theorem gap_of_transport (hρ : Continuous ρ) {κ : ℝ} (hκ : 0 < κ) {T0 : �
     ∀ w : Fin 3 → ℕ, (∀ j, 2 * boxSize κ T0 b ≤ w j) → (∀ i j, w i ≤ 2 * w j) →
       ∀ x, IsTransferWeights ρ dU b w x → ∀ i, 1 ≤ i →
         x i ≤ Real.exp (-(0.0109 / (2 * T0) * Real.exp (-(b / κ)))) * x 0 := by
-  have hT' : (0 : ℝ) < T0 := by exact_mod_cast hT0
   have h1 := passes_boxSize hT0 hκ (by positivity) (boxNumber_double hρ)
     (boxNumber_small hρ hT0) H hb
   exact ⟨boxSize_le hκ hb, h1, fun w hw1 hw2 x hx i hi =>
-    gap_of_size hρ hb (by positivity) (one_le_boxSize hT0) (boxSize_le hκ hb) h1 hw1 hw2 hx hi⟩
+    gap_of_size hρ hb (one_le_boxSize hT0) (boxSize_le hκ hb) h1 hw1 hw2 hx hi⟩
 
 /-- **Sum over all higher weights** on the cubes of side `2^(k+1) T`, for times at least `2^k T`,
 `T = boxSize κ T0 b`, under the same single hypothesis. -/
@@ -169,7 +168,7 @@ theorem gap_on_orbits (hρ : Continuous ρ) {κ : ℝ} (hκ : 0 < κ) {T0 : ℕ}
     calc _ ≤ 2 ^ 0 * Real.exp (b / κ) * (T0 : ℝ) :=
           mul_le_mul_of_nonneg_right (two_pow_le hκ h3) hT'.le
       _ = _ := by ring
-  exact ⟨h2, h1, fun w hw1 hw2 x hx i hi => gap_of_size hρ hb hT'
+  exact ⟨h2, h1, fun w hw1 hw2 x hx i hi => gap_of_size hρ hb
     (Nat.mul_pos (by positivity) hT0) h2 h1 hw1 hw2 hx hi⟩
 
 /-- **Transport on orbits, two hypotheses, all couplings `0 ≤ b ≤ M`.**
@@ -187,10 +186,9 @@ theorem gap_of_orbit_transport (hρ : Continuous ρ) {κ B M : ℝ} (hκ : 0 < �
     ∀ w : Fin 3 → ℕ, (∀ j, 2 * boxSize κ T0 b ≤ w j) → (∀ i j, w i ≤ 2 * w j) →
       ∀ x, IsTransferWeights ρ dU b w x → ∀ i, 1 ≤ i →
         x i ≤ Real.exp (-(0.0109 / (2 * T0) * Real.exp (-(b / κ)))) * x 0 := by
-  have hT' : (0 : ℝ) < T0 := by exact_mod_cast hT0
   have h1 := passes_of_orbitTransport hT0 hκ hB (boxNumber_double hρ) base H hb hM
   exact ⟨boxSize_le hκ hb, h1, fun w hw1 hw2 x hx i hi =>
-    gap_of_size hρ hb (by positivity) (one_le_boxSize hT0) (boxSize_le hκ hb) h1 hw1 hw2 hx hi⟩
+    gap_of_size hρ hb (one_le_boxSize hT0) (boxSize_le hκ hb) h1 hw1 hw2 hx hi⟩
 
 /-- **What transport on orbits is, for the Wilson theory.**  Under the same base hypothesis it holds
 if and only if for every `j` the box `2^j T0` passes on the whole range
@@ -222,12 +220,12 @@ theorem gap_of_chains (hρ : Continuous ρ) {κ : ℝ} (hκ : 0 < κ) (c : ℕ) 
     ∀ w : Fin 3 → ℕ, (∀ j, 2 * T ≤ w j) → (∀ i j, w i ≤ 2 * w j) →
       ∀ x, IsTransferWeights ρ dU b w x → ∀ i, 1 ≤ i →
         x i ≤ Real.exp (-(0.0109 / (2 ^ c * T0) * Real.exp (-(b / κ)))) * x 0 := by
-  have hT' : (0 : ℝ) < T0 := by exact_mod_cast hT0
   obtain ⟨n, h1, h2⟩ := passes_of_chains hκ c (boxNumber_small hρ hT0) H hb
   have hT : 1 ≤ 2 ^ n * T0 := Nat.mul_pos (by positivity) hT0
   exact ⟨2 ^ n * T0, hT, h2, h1, fun w hw1 hw2 x hx i hi =>
-    gap_of_size hρ hb (by positivity) hT h2 h1 hw1 hw2 hx hi⟩
+    gap_of_size hρ hb hT h2 h1 hw1 hw2 hx hi⟩
 
+omit [dU.IsMulLeftInvariant] in
 /-- For the Wilson theory a chain of `n ≥ 1` steps ending at `b` exists exactly when the box
 `2^n T0` passes at `b`: the averaged form is the length bound itself in other words. -/
 theorem chain_iff_box (hρ : Continuous ρ) {T0 n : ℕ} (hT0 : 1 ≤ T0) (hn : 1 ≤ n) {b : ℝ} :

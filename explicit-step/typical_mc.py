@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # How often do thermal walls lie in the region of STEP.md? 4D SU(2) Wilson heat bath on 4^4, cold start (floating point, evidence only).
 import numpy as np, time
-rng = np.random.default_rng(3); L = 4; R = 6; t0 = time.time()
+import sys; rng = np.random.default_rng(3); L = 4; R = 6; t0 = time.time(); sys.stdout.reconfigure(line_buffering=True)
 def mul(a, b):
     return np.stack([a[..., 0]*b[..., 0]-a[..., 1]*b[..., 1]-a[..., 2]*b[..., 2]-a[..., 3]*b[..., 3], a[..., 0]*b[..., 1]+a[..., 1]*b[..., 0]+a[..., 2]*b[..., 3]-a[..., 3]*b[..., 2],
                      a[..., 0]*b[..., 2]+a[..., 2]*b[..., 0]+a[..., 3]*b[..., 1]-a[..., 1]*b[..., 3], a[..., 0]*b[..., 3]+a[..., 3]*b[..., 0]+a[..., 1]*b[..., 2]-a[..., 2]*b[..., 1]], -1)

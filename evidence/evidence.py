@@ -1,5 +1,6 @@
 # Published SU(2) data against (Tr). Floating point; evidence, NOT proof.  python -I evidence.py [run_a.log]
 import sys, math, re, numpy as np
+import warnings; warnings.filterwarnings("ignore")
 from scipy.special import iv, kn
 from scipy.optimize import brentq, least_squares
 rng=np.random.default_rng(7); TH=1/46; K1,K2=0.172,0.18

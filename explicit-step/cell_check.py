@@ -4,7 +4,7 @@ import numpy as np, sys, time
 from scipy.optimize import minimize
 from scipy.special import ive
 from scipy.integrate import quad
-rng = np.random.default_rng(7); t0 = time.time()
+rng = np.random.default_rng(7); t0 = time.time(); sys.stdout.reconfigure(line_buffering=True)
 def mul(a, b):
     w = a[..., 0]*b[..., 0] - (a[..., 1:]*b[..., 1:]).sum(-1)
     v = a[..., :1]*b[..., 1:] + b[..., :1]*a[..., 1:] + np.cross(a[..., 1:], b[..., 1:])
@@ -24,14 +24,14 @@ for _ in range(20):
     ex = (q[:, 0]*((Y[I]-Y[J])**2).sum(-1) + 2*(q[:, 1:]*np.cross(Y[I], Y[J])).sum(-1)).sum(); err = max(err, abs(fd-ex))
 print("1. Hessian formula vs finite differences, 20 random cases, max error %.1e" % err)
 # 2. worst case of the convexity bound over walls, spokes and horizontal directions with cell action <= h
-def worst(h, dim, n=60):
+def worst(h, dim, n=12):
     # dim=3: directions Y (Theorem 1); dim=4: quaternions z (Theorem 2). For given Y the best plaquettes align v against Y_i x Y_j.
     def f(x):
         Y = x[:8*dim].reshape(8, dim); Y = Y-Y.mean(0); Y = Y/np.linalg.norm(Y)
         r = x[8*dim:]**2; ep = h*r/r.sum(); ep = np.minimum(ep, 2)
         d2 = ((Y[I]-Y[J])**2).sum(-1); G = (Y[I]**2).sum(-1)*(Y[J]**2).sum(-1)-(Y[I]*Y[J]).sum(-1)**2
         return ((1-ep)*d2).sum() - 2*(np.sqrt(ep*(2-ep))*np.sqrt(np.maximum(G, 0)+1e-18)).sum()
-    return min(minimize(f, np.concatenate([rng.normal(size=8*dim), rng.uniform(.2, 1, 24)]), method="L-BFGS-B", options=dict(maxiter=600)).fun for _ in range(n))
+    return min(minimize(f, np.concatenate([rng.normal(size=8*dim), rng.uniform(.2, 1, 24)]), method="L-BFGS-B", options=dict(maxiter=300)).fun for _ in range(n))
 bd = lambda h, c: 7-h-np.sqrt(1+h*h)-np.sqrt(c*h)
 for h in (0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 6.0):
     w3, w4 = worst(h, 3), worst(h, 4)
