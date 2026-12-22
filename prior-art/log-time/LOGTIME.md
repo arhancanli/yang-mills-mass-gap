@@ -151,3 +151,9 @@ Program B checks the finite steps on random or exact data, each with a false var
 - Next: (1) referee sections 3 to 5; (2) in the paper, one sentence after hypothesis (b): "A weaker sufficient condition is due to SYLforge"; (3) no lattice work should be aimed at (LT) instead of (a), except for groups or tests in which hidden levels spoil the box number.
 
 Files: check_logtime_a.py, check_logtime_b.py with .log (RESULT OK, under half a minute each). Run: python -I check_logtime_a.py; python -I check_logtime_b.py.
+
+## Revision 1 (23 Dec 2026, coordinator, after referee1/REPORT.md). This replaces the earlier text where they differ.
+Referee 1 (internal AI, on a different model from the author, own program): no false mathematical step in sections 3 to 5, relative to C0 to C7. The complex-shift step is certified relative to C7. The referee worked from this file's account of the SYLforge draft, not from the draft. Seven places have exact replacement texts (G1 to G7 in the report). The two real slips:
+1. **Proposition 2:** the factor "1 + o(1)" should be e^((3 - alpha)/c). The inequality itself stands.
+2. **Section 5, bullet on the convergence of Q_N:** Theorem V is misread; "s_j a multiple of four" is not enough.
+**Corollary 4** is certified relative to TWO_CUTOFFS.md (Revision 1, Lemma 3'), UNEQUAL.md (Revision 1) and four read-offs for unequal sides (RO1 to RO4) that nobody else has checked. Section 4, Proposition 1 (iii) and section 3, steps 5 and 6 were not attacked.

@@ -1,5 +1,3 @@
-./explicit-step/effective-action/referee1/second_order_mc.py:83: RuntimeWarning: invalid value encountered in divide
-  worst=max(worst,(lhs/rhs).max()); ln=abs(np.sqrt((v**2).sum(-1))-np.sqrt((Psi[pick]**2).sum(-1))).max()
-B. j=1: largest (|2 Vec V^(1/2)| - |Psi|)/sum R c^2 by plane: {(3, 0): np.float64(0.057377792807229815), (0, 3): np.float64(0.03367193227451779), (2, 1): np.float64(0.03481538035050833)}   3 s
-B. j=2: largest (|2 Vec V^(1/2)| - |Psi|)/sum R c^2 by plane: {(3, 0): np.float64(0.0133751508490948), (0, 3): np.float64(0.024242173144180455), (2, 1): np.float64(0.017340860883022533)}   22 s
+B. j=1: largest (|2 Vec V^(1/2)| - |Psi|)/sum R c^2 by plane: {(3, 0): 0.0574, (0, 3): 0.0337, (2, 1): 0.143}   2 s
+B. j=2: largest (|2 Vec V^(1/2)| - |Psi|)/sum R c^2 by plane: {(3, 0): 0.0134, (0, 3): 0.0242, (2, 1): 0.0173}   23 s
   [planted] R/100: refused   RESULT OK

@@ -64,9 +64,15 @@ class Ring:
         for m in ms:
             for kind,f in (('w',c),('c',np.ones(s.Nq))): A=np.zeros((4,s.Nq)); A[m]=eps*f; conf[m,kind]=s.setup(A)
         conf['0']=s.setup(np.zeros((4,s.Nq))); tot=0; G={k:0. for k in conf}
+        # reflection k_r -> -k_r is a symmetry for r not in {q, m}; for r = m it changes the sign of the wave, so both signs of eps are averaged
+        for m in ms:
+            for kind,f in (('w',c),('c',np.ones(s.Nq))): A=np.zeros((4,s.Nq)); A[m]=-eps*f; conf[m,kind+'-']=s.setup(A)
+        G={k:0. for k in conf}
         for ks in itertools.product(half,repeat=3):
             wt=np.prod([a[1] for a in ks]); k=np.zeros(4); k[tr]=[a[0] for a in ks]; tot+=wt
             for z,S in conf.items(): G[z]+=wt*s.gamma(S,k)
+        for m in ms:
+            for kind in 'wc': G[m,kind]=.5*(G[m,kind]+G[m,kind+'-'])
         out={}
         for m in ms:
             val=lambda kind:(G[m,kind]-G['0'])/tot-2*np.log(np.cos(conf[m,kind][0])).sum(); F=eps*(np.roll(c,-1)-c); cl=(np.tile(s.wt,s.Nq)*conf[m,'w'][1].ravel()**2).sum()/(F**2).sum()
@@ -82,4 +88,4 @@ if __name__=='__main__':
     if a=='p':                                # complete step, one grid, chosen (q: polarisations)
         Nt,Nq=int(sys.argv[2]),int(sys.argv[3]); qs=[int(c) for c in sys.argv[4]] if len(sys.argv)>4 else [0,1,2]
         for q in qs:
-            v=Ring(range(4),q,Nq).shift({0:[1,2,3],1:[0,2,3],2:[0,1,3],3:[0,1,2]}[q],Nt); print('complete step Nt=%d Nq=%d, wave along %d: '%(Nt,Nq,q)+'  '.join('plane %d%d %.5f'%(min(m,q),max(m,q),x[0]) for m,x in v.items())+'  (constant V: %.1e)'%list(v.values())[0][2],' %.0f s'%(time.time()-t0),flush=True)
+            v=Ring(range(4),q,Nq).shift([int(c) for c in sys.argv[5]] if len(sys.argv)>5 else {0:[1,2,3],1:[0,2,3],2:[0,1,3],3:[0,1,2]}[q],Nt); print('complete step Nt=%d Nq=%d, wave along %d: '%(Nt,Nq,q)+'  '.join('plane %d%d %.5f'%(min(m,q),max(m,q),x[0]) for m,x in v.items())+'  (constant V: %.1e)'%list(v.values())[0][2],' %.0f s'%(time.time()-t0),flush=True)

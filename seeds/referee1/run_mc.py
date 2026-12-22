@@ -4,7 +4,7 @@ import sys, os, subprocess, numpy as np
 from scipy.special import iv
 b=float(sys.argv[1]); SC=float(sys.argv[2]); u=lambda s: iv(2,s)/iv(1,s)
 def lat(mode,sides,bb,s,n,seed):
-    o=subprocess.run([os.environ['LAT'],*mode.split(),str(len(sides)),*map(str,sides),repr(bb),repr(s),str(int(n)),str(seed)],capture_output=True,text=True,check=True).stdout.split()
+    o=subprocess.run([os.environ['LAT'],*mode.split(),str(len(sides)),*map(str,sides),repr(float(bb)),repr(float(s)),str(int(n)),str(seed)],capture_output=True,text=True,check=True).stdout.split()
     return float(o[0]),float(o[1]),int(o[2])
 def integ(mode,sides,upd,seed,kind,nodes=6):
     x,w=np.polynomial.legendre.leggauss(nodes); lo=-b if kind=='tw' else 0.; X=lo+(b-lo)*(x+1)/2; W=w*(b-lo)/2; nl=len(sides)*int(np.prod(sides)); tot=0; var=0

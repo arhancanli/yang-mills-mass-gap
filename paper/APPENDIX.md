@@ -173,7 +173,7 @@ All dates are of 2026 and are those of the documents or of public records. None 
 | 12 Dec | H. T. Rajabu | b <= 0.45: a uniform gap on periodic boxes; log of the ratio in our P below 0.022 for time sides from 460 on | Second-hand |
 | 16 Dec | J. C. da Silva Junior, Zenodo 25303933 | b <= 0.6246: abs(P(L)) <= 983370240 L^4 exp(-(floor(L/4) - 1)/100000), so our test for L from about 4 x 10^7 | Abstract, contents, README |
 | 17 Dec | "Sonny", Zenodo 25389881 | b <= 0.5325 on boxes | Abstract |
-| 22 Dec | This work | b <= 0.515, box side 65536; b <= 0.77, box 2 x 4^3, by Francescato's method | |
+| 22 Dec | This work | b <= 0.515, box side 65536; b <= 0.685, box side 131072; b <= 0.77, box 2 x 4^3, by Francescato's method (status of each: section 8) | |
 
 **Related.** A. Francescato, Zenodo 10.5281/zenodo.25188355 and github.com/altair-veyr/su2-3d-lattice-gap (9 to 22 Dec): certified gap for SU(2) in three dimensions for b <= 2 from small slices, and a counter-model to a rule like transport. T. Misumi, arXiv:2612.00849 (1 Dec): a lattice gap at weak coupling on a twisted torus with a fixed number of sites. H. Shen, arXiv:2611.39042 (28 Nov): a gap when only disjoint planes have a large coupling; its abstract calls the gap at every coupling open.
 
@@ -198,7 +198,7 @@ SU(2), Wilson action b sum_p (1 - Re U_p) with U_p a unit quaternion, b = 4/g^2.
 - *Computed only:* on 4^4 the Hessian of the complete step is positive at 6 of 8 thermal fields at b = 12 and at 8 of 8 at b = 14. An earlier estimate of the coupling at which a repeated step might close had no support and is withdrawn.
 
 **G.4 Tails** (explicit-step/energy-bound/ENERGY.md, Revision 1; one internal referee).
-- *Plaquettes as if independent.* On every torus, for every b > 0 and all numbers 0 <= nu_p < b: E exp(sum_p nu_p s_p) <= prod_p zeta(b - nu_p)/zeta(b), with s_p = 1 - Re U_p and zeta(x) the integral of e^(-x(1 - Re q)) over SU(2). A link is irregular in the sense of G.3 if one of 25 fine plaquettes near it has an angle above a cap; this has probability below 0.01 from b = 6980 for the cap 0.06 and from b = 1745 for the cap 0.12.
+- *Plaquettes as if independent.* On every torus, for every b > 0 and all numbers 0 <= nu_p < b: E exp(sum_p nu_p s_p) <= prod_p zeta(b - nu_p)/zeta(b), with s_p = 1 - Re U_p and zeta(x) the integral of e^(-x(1 - Re q)) over SU(2). A link is irregular in the sense of G.3 only if one of 25 fine plaquettes near it has an angle above a cap; this has probability below 0.01 from b = 6980 for the cap 0.06 and from b = 1745 for the cap 0.12.
 - *After one complete midpoint step* (sides divisible by 4): P(angle of a block plaquette >= th) <= 4 x 10^-4 from b = 17700, 6400, 2400 for th = 0.06, 0.12, 0.25; for sets, at most 0.01^abs(Y) from b = 80000, 29000, 9500.
 - For U(1) there is a bound for all steps j <= b/41. For SU(2) and general j the bound is open.
 

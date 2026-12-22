@@ -80,7 +80,7 @@ if __name__=='__main__':
                     v=two_half(plaq(W,e,m)); pick=tuple(slice(None,None,L) for _ in range(4)); lhs=np.sqrt((v**2).sum(-1))-np.sqrt((Psi[pick]**2).sum(-1)); rhs=np.zeros(lhs.shape)
                     for i in range(6):
                         for Z in np.argwhere(Rc.R[i]>0): rhs=rhs+Rc.R[i][tuple(Z)]*at(c2[i],Z)[pick]
-                    worst=max(worst,(lhs/rhs).max()); ln=abs(np.sqrt((v**2).sum(-1))-np.sqrt((Psi[pick]**2).sum(-1))).max()
-                rows[e,m]=worst; ok&=worst<1
+                    worst=max(worst,np.where(rhs>1e-13,lhs/np.maximum(rhs,1e-13),0).max()); ok&=(lhs-rhs).max()<1e-13
+                rows[e,m]=round(float(worst),4); ok&=worst<1
             print('B. j=%d: largest (|2 Vec V^(1/2)| - |Psi|)/sum R c^2 by plane:'%j,rows,'  %.0f s'%(time.time()-t0),flush=True)
         print('  [planted] R/100:','refused' if max(rows.values())>.01 else 'NOT refused','  RESULT','OK' if ok else 'NOT OK')

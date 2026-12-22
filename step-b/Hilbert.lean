@@ -27,6 +27,72 @@ open scoped ComplexConjugate InnerProductSpace NNReal
 
 noncomputable section
 
+/-- A bounded operator that fixes a unit vector `Ω` and has norm at most `q` after the component
+along `Ω` is removed has its spectrum in `{1} ∪ {|z| ≤ q}`. -/
+lemma spectrum_of_gap {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
+    {A : V →L[ℂ] V} {w : V} (hw : ‖w‖ = 1) (hA : A w = w) {q : ℝ} (hq : 0 < q)
+    (hgap : ∀ v, ‖A (v - ⟪w, v⟫_ℂ • w)‖ ≤ q * ‖v‖) :
+    spectrum ℂ A ⊆ insert 1 (Metric.closedBall 0 q) := by
+  intro z hz
+  by_contra hcon
+  rw [Set.mem_insert_iff, not_or, mem_closedBall_zero_iff, not_le] at hcon
+  obtain ⟨hz1, hz2⟩ := hcon
+  refine hz ?_
+  have hz0 : z ≠ 0 := norm_pos_iff.mp (hq.trans hz2)
+  -- the projection on `w` and the rest
+  let P : V →L[ℂ] V := (innerSL ℂ w).smulRight w
+  have hP : ∀ v, P v = ⟪w, v⟫_ℂ • w := fun v => rfl
+  let B : V →L[ℂ] V := A - P
+  have hB : ∀ v, B v = A (v - ⟪w, v⟫_ℂ • w) := fun v => by
+    rw [map_sub, map_smul, hA]; rfl
+  have hBn : ‖B‖ ≤ q := ContinuousLinearMap.opNorm_le_bound _ hq.le fun v => by
+    rw [hB]; exact hgap v
+  have hww : ⟪w, w⟫_ℂ = 1 := by rw [inner_self_eq_norm_sq_to_K, hw]; simp
+  have hBP : B * P = 0 := by
+    ext v
+    change B (P v) = 0
+    rw [hB, hP, inner_smul_right, hww, mul_one, sub_self, map_zero]
+  have hPP : P * P = P := by
+    ext v
+    change P (P v) = P v
+    rw [hP (P v), hP v, inner_smul_right, hww, mul_one]
+  have hres : IsUnit (algebraMap ℂ (V →L[ℂ] V) z - B) := by
+    have h1 : ‖(1 : V →L[ℂ] V)‖ ≤ 1 := ContinuousLinearMap.norm_id_le
+    have h2 : ‖B‖ * ‖(1 : V →L[ℂ] V)‖ < ‖z‖ :=
+      calc ‖B‖ * ‖(1 : V →L[ℂ] V)‖ ≤ ‖B‖ * 1 := mul_le_mul_of_nonneg_left h1 (norm_nonneg B)
+        _ ≤ q := by rwa [mul_one]
+        _ < ‖z‖ := hz2
+    have h3 : z ∈ resolventSet ℂ B := spectrum.mem_resolventSet_of_norm_lt_mul h2
+    exact h3
+  have hz1' : z - 1 ≠ 0 := sub_ne_zero.mpr hz1
+  have h0 : (z - 1)⁻¹ - z⁻¹ - z⁻¹ * (z - 1)⁻¹ = 0 := by field_simp; ring
+  have hu2 : IsUnit ((1 : V →L[ℂ] V) - z⁻¹ • P) := by
+    have h1 : ((1 : V →L[ℂ] V) - z⁻¹ • P) * (1 + (z - 1)⁻¹ • P) = 1 := by
+      have : ((1 : V →L[ℂ] V) - z⁻¹ • P) * (1 + (z - 1)⁻¹ • P)
+          = 1 + ((z - 1)⁻¹ - z⁻¹ - z⁻¹ * (z - 1)⁻¹) • P := by
+        rw [sub_mul, mul_add, one_mul, mul_one, one_mul, smul_mul_smul_comm, hPP, sub_smul,
+          sub_smul]
+        abel
+      rw [this, h0, zero_smul, add_zero]
+    have h2 : ((1 : V →L[ℂ] V) + (z - 1)⁻¹ • P) * (1 - z⁻¹ • P) = 1 := by
+      have : ((1 : V →L[ℂ] V) + (z - 1)⁻¹ • P) * (1 - z⁻¹ • P)
+          = 1 + ((z - 1)⁻¹ - z⁻¹ - z⁻¹ * (z - 1)⁻¹) • P := by
+        rw [add_mul, mul_sub, one_mul, mul_one, one_mul, smul_mul_smul_comm, hPP, sub_smul,
+          sub_smul, mul_comm (z - 1)⁻¹ z⁻¹]
+        abel
+      rw [this, h0, zero_smul, add_zero]
+    exact ⟨⟨_, _, h1, h2⟩, rfl⟩
+  have hfac : algebraMap ℂ (V →L[ℂ] V) z - A
+      = (algebraMap ℂ (V →L[ℂ] V) z - B) * (1 - z⁻¹ • P) := by
+    have e1 : A = B + P := (sub_add_cancel _ _).symm
+    rw [mul_sub, mul_one, sub_mul, mul_smul_comm, mul_smul_comm, hBP, smul_zero, sub_zero, e1,
+      Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul, smul_smul, inv_mul_cancel₀ hz0,
+      one_smul]
+    abel
+  change IsUnit (algebraMap ℂ (V →L[ℂ] V) z - A)
+  rw [hfac]
+  exact hres.mul hu2
+
 namespace TimeOrdered
 
 variable {W : Type*} [AddCommGroup W] [Module ℂ W] {T : TimeOrdered W} {S : W →ₗ[ℂ] ℂ}
@@ -342,70 +408,10 @@ theorem vacuum_unique (hm : 0 < m) (hd : T.Decay S m) {t : ℝ≥0} (ht : 0 < t)
 /-- **The spectrum** of the self-adjoint positive operator `E t = exp (-t H)` consists of `1` and
 of points of absolute value at most `exp (-m t)`; for `H` this is `{0} ∪ [m, ∞)`. -/
 theorem spectrum_E (hd : T.Decay S m) (t : ℝ≥0) :
-    spectrum ℂ (E hS t) ⊆ insert 1 (Metric.closedBall 0 (Real.exp (-(m * t)))) := by
-  intro z hz
-  by_contra hcon
-  rw [Set.mem_insert_iff, not_or, mem_closedBall_zero_iff, not_le] at hcon
-  obtain ⟨hz1, hz2⟩ := hcon
-  refine hz ?_
-  have hz0 : z ≠ 0 := norm_pos_iff.mp ((Real.exp_pos _).trans hz2)
-  -- the projection on the vacuum and the rest
-  let P : Hil hS →L[ℂ] Hil hS := (innerSL ℂ (Ω hS)).smulRight (Ω hS)
-  have hP : ∀ v, P v = ⟪Ω hS, v⟫_ℂ • Ω hS := fun v => rfl
-  let B : Hil hS →L[ℂ] Hil hS := E hS t - P
-  have hB : ∀ v, B v = E hS t (perp hS v) := fun v => by
-    rw [E_perp]; rfl
-  have hBn : ‖B‖ ≤ Real.exp (-(m * t)) := by
-    refine ContinuousLinearMap.opNorm_le_bound _ (Real.exp_pos _).le fun v => ?_
-    rw [hB]
-    exact (gap_perp hS hd t v).trans
+    spectrum ℂ (E hS t) ⊆ insert 1 (Metric.closedBall 0 (Real.exp (-(m * t)))) :=
+  spectrum_of_gap (norm_Ω hS) (E_Ω hS t) (Real.exp_pos _) fun v =>
+    (gap_perp hS hd t v).trans
       (mul_le_mul_of_nonneg_left (perp_norm_le hS v) (Real.exp_pos _).le)
-  have hΩ : ⟪Ω hS, Ω hS⟫_ℂ = 1 := by
-    rw [inner_self_eq_norm_sq_to_K, norm_Ω]; simp
-  have hBP : B * P = 0 := by
-    ext v
-    change B (P v) = 0
-    rw [hB, hP, perp, inner_smul_right, hΩ, mul_one, sub_self, map_zero]
-  have hPP : P * P = P := by
-    ext v
-    change P (P v) = P v
-    rw [hP (P v), hP v, inner_smul_right, hΩ, mul_one]
-  have hres : IsUnit (algebraMap ℂ (Hil hS →L[ℂ] Hil hS) z - B) := by
-    have h1 : ‖(1 : Hil hS →L[ℂ] Hil hS)‖ ≤ 1 := ContinuousLinearMap.norm_id_le
-    have h2 : ‖B‖ * ‖(1 : Hil hS →L[ℂ] Hil hS)‖ < ‖z‖ := by
-      refine lt_of_le_of_lt ?_ hz2
-      refine (mul_le_mul_of_nonneg_left h1 (norm_nonneg _)).trans ?_
-      rwa [mul_one]
-    have h3 : z ∈ resolventSet ℂ B := spectrum.mem_resolventSet_of_norm_lt_mul h2
-    exact h3
-  have hz1' : z - 1 ≠ 0 := sub_ne_zero.mpr hz1
-  have hu2 : IsUnit ((1 : Hil hS →L[ℂ] Hil hS) - z⁻¹ • P) := by
-    have h0 : (z - 1)⁻¹ - z⁻¹ - z⁻¹ * (z - 1)⁻¹ = 0 := by field_simp; ring
-    have h1 : ((1 : Hil hS →L[ℂ] Hil hS) - z⁻¹ • P) * (1 + (z - 1)⁻¹ • P) = 1 := by
-      have : ((1 : Hil hS →L[ℂ] Hil hS) - z⁻¹ • P) * (1 + (z - 1)⁻¹ • P)
-          = 1 + ((z - 1)⁻¹ - z⁻¹ - z⁻¹ * (z - 1)⁻¹) • P := by
-        rw [sub_mul, mul_add, one_mul, mul_one, one_mul, smul_mul_smul_comm, hPP, sub_smul,
-          sub_smul]
-        abel
-      rw [this, h0, zero_smul, add_zero]
-    have h2 : ((1 : Hil hS →L[ℂ] Hil hS) + (z - 1)⁻¹ • P) * (1 - z⁻¹ • P) = 1 := by
-      have : ((1 : Hil hS →L[ℂ] Hil hS) + (z - 1)⁻¹ • P) * (1 - z⁻¹ • P)
-          = 1 + ((z - 1)⁻¹ - z⁻¹ - z⁻¹ * (z - 1)⁻¹) • P := by
-        rw [add_mul, mul_sub, one_mul, mul_one, one_mul, smul_mul_smul_comm, hPP, sub_smul,
-          sub_smul, mul_comm (z - 1)⁻¹ z⁻¹]
-        abel
-      rw [this, h0, zero_smul, add_zero]
-    exact ⟨⟨_, _, h1, h2⟩, rfl⟩
-  have hfac : algebraMap ℂ (Hil hS →L[ℂ] Hil hS) z - E hS t
-      = (algebraMap ℂ (Hil hS →L[ℂ] Hil hS) z - B) * (1 - z⁻¹ • P) := by
-    have e1 : E hS t = B + P := (sub_add_cancel _ _).symm
-    rw [mul_sub, mul_one, sub_mul, mul_smul_comm, mul_smul_comm, hBP, smul_zero, sub_zero, e1,
-      Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul, smul_smul, inv_mul_cancel₀ hz0,
-      one_smul]
-    abel
-  change IsUnit (algebraMap ℂ (Hil hS →L[ℂ] Hil hS) z - E hS t)
-  rw [hfac]
-  exact hres.mul hu2
 
 /-- **The energy is at least `m`** on the complement of the vacuum: if `v ⟂ Ω` is in the domain of
 the generator, that is, `(v - E t v) / t → h` as `t ↓ 0` (so `h = H v`), then

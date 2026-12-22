@@ -1,0 +1,8 @@
+after 1 sub-steps, shift/classical (Nt=6, Nq=12): 01 0.0315  02 0.0315  03 0.0315  12 -0.4663  13 -0.4663  23 -0.4663  2 s
+after 2 sub-steps, shift/classical (Nt=6, Nq=12): 01 0.3171  02 -0.4749  03 -0.4749  12 -0.4744  13 -0.4744  23 -0.7446  4 s
+after 3 sub-steps, shift/classical (Nt=6, Nq=12): 01 -0.3554  02 -0.3556  03 -0.7637  12 -0.3552  13 -0.7632  23 -0.7629  15 s
+complete step Nt=6 Nq=12, wave along 0: plane 01 -0.74435  plane 02 -0.74469  plane 03 -0.74486  (constant V: -6.3e-04)  18 s
+complete step Nt=6 Nq=12, wave along 1: plane 01 -0.73780  plane 12 -0.74420  plane 13 -0.74437  (constant V: -6.3e-04)  32 s
+complete step Nt=6 Nq=12, wave along 2: plane 02 -0.73749  plane 12 -0.73810  plane 23 -0.74403  (constant V: -6.3e-04)  51 s
+complete step Nt=8 Nq=16, wave along 0: plane 01 -0.72804  plane 02 -0.72822  plane 03 -0.72831  (constant V: -2.3e-05)  63 s
+$P -I oneloop_logdet.py p 8 16 0  21.01s user 1.20s system 35% cpu 1:03.35 total
