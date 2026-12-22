@@ -1,4 +1,4 @@
-b at which 6 q^(1/24) <= 0.01 (all six planes for j < 3)
+b at which 6 q^(1/24) <= 0.01 (six planes for j = 1, planes 10 and 21 for j = 2, 3)
   j=1 th=0.01: 1.95e+06 (factor 1.30)  1 s
   j=1 th=0.03: 2.47e+05 (factor 1.30)  2 s
   j=1 th=0.06: 7.8e+04 (factor 1.30)  3 s

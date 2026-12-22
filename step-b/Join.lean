@@ -178,9 +178,12 @@ theorem osState (hρ : Continuous ρ) (hslab : SlabFormula ρ dU) : T.OSState C.
     have cH := C.fn_cont N j H
     refine ⟨P.ι, P.levels hρ b3.1, P.Y hρ b3.1 (d * C.n N) (C.fn N j F),
       P.Y hρ b3.1 (d * C.n N) (C.fn N j H), C.R j * C.n N, 2 * (d * C.n N) + 0, ?_, ?_, ?_⟩
-    · rw [ω, funext b4]; exact P.pair_eq hρ b3.1 hk hkM cF cH b1 b2
-    · rw [ω, funext b5]; exact P.pair_eq hρ b3.1 hk hkM cH cF b2 b1
-    · rw [ω, funext b6]; exact P.pair_eq hρ b3.1 hk hkM cF cF b1 b1
+    · change expect ρ dU (C.β N (C.R j)) (C.fn N j (T.prod F H)) = _
+      rw [funext b4]; exact P.pair_eq hρ b3.1 hk hkM cF cH b1 b2
+    · change expect ρ dU (C.β N (C.R j)) (C.fn N j (T.prod H F)) = _
+      rw [funext b5]; exact P.pair_eq hρ b3.1 hk hkM cH cF b2 b1
+    · change expect ρ dU (C.β N (C.R j)) (C.fn N j (T.prod F F)) = _
+      rw [funext b6]; exact P.pair_eq hρ b3.1 hk hkM cF cF b1 b1
   -- translation by lattice times, then by all times
   have tr1 : ∀ A, ∀ t ∈ C.times ∩ Set.Ici 0, C.S (T.τ t A) = C.S A := by
     rintro A t ⟨⟨m, i, rfl⟩, -⟩
@@ -188,7 +191,7 @@ theorem osState (hρ : Continuous ρ) (hslab : SlabFormula ρ dU) : T.OSState C.
     refine eventually_curry_iff.mpr ?_
     filter_upwards [C.fn_move A m i] with j a1
     filter_upwards [a1] with N b1
-    simp only [ω]
+    change expect ρ dU (C.β N (C.R j)) (C.fn N j (T.τ _ A)) = expect ρ dU _ (C.fn N j A)
     rw [funext b1]
     exact expect_move hρ (C.fn_cont N j A) _
   have tr2 : ∀ A (t : ℝ), 0 ≤ t → C.S (T.τ t A) = C.S A := by
@@ -202,7 +205,8 @@ theorem osState (hρ : Continuous ρ) (hslab : SlabFormula ρ dU) : T.OSState C.
     filter_upwards [h1] with N h2
     have hZ : ((Z ρ dU (C.β N (C.R j)) (cube (C.R j * C.n N)) : ℝ) : ℂ) ≠ 0 :=
       Complex.ofReal_ne_zero.mpr (Z_pos hρ h2 _).ne'
-    rw [ω, expect]
+    change (1 : ℂ) = expect ρ dU (C.β N (C.R j)) (C.fn N j T.one)
+    rw [expect]
     simp only [C.fn_one, one_mul]
     rw [integral_complex_ofReal]
     exact (div_self hZ).symm
@@ -211,10 +215,11 @@ theorem osState (hρ : Continuous ρ) (hslab : SlabFormula ρ dU) : T.OSState C.
       ((Complex.continuous_conj.tendsto _).comp (C.lim (T.prod H F))) ?_
     filter_upwards [pairs F hF H hH] with x hx
     obtain ⟨ι, L, X, Y, M, w, h1, h2, -⟩ := hx
-    change _ = conj (C.ω x.1 x.2 (T.prod H F))
+    change C.ω x.1 x.2 (T.prod F H) = conj (C.ω x.1 x.2 (T.prod H F))
     rw [h1, h2]; exact L.torus_refl_symm X Y M w 0
   · intro F hF
-    refine ge_of_tendsto ((Complex.continuous_re.tendsto _).comp (C.lim (T.prod F F))) ?_
+    refine le_of_tendsto_of_tendsto tendsto_const_nhds
+      ((Complex.continuous_re.tendsto _).comp (C.lim (T.prod F F))) ?_
     filter_upwards [pairs F hF F hF] with x hx
     obtain ⟨ι, L, X, Y, M, w, -, -, h3⟩ := hx
     change 0 ≤ (C.ω x.1 x.2 (T.prod F F)).re
@@ -231,13 +236,16 @@ It does not depend on the cutoff `N`. -/
 def κ (R₀ R : ℕ) : ℝ := 0.9891 ^ 2 ^ Nat.log 2 (R / R₀)
 
 lemma κ_tendsto {R₀ : ℕ} (hR₀ : 1 ≤ R₀) : Tendsto (fun j => κ R₀ (C.R j)) atTop (𝓝 0) := by
-  refine (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)).comp ?_
-  refine tendsto_atTop.mpr fun b => ?_
-  filter_upwards [C.R_large.eventually_ge_atTop (2 * b * R₀)] with j hj
-  have h1 : 2 * b ≤ C.R j / R₀ := (Nat.le_div_iff_mul_le (by omega)).mpr hj
-  have h2 := Nat.lt_pow_succ_log_self one_lt_two (C.R j / R₀)
-  rw [pow_succ] at h2
-  omega
+  have h : Tendsto (fun j => 2 ^ Nat.log 2 (C.R j / R₀)) atTop atTop := by
+    refine tendsto_atTop.mpr fun b => ?_
+    filter_upwards [C.R_large.eventually_ge_atTop (2 * b * R₀)] with j hj
+    have h1 : 2 * b ≤ C.R j / R₀ := (Nat.le_div_iff_mul_le (by omega)).mpr hj
+    have h2 : C.R j / R₀ < 2 ^ (Nat.log 2 (C.R j / R₀) + 1) :=
+      Nat.lt_pow_succ_log_self one_lt_two _
+    rw [pow_succ] at h2
+    omega
+  exact (tendsto_pow_atTop_nhds_zero_of_lt_one (r := (0.9891 : ℝ)) (by norm_num)
+    (by norm_num)).comp h
 
 /-- **Lemmas A and B on one box where the test holds.** -/
 lemma bound_of_test (hρ : Continuous ρ) (hslab : SlabFormula ρ dU) {R₀ : ℕ} (hR₀ : 1 ≤ R₀)
@@ -264,7 +272,7 @@ lemma bound_of_test (hρ : Continuous ρ) (hslab : SlabFormula ρ dU) {R₀ : �
   have hP := h₃ d hd3 _ (T.τ_mem ht hH)
   have hA := h₃ d hd3 F hF
   have hB := h₄ d hd4 H hH
-  refine ⟨d, ?_⟩
+  refine ⟨(d : ℝ), ?_⟩
   filter_upwards [h₁ d (by omega), h₂ d (by omega), C.box_large (4 * d + 2 * i),
     C.fn_pair F hF H hH m i, C.fn_pair F hF F hF 0 0, C.fn_pair H hH H hH 0 0,
     C.fn_move (T.prod F (T.τ ((i : ℝ) / C.n m) H)) m (d * C.n m),
@@ -287,16 +295,15 @@ lemma bound_of_test (hρ : Continuous ρ) (hslab : SlabFormula ρ dU) {R₀ : �
     rw [mul_assoc, Nat.mul_div_cancel' (C.dvd (Nat.zero_le N))]
   rw [hs7] at b7
   rw [hs8] at b8 b9
-  set M := C.R j * C.n N with hM
   set k := d * C.n N with hk
   set s := i * (C.n N / C.n m) with hs
   have hk1 : 1 ≤ k := Nat.mul_pos (by omega) hn
   have hsn : s ≤ i * C.n N := by rw [hs, hq0]; exact Nat.mul_le_mul_left i hq1
-  have hlen : 2 * (2 * k + s) + 1 ≤ M := by
+  have hlen : 2 * (2 * k + s) + 1 ≤ (C.R j * C.n N) := by
     have h1 := b3.2
     have h2 : (4 * d + 2 * i) * C.n N = 4 * k + 2 * (i * C.n N) := by rw [hk]; ring
     omega
-  obtain ⟨P⟩ := hslab (C.β N (C.R j)) M hβ (by omega)
+  obtain ⟨P⟩ := hslab (C.β N (C.R j)) (C.R j * C.n N) hβ (by omega)
   set L := P.levels hρ hβ with hL
   have cF := C.fn_cont N j F
   have cH := C.fn_cont N j H
@@ -311,19 +318,20 @@ lemma bound_of_test (hρ : Continuous ρ) (hslab : SlabFormula ρ dU) {R₀ : �
       = fun U => osPair (C.fn N j H) 0 (C.fn N j H) (moveLinks k U) := by
     funext U; rw [b9, b6]
   have sP : InSlab (2 * k + s) (C.fn N j (T.τ d (T.prod F (T.τ ((i : ℝ) / C.n m) H)))) := by
-    rw [fP]; exact osPair_inSlab b1 b2 (show 2 * k + s < M by omega)
+    rw [fP]; exact osPair_inSlab b1 b2 (show 2 * k + s < (C.R j * C.n N) by omega)
   have sA : InSlab (2 * k + 0) (C.fn N j (T.τ d (T.prod F F))) := by
-    rw [fA]; exact osPair_inSlab b1 b1 (show 2 * k + 0 < M by omega)
+    rw [fA]; exact osPair_inSlab b1 b1 (show 2 * k + 0 < (C.R j * C.n N) by omega)
   have sB : InSlab (2 * k + 0) (C.fn N j (T.τ d (T.prod H H))) := by
-    rw [fB]; exact osPair_inSlab b2 b2 (show 2 * k + 0 < M by omega)
+    rw [fB]; exact osPair_inSlab b2 b2 (show 2 * k + 0 < (C.R j * C.n N) by omega)
   -- the weights of step-a and the test
-  obtain ⟨x, hx⟩ := weights_exist hρ hβ (dU := dU) (fun _ : Fin 3 => M)
+  obtain ⟨x, hx⟩ := weights_exist hρ hβ (dU := dU) (fun _ : Fin 3 => (C.R j * C.n N))
   have hL1 : 1 ≤ R₀ * C.n N := Nat.mul_pos hR₀ hn
-  have h2L : 2 * (R₀ * C.n N) ≤ M := by
+  have h2L : 2 * (R₀ * C.n N) ≤ (C.R j * C.n N) := by
     rw [← mul_assoc]; exact Nat.mul_le_mul_right _ a13
   have hratio := P.ratio_of_weights hρ hβ hx (Real.exp_pos (-0.0109 / ((R₀ * C.n N : ℕ) : ℝ)))
-    fun i hi => gap_all_shapes hρ hβ hL1 test (fun _ => h2L) (fun _ _ => by omega) hx hi
-  have hκ : L.part M ≤ 1 + κ R₀ (C.R j) := by
+    fun i hi => gap_all_shapes hρ hβ hL1 test (fun _ => h2L)
+      (fun _ _ => Nat.le_mul_of_pos_left _ two_pos) hx hi
+  have hκ : L.part (C.R j * C.n N) ≤ 1 + κ R₀ (C.R j) := by
     have hdiv : 2 ≤ C.R j / R₀ := (Nat.le_div_iff_mul_le (by omega)).mpr a13
     have hlog : 1 ≤ Nat.log 2 (C.R j / R₀) := Nat.log_pos one_lt_two hdiv
     have hlow : 2 ^ Nat.log 2 (C.R j / R₀) * R₀ ≤ C.R j :=
@@ -336,16 +344,17 @@ lemma bound_of_test (hρ : Continuous ρ) (hslab : SlabFormula ρ dU) {R₀ : �
         nlinarith
       refine h2.le.trans (Nat.mul_le_mul_right _ ?_)
       rw [pow_succ]; rw [Nat.succ_eq_add_one] at h1; omega
-    refine P.part_of_weights hρ hβ hx (by omega) ?_
-    have h := (tail_all_shapes hρ hβ hL1 test (Nat.log 2 (C.R j / R₀) - 1)
-      (w := fun _ => M) (fun _ => ⟨?_, ?_⟩) hx (T := M) ?_).2
-    · rwa [Nat.sub_add_cancel hlog] at h
-    · rw [Nat.sub_add_cancel hlog, ← mul_assoc]; exact Nat.mul_le_mul_right _ hlow
-    · rw [show Nat.log 2 (C.R j / R₀) - 1 + 3 = Nat.log 2 (C.R j / R₀) + 2 by omega, ← mul_assoc]
+    have w1 : 2 ^ (Nat.log 2 (C.R j / R₀) - 1 + 1) * (R₀ * C.n N) ≤ C.R j * C.n N := by
+      rw [Nat.sub_add_cancel hlog, ← mul_assoc]; exact Nat.mul_le_mul_right _ hlow
+    have w2 : C.R j * C.n N ≤ 2 ^ (Nat.log 2 (C.R j / R₀) - 1 + 3) * (R₀ * C.n N) := by
+      rw [show Nat.log 2 (C.R j / R₀) - 1 + 3 = Nat.log 2 (C.R j / R₀) + 2 by omega, ← mul_assoc]
       exact Nat.mul_le_mul_right _ hup
-    · rw [Nat.sub_add_cancel hlog, ← mul_assoc]; exact Nat.mul_le_mul_right _ hlow
+    have h := (tail_all_shapes hρ hβ hL1 test (Nat.log 2 (C.R j / R₀) - 1)
+      (w := fun _ => C.R j * C.n N) (fun _ => ⟨w1, w2⟩) hx (T := C.R j * C.n N) w1).2
+    rw [Nat.sub_add_cancel hlog] at h
+    exact P.part_of_weights hρ hβ hx (by omega) h
   -- Lemma A for a slab function
-  have near : ∀ (A : W) (w : ℕ), 1 ≤ w → 2 * w + 1 ≤ M → InSlab w (C.fn N j A) →
+  have near : ∀ (A : W) (w : ℕ), 1 ≤ w → 2 * w + 1 ≤ (C.R j * C.n N) → InSlab w (C.fn N j A) →
       (∀ U, C.fn N j (T.prod A A) U = osPair (C.fn N j A) 0 (C.fn N j A) U) →
       T.Near (C.ω j N) (κ R₀ (C.R j)) A (P.Y hρ hβ w (C.fn N j A) L.o L.o) := by
     intro A w hw hwM hsA hpA
@@ -354,8 +363,11 @@ lemma bound_of_test (hρ : Continuous ρ) (hslab : SlabFormula ρ dU) {R₀ : �
       (P.Y_hs hρ hβ hw (by omega) cA hsA)
     have h2 := P.expect_eq hρ hβ hw (by omega) cA hsA
     have h3 := P.pair_eq hρ hβ (s := 0) hw (by omega) cA cA hsA hsA
-    rw [TimeOrdered.Near, ω, ω, funext hpA, h2, h3]
+    change ‖expect ρ dU (C.β N (C.R j)) (C.fn N j A) - _‖ ^ 2 ≤
+      _ * (expect ρ dU (C.β N (C.R j)) (C.fn N j (T.prod A A))).re
+    rw [funext hpA, h2, h3]
     exact h1
+  unfold TimeOrdered.TorusBound
   refine ⟨_, _, _, _, _, ⟨near F k hk1 (by omega) b1 b5, near H k hk1 (by omega) b2 b6,
     near _ (2 * k + s) (by omega) hlen sP b10, near _ (2 * k + 0) (by omega) (by omega) sA b11,
     near _ (2 * k + 0) (by omega) (by omega) sB b12⟩, ?_⟩
@@ -380,6 +392,7 @@ lemma bound_of_test (hρ : Continuous ρ) (hslab : SlabFormula ρ dU) {R₀ : �
   push_cast
   rw [hqR]
   field_simp
+  try ring
 
 /-- **From the test to exponential decay in the continuum.**  Suppose that for all large periods
 `R j` of the sequence there are infinitely many cutoffs `N` where the box of the fixed physical

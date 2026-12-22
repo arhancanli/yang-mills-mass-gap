@@ -184,3 +184,9 @@ Weak points, in order: (a) Theorem 3, step (4): the bookkeeping of the sums; no 
 
 ## 11. Files
 nested.py (shared code), flat.py, caps.py, check.py, second.py, oneloop_exact.py, orders.py, control.py, each with its log. Python with numpy, scipy, python-flint.
+
+## Revision 1 (23 Dec 2026, coordinator, after referee1/REPORT_EFFECTIVE.md). This replaces the earlier text where they differ.
+Referee 1 (internal AI, own programs): no error in Theorems 2, 4 and 5; the constants 1.23/1.64 and 0.79/1.07 are reproduced and a search over 338 fields found no violation. The six one-loop couplings do not split (first complete step from the Wilson action): confirmed. Corrections:
+1. **Theorem 3, decay e^(-0.2 d): the proof has a gap.** The boundary term from integration by parts has no decay as written; the stated cap does not follow beyond distance 18 at b = 50000 and beyond 146 at b = 10^5. The referee's repair (radial field from 0.9 r, plus a covariance bound) keeps every entry of the table; it has had no second reader. The caps without decay and the first derivatives are confirmed.
+2. The one-loop values labelled "p -> 0" (+0.021, -0.938) are values at p = pi/4; the limits are +0.0215 and -0.9286. The replacement error of the first step is 0.26, not 0.29.
+3. "CERTIFIED" is too strong for the double-precision sums in flat.py.

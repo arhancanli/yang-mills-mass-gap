@@ -1,0 +1,13 @@
+1. four letters: largest eigenvalue of the cross form on sum zero 1.000000 (1), mixed part 2.236068 (sqrt 5)
+  ok   constants 1 and sqrt 5 of the one-loop bound
+  ok   delta 0.001, angles 0.001: own D_0 1.769 with D_2 2.862, joint 1.035, first links keep 3.755 (document 1.75, 2.84, 1.03)
+  ok   delta 0.005, angles 0.003: own D_0 1.242 with D_2 1.673, joint 0.717, first links keep 3.174 (document 1.23, 1.64, 0.71)
+  ok   delta 0.005, angles 0.005: own D_0 0.805 with D_2 1.070, joint 0.457, first links keep 2.656 (document 0.79, 1.07, 0.44)
+  ok   delta 0.010, angles 0.005: own D_0 0.623 with D_2 1.384, joint 0.349, first links keep 2.444 (document 0.61, 1.27, 0.34)
+  ok   delta 0.010, angles 0.006: own D_0 0.360 with D_2 1.118, joint 0.197, first links keep 2.091 (document 0.31, 1.08, 0.17)
+  ok   [planted, refused] delta 0.02, angles 0.015
+  ok   Hessian against a second difference
+   flat field: joint gap 1.5279
+  ok   delta 0.005, angles 0.003: smallest eigenvalue of (Schur complement - bound) in 176 fields 0.769, smallest joint eigenvalue 1.527 (bound 0.71)
+  ok   delta 0.010, angles 0.006: smallest eigenvalue of (Schur complement - bound) in 162 fields 1.687, smallest joint eigenvalue 1.525 (bound 0.17)
+RESULT OK 43 s

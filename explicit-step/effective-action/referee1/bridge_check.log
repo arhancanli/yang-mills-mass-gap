@@ -9,4 +9,8 @@
   b= 150 phi=0.30: 1.0199 1.0161  mass 1.00000000
   [planted] 0.9/b instead of 2.04/b: refused
 (b) rotation of the centre / (|y| phi/2): largest 1.0036 (claimed about 1, the program of the document allows 2); [planted] 0.5: refused
+(c) weight of trivial holonomy of a closed time line against the average, one spatial site on a circle (exact spin sums), n slices: ratio; bound e^(2 pi^2 b/n) of the spreading argument
+  b=50 n=20: log ratio 1.199, bound 49.348, one-link bound (2 b here) 100
+  b=50 n=200: log ratio 0.007, bound 4.935, one-link bound (2 b here) 100
+  b=2000 n=400: log ratio 1.806, bound 98.696, one-link bound (2 b here) 4000
 RESULT OK

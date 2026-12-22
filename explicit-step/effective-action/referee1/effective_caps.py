@@ -86,6 +86,7 @@ def caps(d,r,b,mu,cutr=.8,true_boundary=False):
     return b*M,b*M2,ph,E1,E2
 print('3. caps.  main = everything except the boundary term; bd = boundary term as the document bounds it (no decay in the distance of j and k); bd* = repaired, with decay, cut 0.9 r')
 doc={(.005,5e4):(111,69,12600,13700,20000,6.2e4,9.1e4,16.5e4),(.005,1e5):(110,66,10300,9620,13100,4.9e4,6.5e4,11.4e4),(.005,1e6):(107,60,9070,7800,10500,3.9e4,4.7e4,8.0e4),(.002,1e5):(94,35,5200,4800,7100,1.7e4,1.9e4,3.4e4),(.0005,1e8):(88,19,3290,2610,5000,.9e4,.9e4,1.9e4)}
+print("cut 0.8 r, repaired term:",{k:tuple(round(float(x)) for x in v) for k,v in caps(.005,.04,5e4,.2,.8,True)[4].items()}); print("cut 0.9 r, no decay:",{k:round(float(sum(v))) for k,v in caps(.005,.04,5e4,0,.9)[4].items()})
 for (d,b),v in doc.items():
     a=caps(d,.04,b,0); w=caps(d,.04,b,.2); z=caps(d,.04,b,.2,.9,True); s=[sum(a[4][k]) for k in ('mm','me','ee')]; t=[sum(w[4][k]) for k in ('mm','me','ee')]; u=[sum(z[4][k]) for k in ('mm','me','ee')]
     print('  delta %.4f b %.0e: b M1 %.2f, b M2 %.3f, flux %.1e; E1 %.1f %.1f; E2 %.0f %.0f %.0f; with e^(-0.2 d): %.0f %.0f %.0f, of this boundary %.0f %.0f %.0f; repaired %.0f %.0f %.0f (boundary %.1g)'%(d,b,a[0],a[1],a[2],a[3]['m'],a[3]['e'],*s,*t,*[w[4][k][1] for k in ('mm','me','ee')],*u,z[4]['ee'][1]))

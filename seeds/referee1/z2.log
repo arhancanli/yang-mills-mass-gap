@@ -1,0 +1,83 @@
+--- Z_2, u = 0.12
+ok   Z(4,2,2) and Z(4,4,2) by two time directions 1.00088044 1.00009663
+ok   sector doubling bound 1.00088114
+ok   straight strings below the exact sectors 8.294e-04 <= 8.315e-04, 8.600e-08 <= 8.651e-08
+ok   Z(4,4,2) <= (Z - sum a)^2 + sum a^2 1.00009663 <= 1.00010252
+ok   planted: 5 strings instead of 4 is detected 0.99968821
+ok   lambda >= Z(1 + n u^4 (mean)^2), mean plaquette >= u, slice (2, 2) 
+ok   lambda >= Z(1 + n u^4 (mean)^2), mean plaquette >= u, slice (4, 2) 
+ok   lambda >= Z(1 + n u^4 (mean)^2), mean plaquette >= u, slice (4, 4) 
+ok   counts {(0, 2): 0, (0, 4): 42, (0, 6): 224, (1, 2): 4, (1, 4): 16, (1, 6): 276, (3, 2): 0, (3, 4): 24, (3, 6): 224, (7, 2): 0, (7, 4): 0, (7, 6): 288}
+ok   16 states: 8 in a common layer, 8 not 
+ok   all 8 overlaps equal 
+ok   |c|^2: E = 4 exact, E >= 8 <= u^8 (G - Z^2 - 24 (u Z)^2) E = 6 classes: {0.003619: 32, 0.003668: 96, 0.015076: 96}
+ok   4.5: lambda <= formula 1.0013489451 <= 1.0013489510 (Z 1.001273)
+ok   4.5: trace T^4 neutral <= lambda^4 + (|c|^2+|J|^2)^2 1.00540671 <= 1.00540674
+ok   lambda^2 >= Z^2 + |c|^2 
+ok   planted: without the term |c|^2/Z detected 
+ok   |J|^2_HS <= sum K_s^2 int W^2 s^2 1.891e-06 <= 2.602e-06
+ok   one flux <= formula 8.315529e-04 <= 8.365709e-04 <= 8.369262e-04
+ok   two and three fluxes 1.09e-06 2.87e-09
+ok   planted: 8 u^6 terms dropped and 2 strings detected 
+ok   exact block and E = 2 x E = 4 part below the trace 
+ok   Z(2^3) = sum K_i K_j V_ij^2 
+ok   R_A for neutral A 
+ok   R_L, R_t exact 2.8881e-02
+ok   two-layer products 
+ok   bent and corner hexagons corner 0.00362 <= 0.00447, bent 0.01508 <= 0.01558
+ok   vacuum term alone below the exact value 
+--- Z_2, u = 0.2
+ok   Z(4,2,2) and Z(4,4,2) by two time directions 1.00762288 1.00211949
+ok   sector doubling bound 1.00766563
+ok   straight strings below the exact sectors 6.400e-03 <= 6.527e-03, 5.120e-06 <= 5.370e-06
+ok   Z(4,4,2) <= (Z - sum a)^2 + sum a^2 1.00211949 <= 1.00247790
+ok   lambda >= Z(1 + n u^4 (mean)^2), mean plaquette >= u, slice (2, 2) 
+ok   lambda >= Z(1 + n u^4 (mean)^2), mean plaquette >= u, slice (4, 2) 
+ok   lambda >= Z(1 + n u^4 (mean)^2), mean plaquette >= u, slice (4, 4) 
+ok   counts {(0, 2): 0, (0, 4): 42, (0, 6): 224, (1, 2): 4, (1, 4): 16, (1, 6): 276, (3, 2): 0, (3, 4): 24, (3, 6): 224, (7, 2): 0, (7, 4): 0, (7, 6): 288}
+ok   16 states: 8 in a common layer, 8 not 
+ok   all 8 overlaps equal 
+ok   |c|^2: E = 4 exact, E >= 8 <= u^8 (G - Z^2 - 24 (u Z)^2) E = 6 classes: {0.018467: 32, 0.019079: 96, 0.046108: 96}
+ok   4.5: lambda <= formula 1.0122507297 <= 1.0122543018 (Z 1.010411)
+ok   4.5: trace T^4 neutral <= lambda^4 + (|c|^2+|J|^2)^2 1.04991078 <= 1.04992955
+ok   lambda^2 >= Z^2 + |c|^2 
+ok   planted: without the term |c|^2/Z detected 
+ok   |J|^2_HS <= sum K_s^2 int W^2 s^2 1.319e-04 <= 3.404e-04
+ok   one flux <= formula 6.533950e-03 <= 6.871018e-03 <= 6.980028e-03
+ok   two and three fluxes 7.61e-05 1.75e-06
+ok   planted: 8 u^6 terms dropped and 2 strings detected 
+ok   exact block and E = 2 x E = 4 part below the trace 
+ok   Z(2^3) = sum K_i K_j V_ij^2 
+ok   R_A for neutral A 
+ok   R_L, R_t exact 8.1853e-02
+ok   two-layer products 
+ok   bent and corner hexagons corner 0.01847 <= 0.02625, bent 0.04611 <= 0.05144
+ok   vacuum term alone below the exact value 
+--- Z_2, u = 0.3
+ok   Z(4,2,2) and Z(4,4,2) by two time directions 1.04972676 1.02578978
+ok   sector doubling bound 1.05088636
+ok   straight strings below the exact sectors 3.240e-02 <= 3.590e-02, 1.312e-04 <= 1.690e-04
+ok   Z(4,4,2) <= (Z - sum a)^2 + sum a^2 1.02578978 <= 1.03572816
+ok   lambda >= Z(1 + n u^4 (mean)^2), mean plaquette >= u, slice (2, 2) 
+ok   lambda >= Z(1 + n u^4 (mean)^2), mean plaquette >= u, slice (4, 2) 
+ok   lambda >= Z(1 + n u^4 (mean)^2), mean plaquette >= u, slice (4, 4) 
+ok   counts {(0, 2): 0, (0, 4): 42, (0, 6): 224, (1, 2): 4, (1, 4): 16, (1, 6): 276, (3, 2): 0, (3, 4): 24, (3, 6): 224, (7, 2): 0, (7, 4): 0, (7, 6): 288}
+ok   16 states: 8 in a common layer, 8 not 
+ok   all 8 overlaps equal 
+ok   |c|^2: E = 4 exact, E >= 8 <= u^8 (G - Z^2 - 24 (u Z)^2) E = 6 classes: {0.080128: 32, 0.084444: 96, 0.133285: 96}
+ok   4.5: lambda <= formula 1.0929495182 <= 1.0939738738 (Z 1.062712)
+ok   4.5: trace T^4 neutral <= lambda^4 + (|c|^2+|J|^2)^2 1.42692698 <= 1.43376289
+ok   lambda^2 >= Z^2 + |c|^2 
+ok   planted: without the term |c|^2/Z detected 
+ok   |J|^2_HS <= sum K_s^2 int W^2 s^2 7.080e-03 <= 7.895e-02
+ok   one flux <= formula 3.659118e-02 <= 5.102121e-02 <= 9.250604e-02
+ok   two and three fluxes 4.06e-03 6.66e-04
+ok   planted: 8 u^6 terms dropped and 2 strings detected 
+ok   exact block and E = 2 x E = 4 part below the trace 
+ok   Z(2^3) = sum K_i K_j V_ij^2 
+ok   R_A for neutral A 
+ok   R_L, R_t exact 2.0471e-01
+ok   two-layer products 
+ok   bent and corner hexagons corner 0.08013 <= 0.13779, bent 0.13328 <= 0.17954
+ok   vacuum term alone below the exact value 
+RESULT z2: all ok

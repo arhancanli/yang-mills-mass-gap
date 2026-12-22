@@ -30,7 +30,7 @@ For every compact second countable group G, every continuous unitary representat
 - **SU(N) and SU(2)** with Haar measure and the usual Wilson action: `gap_SU_058`, `gap_SU2_058`, `gap_SU2_box_two`, `gap_SU2_030`.
 - **Ladder** (`Ladder58.lean`): `gap_of_transport_058` is the conditional theorem of `../ladder` with 0.058 in place of 1/46, from a starting size T0 >= 256. Its hypothesis `RangeTransport058` is open.
 
-The rates are not the best the method gives, except for the order of magnitude. The abstract statements, for any family of positive partition functions with the four symmetric sides and the trace formula, are in `OneBox.lean`.
+The rates are not the best that the method gives. The abstract statements, for any family of positive partition functions with the four symmetric sides and the trace formula, are in `OneBox.lean`.
 
 ## The proof
 
@@ -53,7 +53,9 @@ Two places differ from the text we followed. Step 1 there takes a derivative in 
 
     LEAN_PROJECT=folder ./check.sh
 
-`folder` is a Lake project with Lean 4.33.1 and Mathlib v4.33.1 already built. The script compiles all files, checks that every final theorem rests on `propext`, `Classical.choice` and `Quot.sound` only, and checks that the planted variants are rejected. The output is in `check.log`; a line with the word "reused" means that the compiled form of an older file with the same checksum was taken from an earlier run.
+`folder` is a Lake project with Lean 4.33.1 and Mathlib v4.33.1 already built. The script compiles all files, checks that every final theorem rests on `propext`, `Classical.choice` and `Quot.sound` only, and checks that the planted variants are rejected. The output is in `check.log`.
+
+In our run the older files marked "reused" were not compiled again. For `YMBox`, `Trace`, `Fock`, `YMThreshold` and `SUN` the compiled form comes from a run that recorded the same checksum. For `Lattice`, `Wilson`, `YMWeakBox`, `Reorder` and `Shapes` it comes from a development build of the same day that recorded no checksum; we know only that it is newer than the source file. All ten sources compile, with these checksums, in `../final/check_all.log`. Without the variable `REUSE` the script compiles everything.
 
 ## Credit
 

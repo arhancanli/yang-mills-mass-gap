@@ -12,6 +12,8 @@
   ok   Theorem 2, delta 0.009: Lambda 2.058, |xi*| <= 2.932 delta, inverse 1.4660
   ok   [planted, refused] delta = 0.012
 3. caps.  main = everything except the boundary term; bd = boundary term as the document bounds it (no decay in the distance of j and k); bd* = repaired, with decay, cut 0.9 r
+cut 0.8 r, repaired term: {'mm': (54804, 8842), 'me': (76739, 19427), 'ee': (138249, 42583)}
+cut 0.9 r, no decay: {'mm': 10939, 'me': 10732, 'ee': 14854}
   delta 0.0050 b 5e+04: b M1 4.06, b M2 1.195, flux 1.1e-04; E1 110.0 66.2; E2 12494 13608 19852; with e^(-0.2 d): 61378 89937 164170, of this boundary 6574 13199 25921; repaired 54804 76740 138251 (boundary 2)
   ok   table row reproduced (upper bounds, boundary term as in the document)
   ok   the same row holds with the repaired boundary term
@@ -31,4 +33,4 @@
   ok   [planted, refused] b = 5000
    local classical part 10.87 (11); Theorem 4 constant 1.636e+05 (1.7e5)
    6 P(c > delta/2.02) at b = 3.7e6: 0.0067; P(t > 0.04) at 4e4, 1e5: 9.7e-53 1.8e-135; P(t > 0.005) at 2e5: 0.0035
-RESULT OK 12 s
+RESULT OK 11 s

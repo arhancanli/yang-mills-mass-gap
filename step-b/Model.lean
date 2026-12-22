@@ -132,6 +132,7 @@ theorem model_decay (m : ℝ) : (one m).Decay S m := by
     simpa [ω, S_apply] using h2
   · intro F _ H _ t _ _
     refine ⟨0, Eventually.of_forall fun j => Eventually.of_forall fun N _ => ?_⟩
+    unfold TimeOrdered.TorusBound
     refine ⟨S F, S H, _, _, _, ⟨ω_near m j F, ω_near m j H, ω_near m j _, ω_near m j _,
       ω_near m j _⟩, le_of_eq ?_⟩
     have e1 := one_var m F
@@ -223,7 +224,9 @@ theorem two_phases {m : ℝ} (hm : 0 < m) :
       norm_nonneg G.2]
   refine ⟨two_state, ?_, ?_⟩
   · intro F _ H _ t _ _
-    refine ⟨0, F.1, H.1, _, _, _, ⟨near F, near H, near _, near _, near _⟩, ?_⟩
+    refine ⟨0, ?_⟩
+    unfold TimeOrdered.TorusBound
+    refine ⟨F.1, H.1, _, _, _, ⟨near F, near H, near _, near _, near _⟩, ?_⟩
     change ‖conj F.1 * H.1 - conj F.1 * H.1‖ ≤ _
     rw [sub_self, norm_zero]; positivity
   · intro h

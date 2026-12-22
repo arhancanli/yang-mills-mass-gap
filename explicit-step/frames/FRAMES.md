@@ -157,3 +157,9 @@ P(all blocks of Y have a plaquette angle >= th) <= 0.01^|Y| for arbitrary Y, all
 
 ## 10. Files
 cell.py (recursion for R, Chernoff bound), certificate.py/.log with table.json (argument 1: one step; 2: two and three steps; 3: sets; 4: planted), bridge.py/.log, second_order.py/.log, check.py/.log (arguments 1, 2, 3). Python with numpy, scipy, python-flint. Nothing running, nothing committed.
+
+## Revision 1 (23 Dec 2026, coordinator, after ../effective-action/referee1/REPORT_FRAMES.md). This replaces the earlier text where they differ.
+Referee 1 (internal AI, own programs): no error in Theorem 1 (order of integration, Jensen, unitarity, the factor 1 - 2.04/b, field-dependent frames) and Theorem 2; the recursion and b = 12000, 145000, 2700000 are confirmed for all six planes; (D) holds in the stated range. Corrections:
+1. **Section 7, factor 6 missing.** The rows 60000, 470000, 9200000 (0.01^|Y|) are for sets of block plaquettes. For sets of blocks with at least one bad plaquette out of six, b must be about 78000, 590000 and 1.2 x 10^7.
+2. **Size of the torus.** The factor e^(12 b k m/n) in Theorem 1 needs sides far above 6 x 10^5 to 5 x 10^8. The referee gives a replacement that needs about 10^4 to 4 x 10^5; its proof has had no second reader. "Exactly the constant" (section 0) is too strong.
+3. "Linear, not convergent" for the accumulation is not proved; the increments of about 0.1 per step are confirmed for 1 to 4 steps. The step-count estimate of section 6 disagrees with the table of this document by a factor of about 30 and is withdrawn.

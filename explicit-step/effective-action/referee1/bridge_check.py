@@ -22,4 +22,7 @@ rng=np.random.default_rng(1); N=400000; u=lambda:(lambda z:z/np.sqrt((z**2).sum(
 F=u()*rng.uniform(.001,.15,(N,1)); Y=u()*rng.uniform(.001,.15,(N,1)); I=np.tile([1.,0,0,0],(N,1)); m0=mid(I,ex(F)); m1=mid(ex(Y/2),mul(ex(-Y/2),ex(F)))
 rot=2*np.sqrt((mul(m1,inv(m0))[:,1:]**2).sum(-1)); base=np.sqrt((F**2).sum(-1)*(Y**2).sum(-1))/2; x=(rot/base).max(); ok&=x<=2
 print('(b) rotation of the centre / (|y| phi/2): largest %.4f (claimed about 1, the program of the document allows 2); [planted] 0.5: %s'%(x,'refused' if x>.5 else 'NOT refused'))
+print('(c) weight of trivial holonomy of a closed time line against the average, one spatial site on a circle (exact spin sums), n slices: ratio; bound e^(2 pi^2 b/n) of the spreading argument')
+for b,n in ((50.,20),(50.,200),(2000.,400)):
+    r=np.arange(1,400); lam=(ive(r,b)/ive(1,b))**n; ratio=(r*r*lam).sum()/lam.sum(); ok&=np.log(ratio)<=2*np.pi**2*b/n; print('  b=%.0f n=%d: log ratio %.3f, bound %.3f, one-link bound (2 b here) %.0f'%(b,n,np.log(ratio),2*np.pi**2*b/n,2*b))
 print('RESULT','OK' if ok else 'NOT OK')

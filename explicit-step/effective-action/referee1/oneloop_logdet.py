@@ -85,6 +85,19 @@ if __name__=='__main__':
         Nt,Nq=6,12
         for n in map(int,sys.argv[2]):
             print('after %d sub-steps, shift/classical (Nt=%d, Nq=%d): '%(n,Nt,Nq)+'  '.join('%d%d %.4f'%(q,m,v[0]/v[1]) for q,ms in pairs for m,v in Ring(range(n),q,Nq).shift(ms,Nt).items()),' %.0f s'%(time.time()-t0),flush=True)
+    if a=='first':                            # first sub-step alone, wave momentum to 0
+        r={}
+        for Nq in (16,24): r[Nq]=[v for q,ms in ((0,[1]),(1,[0,2])) for v in Ring([0],q,Nq).shift(ms,12).values()]
+        h=lambda N:2-2*np.cos(2*np.pi/N); print('first sub-step, Nt=12, extrapolated in 2-2cos p from Nq=16, 24, relative shift: '+'  '.join('%s %.4f'%(n,b[0]/b[1]-(a_[0]/a_[1]-b[0]/b[1])*h(24)/(h(16)-h(24))) for n,a_,b in zip(('plane 01 (wave along 0)','plane 01 (wave along 1)','plane 12'),r[16],r[24])),' %.0f s'%(time.time()-t0))
+    if a=='forget':                           # each sub-step started from the weighted Wilson form (the replacement of KERNEL.md): sum of the relative shifts
+        h=lambda N:2-2*np.cos(2*np.pi/N); tot={}
+        for Nq in map(int,sys.argv[3:]):
+            for e in range(4):
+                a_=[2. if r<e else 1. for r in range(4)]; w={(m,n):np.prod(a_)/(a_[m]*a_[n])**2 for m in range(4) for n in range(m+1,4)}; a2=[2. if r<=e else 1. for r in range(4)]
+                for q,ms in pairs:
+                    for m,v in Ring([e],q,Nq,w).shift(ms,int(sys.argv[2])).items(): tot[Nq,q,m]=tot.get((Nq,q,m),0)+v[0]/(np.prod(a2)/(a2[m]*a2[q])**2)
+            print('replacement after every sub-step, Nt=%s Nq=%d (p = 2 pi/%d): '%(sys.argv[2],Nq,Nq)+'  '.join('%d%d %.4f'%(q,m,tot[Nq,q,m]) for q,ms in pairs for m in ms),' %.0f s'%(time.time()-t0),flush=True)
+        A,B=map(int,sys.argv[3:5]); x=[tot[B,q,m]-(tot[A,q,m]-tot[B,q,m])*h(B)/(h(A)-h(B)) for q,ms in pairs for m in ms]; print('   extrapolated to p = 0: '+'  '.join('%.4f'%y for y in x)+'  mean %.4f, spread %.4f'%(np.mean(x),max(x)-min(x)))
     if a=='p':                                # complete step, one grid, chosen (q: polarisations)
         Nt,Nq=int(sys.argv[2]),int(sys.argv[3]); qs=[int(c) for c in sys.argv[4]] if len(sys.argv)>4 else [0,1,2]
         for q in qs:

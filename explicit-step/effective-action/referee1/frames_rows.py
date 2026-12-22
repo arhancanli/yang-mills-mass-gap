@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Referee program for FRAMES.md, Lemma 3 and Theorem 3.  Own recursion for R (every path and every swept rectangle is enumerated link by link),
-own Chernoff function and own optimiser.  Nothing is imported from the folder under review.  Usage: frames_rows.py 1 | 2 | 3 | sets | D"""
+own Chernoff function and own optimiser.  Nothing is imported from the folder under review.  Usage: frames_rows.py 1 | 2 | 3 | sets | six | D"""
 import numpy as np, sys, time
 from scipy.optimize import minimize
 P6=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]; EXPLICIT=False; num=lambda a,b:P6.index((min(a,b),max(a,b)))
@@ -105,7 +105,7 @@ if __name__=='__main__':
             pl=PL if j<3 else [(1,0),(2,1)]; w=max(q(j,e,m,b,th,(15.6,16.4,17.4) if j<3 else (16.6,))[0] for e,m in pl); ok&=w<=1e-48
             print('  j=%d th=%.2f b=%d: q = %.1e, q^(1/24) = %.4f, 6 q^(1/24) = %.4f'%(j,th,b,w,w**(1/24),6*w**(1/24)),' %.0f s'%(time.time()-t0),flush=True)
     if A=='six':
-        print('b at which 6 q^(1/24) <= 0.01 (all six planes for j < 3)'); goal=(.01/6)**24
+        print('b at which 6 q^(1/24) <= 0.01 (six planes for j = 1, planes 10 and 21 for j = 2, 3)'); goal=(.01/6)**24
         for j,th,b in SETS:
             pl=PL if j<2 else [(1,0),(2,1)]; f=1.25
             while max(q(j,e,m,f*b,th,(18.6,19.6,20.6) if j<3 else (19.6,))[0] for e,m in pl)>goal: f+=.05
