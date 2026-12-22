@@ -1,5 +1,25 @@
 # Changes to PAPER.md (22 December 2026)
 
+## From version 3 to version 4
+
+Version 3 is kept as PAPER_v3.md (sha256 eb01737c9140). Not read again by a referee. Sections 1 to 6 keep their numbers; sections 7 to 10 are new or rewritten. New file: SUMMARY.md, one page.
+
+- Status: "refereed" is defined once (one internal AI referee). "No evidence for or against" is removed, since section 9 now cites numerical evidence, marked as proving nothing.
+- Section 2: the table of conditions, the order of choice and the list of mismatches are cut; they and the proof of Proposition 2.1 are in version 3, sections 2.1 to 2.3. The glossary of section 1 is cut with them.
+- Section 3, hypothesis (b): constants of TRANSFER, B(q) = q + K(q) - 1 = 2, 11, 53 in place of max(q + K(q) - 1, 8q) = 8, 16, 53. The threshold tau_q is now about 10^-22 and 10^-87 for q = 1, 2 (before 10^-56 and 10^-116). (b) is no longer called weaker than (a).
+- Section 3, conclusions: under (b) all sequences of admitted periods, not only 2^k R_0. The gap is 5.2/R_0 (before (log 2)/R_0) at the threshold 2^-13, and 5.2/M under (c). A sentence says which Hilbert space is meant. Source: TRANSFER, Theorems 1 and 2, with step 3.
+- Lemma 3.1: stated for the box number and the trace tail; the bound on the gap at every period is now in TRANSFER. One sentence on how a passing box gives the trace bound in (c).
+- Section 4, step 4: rewritten after TRANSFER (refereed); no bound on unbounded fields is used directly. The slab bounds remain in step 5.
+- Section 5: statement and idea only; the full proof is in version 3, section 5.
+- Section 6.1: the facts C0 to C6 replace F1 to F7 for step 4; the dependency graph is replaced by a paragraph.
+- Section 6.2: Lean paragraph rewritten with the wording of step-a/final/referee1: weights and not the operator; for q >= 2 the q-level test is not weaker at the same size; only the ratio bound is stated for it; what is not covered. New: step-a/ladder, compiled, not refereed.
+- Section 6.4: quotations of p.180 added to item 7a; items 8 to 10 (used only for Remark 3.2) shortened; last paragraph restated; no item of 6.4 is needed if the test is proved directly at the couplings beta_N(R;bbar).
+- Section 7: the open problem stated once in three forms with the implications. The chain with errors of version 3 is replaced by the transport statement; the finite form is that of ladder/LADDER.md, Revision 1, item 3.
+- Section 7.2: version 3 called the finite transport statement "stronger than (c)". It is a statement up to one coupling, so it does not give (c) at all large b; it gives (a) directly. The text now says this.
+- Section 8 (new): strong coupling up to b = 0.515, weak coupling (first stage refereed, second not), lower bound on the length.
+- Section 9 (new): limits of methods; the two-dimensional O(4) model; numerical evidence.
+- Credits: Theorem 67 and Remark 36 of the preprint moved to section 3; polymer expansion and criterion of section 8 credited to the preprint; Shen, Zhu and Zhu; Cao, Nissim and Sheffield; Moncrief, Marini and Maitra; Creutz. List of references added.
+
 ## From version 2 to version 3
 
 Version 2: sha256 34ea69094ec8. "R n" is the replacement n of referee2/REPORT.md. All of R1 to R11 are applied. The changes below have not been read again by a referee.

@@ -1,0 +1,31 @@
+A. Nested midpoints = block average. Smallest eigenvalue of the fluctuation form (units b), sub-steps in directions 1,2,3,4;
+   PROVED lower bounds 4, 2, 4, 8 for every number of cycles
+  fine side per block 1: gaps [4. 2. 4. 8.]  action/Wilson in [1.000, 1.000; 1.000, 2.000; 1.000, 4.000; 1.000, 4.000]
+  fine side per block 2: gaps [ 5.3333  2.6667  5.3333 10.6667]  action/Wilson in [1.010, 4.000; 1.010, 5.333; 1.010, 7.111; 1.011, 7.662]
+  fine side per block 4: gaps [ 5.8182  2.9091  5.8182 11.6364]  action/Wilson in [1.012, 8.090; 1.012, 8.942; 1.013, 9.302; 1.013, 9.798]
+  fine side per block 16: gaps [ 5.9883  2.9942  5.9883 11.9766]  action/Wilson in [1.013, 11.797; 1.013, 12.018; 1.013, 11.853; 1.014, 11.806]
+  fine side per block infinite: gaps [ 6.  3.  6. 12.]  action/Wilson in [1.013, 12.199; 1.013, 12.341; 1.013, 12.098; 1.014, 11.980]
+  planted: bound 4.2 for the first direction at R=1 -> REFUSED
+  6 s
+B. Decay of the isotropic fixed-point action (position space, 16^4)
+  hard (nested midpoints)            |M(r,0,0,0)| r=0..6: 6.1e+01 1.8e+01 4.2e+00 1.0e+00 2.6e-01 6.8e-02 1.8e-02 
+     sum over |y|_max = r: 1.9e+02 7.1e+02 2.6e+02 8.1e+01 2.3e+01 6.1e+00 1.6e+00  rate r=2..5: 1.25
+  soft, kappa/b = 2                  |M(r,0,0,0)| r=0..6: 2.3e+00 3.4e-01 2.8e-02 2.8e-03 3.5e-04 5.1e-05 8.8e-06 
+     sum over |y|_max = r: 6.5e+00 1.7e+01 5.1e+00 1.3e+00 3.3e-01 8.4e-02 2.1e-02  rate r=2..5: 1.37
+  soft, kappa/b = 3                  |M(r,0,0,0)| r=0..6: 3.3e+00 5.0e-01 3.6e-02 3.0e-03 2.9e-04 3.1e-05 3.7e-06 
+     sum over |y|_max = r: 9.5e+00 2.4e+01 5.6e+00 1.0e+00 1.8e-01 3.0e-02 5.2e-03  rate r=2..5: 1.74
+  soft, kappa/b = 4                  |M(r,0,0,0)| r=0..6: 4.3e+00 6.6e-01 4.1e-02 2.8e-03 2.2e-04 1.8e-05 1.6e-06 
+     sum over |y|_max = r: 1.2e+01 3.1e+01 5.6e+00 7.2e-01 8.6e-02 1.0e-02 1.2e-03  rate r=2..5: 2.10
+  soft, kappa/b = 6                  |M(r,0,0,0)| r=0..6: 6.2e+00 9.6e-01 4.3e-02 2.1e-03 1.1e-04 6.3e-06 3.6e-07 
+     sum over |y|_max = r: 1.8e+01 4.2e+01 4.7e+00 3.7e-01 2.8e-02 2.1e-03 1.5e-04  rate r=2..5: 2.58
+  soft, kappa/b = 8                  |M(r,0,0,0)| r=0..6: 7.8e+00 1.3e+00 3.7e-02 1.4e-03 5.6e-05 2.3e-06 9.9e-08 
+     sum over |y|_max = r: 2.2e+01 5.3e+01 4.3e+00 2.7e-01 1.6e-02 9.0e-04 5.3e-05  rate r=2..5: 2.83
+  soft, kappa/b = 12                 |M(r,0,0,0)| r=0..6: 1.1e+01 1.8e+00 1.6e-02 8.1e-04 1.4e-05 8.3e-07 2.8e-08 
+     sum over |y|_max = r: 3.1e+01 7.0e+01 4.0e+00 2.1e-01 1.2e-02 7.2e-04 4.3e-05  rate r=2..5: 2.87
+  31 s
+C. Soft version (independent noise 1/(kappa b) after each cycle): gaps of the four sub-steps at the fixed point, and action/Wilson
+  kappa/b =  4: gaps [0.894 1.5   3.    5.681]  action/Wilson in [0.213, 0.981]
+  kappa/b =  6: gaps [1.318 1.8   3.6   7.201]  action/Wilson in [0.316, 0.993]
+  kappa/b =  8: gaps [1.726 2.    4.    8.001]  action/Wilson in [0.418, 1.000]
+  kappa/b = 16: gaps [3.227 2.4   4.8   9.6  ]  action/Wilson in [0.805, 1.500]
+  45 s

@@ -1,0 +1,14 @@
+ok    D1 class-2 plaquettes 24N = 384, independent 333 = 21N-3; all plaquettes 765 = 3(16N-1)
+ok    D1 every S_4 plaquette in one cell, every S_3 plaquette in two: sum of G_c = S_4 + S_3
+ok    D2 noise field, max G_c 0.2197: Hessian vs finite differences 1e-10, lowest eigenvalue 2.466, constant on |Y|^2 = 3.9015 >= 2.06   (12 s)
+ok    D2 smooth field, max G_c 0.2185: Hessian vs finite differences 2e-10, lowest eigenvalue 2.450, constant on |Y|^2 = 3.8135 >= 2.06   (18 s)
+ok    [planted] D2 constant 4 at G_c = 0.22
+ok    D3 h = 11/50: first b for 0.004: 889, for 1e-6: 936 (printed 889, 936)
+ok    D3 h = 1/2: first b for 0.004: 391, for 1e-6: 412 (printed 391, 412)
+ok    D3 h = 1: first b for 0.004: 196, for 1e-6: 206 (printed 196, 206)
+ok    [planted] D3 b = 860 at h = 0.22
+  window 85.599 = 5.876 + 27.489 + 52.234
+  without the window: exp(-bh+40.5+40.5 log(bh/40.5)) = 0.004 at b h = 65.48; value at 63: 0.0100
+  with it at b h = 195.35, that is b = 887.9 for h = 0.22; h = 0.4: 489
+  b (derivative of -log of the bound): decreasing in b once h > 72.0059/b
+RESULT OK 18 s

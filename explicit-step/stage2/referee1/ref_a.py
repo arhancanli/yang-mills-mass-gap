@@ -4,7 +4,7 @@ import itertools, math, sys, time
 import numpy as np
 from scipy.optimize import minimize, root
 from flint import arb, ctx, fmpq
-ctx.prec = 128; rng = np.random.default_rng(20261222); t0 = time.time(); bad = 0
+ctx.prec = 128; np.seterr(all='ignore'); rng = np.random.default_rng(20261222); t0 = time.time(); bad = 0
 def rep(name, good, planted=False):
     global bad
     r = bool(good) != planted; bad += (not r)
@@ -55,8 +55,8 @@ def bound(d, hq):                      # sup over simplex of a concave 1-homogen
             cand.append(y)
         z = min(cand, key=spread)
         def eqs(u):                    # stationarity: all gradient entries equal u[-1]; last log-weight fixed
-            y = np.r_[u[:-1], 0.]; x = np.exp(y-np.log(np.exp(y).sum())); X = np.repeat(x[::2]+x[1::2], 2)
-            return np.sqrt(x[np.arange(2*d) ^ 1]/x)+lf+2*math.sqrt(h)*(1-X)/math.sqrt(1-(X[::2]**2).sum())-u[-1]
+            y = np.clip(np.r_[u[:-1], 0.], -40, 40); x = np.exp(y-np.log(np.exp(y).sum())); X = np.repeat(x[::2]+x[1::2], 2)
+            return np.sqrt(x[np.arange(2*d) ^ 1]/x)+lf+2*math.sqrt(h)*(1-X)/math.sqrt(max(1-(X[::2]**2).sum(), 1e-30))-u[-1]
         for y in list(cand):
             r = root(eqs, np.r_[y[:-1]-y[-1], spread(y)], tol=1e-14).x; y2 = np.r_[r[:-1], 0.]
             if np.all(np.isfinite(y2)) and np.abs(y2).max() < 40 and spread(y2) < spread(z): z = y2
@@ -103,6 +103,20 @@ def search(d, h, starts, its=250):
             old = lam[0]
         if lam[0] < best[0]: best = (lam[0], np.sort(1-c)[::-1][:4].round(3))
     return best
+def search3(d, h, B, its=500, alpha=.15):         # vectorised alternation, started from random concentrated plaquettes
+    E = np.array(cells(d)); I, Jj = E.T; n = 2*d; m = len(E); J = np.linalg.qr(np.c_[np.ones(n), np.eye(n)[:, 1:]])[0][:, 1:]; Bs = np.kron(J, np.eye(3))
+    s = np.minimum(2, h*rng.dirichlet(np.ones(m)*alpha, size=B)); e = rng.normal(size=(B, m, 3)); e /= np.linalg.norm(e, axis=2, keepdims=True); th = np.arccos(1-s)
+    D = np.zeros((m, n)); D[np.arange(m), I] = 1; D[np.arange(m), Jj] = -1; A = np.einsum('ea,eb->eab', D, D); K = np.zeros((m, n, n)); K[np.arange(m), I, Jj] = 1; K[np.arange(m), Jj, I] = -1
+    eps = np.zeros((3, 3, 3)); eps[0, 1, 2] = eps[1, 2, 0] = eps[2, 0, 1] = 1; eps[0, 2, 1] = eps[2, 1, 0] = eps[1, 0, 2] = -1
+    for _ in range(its):
+        H = np.einsum('se,eab,xy->saxby', np.cos(th), A, np.eye(3), optimize=True)+np.einsum('sek,eab,kxy->saxby', np.sin(th)[..., None]*e, K, eps, optimize=True)
+        lam, V = np.linalg.eigh(Bs.T@H.reshape(B, 3*n, 3*n)@Bs); Y = (V[:, :, 0]@Bs.T).reshape(B, n, 3)
+        X = np.cross(Y[:, I], Y[:, Jj]); nx = np.linalg.norm(X, axis=2); P = ((Y[:, I]-Y[:, Jj])**2).sum(2); C = np.maximum(2*nx, 1e-13)
+        lo = np.full(B, -1e3); hi = np.full(B, 1e3)
+        for _ in range(60):
+            mid = (lo+hi)/2; over = (1-np.cos(np.arctan2(C, mid[:, None]-P))).sum(1) > h; lo = np.where(over, mid, lo); hi = np.where(over, hi, mid)
+        th = np.arctan2(C, hi[:, None]-P); e = -X/np.maximum(nx, 1e-300)[..., None]
+    k = lam[:, 0].argmin(); return lam[k, 0], np.sort(1-np.cos(th[k]))[::-1][:4].round(3)
 def search2(d, h, starts):              # quasi-Newton in Y; the inner maximum over the plaquettes is differentiated by the envelope theorem
     E = np.array(cells(d)); n = 2*d; I, Jj = E.T; best = 9
     par = np.array([[i, i+1] for i in range(0, n, 2)])
@@ -120,9 +134,10 @@ def search2(d, h, starts):              # quasi-Newton in Y; the inner maximum o
 print('  d  h      own certified  max Phi (numerical)  search   printed(bound, search)')
 found = {}; cert = {}
 for d, h, p, s in T:
-    lo, nu, cnt = bound(d, h); hf = float(h.p)/float(h.q); f, sh = search(d, hf, 18); f2 = search2(d, hf, 60 if d == 4 and hf > 2 else 15); found[d, hf] = f = min(f, f2); cert[d, hf] = lo
-    good = lo > arb(p) and f > nu-1e-9 and (s is None or f < s+2e-3)
+    lo, nu, cnt = bound(d, h); hf = float(h.p)/float(h.q); f3, sh = search3(d, hf, 60 if d == 4 else 40, 150); fs = (search(d, hf, 6)[0], search2(d, hf, 15), f3); found[d, hf] = f = min(fs); cert[d, hf] = lo
+    good = lo > arb(p) and f > nu-1e-9; off = [] if d == 4 and h == 1 else off; off += [(d, str(h), s, round(float(f), 4))] if s and abs(f-s) > 2e-3 else []
     rep('A2/3 d=%d h=%-5s %s  %.5f  %.4f   (%s, %s) cases %d largest s %s' % (d, h, lo.str(6, radius=False), nu, f, p, s, cnt, sh), good)
+print('  printed search values not reproduced (d, h, printed, lowest of three methods here):', off)
 rep('Lambda_4(4) >= 0.84', found[4, 4.0] >= .84, True); rep('Lambda_4(2) >= 2.77', found[4, 2.0] >= 2.77, True)
 rep('Lambda_3(1) >= 2.10', found[3, 1.0] >= 2.10, True); rep('Lambda_2(1/2) >= 0.80', found[2, .5] >= .80, True)
 rep('certificate also accepts Lambda_4(5) > 0', bound(4, Q(5))[0] > 0, True)

@@ -1,0 +1,8 @@
+  plaquettes 24 96 variables 56
+ok    B1 joint second derivative against finite differences 5.5e-09
+ok    B2 Lemma B exact, G_c <= 11/50: kappa = 103/100, 1/200 : True   (2 s)
+ok    B2 Lemma B exact, G_c <= 1/2: kappa = 19/200, 1/200 : True   (5 s)
+ok    B2 Lemma B exact, G_c <= 1/10: kappa = 289/200, 1/200 : True   (7 s)
+ok    [planted] B2 kappa = 1.05 for 1.03 at h = 0.22
+ok    [planted] B2 h = 0.23 for 0.22
+ok    [planted] B2 cross term 5/4 too large (blocks only)
