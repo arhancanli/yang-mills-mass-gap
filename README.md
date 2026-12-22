@@ -12,8 +12,8 @@ Everything about the continuum is relative to the construction in OpenAI, "Conti
 
 | Part | Status | Where |
 |---|---|---|
-| One box passing a test (threshold 1/46) at one side L forces a gap in the transfer-matrix weights, at the same coupling, on every box with sides at least 2L and within a factor two of each other (lattice, finite boxes) | Proved in Lean for the Wilson action of a compact group, with SU(N) and SU(2) as instances. The full check passed on 22 December; an independent reading of the statements is in progress | `step-a/final/` |
-| Weaker test with finitely many low levels (with larger constants than on paper), on boxes 2^k times a fixed list | Proved in Lean for the Wilson action | `step-a/final/` |
+| One box passing a test (threshold 1/46) at one side L forces a gap in the transfer-matrix weights, at the same coupling, on every box with sides at least 2L and within a factor two of each other (lattice, finite boxes) | Proved in Lean for the Wilson action of a compact group, with SU(N) and SU(2) as instances. The full check passed on 22 December; one internal AI referee read the statements and found no error (`step-a/final/referee1/`) | `step-a/final/` |
+| A test that allows q near-degenerate low levels, on boxes 2^k times a fixed list. In Lean its constants are very small (about 10^-187 for q = 2), so at the same size it is not weaker than the 1/46 test | Proved in Lean for the Wilson action | `step-a/final/` |
 | One transport statement (a passing box stays passing when the box doubles and the coupling rises by a fixed amount) gives a lattice gap with a rate at every coupling | The implication is proved in Lean for the Wilson action. **The transport statement is OPEN** for every positive amount | `step-a/ladder/` |
 | The gap passes to the continuum theory | Paper proof, refereed. The final version uses only a short list of facts about the construction | `continuum-transfer/final/` |
 | Reduction to one inequality for one box size, also with unequal sides | Paper proofs, refereed | `two-periods/` |

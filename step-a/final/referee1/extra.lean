@@ -1,6 +1,5 @@
 import YMFinal
-/-! Referee 1: consequences that README.md or the comments state but YMFinal.lean does not export.
-They compile as written, so they can be pasted at the end of section 5 of YMFinal.lean. -/
+/-! Referee 1: consequences that README.md, the comments or COVER.md use but YMFinal.lean does not state. -/
 namespace QV.LatticeGauge
 open MeasureTheory Finset
 noncomputable section

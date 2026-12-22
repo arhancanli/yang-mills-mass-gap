@@ -1,0 +1,21 @@
+A1 t0(P=2/9)=0.12641; min over u<=.1316 of 6-4u-u^2-4u(1+3u)^2(4+6u+4u^2+u^3) = 0.478; tau<=2u(1+3u): True
+A2 fixed point u=0.1320, P=0.2306; 4t^2(1+3t)^2 at .1265 = 0.1218
+A3 right side of (2.1): zero at t0=0.1210 (P=0.2139); at .1265 it is -0.0778 (says nothing there)
+A4 (2.1) used at 2^k T from t0=.12642: best k=9, m T >= 0.0954
+A5 max_l l log v - log u: u=.075 -4.4e-16, largest u allowed by l=2: 0.0755; min v'' in u on [0,.075]: 0; P(t=.075)=0.1390; max v/u=3.634
+B0 Ising Fock formula against dense matrices, widths 1..9, a=1..4: max |dE| 1.8e-15, max |dh| 2.3e-15
+B 2D Ising K<Kc              boxes   644, pairs (T,S)  10230 | violations 0 | PLANTED caught {'4->3 step2': np.int64(557), '4->3.9 step2': np.int64(282), '(l-1)->(l-1)/3': np.int64(9936), '4u^2->u^2/2': np.int64(226)} | max lhs/h 4.000, max t(2T;4T)/t^2 0.844
+B free field, n=1,2,4,8      boxes  2701, pairs (T,S)  23326 | violations 0 | PLANTED caught {'4->3 step2': np.int64(1817), '4->3.9 step2': np.int64(1077), '(l-1)->(l-1)/3': np.int64(22363), '4u^2->u^2/2': np.int64(200)} | max lhs/h 4.000, max t(2T;4T)/t^2 0.856
+B random q=2,3,4 models, T=1 boxes  1500, pairs (T,S)    530 | violations 0 | PLANTED caught {'4->3 step2': np.int64(875), '4->3.9 step2': np.int64(259), '(l-1)->(l-1)/3': np.int64(201), '4u^2->u^2/2': np.int64(278)} | max lhs/h 4.000, max t(2T;4T)/t^2 1.000
+B Ising in a field, T=1,2    boxes   140, pairs (T,S)     98 | violations 0 | PLANTED caught {'4->3 step2': np.int64(84), '4->3.9 step2': np.int64(29), '(l-1)->(l-1)/3': np.int64(48), '4u^2->u^2/2': np.int64(29)} | max lhs/h 3.999, max t(2T;4T)/t^2 0.968
+C critical Ising, T=2..128: min P 0.7850 (T=128), last 0.7850; min t 0.7889
+D x=4.000 dual channel: t=0.1338 P=0.2495 (error about 0.0003 from the one-particle shift)
+D x=4.130 dual channel: t=0.1184 P=0.2226 (error about 0.0003 from the one-particle shift)
+D x=4.618 dual channel: t=0.0751 P=0.1442 (error about 0.0003 from the one-particle shift)
+D x=5.000 dual channel: t=0.0526 P=0.1022 (error about 0.0003 from the one-particle shift)
+E x=4 32->64    mean b 2.12 drop 0.2371(19): two loops 0.2372, below it by 0.0 s.e.; above c1 log 2 by 8.7, above .1471 by 47, above .1103 by 67 s.e.
+E x=4 64->128   mean b 2.36 drop 0.2311(26): two loops 0.2355, below it by 1.7 s.e.; above c1 log 2 by 4.0, above .1471 by 32, above .1103 by 46 s.e.
+E x=2 32->64    mean b 2.35 drop 0.2238(36): two loops 0.2356, below it by 3.3 s.e.; above c1 log 2 by 0.9, above .1471 by 21, above .1103 by 32 s.e.
+E x=2 64->128   mean b 2.58 drop 0.2303(54): two loops 0.2342, below it by 0.7 s.e.; above c1 log 2 by 1.8, above .1471 by 15, above .1103 by 22 s.e.
+E small 32->64  mean b 2.73 drop 0.2234(41): two loops 0.2335, below it by 2.5 s.e.; above c1 log 2 by 0.7, above .1471 by 19, above .1103 by 28 s.e.
+run time 12 s

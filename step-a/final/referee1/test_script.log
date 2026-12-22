@@ -9,3 +9,10 @@ as wanted  wanted=FAIL got=FAIL exit=1  hidden_sorry_used :: RESULT FAIL: axioms
 NOT WANTED wanted=FAIL got=OK exit=0  hidden_sorry_unused :: RESULT OK: all files compile; the 11 theorems use propext, Classical.choice, Quot.sound only
 as wanted  wanted=FAIL got=FAIL exit=1  hidden_axiom_used :: RESULT FAIL: axioms (1 of 11 lines as expected)
 as wanted  wanted=FAIL got=FAIL exit=1  native :: RESULT FAIL: forbidden word: YMBox.lean:2:theorem bad : 10 ^ 9 % 7 = 6 :
+NOT WANTED wanted=FAIL got=OK exit=0  combined :: RESULT OK: all files compile; the 10 theorems use propext, Classical.choice, Quot.sound only
+check_all_proposed.sh, same defects
+as wanted  wanted=FAIL got=FAIL exit=1  hidden_sorry_unused :: RESULT FAIL: forbidden word: transfer/Trace.lean:2:theorem bad : 1 = 2 :
+as wanted  wanted=FAIL got=FAIL exit=1  combined :: RESULT FAIL: forbidden word: transfer/Trace.lean:2:theorem Trace_ok (p :
+as wanted  wanted=FAIL got=FAIL exit=1  no_print :: RESULT FAIL: axioms of gap_SU2
+as wanted  wanted=OK got=OK exit=0  clean :: RESULT OK: all files compile; the 11 theorems use propext, Classical.choice, Quot.sound only
+END
