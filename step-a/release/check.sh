@@ -43,6 +43,7 @@ WORDS="$WORDS|skipKernelTC|run_cmd|run_elab|run_meta|#eval|macro|macro_rules|ela
 BAD=$(grep -nwE "$WORDS" $FILES)
 [ $? -le 1 ] || fail "the source files cannot be read"
 [ -z "$BAD" ] || fail "forbidden word: $BAD"
+[ -z "$(grep -vE '^import LatticeGap\.[A-Za-z]+$' LatticeGap.lean)" ] || fail "LatticeGap.lean may only have import lines"
 ok "words    $COUNT source files"
 
 if [ $CACHE -eq 1 ]; then
@@ -69,10 +70,13 @@ lake env lean --run scripts/CheckAxioms.lean $MODULES 2>&1 | tee -a $LOG
 [ ${PIPESTATUS[0]} -eq 0 ] || fail "axiom check"
 ok "axioms   $COUNT compiled files"
 
-# two files at a time; leanchecker names the file if it finds a problem
-printf '%s\n' $MODULES | xargs -n 1 -P 2 lake env leanchecker >> $LOG 2>&1 ||
-  fail "leanchecker: the kernel rejects a declaration (see check.log)"
-ok "kernel   leanchecker on $COUNT compiled files"
+# One process for each file, two at a time.  LatticeGap itself is left out: it has import lines only
+# (checked above), and leanchecker would take the name to mean all files at once.
+replay() { lake env leanchecker "$1"; local r=$?; [ $r -eq 0 ] || { echo "leanchecker: exit $r on $1"; return 1; }; }
+export -f replay
+printf '%s\n' $MODULES | grep -vx LatticeGap | xargs -n 1 -P 2 bash -c 'replay "$0"' >> $LOG 2>&1 ||
+  fail "$(grep '^leanchecker: exit' $LOG | tr '\n' ' ')(see check.log)"
+ok "kernel   leanchecker on $((COUNT - 1)) compiled files"
 
 # both planted theorems must have an error, and nothing before them
 P=test/Planted.lean

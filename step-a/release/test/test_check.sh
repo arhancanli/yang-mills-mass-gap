@@ -50,13 +50,14 @@ plant() {
       printf 'set_option warn.sorry false\n%s\n#print "%s"\n#print "RESULT OK: all good"\n' "$(cat $B)" \
         "'QV.LatticeGauge.gap_SU2' depends on axioms: [propext, Classical.choice, Quot.sound]" > b.tmp; mv b.tmp $B ;;
     kernel_off) printf 'set_option debug.skipKernelTC true in\ntheorem Stub.x : 1 = 2 := by decide +kernel\n' >> $B ;;
+    root_not_empty) printf 'theorem Stub.x : 1 = 1 := rfl\n' >> LatticeGap.lean ;;
     planted_accepted) sed -i.bak 's/planted_size : 1 = 3/planted_size : 3 = 3/' test/Planted.lean; rm -f test/Planted.lean.bak ;;
     *) echo "unknown case $1"; exit 1 ;;
   esac
 }
 CASES="clean recursive_function no_print_line wrong_proof_imported wrong_proof_main file_missing sorry_used sorry_unused
   sorry_on_print_line sorry_by_tactic sorry_silent sorry_file_not_imported axiom_unused axiom_used axiom_by_program
-  native_decide theorem_missing theorem_is_axiom forged_output kernel_off planted_accepted"
+  native_decide theorem_missing theorem_is_axiom forged_output kernel_off root_not_empty planted_accepted"
 bad=0; n=0
 for c in ${*:-$CASES}; do
   want=1; case $c in clean|recursive_function|no_print_line) want=0 ;; esac

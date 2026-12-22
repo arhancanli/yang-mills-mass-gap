@@ -1,0 +1,5 @@
+8x4^3, b=12: smallest eigenvalue 0.01 0.18 -0.17
+8x4^3, b=16: smallest eigenvalue 0.58 0.65
+b=9100: share of links with t > 0.03: 0.0000, largest t 0.0134; sin of the block plaquettes (e,m): mean 0.0126, max 0.0322; Theorem 4 at r=0.03 asks for all of them < 0.03/37 = 0.00081 (share below: 0.0000)
+b=2290: share of links with t > 0.06: 0.0000, largest t 0.0341; sin of the block plaquettes (e,m): mean 0.0253, max 0.0555; Theorem 4 at r=0.03 asks for all of them < 0.03/37 = 0.00081 (share below: 0.0026)
+61 s

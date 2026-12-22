@@ -1,0 +1,19 @@
+PASS 1 Lemma 1, n = 2,3,4,5,8,12: largest error 3.7e-14
+PASS 2 first sub-step, S and S'': relative 4.7e-10
+PASS 2 complete step (45 per block), S and S'': S = 1537.574, difference 0.0e+00, relative 2.5e-10
+PASS 2 one-shot gap at the flat field: 1.5279
+     3 largest star action 0.05: smallest eigenvalue of S'' - diag(D) found 0.1846
+     3 largest star action 0.38: smallest eigenvalue of S'' - diag(D) found 0.5041
+     3 largest star action 1.50: smallest eigenvalue of S'' - diag(D) found 1.2173
+PASS 3 Theorem 2 not violated: 0.1846
+     3 largest star action = 0.05: smallest eigenvalue of S'' found on lattice fields 3.698, bound 4(1-sqrt h-h) = 2.906
+     3 largest star action = 0.20: smallest eigenvalue of S'' found on lattice fields 3.300, bound 4(1-sqrt h-h) = 1.411
+     3 largest star action = 0.38: smallest eigenvalue of S'' found on lattice fields 2.999, bound 4(1-sqrt h-h) = 0.014
+PASS 3 planted 0.97 omega_4: refused
+PASS 4 star region not geodesically convex: largest star action at the two ends 0.37858, 0.37858, at the midpoint of the geodesic 0.38050
+PASS 5 cap tau(0.03): largest block angle found 0.06003 <= tau = 0.06562 (2r = 0.06)
+PASS 5 cap tau(0.06): largest block angle found 0.12112 <= tau = 0.14317 (2r = 0.12)
+PASS 6 counts: fine plaquettes on a link 11, links sharing one 14, plaquettes that decide regularity 25, sum of coupling norms at the flat field 26.000
+PASS 7 weighted Hessian, m=0.27: smallest eigenvalue 3.544, proof needs 1.377; largest t 0.031, min D_l 3.73
+PASS 7 weighted Hessian, m=1.20 (planted, too large): smallest eigenvalue -6.235, proof needs 1.377; largest t 0.031, min D_l 3.73
+RESULT OK 96 s

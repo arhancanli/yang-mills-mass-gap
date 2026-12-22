@@ -1,0 +1,20 @@
+PASS 1 side 2: 15 + 4 links, 45 independent Haar plaquettes = 3(N-1) = 45
+PASS 1 side 4: 255 + 4 links, 765 independent Haar plaquettes = 3(N-1) = 765
+PASS 2 zeta(x) = int exp(-x(1-Re q)): 
+PASS 2 r=0.03: tau 0.06562, Lambda 2.3376; 25 eps at b=9100: 0.00718 (N=256), 0.0058, 0.0058; first b (step 10) with 25 eps < 0.01: 8910; 26(cosh m-1) = 0.9535
+PASS 2 r=0.04: tau 0.0901, Lambda 1.6786; 25 eps at b=5150: 0.00646 (N=256), 0.00529, 0.00529; first b (step 10) with 25 eps < 0.01: 5010; 26(cosh m-1) = 0.6317
+PASS 2 r=0.05: tau 0.1159, Lambda 0.96321; 25 eps at b=3300: 0.0063 (N=256), 0.00522, 0.00521; first b (step 10) with 25 eps < 0.01: 3210
+PASS 2 r=0.06: tau 0.1432, Lambda 0.18899; 25 eps at b=2290: 0.00635 (N=256), 0.00531, 0.0053; first b (step 10) with 25 eps < 0.01: 2230
+PASS 2 planted: b = 8000 at r = 0.03: refused, 0.047
+PASS 3 C at r=0.01: 16.22; hypothesis C sigma < r means sin(angle) < 0.000588 for every block plaquette (e,m); the cap of Theorem 3 is 4r = 0.04
+PASS 3 C at r=0.03: 36.01; hypothesis C sigma < r means sin(angle) < 0.000811 for every block plaquette (e,m); the cap of Theorem 3 is 4r = 0.12
+4 star constant: h, printed 4(1-sqrt h-h), better bound, smallest value over 2*10^5 random splits and the even split over the copies
+   0.050  2.9056  3.0556  3.0556 ok
+   0.100  2.3351  2.6351  2.6351 ok
+   0.200  1.4111  2.0111  2.0111 ok
+   0.380  0.0142  1.1542  1.1542 ok
+   0.444  -0.4444  0.8889  0.8889 ok
+   0.550  -1.1665  0.4667  0.4667 ok
+   0.660  -1.8896  0.0267  0.0267 ok
+   printed figures in the document: 2.34 at h=0.1 (value 2.3351), 2.91 at h=0.05 (value 2.9056): both rounded upwards
+RESULT OK
