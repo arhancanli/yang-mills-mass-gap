@@ -1,0 +1,11 @@
+three cubes, L shape         plaq 16 even sets 8 polymers 40 X=0.30 Y=0.035 h=0.0018 min ratio in Lemma 3 = 1.04935 (must be >= 1); touch 0.0018 <= 0.0020
+three cubes at a 4D corner   plaq 15 even sets 8 polymers 46 X=0.30 Y=0.035 h=0.0018 min ratio in Lemma 3 = 1.04385 (must be >= 1); touch 0.0018 <= 0.0020
+three cubes, L shape         plaq 16 even sets 8 polymers 40 X=0.50 Y=0.100 h=0.0266 min ratio in Lemma 3 = 1.69151 (must be >= 1); touch 0.0266 <= 0.0481
+three cubes at a 4D corner   plaq 15 even sets 8 polymers 46 X=0.50 Y=0.100 h=0.0268 min ratio in Lemma 3 = 1.85972 (must be >= 1); touch 0.0268 <= 0.0485
+three cubes, L shape         plaq 16 even sets 8 polymers 40 X=0.80 Y=0.020 h=0.4903 min ratio in Lemma 3 = 1758.01794 (must be >= 1); touch 0.4903 <= 0.4988
+three cubes at a 4D corner   plaq 15 even sets 8 polymers 46 X=0.80 Y=0.020 h=0.4773 min ratio in Lemma 3 = 1290.76273 (must be >= 1); touch 0.4773 <= 0.4856
+PLANTED C=1 (must be < 1)    plaq 16 even sets 8 polymers 40 X=0.30 Y=0.035 h=0.0018 min ratio in Lemma 3 = 0.57390 (must be >= 1); touch 0.0018 <= 0.0020
+K4 integral of |chi|^(x6): 0.5123 +- 0.0009; Lemma 1 bound 0.5766 holds=True; PLANTED bound ||chi||_1^6 = 0.3740 violated=True
+largest value over 20 random choices of the shifts M_ij: 0.4391
+T=2, leading order: loops 3*64 plaquettes + 48 straight lines = 240; P = 480 u^8 = 1/46 at b = 1.214;  P(1.1) = 0.0107
+T=1: 12 lines of length 2; P = 24 u^2 (+48 u^4) = 1/46 at b = 0.120

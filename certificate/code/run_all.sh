@@ -1,6 +1,8 @@
 #!/bin/sh
 # usage: PY=/path/to/python sh code/run_all.sh   (python-flint, numpy >= 2, scipy). Run from the certificate folder. One process at a time.
-PY=${PY:-python3}; mkdir -p out; rm -f out/lambda_a.json out/lambda_b.json
+PY=${PY:-python3}; mkdir -p out
+# KEEP=1 reuses the stored eigenvalue bounds (seconds instead of minutes)
+[ -n "$KEEP" ] || rm -f out/lambda_a.json out/lambda_b.json
 cc -O3 -march=native -o out/z2_layer code/z2_layer.c -lm || exit 1
 { for X in cert_a cert_b; do echo "== $X"; $PY -I code/$X.py params.json
   echo "== $X, planted wrong inputs (each must end in REJECT)"

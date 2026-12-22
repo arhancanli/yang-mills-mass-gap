@@ -14,6 +14,8 @@ The best range we had seen proved is 0.3626 ([BH] Prop. 41, Cor. 34). [BH] also 
 (i) Size: the six plaquettes that start at a site form a complete graph K4 on four links. Integrating them together costs 1.83 u per plaquette, u = I_2(b)/I_1(b), against 2.62 u for an L^6 bound and 4u for the maximum.
 (ii) Number: the surfaces are not counted. Their sum is bounded by a probability in 4D Z2 gauge theory with positive weights, and that probability by one eigenvalue of a finite matrix (2^25 states).
 
+**Credit.** The polymers, the split into half-integer and integer spin and the form of the criterion are those of [BH] (Lemmas 86, 88, 115), who bound activities by L^6 norms or a vertex inequality and count surfaces by exploration. Different here: Lemmas 1 and 2, and the comparison with a Z2 probability (Lemmas 3 and 4). We have not searched the literature for these.
+
 ## 1. The estimate for T = 2 (asked first)
 
 At leading order the levels on a slice 4^3 are 3 x 64 = 192 loops around a plaquette and 48 straight lines of length 4, each with factor u^4 per time step. So t(2;4^3) = 240 u^8 and P(2;b) = 480 u^8, equal to 1/46 at **b = 1.21**; P(2;1.1) = 0.0107.
@@ -81,7 +83,7 @@ So log Xi = sum of cluster weights phi(X), and adding one-plaquette sets of acti
 A cluster with ||X|| < T leaves in each direction one of the T unit intervals unused, so it lies in a cut box; its weight is that of its lift to Z^4, and it has exactly |Lambda| translates. Hence these clusters give |Lambda| times the same number for both cubes and cancel in 16 log Z(T^4) - log Z((2T)^4), as do the factors c^|P|.
 The rest is at most (16 x 6 T^4 + 6 (2T)^4) 2A e^(-dT) = 384 A T^4 e^(-dT) < 2 x 10^-8 (C8). QED
 
-**Smaller b (C9).** Up to b = 0.23 the suprema of g_h, g_i are below kappa_h, kappa_i, so Lemma 2 is trivial. From 0.23 to 0.515 the programs cover the interval by finitely many short intervals and bound the data on each. Program B uses that these increase with b: sinh(b|s|)/c(b), because |s| coth(b|s|) >= 1/b > c'/c for b < 2; ||f_i||_2; and int |f_i| = 2 max_u [mu_b(|s| > u) - mu_0(|s| > u)],
+**Smaller b (C9).** Up to b = 0.23 the suprema of g_h, g_i are below kappa_h, kappa_i, so Lemma 2 is trivial. From 0.23 to 0.515 the programs cover the interval by finitely many short intervals and bound the data on each. Program B uses that these increase with b: sinh(b|s|)/c(b), because |s| coth(b|s|) >= 1/b > c'/c for b < 2; ||f_i||_2, because I_(2j+1)(b)/I_1(b) does (QUOTED); and int |f_i| = 2 max_u [mu_b(|s| > u) - mu_0(|s| > u)],
 mu_b = cosh(b s) dU/c(b), because cosh(bs)/cosh(b's) increases in |s| for b > b'.
 
 ## 5. The two programs
@@ -93,17 +95,28 @@ mu_b = cosh(b s) dU/c(b), because cosh(bs)/cosh(b's) increases in |s| for b > b'
 | inequalities | ball arithmetic, 200 bits (python-flint) | rational numbers; series for exp, log, Bessel with remainders; integrals by upper and lower sums |
 | Lemma 1 | generic enumeration of subsets | explicit lists of triangles, cycles, hubs |
 
-RUNLOG_PLACEHOLDER
+Both end in RESULT PASS b = 103/200 (out/run_all.log). Margins: C2 0.034151 < 0.0347; C4 0.00015742 < 0.00015796 (full star); C5 0.28944 < 0.29; C6 0.037458 < 0.0375; C7 0.073711 < 0.07375; C8 1.8 x 10^-8; C9 14 intervals each.
+Seven planted wrong inputs are rejected by both programs: b = 0.53; h = 0.0300; kappa_h = 0.2255; kappa_i = 0.0270; Y = 0.0340; lambda = 1.1370; one plaquette of the slice with doubled t_1 (eigenvalue 1.1667 in both).
 
-Lemma tests (code/check_lemmas.py, CHECKED): Lemma 3 by complete enumeration on two sets of three cubes (15 and 16 plaquettes, 40 and 46 polymers), three values of (X,Y): smallest ratio in the claim (a) is 1.04. The integral of |chi|^(x6) over K4 is 0.512; Lemma 1 gives 0.577 for the same function, the L^2 bound 1.
+Lemma tests (code/check_lemmas.py, CHECKED): Lemma 3 by complete enumeration on two sets of three cubes (15 and 16 plaquettes, 40 and 46 polymers), three values of (X,Y): smallest ratio in the claim (a) is 1.04; with C replaced by 1 (planted) it is 0.57.
+The integral of |chi_(1/2)|, six factors on K4, is 0.512 (Monte Carlo; at most 0.44 in 20 random choices of the M_ij); Lemma 1 gives 0.577, the plain L^2 bound 1, and the false bound by the product of the means 0.374.
 Re-run: see code/run_all.sh; about 5 minutes, 1.8 GB.
 
 ## 6. What limits the range, and what survives at medium coupling
 
-POTENTIAL_PLACEHOLDER
-- **End of this method.** Its Z2 comparison needs kappa_h(b) < 0.4142, where the self-dual point of 4D Z2 gauge theory lies. With the present kappa_h this means b < 0.93, with all other costs put to zero. More generally any criterion that sums |z| over the polymers at a link fails from b = 1.205 on ([BH] Prop. 121, QUOTED).
+**What would extend it (CHECKED, same formulas in floating point).**
+| Change | b reached |
+|---|---|
+| as certified (best parameters) | 0.516 |
+| star constant 2% better (true K4 value 0.512 in place of 0.577) | 0.527 |
+| h three times smaller | 0.588 |
+| both | 0.599 |
+| h = 0 and the better star constant | 0.74 |
+
+The largest loss is Lemma 4: at t = 0.29 it gives h = 0.034, while the leading order is 12 t^6 = 0.007. The loss comes from the difference quotient and from surfaces wound around the sides 2, 2, 3. The slice 2 x 3 x 3 would need 2^37 states (2^34 in the trivial winding sector), 2 x 2 x 4 needs 2^30 in that sector, about 8 GB per vector.
+- **End of this method.** Its Z2 comparison needs kappa_h(b) < 0.4142, where the self-dual point of 4D Z2 gauge theory lies. With the present kappa_h this means b < 0.95, with all other costs put to zero. More generally any criterion that sums |z| over the polymers at a link fails from b = 1.205 on ([BH] Prop. 121, QUOTED).
   So **no absolutely convergent expansion of this kind reaches the crossover near 2.2.** Between about 1 and 2.2 the certificate has to use signs or positivity of the real SU(2) measure.
-- **T = 2 at b near 1.1.** Not done. By 2. it needs the logarithms of Z on 2 x 4^3 and 4^4 (768 and 1536 plaquettes) with absolute error 0.01, at 0.2617 = u. Enumeration of all closed clusters up to about 16 plaquettes would be accurate enough (MODEL), and it is feasible; what is missing is a bound for the rest of the series at that coupling.
+- **T = 2 at b near 1.1.** Not done. By 2. it needs the logarithms of Z on 2 x 4^3 and 4^4 (768 and 1536 plaquettes) with absolute error 0.01, where u = 0.26. Enumeration of all closed clusters up to about 16 plaquettes would be accurate enough (MODEL), and it is feasible; what is missing is a bound for the rest of the series at that coupling.
 - **Effect on the ladder.** The base of (Tr) moves from 0.3626 to 0.515, that is (0.515 - 0.3626)/0.172 = 0.9 of a rung. The count of rungs in LADDER section 4 does not change in any useful way.
 
 ## 7. Self-review

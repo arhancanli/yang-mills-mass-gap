@@ -74,6 +74,7 @@ def ex(x):          # bounds for exp(x), x rational
     return lo,hi
 def ln(x):          # bounds for log(x), x>0 rational, |x| near 1 handled by 2^k scaling
     x=F(x); k=0
+    if x<F(2,3): a=ln(1/x); return -a[1],-a[0]
     while x>F(3,2): x/=2; k+=1
     def at(y):
         z=(y-1)/(y+1); s=2*sum(z**(2*i+1)/(2*i+1) for i in range(60)); e=abs(z)**121; return s-e,s+e

@@ -28,7 +28,7 @@ ok   C4 star inequality, 728 types full star 0.00015742 < 0.00015796; m_i in [0.
 ok   C9a 
 ok   C9b star inequality on [0.23, b] 14 intervals
 ok   C5 0.28943924
-ok   C6 0.03749632
+ok   C6 0.03745831
 ok   C7 0.07371132
 ok   C8 1.80e-08
 RESULT PASS b = 103/200
@@ -37,6 +37,6 @@ b=53/100: FAIL C4 star inequality, 728 types full star 0.00018630 < 0.00015796; 
 h=0.0300: FAIL C2 0.03415055 RESULT REJECT b = 103/200 
 kappa_h=0.2255: FAIL C4 star inequality, 728 types full star 0.00015742 < 0.00013149; m_i in [0.02692164,  FAIL C9a  RESULT REJECT b = 103/200 
 kappa_i=0.0270: FAIL C4 star inequality, 728 types full star 0.00015742 < 0.00015796; m_i in [0.02692164,  RESULT REJECT b = 103/200 
-Y=0.0340: FAIL C6 0.03711812 RESULT REJECT b = 103/200 
+Y=0.0340: FAIL C6 0.03708049 RESULT REJECT b = 103/200 
 lambda_hi=1.1370: FAIL C1 1.137899500385 rounding bound 3.8e-13 free links 25 plaquettes 36 RESULT REJECT b = 103/200 
 plant=1: FAIL C1 1.166712699103 rounding bound 3.9e-13 free links 25 plaquettes 36 RESULT REJECT b = 103/200 
