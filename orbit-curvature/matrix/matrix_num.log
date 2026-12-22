@@ -19,3 +19,8 @@ n=4 g^2=1e+06 class R deg 2 local 1 params 50 rails 0 | no weights 1.588 | mu fi
 n=3 g^2=1e+06 class R deg 2 local 1 params 33 rails 0 | no weights 1.610 | mu fit 2.135 pool 2.129 untouched 2.097 (1e-3: 2.100) [15s]
 n=3 g^2=1e+06 class R deg 3 local - params 258 rails 0 | no weights 1.609 | mu fit 2.425 pool 2.401 untouched 2.322 (1e-3: 2.339) [23s]
 # finite coupling (true gaps from ../weights_num.log: n=2 3.354, 6.120 at g^2 = 2, 1; n=3 3.319 at g^2 = 2)
+n=2 g^2=2 class R deg 3 local - params 223 rails 2 | no weights 1.458 | mu fit 3.176 pool 3.165 untouched 3.156 (1e-3: 3.162) [46s]
+n=2 g^2=1 class R deg 3 local - params 223 rails 2 | no weights -3.238 | mu fit 5.903 pool 5.875 untouched 5.815 (1e-3: 5.880) [46s]
+n=3 g^2=2 class R deg 2 local 1 params 147 rails 0 | no weights 1.002 | mu fit 2.452 pool 2.391 untouched 2.198 (1e-3: 2.249) [25s]
+n=2 g^2=2 class R trial degree 2 K 30 gamma 0.000 | start 4.434 | upper bound fit 3.3548, fresh 3.3548 (finer quadrature) [5s]
+n=3 g^2=2 class R trial degree 1 K 28 gamma 0.054 | start 4.657 | upper bound fit 3.2836, fresh 3.3292 +- 0.0085 [15s]

@@ -1,0 +1,21 @@
+--- 1. geometry: Bochner identity int |Hess f|^2 + V(grad f, grad f) = lambda int |grad f|^2 on two plaquettes, exact quadrature
+PASS 1 loop 0  3.0000000000
+PASS 1 loop 1  3.0000000000
+PASS 1 loop 2  4.5000000000
+PASS 1 divergence identity for all weight terms  3.4e-16 (27 terms)
+--- 2. two flavours: loss = int |[grad a, grad b]|^2/(|grad a|^2+|grad b|^2) / int (|grad a|^2+|grad b|^2)
+   loss 0.00729, so mu <= 2.99271
+PASS 2 same value from the general formula  2.992707
+PASS 2 loss is positive  
+--- 3. 3D torus of period 4, gauge transformations 1 on (4Z)^3: pointwise bound from the scalar Green function
+   largest k_l 0.34870, mean 0.31302; bound 1/2 + 4 max k_l = 1.8948
+PASS 3 below the gap 3  
+PASS 3 trace identity sum_l k_l = 3 tr G - (number of free sites)/4  
+--- 4. R^(3N)/SO(3), F = sum w_k |a_k|^2 (weak-coupling limit of a row): gap 4 w_1, matrix weights between 2 w_1 and the trial value
+   N=2: trial value / gap = 2.260   (lower bound 0.5)
+   N=3: trial value / gap = 1.503   (lower bound 0.5)
+   N=5: trial value / gap = 1.036   (lower bound 0.5)
+   N=10: trial value / gap = 0.766   (lower bound 0.5)
+   N=20: trial value / gap = 0.625   (lower bound 0.5)
+   N=40: trial value / gap = 0.561   (lower bound 0.5)
+PASS 4 ratio tends to 1/2  
