@@ -128,3 +128,14 @@ Remarks, not errors:
 - Credit Misumi, arXiv:2612.00849, for the lattice gap at a fixed twisted torus (CORE, Theorem T; summary, "A partial positive result").
 - Keep as ours, subject to outside checking: 1/46 on (2L)^3; (T_q); convergence and the single inequality; the 3/2 margin; uniqueness for q = 1; the compactified continuum gap; theta = pi and odd charge; patterned couplings; positive loops; (V) equivalent to the gap; the order-1/2 form of the information test.
 - "Not in BH" means not found by the reading described at the top. It does not mean new.
+
+## Revision 1 (22 Dec 2026, coordinator, after referee1/REPORT.md)
+Referee 1: Lemma S is correct and gives form (c) of the paper with the full torus trace. Corrections:
+1. **Lemma S is not a weaker hypothesis.** With only its end points kept, the ladder is equivalent to form (c). It asks for something at every coupling between 1/3 and the weak-coupling region, and Theorem A of two-cutoffs/ does not reach
+   couplings from order one up to the reference value of the construction.
+2. Exact threshold: kappa > (2/3) c1 = 0.24767, a mean drop of 0.1717 per doubling. Errors need not be summable (about 9e-4 per step is allowed for ever). The average-drop version needs the chain form in the report.
+3. **Credit:** the preprint already allows a bounded total lag and any positive drop on a bounded window (pp. 241-242). Only the linearly growing lag is ours. Add its Theorem 63 and condition (B*) to the table; for uniqueness cite p. 88.
+4. Bullets 3 and 4 of 3.2 concern boxes the ladder never visits.
+5. Section 3.5: Lemma 14 alone is not enough; with Lemma 12 of the preprint it replaces Steps 2 to 4 and part of Step 6 of our passage to the continuum, which then needs no bound on unbounded fields, only the convergence theorem, O(4) covariance and the
+   phase decomposition of the text. Written out, with credit, in the report. Uniqueness still uses the slab bounds.
+6. Not verified: the preprint's Lemma 44 and Prop. 43 behind the base at 1/3. The report proves an elementary base for b <= 1/36.

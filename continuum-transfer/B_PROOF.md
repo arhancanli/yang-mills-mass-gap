@@ -347,3 +347,4 @@ Referee 1: no error in Proposition A or Theorem B1, given facts F1-F8. The corre
 5. **5.4, usable form of the one inequality:** sup over |b - beta-bar| <= eps(R_0) of D_infinity(R_0; b) < 2^-13, for one R_0. This avoids b_infinity.
 6. **ML2** must read: S_{N,R}[b_N] -> S_R[b] whenever b_N -> b (continuity of the limit alone is not enough), and R_1 is taken in {2^k R_0}.
    ML2 is needed only for independence of the infinite-volume limit from the sequence of periods, not for the gap.
+7. (22 Dec, from prior-art/referee1/REPORT.md, part B) Steps 2 to 4 and the slab operators in Step 6 (2) can be replaced by Lemmas 12 and 14 of Bhattacharjee et al., preprints.org 202611.1282 v4. Theorem B1 then uses no bound on unbounded fields.

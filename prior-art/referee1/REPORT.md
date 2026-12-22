@@ -95,7 +95,7 @@ Along a chain from coarse to fine the physical size only grows, from the base bo
 | b_1 <= b <= b_K | At fixed physical size L >= L_1 with x <= 1/180: halving the spacing changes the box number by at most about 9e-4, uniformly in the spacing. Boxes are larger than the correlation length, so finite-volume perturbation theory does not apply | Open in this range. **Theorem A does not cover it**: it compares depths N >= K >= K_1 of one trajectory, whose bare couplings lie above beta-bar, and beta-bar is at least exp(exp(16)) in the printed schedule (expert summary, section 3) |
 | b >= b_K | Nothing | Theorem A |
 
-*Must-fail cases.* In 4D U(1) at large b the box number tends to a constant, and steps in the second range hold there. So the second range alone cannot produce smallness; the first range must. This agrees with the filters listed in 3.2.
+*Must-fail cases.* In 4D U(1) at large b the box number tends to a constant, and steps in the second range are expected to hold there (MODEL). So the second range alone cannot produce smallness; the first range must. This agrees with the filters listed in 3.2.
 
 ### 2.6 Corrections to the text of 3.2
 1. *Quantifier.* Replace "for the couplings and rungs met below" by the chain definition. X(T;.) is not known to be monotone in b, so (SL_kappa) for a larger kappa does not formally imply it for a smaller one. Chains with free couplings b_(j-1) avoid this.
@@ -103,7 +103,7 @@ Along a chain from coarse to fine the physical size only grows, from the base bo
 3. *BH's own slack.* (LX) and (SS) ask the one-loop drop at every rung. (SSD) (Definition 21, p. 241) asks it only up to a bounded total lag, and BH says (p. 242) that on a bounded window any positive drop is enough. Credit this. New here: a lag that grows linearly in b, up to one third of one-loop running.
 4. *BH Remark 16 (p. 250)* explains why comparison at the matched coupling cannot give (R): the reference map lowers the coupling by more than the matched one. For kappa log 2 below the matched drop this obstruction is absent. Worth saying; it is the real advantage of the smaller slope.
 5. *Bullets 3 and 4* (X about (3/2) log b at small physical size; change of the free modes -0.270 and -0.060) describe pairs with b -> infinity at fixed S_j. No chain visits them, since every box on a chain is physically larger than the base box.
-   They matter only for the stronger statement "for all b > 1/3 and all j". There, at fixed j and b -> infinity, the sign is decided by a constant that includes the zero modes; the free non-zero modes alone (recomputed: -0.270, -0.060, CHECKED) do not settle it. Use the chain form.
+   They matter only for the stronger statement "for all b > 1/3 and all j". There, at fixed j and b -> infinity, the sign of the difference is decided by a constant that includes the zero modes; the free non-zero modes alone (recomputed: -0.270, -0.060, CHECKED) do not settle it. Use the chain form.
 6. *"Strict inequalities with room"* is right on the chain only in the sense of S2: a fixed error per step.
 7. *Scope.* Add "for trajectories with schedule S*" wherever Corollary B is used.
 
@@ -126,11 +126,11 @@ Both constants are themselves correlations at separated points. That is the whol
 
 ### 3.2 Replacement text for Steps 2, 3, 4 of B_PROOF section 3
 **Step 2' (lattice functions).** (The method of Steps 2' to 5' is that of Bhattacharjee, Bhattacharya, Lockwood, Romanov, Sessford and Singha Roy, preprints.org 202611.1282 v4: Lemmas 12 and 14, Proposition 4, Theorems 14 and 15.)
-A cluster c is a finite list of labels with a smooth test function phi of compact support in configurations of distinct points whose times all lie in (delta, omega), 0 < delta < omega integer-bounded. Its lattice function at (N,R) is g_c = a_N^(4m) sum_x phi(x) prod_i O_N(v_i; x_i), a **finite** sum of continuous functions on a compact space.
-For fixed N and R it is bounded and gauge invariant. **The size of the bound is never used.** For large N it lives in a slab of width at most (omega + 1)/a_N. Let F, H be finite linear combinations of such functions and constants. Reflection and conjugation act on the literal labels [p.18, 270], so theta(F)* tau_sigma H is again a combination of lattice functions of clusters at distinct points,
-for every integer sigma >= 0 (1/a_N is an integer). After a shift by omega + 1 its times are positive too, so it may be reflected again.
+A cluster c is a finite list of labels with a smooth test function phi of compact support in configurations of distinct points whose times all lie in (delta, d), delta > 0, d an integer. Its lattice function at (N,R) is g_c = a_N^(4m) sum_x phi(x) prod_i O_N(v_i; x_i), a **finite** sum of continuous functions on a compact space.
+For fixed N and R it is bounded and gauge invariant. **The size of the bound is never used.** For large N it lives in a slab of width at most (d + 1)/a_N. Let F, H be finite linear combinations of such functions and constants. Reflection and conjugation act on the literal labels [p.18, 270], so theta(F)* tau_sigma H is again a combination of lattice functions of clusters at distinct points,
+for every integer sigma >= 0 (1/a_N is an integer). After a shift by d + 1 its times are positive too, so it may be reflected again.
 
-**Step 3' (torus inequality).** Fix integers sigma >= sigma_1 >= 0 and R > 2 sigma + 4 omega + 8 in the set of periods; let N >= N(R), M = R/a_N, omega_(N,R) the torus state, eps = S(M;w) <= 2000 d_j from Step 1, rho^(1/a_N) <= e^(-m_*) from (3.1). Put Q_0 = theta(F)* tau_sigma H, Q_1 = theta(F)* tau_(sigma_1) F, Q_2 = theta(H)* tau_(sigma_1) H.
+**Step 3' (torus inequality).** Fix integers sigma >= sigma_1 >= 0 and R > 2 sigma + 4 d + 8 in the set of periods; let N >= N(R), M = R/a_N, omega_(N,R) the torus state, eps = S(M;w) <= 2000 d_j from Step 1, rho^(1/a_N) <= e^(-m_*) from (3.1). Put Q_0 = theta(F)* tau_sigma H, Q_1 = theta(F)* tau_(sigma_1) F, Q_2 = theta(H)* tau_(sigma_1) H.
 Apply Lemma 3.2 with s = sigma/a_N, s_1 = sigma_1/a_N, and replace each vacuum value of F, H, Q_0, Q_1, Q_2 by the torus value with Lemma 3.1. The result is
 
  |omega(Q_0) - conj(omega(F)) omega(H)| <= e^(-m_*(sigma - sigma_1)) [(omega(Q_1) - |omega(F)|^2 + E)_+ (omega(Q_2) - |omega(H)|^2 + E)_+]^(1/2) + E, (3.3')
