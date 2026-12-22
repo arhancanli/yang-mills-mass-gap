@@ -1,0 +1,39 @@
+A. Period-2 plaquette-only array: one block = 2D model, edge kernel sum_j u_j^4 chi_j chi_j
+  beta=  1.0 r=5 D2(2)= 0.00018 p(2x2)= 0.00004 p(4x4)= 0.00000 lam2/lam1(width 4)=0.00335 sym 3.6e-15
+  beta=  2.0 r=5 D2(2)= 0.01989 p(2x2)= 0.00499 p(4x4)= 0.00001 lam2/lam1(width 4)=0.03776 sym -1.6e-15
+  beta=  4.0 r=6 D2(2)= 0.61107 p(2x2)= 0.16006 p(4x4)= 0.01538 lam2/lam1(width 4)=0.27388 sym 2.7e-15
+  beta=  6.0 r=6 D2(2)= 1.97437 p(2x2)= 0.53932 p(4x4)= 0.34282 lam2/lam1(width 4)=0.66536 sym -4.8e-15
+  beta=  8.0 r=7 D2(2)= 2.61496 p(2x2)= 0.78229 p(4x4)= 0.70903 lam2/lam1(width 4)=0.94517 sym -4.8e-15
+  beta= 12.0 r=7 D2(2)= 2.61908 p(2x2)= 0.85400 p(4x4)= 0.69981 lam2/lam1(width 4)=0.99974 sym 9.3e-15
+  beta= 16.0 r=7 D2(2)= 2.53111 p(2x2)= 0.83387 p(4x4)= 0.69714 lam2/lam1(width 4)=1.00000 sym -6.7e-16
+  beta= 24.0 r=7 D2(2)= 2.43683 p(2x2)= 0.80301 p(4x4)= 0.69577 lam2/lam1(width 4)=1.00000 sym 3.1e-15
+  [log2=0.6931, 3log2=2.0794; broken phase values]
+B. single-site laws with positive loops: weight of theta near pi/2 against near 0,pi
+  Re tr h^4, lambda=     10: P(class near pi/2)=0.996803  1-P=3.20e-03
+  Re tr h^4, lambda=    100: P(class near pi/2)=0.999687  1-P=3.13e-04
+  Re tr h^4, lambda=   1000: P(class near pi/2)=0.999969  1-P=3.13e-05
+  Re tr h^4, lambda=  10000: P(class near pi/2)=0.999997  1-P=3.13e-06
+C. 2D SU(2) exact: D(beta;n=4)=4logZ(16)-logZ(64): sign of the second difference in beta
+  beta=    1 D=  0.00000 D''=+1.016e-07
+  beta=    2 D=  0.00001 D''=+1.967e-04
+  beta=    4 D=  0.00494 D''=+1.133e-02
+  beta=    8 D=  0.16224 D''=+1.025e-02
+  beta=   16 D=  0.82443 D''=-1.793e-03
+  beta=   32 D=  1.88986 D''=-1.468e-03
+  beta=   64 D=  3.05648 D''=-4.222e-04
+D. centre-flip lemma, 2D SU(2): Z_odd/Z_even <= tanh(beta)^L
+  beta=   1 L=2: 3.328e-03<=5.800e-01 True; L=4: 1.227e-10<=3.364e-01 True; L=16: 2.653e-159<=1.281e-02 True
+  beta=   3 L=2: 1.037e-01<=9.901e-01 True; L=4: 1.171e-04<=9.804e-01 True; L=16: 1.254e-63<=9.237e-01 True
+  beta=   8 L=2: 4.189e-01<=1.000e+00 True; L=4: 4.117e-02<=1.000e+00 True; L=16: 6.832e-23<=1.000e+00 True
+  beta=  20 L=2: 6.391e-01<=1.000e+00 True; L=4: 2.836e-01<=1.000e+00 True; L=16: 2.825e-09<=1.000e+00 True
+E. 2D U(1) with theta: test, identity, P(Q odd), flip lemma at theta=pi
+  beta=  2 n=  2 D_0=1.591e+00 D_pi=2.3690 P_2n(Q odd)=0.2798 | pi: odd/even=1.0000 tanh^n=0.9293
+  beta=  2 n=  4 D_0=2.519e-02 D_pi=2.0796 P_2n(Q odd)=0.4976 | pi: odd/even=1.0000 tanh^n=0.8637
+  beta=  2 n=  8 D_0=7.959e-10 D_pi=2.0794 P_2n(Q odd)=0.5000 | pi: odd/even=1.0000 tanh^n=0.7460
+  beta=  2 n= 16 D_0=0.000e+00 D_pi=2.0794 P_2n(Q odd)=0.5000 | pi: odd/even=1.0000 tanh^n=0.5565
+  beta=  6 n=  2 D_0=3.935e+00 D_pi=3.9405 P_2n(Q odd)=0.0027 | pi: odd/even=1.0000 tanh^n=1.0000
+  beta=  6 n=  4 D_0=1.527e+00 D_pi=2.2908 P_2n(Q odd)=0.2719 | pi: odd/even=1.0000 tanh^n=1.0000
+  beta=  6 n=  8 D_0=2.252e-02 D_pi=2.0795 P_2n(Q odd)=0.4972 | pi: odd/even=1.0000 tanh^n=0.9999
+  beta=  6 n= 16 D_0=5.077e-10 D_pi=2.0794 P_2n(Q odd)=0.5000 | pi: odd/even=1.0000 tanh^n=0.9998
+F. SU(2)_1 (2D O(3), theta=pi, infrared): D=2.07944; lower bound of the 2D version log(4/3)=0.2877
+python3 -I check_obstacle.py  5.25s user 0.13s system 83% cpu 6.474 total

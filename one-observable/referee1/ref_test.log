@@ -1,0 +1,33 @@
+## 1. Theorem 6 in exactly solvable cases
+  ok   1D Ising, strip pi/4 | min log slack 1.826; sup|D| on region by n: [0.816 0.901 0.856 0.844 0.782 0.883]; min omega/(w-R1/n) = 2.230
+  ok   1D gap/a(b) bounded below | [2.012 2.    2.    2.   ] (exponent sharp)
+    curve |I_2(b)|=|I_1(b)| in Re b>0, (Im b, Re b): [(3.0, 1.117), (3.4, 1.449), (3.7, 1.541), (4.2, 1.381), (7.0, 1.948), (10.2, 2.218), (51.8, 2.093)]  : zeros of Z_b(N) accumulate on it as N grows, at FIXED b
+    2D SU(2) Wilson: zero with largest Re(N^2/b), 2<Im b<6: {4: '1.77 at b=1.281+3.155i', 8: '7.07 at b=1.207+3.079i', 16: '28.30 at b=1.263+3.135i', 32: '113.19 at b=1.268+3.140i'}
+  ok   (planted wrong statement is REJECTED) ../check_region.log: "max Re(N^2/b)" over the zeros of Z_b(N), N=8,16,32 | N=8: log 2.0261, found 7.07 N=16: log 0.459, found 28.30 N=32: log 0.2789, found 113.19
+  ok   (planted wrong statement is REJECTED) 2D SU(2) WILSON action satisfies the zero-free hypothesis with a(b)=1/b (some R1 for all N) | max Re(N^2 a) grows with N
+  ok   2D SU(2) Wilson with the corrected map b=1+1/a+2 log(1+1/a), R1=3 | zero counts [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]], min log slack 1.317, sup|D| [0.32 0.13 0.07 0.05 0.05]
+  ok   (planted wrong statement is REJECTED) Theorem 6(ii) read literally for R<R_1 (D bounded as R->0), 2D SU(2) heat kernel | D(R)= 2.76 8.20 11.71 18.64 at R=.3,1e-2,1e-3,1e-5: grows like 1.5 log(1/R)
+  ok   Kaufman = enumeration 4x4 (real and complex K) | rel err 4.4e-15
+    lowest zeros: {8: (np.float64(0.4099), np.float64(0.1022), 'n Im=0.817'), 16: (np.float64(0.4271), np.float64(0.0518), 'n Im=0.829'), 32: (np.float64(0.4344), np.float64(0.0261), 'n Im=0.836'), 64: (np.float64(0.4376), np.float64(0.0131), 'n Im=0.839')}
+  ok   (planted wrong statement is REJECTED) strip |Im K|<0.15 free of zeros for 2D Ising | zeros found inside for every n
+  ok   (planted wrong statement is REJECTED) conclusion "gap >= c a(K)" for 2D Ising at K=0.6 | gap_n/a: 1.3e+00 8.4e-03 5.6e-07 0.0e+00
+  ok   (planted wrong statement is REJECTED) test passes at fixed n a(K) at K_c | D(K_c)= 1.9209 1.9200 1.9198
+## 2. u(n) >= u(2n) in 2D Ising
+  ok   n=2, enumeration only: D(2)>3 log 2 at large K, limit 3 log 2 | K=1:2.47e-03 K=1.5:4.87e-05 K=2:8.99e-07 K=3:3.02e-10 -> D must decrease, so u(2)<u(4) somewhere
+  ok   sign u(2)-u(4)<0 at K=1 (enumeration) | dD/dK=-1.882e-02
+  ok   K=0.48: u(16)-u(32)=-4.0e-5, u(32)-u(64)=-1.4e-6 | n=8,16,32: [0.0012878079533105396, -4.003071621193966e-05, -1.3860727251403894e-06]
+## 3. Theorem 4
+  ok   counting and tail bound on 20000 spectra | violations 0, smallest bound/tail 2.814
+  ok   (planted wrong statement is REJECTED) "c alone decides the test" (verdict item 3): n decoupled 2D Ising layers, K=0.48 | 3D stack c = {16: 0.06487767224064822, 32: 0.0018385102773667075, 64: 4.0993777036079526e-07} -> 0, while S -> 2^n-1 so every (T_q) fails
+    c at K_c: {32: 0.09099270877329972, 64: 0.0909420419336006}
+## 4. Theorems 5, 5 prime, constants
+  ok   5': sum < eta for 7<=k<4000, k-j_k>=0 | T_m base 1.640388, smallest log margin 1.417
+  ok   4.1: D(n') <= 60000 C0^-1 (C0 eta)^16 <= 1e-7 | 8.93e-08
+  ok   Theorem 5 and disc step on 1D Ising | step/(0.703 eta/K) = [8.93 9.38 9.5  9.52]
+## 5. photons, Potts, heat kernel, scaling
+  ok   photons: axis symmetry, D min 32.98 at e2=2pi, c>=0.457 | sym 3.6e-11, D 32.9794, min c 0.45758
+  ok   Potts q=10: max D(2)=7.039 > 3 log 10 | 7.0388 vs 6.9078
+    heat kernel: |Z-1|<1, hence Z nonzero, for Re A > 0.3244 (a proof; the document only quotes a zero search, max Re A = 0.277)
+    b1=0.3715, pi b1/2=0.5836
+  ok   (planted wrong statement is REJECTED) C2 with the PURE exponential a=exp(-b/b1) (critical strip), two-loop trajectory: a(beta_N)/a_N bounded below | ratio at s=10,1e2,1e3,1e4: 0.364 0.142 0.054 0.021
+RESULT failures: [] time 8s

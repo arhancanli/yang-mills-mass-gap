@@ -1,0 +1,42 @@
+{
+ "quarter": true,
+ "quarter_info": {
+  "z": {
+   "order_kappa": 6,
+   "lead": "1/128",
+   "negative_coefs": 0,
+   "cells": 1,
+   "min_lower_bound": 0.007812499999999998,
+   "tail": 1.5856654360807487e-18
+  },
+  "x": {
+   "order_kappa": 8,
+   "lead": "1/2304",
+   "negative_coefs": 0,
+   "cells": 1,
+   "min_lower_bound": 0.00043402777777777775,
+   "tail": 4.597857228293302e-25
+  }
+ },
+ "forest": {
+  "one_forest_link_per_plaquette": true,
+  "straight_lines": true,
+  "active_partners": [
+   12
+  ]
+ },
+ "star": {
+  "pairs": 24,
+  "each_link_enters_six_stars_once": true
+ },
+ "star_beta_W_1e-4": 3609,
+ "star_alpha_at_that": "472154643/472205357 = 0.999892601811",
+ "s(9/100)": "5450/2957",
+ "single_3333": true,
+ "planted_rejected": {
+  "const_0.249": true,
+  "single_0.34": true,
+  "star_0.362": true,
+  "forest_altered": true
+ }
+}

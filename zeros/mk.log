@@ -1,0 +1,23 @@
+check coefficients |err| 1.224080674111502e-15
+## d=4 SU(2) gauge MK
+ shift per doubling at b=3,5,8,12,16: [-0.2489 -0.3296 -0.3537 -0.3626 -0.3663]  C_MK=log2/shift(b=16)=-1.893 (true theory 2.692)
+ n=2^0: bulk level-0 zeros  | torus zeros 
+ n=2^1: bulk level-1 zeros 0.597+0.546i 0.621+0.905i | torus zeros 
+ n=2^2: bulk level-2 zeros 0.614+0.391i 0.857+0.425i 0.515+0.436i | torus zeros 0.667+0.460i 0.517+0.499i 0.561+0.597i
+ n=2^3: bulk level-3 zeros 0.900+0.318i 0.824+0.336i 0.769+0.383i | torus zeros 0.816+0.377i 0.927+0.380i 0.819+0.449i
+ n=2^4: bulk level-4 zeros 1.162+0.301i 1.086+0.308i 1.092+0.332i | torus zeros 1.071+0.345i 1.182+0.367i 0.927+0.408i
+ n=2^5: bulk level-5 zeros 1.425+0.297i 1.349+0.302i 1.288+0.333i | torus zeros 1.333+0.339i 1.445+0.363i 1.312+0.410i
+ n=2^6: bulk level-6 zeros 1.687+0.294i 1.611+0.299i 1.090+0.315i | torus zeros 1.595+0.336i 1.707+0.360i 1.575+0.406i
+ n=2^7: bulk level-7 zeros 1.947+0.292i 1.698+0.294i 1.872+0.297i | torus zeros 1.856+0.333i 1.967+0.358i 1.179+0.378i
+ n=2^8: bulk level-8 zeros 2.206+0.291i 1.969+0.292i 2.131+0.296i | torus zeros 2.115+0.332i 2.226+0.356i 2.094+0.401i
+## d=2 O(4) spin MK
+ shift per doubling at b=3,5,8,12,16: [-0.1296 -0.2093 -0.2319 -0.2397 -0.2428]  C_MK=log2/shift(b=16)=-2.855 (true theory 3.142)
+ n=2^0: bulk level-0 zeros  | torus zeros 
+ n=2^1: bulk level-1 zeros  | torus zeros 
+ n=2^2: bulk level-2 zeros 0.869+0.848i 0.377+0.925i | torus zeros 0.585+0.946i
+ n=2^3: bulk level-3 zeros 1.060+0.684i 0.754+0.716i 0.399+0.824i | torus zeros 0.875+0.722i 0.341+0.868i 0.874+0.922i
+ n=2^4: bulk level-4 zeros 0.993+0.582i 1.221+0.593i 0.761+0.657i | torus zeros 1.079+0.595i 0.729+0.686i 0.767+0.735i
+ n=2^5: bulk level-5 zeros 1.184+0.502i 1.001+0.540i 1.374+0.550i | torus zeros 1.252+0.524i 0.977+0.560i 1.199+0.636i
+ n=2^6: bulk level-6 zeros 1.357+0.461i 1.195+0.469i 1.534+0.537i | torus zeros 1.416+0.491i 1.342+0.583i 1.006+0.766i
+ n=2^7: bulk level-7 zeros 1.371+0.432i 1.527+0.443i 1.466+0.531i | torus zeros 1.350+0.441i 1.585+0.480i 1.493+0.566i
+ n=2^8: bulk level-8 zeros 1.544+0.416i 1.501+0.427i 1.702+0.437i | torus zeros 1.759+0.476i 1.484+0.526i 1.661+0.565i

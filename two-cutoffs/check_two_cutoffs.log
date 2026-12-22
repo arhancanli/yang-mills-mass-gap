@@ -1,0 +1,5 @@
+T1  sup over 12 momenta of |H^K-H^inf|, K-m = 1..6, and successive ratios (rate 2 means 9)
+    ['3.47e-03', '3.09e-04', '3.36e-05', '3.72e-06', '4.13e-07', '4.59e-08'] ['11.20', '9.22', '9.02', '9.00', '9.00']
+T2  largest (X_m+d_m)/(a_{m1}/a_m)^D over 4000 systems: 0.536 (claimed <= 1; both sigma = 1 and 2)
+T3  identities checked: 297, largest defect 5.3e-15; planted (read collar ignored): 297, largest defect 2.3e+00
+T4  SU(2): b=0.3715  C_0=2.6917  (1+D/4)C_0 for D=1: 3.365, D=2: 4.038 ; angle for T1: 72.0, 60.0 deg

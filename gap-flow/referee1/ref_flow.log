@@ -1,0 +1,63 @@
+
+## 1. condition (e) and the step bound b_k-b_{k-1} >= (1-sqrt(d/eta)) sqrt(2 eta/K2), d=D(b_{k-1}) at size n_k [0s]
+    2D Ising n=8 b*=0.16774 K2=3.789e-01; n=16 b*=0.28391 K2=7.825e-01; n=32 b*=0.35695 K2=2.370e+00; n=64 b*=0.39745 K2=8.333e+00; n=128 b*=0.41872 K2=3.132e+01; n=256 b*=0.42962 K2=1.215e+02;
+   2D Ising: D'<=sqrt(2 D K2) on [0,b*] and the step bound                                ok
+    K2/n^2 = ['5.92e-03', '3.06e-03', '2.31e-03', '2.03e-03', '1.91e-03', '1.85e-03']
+    D'(b*)/n = ['8.859e-04', '6.209e-04', '5.357e-04', '5.006e-04', '4.845e-04', '4.767e-04']   sum of K2^(-1/2) so far 4.02, increments ['1.625', '1.130', '0.650', '0.346', '0.179', '0.091']
+   PLANT 'K2 <= C (log n)^2 on [0,b*(n)]' rejected: K2(256)/K2(64)=14.6, (log)^2 allows 1.78, n^2 gives 16 ok
+    AT K_c:   D''/n^2 = ['-7.2737', '-7.1690', '-7.1150', '-7.0877', '-7.0739', '-7.0668']   limit -(32/pi) log 2 = -7.0603 
+   at K_c itself D''<0: the one-sided condition HOLDS there; it fails only in the window below b* ok
+    2D SU(2) n=4 b*=2.61397 K2=1.571e-03; n=8 b*=9.71522 K2=1.245e-04; n=16 b*=37.42942 K2=7.811e-06;
+   2D SU(2): D'<=sqrt(2 D K2) on [0,b*] and the step bound                                ok
+
+## 2. (g) in 2D Ising: Var_2n(S)>=4Var_2n(S_B), and what is left, Delta=Var_n(S)-Var_2n(S_B) [22s]
+   determinant program = enumeration, 4x4, K=.3: Var(S)=78.398694 Var(S_B)=9.395211       ok
+    K=0.0000  Delta/n at n=2,4,8: 5.000 1.000 1.000 | D''=4Var_n-Var_2n: 3.20e+01 3.84e-10 0.00e+00
+    K=0.1000  Delta/n at n=2,4,8: 5.385 1.419 1.113 | D''=4Var_n-Var_2n: 3.33e+01 4.93e+00 7.20e-03
+    K=0.2000  Delta/n at n=2,4,8: 5.297 3.703 1.592 | D''=4Var_n-Var_2n: 2.40e+01 3.46e+01 1.68e+00
+    K=0.3000  Delta/n at n=2,4,8: 3.025 9.209 5.012 | D''=4Var_n-Var_2n: -1.66e+01 9.22e+01 7.07e+01
+    K=0.3600  Delta/n at n=2,4,8: 1.455 8.919 15.460 | D''=4Var_n-Var_2n: -3.88e+01 6.23e+00 3.06e+02
+    K=0.4000  Delta/n at n=2,4,8: 0.920 5.588 18.732 | D''=4Var_n-Var_2n: -3.98e+01 -1.15e+02 5.68e+01
+    K=0.4407  Delta/n at n=2,4,8: 0.771 3.582 9.326 | D''=4Var_n-Var_2n: -3.13e+01 -1.19e+02 -4.66e+02
+   RP lemma holds at every point                                                          ok
+   Delta >= D''/4 + n(1-u^2), u = bond mean on the torus 2n                               ok
+   4 Delta >= D'' + 2 Cov(S1,F)^2/Var(F), F = action in the two planes (the bound proved for SU(2) too) ok
+   Delta>0 and of order n at EVERY K, also where D'' is negligible (PLANT 'Delta <= C (log n)^2 off criticality' rejected) ok
+    4D SU(2) at b=0 exactly: Var_n(S)-Var_2n(S_B) = 1.5 n^3 - .375 n^2: [(2, 10.5, 10.5), (4, 90.0, 90.0), (8, 744.0, 744.0), (16, 6048.0, 6048.0)] while D''(0)=0
+
+## 3. RP lemma with a gauge field: Z_2 gauge theory, torus 4x2x2, slice of 8 links, gauge average exact [41s]
+    K=0.05: 48.0022 >= 27.9311; K=0.30: 51.8805 >= 26.7539; K=0.60: 84.1519 >= 22.8642; K=0.76: 28.7307 >= 7.4296; K=1.00: 2.9408 >= 0.8402; K=1.50: 0.0424 >= 0.0129;
+   Var(S)>=8 Var(S_B)                                                                     ok
+
+## 4. Theorem 4: order of the pole at 0 = least closed electric loop; gap >= p G on the dominated disc [43s]
+    slice (2, 2): dim 32, order of the pole 2.002, C=4log(1/K)-m at K=.02: 7.825
+   order = min(4, shortest winding loop) = 2                                              ok
+    slice (2, 4): dim 512, order of the pole 2.002, C=4log(1/K)-m at K=.02: 7.825
+   order = min(4, shortest winding loop) = 2                                              ok
+    slice (3, 3): dim 1024, order of the pole 2.998, C=4log(1/K)-m at K=.02: 3.912
+   order = min(4, shortest winding loop) = 3                                              ok
+    slice (3, 4): dim 8192, order of the pole 2.998, C=4log(1/K)-m at K=.02: 3.912
+   order = min(4, shortest winding loop) = 3                                              ok
+    slice (4, 4): dim 131072, order of the pole 3.998, C=4log(1/K)-m at K=.02: -0.001
+   order = min(4, shortest winding loop) = 4                                              ok
+    slice (3, 3) dominated on the grid for |z|<=0.65; m/(p log(rc/K)): 1.089 1.124 1.168 1.231 1.369 1.543 1.767 2.111 3.572
+   m>=3 log(rc/K)                                                                         ok
+   PLANT 'sides >= 3 suffice for the factor 4' rejected                                   ok
+    slice (4, 4) dominated on the grid for |z|<=0.40; m/(p log(rc/K)): 1.209 1.306 1.441 1.663 2.335 4.204
+   m>=4 log(rc/K)                                                                         ok
+   PLANT 'factor 5 on a 4x4 slice' rejected                                               ok
+
+## 5. ratio formula (G): 3-state Potts, slice 3, action inserted by the product rule along a cylinder of 2x60 steps [67s]
+    -(log delta)'=2.7425389  E_sq-E_grad=2.7425389  total masses 1.000000000 1.000000000
+   (G)                                                                                    ok
+   PLANT 'the action of the two slices alone suffices' rejected (1.8990)                  ok
+
+## 6. disc step, field gap, and section 5.6 [67s]
+   1D Ising: m(b+x rho)>=m(b)(1-(4/pi)atan sqrt x); smallest ratio 1.397                  ok
+   pointwise -(log m)'<=2/rho=2.546 (true value -> 2); PLANT '<=1/rho' rejected           ok
+   Ising ring, 400 random (K,Kt,h): gap/(2h)>=1, least 1.0212; PLANT 'gap>=2.1 h' at Kt=3,K=0: 1.0000 rejected ok
+   dominance and M>=2 Re h for complex h: least M 0.304                                   ok
+    5.6: worst case of -(log m)'<=Phi(r)=1/b1+(1-r)/2 started at r=5: r=1.000000; the scaling law r=1 satisfies it
+   CLAIM 5.6 'no bound Phi(r) can improve r' is contradicted                              ok
+
+total 67s, failures 0

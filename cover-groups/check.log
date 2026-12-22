@@ -1,0 +1,17 @@
+== K(q), B(q)=max(q+K-1,8q), log10 A, A=3*9^B*(2q(q+1))^(q+1)
+1 2 8 9.3
+2 10 16 19.0
+3 51 53 56.6
+4 252 255 251.8
+8 164560 164567 157056.7
+27 K has 19 digits
+== lemma tests on random spectra (violations must be 0)
+trials 3000 violations L1,L2,L3,converse,recurrence: [0, 0, 0, 0, 0]
+== Kaufman vs brute 3x4: 2.07e-119  symmetry 6x10: 3.68e-120
+== q=2: max over w in L{1,2,4,8} of r_2(L;w), and 2D D(L)=4logZ(L,L)-logZ(2L,2L)
+low-T K=0.60 (2 states) [(4, '0.0361', '2.0845'), (8, '0.000664', '2.0796'), (16, '1.18e-7', '2.0794'), (32, '2.1e-15', '2.0794')]
+high-T K=0.30 x two phases, bulk split 5e-4 [(4, '0.0911', '2.6121'), (8, '0.0123', '2.132'), (16, '8.5e-5', '2.0557'), (32, '1.21e-9', '1.7569')]
+critical (control) [(4, '0.149', '1.9459'), (8, '0.146', '1.9249'), (16, '0.146', '1.9209'), (32, '0.146', '1.92')]
+step lemma low-T L=8: max r known 0.00276  max r new 0.011  bound 2.65e+16
+4D scalar x flat Z_2, L=2: D=31.35274 (15 log 8=31.19162)  r_7=6.5e-8  r_8=1.55e-10
+4D scalar x flat Z_2, L=3: D=31.20759 (15 log 8=31.19162)  r_7=6.01e-8  r_8=1.49e-11

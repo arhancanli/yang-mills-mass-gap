@@ -1,0 +1,10 @@
+A  single label                         exponents ['5.14', '5.08', '5.04']
+A  label + inversion image              exponents ['6.00', '6.00', '6.00']
+A  same, image shifted by (1,0,2,-1)    exponents ['5.99', '6.00', '6.00']
+A  PLANTED reflection of axis 0 only    exponents ['5.12', '5.07', '5.04']
+B  d2(-log rho): noise z: 16.758195  noise 1.01z: 16.852965  difference/dz: 0.316 (not 0: the two readings are two functions)
+C  C_A=8 (SU(2), b=4/g^2): C_0=2.6917  5/4: 3.3646  3/2: 4.0376  36pi^2/(11*8)=4.0376
+C  (s5) needs 2*loglog(h) >= 45: log h >= 5.91e+09 (constants set to 1)
+C  Lemma 5, D=1.9: 1/(1-3^-D)=1.142, A=0.500 B=0.039 A+B=0.539
+C  Lemma 5, D=0.9: 1/(1-3^-D)=1.592, A=0.501 B=0.054 A+B=0.555
+C  Prop. 9 as printed: C_h v delta = 1 gives 1-(e-1) = -0.718 < 0, so the lower bound on Z needs C_h v delta <= log 1.5

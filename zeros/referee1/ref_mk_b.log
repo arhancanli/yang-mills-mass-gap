@@ -1,0 +1,11 @@
+n=2^8, Re b 1.90..2.16: zeros with 0.02<Im b<0.2700: {'Z': 0.0, 'twisted': 0.0, 'neutral': 0.0} ; <0.2826: {'Z': -0.0, 'twisted': 1.0, 'neutral': -0.0}
+n=2^9, Re b 1.90..2.16: zeros with 0.02<Im b<0.2700: {'Z': 0.0, 'twisted': 0.0, 'neutral': 0.0} ; <0.2826: {'Z': 13.0, 'twisted': 14.0, 'neutral': 16.0}
+n=2^10, Re b 1.90..2.16: zeros with 0.02<Im b<0.2700: {'Z': 0.0, 'twisted': 0.0, 'neutral': 0.0} ; <0.2826: {'Z': 214.0, 'twisted': 214.0, 'neutral': 217.0}
+n=2^11, Re b 1.90..2.16: zeros with 0.02<Im b<0.2700: {'Z': 0.0, 'twisted': 0.0, 'neutral': 0.0} ; <0.2826: {'Z': 3469.0, 'twisted': 3471.0, 'neutral': 3464.0}
+n=2^12, Re b 2.90..3.16: Im b in (.02,0.270): 0/0 Im b in (.02,0.275): 0/0 Im b in (.02,0.280): 0/0 Im b in (.02,0.285): 2/2 Im b in (.02,0.290): 3/3 Im b in (.02,0.300): 7/8 (Z/neutral) ; 3s
+n=2^13, Re b 2.90..3.16: Im b in (.02,0.270): 0/0 Im b in (.02,0.275): 8/8 Im b in (.02,0.280): 16/16 Im b in (.02,0.285): 29/24 Im b in (.02,0.290): 54/53 Im b in (.02,0.300): 106/106 (Z/neutral) ; 5s
+n=2^14, Re b 2.90..3.16: Im b in (.02,0.270): 5/5 Im b in (.02,0.275): 130/130 Im b in (.02,0.280): 257/258 Im b in (.02,0.285): 421/420 Im b in (.02,0.290): 867/866 Im b in (.02,0.300): 1709/1706 (Z/neutral) ; 6s
+n=2^9 zero 1.954703707+0.274928897i, 40 digits, moving power 4: winding on |b-z|=2e-7: 1.0 ; 10s
+n=2^9 zero 1.954703707+0.274928897i, 40 digits, moving power 3: winding on |b-z|=2e-7: 0.0 ; 12s
+n=2^10 zero 1.955149302+0.273442942i, 40 digits, moving power 4: winding on |b-z|=2e-7: 1.0 ; 16s
+n=2^10 zero 1.955149302+0.273442942i, 40 digits, moving power 3: winding on |b-z|=2e-7: 0.0 ; 18s

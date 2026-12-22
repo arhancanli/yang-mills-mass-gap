@@ -1,0 +1,15 @@
+A cover numbers, radius 1, unequal tori: 135 cases, 0 mismatches; planted long arcs: 14 of 40 mismatches  [4s]
+B class D: kappa'>=1/4 0, (iii) fails 0, nonwrapping not in D 0; planted ML1 constant 1/20: 20000 of 20000 nonwrapping labels missed
+C n=8: cube 1.034967083424e-03; box (8,12,24) minus cube, max over planes 3.9e-12; anisotropy 3.9e-12; planted own-axis rule, relative anisotropy 1.1e-01
+C n=12: cube 1.433659507222e-03; box (12,16,36) minus cube, max over planes 2.5e-12; anisotropy 2.8e-12; planted own-axis rule, relative anisotropy 1.4e-02
+D gapped: |per-cell log det - large box|, boxes (n,n,n,n),(n,n,n,64),(n,40,40,40),(40,40,n,40): [(4, ['1.0e-03', '6.9e-04', '3.8e-04', '8.2e-05']), (8, ['1.6e-06', '1.0e-06', '7.0e-07', '6.6e-08']), (12, ['7.9e-09', '4.9e-09', '3.9e-09', '1.6e-10'])]
+D planted gapless: |per-cell log det - large box|, boxes (n,n,n,n),(n,n,n,64),(n,40,40,40),(40,40,n,40): [(4, ['4.8e-02', '8.3e-03', '1.8e-03', '6.4e-04']), (8, ['2.6e-03', '5.2e-04', '7.7e-05', '2.8e-05']), (12, ['4.5e-04', '1.0e-04', '6.6e-06', '2.5e-06'])]
+E formula errors 0, q=2 display wrong: False, (L3) violations 0 (largest R/((2q)^(q+1) r) = 4.13e-01); planted: no signs 400 of 400 wrong, constant q^q instead of (2q)^(q+1): 389 violations
+  q=1: K=2 B=8 q+1<=B True log10 tau=-56.5; (q+1)! 2^q <= (2q)^(q+1): True
+  q=2: K=10 B=16 q+1<=B True log10 tau=-115.7; (q+1)! 2^q <= (2q)^(q+1): True
+  q=3: K=51 B=53 q+1<=B True log10 tau=-342.5; (q+1)! 2^q <= (2q)^(q+1): True
+  q=8: K=164560 B=164567 q+1<=B True log10 tau=-942351.2; (q+1)! 2^q <= (2q)^(q+1): True
+F exponential: max_k |b_(k,N)-target| at N=3,6,12,24: ['0.253', '0.253', '0.253', '0.253'] bound 2*sum theta = 0.526
+F planted: period-dependent error not decaying in R/a: max_k |b_(k,N)-target| at N=3,6,12,24: ['0.150', '0.300', '0.598', '1.193'] bound 2*sum theta = 0.526
+time 9s
+python3 -I ref_unequal.py  3.67s user 0.18s system 43% cpu 8.873 total

@@ -1,0 +1,38 @@
+1. rectangle -w<Re z<b+w, |Im z|<w: Green function G=-log|psi(b)| by images, checked against Jacobi sn
+  ok   two formulas for 1-u agree | max rel diff 3.6e-12
+  ok   1-u >= 0.839 exp(-pi b/2w) for all b/w | ratios 1.006 1.064 1.308 1.543 1.761 1.828 1.831 1.831 ; limit 2(1-e^-pi)^2=1.8309
+2. 1D Ising ring (d=1,Nb=1), Z=cosh^n(1+tanh^n): all zeros on |Im b|=pi/4; rectangle with w=pi/4; b0=0.3
+  ok   (S) on |b|=0.3 | sup ratio 2.490 <= C1=4
+  ok   lemma bound holds | cases 525, violations 0, least log slack 5.25
+  ok   PLANTED exponent pi b/(4w) is caught | violations 151 of 525, worst -1.3e+06
+  ok   PLANTED strip 1.5 x too wide (contains zeros) is caught | violations 139 of 525, worst -6.2e+05
+  true least passing n * exp(-2b): 4.851 4.852 4.852 4.852 (exponent pi/2w=2 is sharp here)
+3. prefactor in the strip form: least n with bound<2^-13, divided by b*exp(pi b/2w), w=0.467, b0=1/500, c1=1, C1=96, d=4
+  rho=b0/R as printed  b=10:202 b=100:206 b=1000:242 b=10000:284 b=100000:326 b=1e+06:368
+  rho from Koebe       b=10:161 b=100:130 b=1000:126 b=10000:126 b=100000:126 b=1e+06:126
+4. 2D SU(2) torus (d=2,Nb=1), Z_A=sum_k (2I_k(b)/b)^A, A=n^2, 4n^2: zeros counted by winding, inequality tested
+  ok   three-circle form of the lemma | cases 20, violations 0, least log slack 7.41; zero-free w found: n2,b6:2.00 n3,b6:2.00 n4,b6:2.00 n6,b6:2.00 n8,b6:2.00
+  lowest zeros found: {16: ['0.7170+2.7672i', '1.2813+3.1555i', '0.9021+3.9992i'], 64: ['0.2879+2.6510i', '0.6526+2.7425i', '0.9187+2.8651i']}
+5. (S) with the explicit polymer constants, d=2: Delta=4, alpha=1/2, c1=1
+  ok   |D|<=4 n^2 e^-n on |b|=0.0106 | largest ratio 9.2e-11
+  ok   d=4: Kotecky-Preiss at b0=1/500, c1=1, alpha=1/2 | sum 0.3679 <= 0.5; largest b0 by this count 0.00231
+  ok   plaquette animals containing a given plaquette | k=1,2,3: [1, 20, 458], bound (20e)^(k-1): 1, 54, 2956
+6. 2D Ising torus by Kaufman's formula (d=2,Nb=2), complex K
+  ok   Kaufman = brute force on 4x4 | rel err 4.0e-15
+  ok   below K_c: lemma holds | cases 9, violations 0, least log slack 7.90; w: n4,K0.2:0.19 n4,K0.3:0.10 n4,K0.38:0.09 n8,K0.2:0.19 n8,K0.3:0.10 n8,K0.38:0.05 n16,K0.2:0.19 n16,K0.3:0.11 n16,K0.38:0.05
+  nearest zero K1(n): n=4: 0.3646+0.1994i (n Im=0.798) n=8: 0.4099+0.1022i (n Im=0.817) n=16: 0.4271+0.0518i (n Im=0.829) n=32: 0.4344+0.0261i (n Im=0.836)
+  D above K_c at K=0.6:  n=4: 2.084483 n=8: 2.079557 n=16: 2.079442 ; 3 log 2 = 2.079442: fails the test, and the zeros pinch
+  ok   above K_c zeros approach the axis
+7. variable width: finite-difference Green function G(0,b), symmetric half domain, h=1/20
+  constant width 1, b=6: FD 1.4837e-04, exact 1.4775e-04
+  ok   neck of width 0.3 on [1.5,2.5]: slope unchanged | slopes 1.5700 1.5700, pi/2=1.5708; G/G_noneck=5.51e-03
+  ok   half of [0,b] with width 1, half with 0.5: slope = mean of pi/(2w)=2.356 | slopes 2.3526 2.3526
+8. theta: 2D U(1) at b=0, path theta from 0 to pi (also starts at Haar measure; |charge density|<=1/2 so growth exp(n^2|theta|/2))
+  n=2: D(theta=pi)=2.1377, D(theta=pi/2)=5.83e-02, nearest zero theta=3.1416+1.3170i, A*Im=5.268
+  n=4: D(theta=pi)=2.0794, D(theta=pi/2)=9.29e-08, nearest zero theta=3.1416+0.3094i, A*Im=4.951
+  n=8: D(theta=pi)=2.0794, D(theta=pi/2)=-1.07e-14, nearest zero theta=3.1416+0.0771i, A*Im=4.936
+9. table
+  D=1: angle 72.00 deg, w>0.4669, length exponent<3.3646
+  D=2: angle 60.00 deg, w>0.3890, length exponent<4.0376
+  published lowest SU(2) zeros (read off Fig. 3 of 1112.2734): 4^4: 2.197+0.151i, 6^4: 2.314+0.123i -> C0*Im = 23.3 and 19.0 deg; shift in Re b 0.117, log(6/4)/C0=0.151
+RESULT failures: [] time 58.3s

@@ -1,0 +1,7 @@
+./step-a/weak-test/Planted_MUST_FAIL.lean:15:2: error: Type mismatch
+  (BoxFamily.weak_test F hq hB hη h k w hw).right.right
+has type
+  F.x (fun j => 2 ^ k * w j) q ^ q ≤ cA q B ^ 6 * η * F.x (fun j => 2 ^ k * w j) 0 ^ q
+but is expected to have type
+  F.x (fun j => 2 ^ k * w j) (q - 1) ^ q ≤ cA q B ^ 6 * η * F.x (fun j => 2 ^ k * w j) 0 ^ q
+RESULT Planted exit=1 (1 expected)

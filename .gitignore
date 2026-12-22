@@ -1,0 +1,15 @@
+sources/repo/
+sources/owner-pdfs/
+**/downloads/
+__pycache__/
+*.pyc
+*.dylib
+zeros/mc
+zeros/mcx
+zeros/referee1/ref_mc
+variance/su2mc
+.DS_Store
+.claude-flow/
+.swarm/
+ruvector.db
+agentdb.rvf*

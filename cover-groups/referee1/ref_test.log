@@ -1,0 +1,31 @@
+ok   constants K(1,2,3,8), B(2), B(8), A(2), A(8)  K=[2, 10, 51, 164560] log10A(2)=18.98 log10A(8)=157056.7
+ok   (L1)-(L4), converse, (5.1) exact  {'L1': 0, 'L2': 0, 'L3': 0, 'L4': 0, 'conv': 0, 'perm': 0} worst |Phi|/(3^m M)=0.333
+ok   PLANTED: (L2) with b<q; (L3) without threshold; (L4) with K-1 points: all caught  {'L2_b_below_q': 1463, 'L3_no_threshold': 60, 'L4_K_minus_1': 1}
+ok   Step Lemma (i)-(iv) + conclusion on area-law models with near-degenerate levels  models=153 {'i': 0, 'ii': 0, 'iii': 0, 'iv': 0, 'step': 0, 'sharpL4': 0}
+ok   PLANTED: Step Lemma for a Z that is a trace in one direction only: caught  r=0.032 > bound 1.5e-23
+ok   2D U(1) at theta=pi: one-level test fails at every size (D -> 3 log 2), (T_2) with the TRUE constant passes  R_1=['1.16', '1.0', '1.0', '1.0', '1.0'] R_2=['0.085', '5.52e-6', '1.16e-22', '2.28e-89', '3.37e-356'] D=2.07944
+     [5.4s]
+ok   Ising formula = brute force; same Z read in two time directions  5.3e-49 8.6e-50
+ok   Ising ordered, q=2: max R_2 falls faster than squaring times const  ['54.4', '0.309', '0.000638']
+ok   PLANTED: q=1 (too small) in the ordered phase decays: caught  R_1=['24.6', '1.52', '1.0']
+ok   PLANTED: doubling for the gapless (critical) model: caught  R_2=['7.92e+4', '5.1e+4', '4.66e+4']
+ok   Ising step 16->32 within A*rho  rho=0.309 new=2.42
+ok   PLANTED: step lemma with constant 1: caught
+ok   Theorem 3, Ising K=1, L=96, true A=10^19: hypothesis holds, conclusion holds at 2L, and lambda_3/lambda_1 bound  log10 eta=-140.028 log10(A^6 eta)=-26.133 log10 R(2L)=-284.394 lam3=0.03158<=0.731
+     [8.1s]
+ok   4D scalar: Z symmetric under exchange of time and space sides  5.7e-13
+ok   4D two-phase scalar, q=2: three enlarged sides 16->32 within A^3 rho  L=3, all 816 shapes: rho=0.405 new=822
+ok   PLANTED: same with constant 1: caught
+ok   4D two-phase scalar: R_2 falls under doubling while the second level is still close  (L,R_2,x_2/x_1)=[(1, 15.0, 1.0), (2, 0.25, 0.997), (4, 0.00029, 0.952), (6, 1.5e-07, 0.78)]
+ok   PLANTED: q=1 there: caught  R_1=[11.0, 1.4, 0.95]
+     [8.5s]
+ok   4D flat-Z_2 scalar: symmetric Z; D -> 15 log 8 (old test fails), R_8 -> 0 (new test can pass)  (L,D,R_7,R_8)=[(2, 32.0782, 6610.0, 7070.0), (4, 31.2354, 5.09, 0.852), (8, 31.1917, 1.0, 0.000363)]
+ok   PLANTED: q=7 for eight levels: caught
+ok   trace formula of Step 1 on the Ising strip, error <= C_A^2 (q e^{-mt}+delta)  worst ratio=0.010, lam_2=0.997617, lam_3=0.2513
+ok   displayed error bound C_A^2(e^{-mt}+delta) without the factor q is false in general (cosmetic)  0.9299 > 0.6561
+ok   PLANTED: 'at most q low levels' for a free particle of mass 0.3 below m=1: caught  levels below m at R=4,8,16,32: [1, 7, 81, 611]
+ok   7a Step Lemma q=1 with range 4 -> 8  cases=271 worst new/old=5.19
+ok   7b (T_q) => D(qn) <= 30 log(q+rho) in 4D area-law models  worst ratio=0.489
+ok   7c flat Z_2 theory, Z=8 on every box: D=15 log 8, R_8=0, so new test holds and old one never
+ALL AS EXPECTED  [11.2s]
+python3 -I ref_test.py  9.07s user 0.13s system 80% cpu 11.379 total

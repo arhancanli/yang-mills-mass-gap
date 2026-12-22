@@ -1,0 +1,14 @@
+gauge parameter, l=2, T=32, S=4: [['nu=1 xi=1.0: -0.0496393841', 'nu=1 xi=0.4: -0.0496393841'], ['nu=3 xi=1.0: +0.0115196944', 'nu=3 xi=0.4: +0.0115196944']]
+convergence in T,S, l=2: [(16, 16, '-0.0491664743 +0.0081772636'), (24, 16, '-0.0491664520 +0.0081772967'), (32, 16, '-0.0491664520 +0.0081772967'), (24, 24, '-0.0491664520 +0.0081772964')]
+  l=2 S=2 T=8: from W +0.00568027   mean dm from the self-energy +0.00385960
+  l=2 S=2 T=12: from W +0.00413308   mean dm from the self-energy +0.00385960
+  l=2 S=2 T=16: from W +0.00390434   mean dm from the self-energy +0.00385960
+  l=3 S=2 T=15: from W +0.03494504   mean dm from the self-energy +0.03464934
+  l=3 S=2 T=18: from W +0.03475108   mean dm from the self-energy +0.03464934
+  l=3 S=2 T=24: from W +0.03465005   mean dm from the self-energy +0.03464934
+  l=1 S=1 T=6: from W -0.02033865   mean dm from the self-energy -0.02136059
+  l=1 S=1 T=8: from W -0.02100516   mean dm from the self-energy -0.02136059
+  l=1 S=1 T=12: from W -0.02131793   mean dm from the self-energy -0.02136059
+  l=2 S=1 T=8: from W +0.08611210   mean dm from the self-energy +0.08153315
+  l=2 S=1 T=12: from W +0.08225212   mean dm from the self-energy +0.08153315
+  l=2 S=1 T=16: from W +0.08165129   mean dm from the self-energy +0.08153315

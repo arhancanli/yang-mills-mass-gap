@@ -1,0 +1,14 @@
+./one-observable/check_region.py:7: RuntimeWarning: overflow encountered in exp
+  def H(A): k=np.arange(1,400); return np.sum(np.exp(-A*(k*k-1)/2))
+(local path) RuntimeWarning: invalid value encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+./one-observable/check_region.py:6: RuntimeWarning: overflow encountered in exp
+  k=np.arange(1,140); I=ive(k,complex(b)); r=I/I[0]; ok=np.abs(r)>1e-200; return np.sum(np.exp(N*N*np.log(r[ok])))
+heat kernel: zeros A found 309, max Re A = 0.2765 at A=(0.27654079378614455+10.350319616726129j)
+  N=4 zeros 17  max Re(N^2/b)=0.6188
+  N=8 zeros 14  max Re(N^2/b)=2.0261
+  N=16 zeros 10  max Re(N^2/b)=0.4590
+  N=32 zeros 11  max Re(N^2/b)=0.2789
+heat kernel: sup |D| on Re A = A1 = 0.327 is 8.6240 (bounded); D(real A):  [(np.float64(0.32654079378614453), 2.62), (1, 0.864), (2, 0.196), (4, 0.0099), (8, 2.46e-05)]
+SU(2): slope b_1 in beta=4/g^2 units 0.3715, critical half-width pi b1/2 = 0.5836, per doubling 0.2575
+Q=1: q=2, B=16, log10 A=18.98, log10 eps(1) about -115.5

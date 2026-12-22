@@ -1,0 +1,14 @@
+## d=4 SU(2) gauge MK window Re b in [1.90,2.16], Im b in [0.24,0.34]
+ n=2^6, n*(mass scale) at Re b=1.90..2.16: 1.2..0.6 ; zeros found 0 ; lowest: 
+ n=2^7, n*(mass scale) at Re b=1.90..2.16: 2.5..1.2 ; zeros found 0 ; lowest: 
+ n=2^8, n*(mass scale) at Re b=1.90..2.16: 5.0..2.5 ; zeros found 8 ; lowest: 1.9395+0.2846i 1.9571+0.2860i 1.9422+0.2975i 1.9509+0.2990i
+ n=2^9, n*(mass scale) at Re b=1.90..2.16: 9.9..5.0 ; zeros found 39 ; lowest: 1.9519+0.2826i 1.9540+0.2835i 1.9286+0.2848i 1.9353+0.2884i
+ n=2^10, n*(mass scale) at Re b=1.90..2.16: 19.9..9.9 ; zeros found 27 ; lowest: 2.1274+0.2901i 2.1461+0.2910i 1.9282+0.2939i 2.1376+0.2949i
+## d=2 O(4) spin MK window Re b in [1.90,2.08], Im b in [0.36,0.50]
+ n=2^8, n*(mass scale) at Re b=1.90..2.08: 2.0..1.0 ; zeros found 0 ; lowest: 
+ n=2^10, n*(mass scale) at Re b=1.90..2.08: 8.1..4.0 ; zeros found 0 ; lowest: 
+ n=2^12, n*(mass scale) at Re b=1.90..2.08: 32.2..16.0 ; zeros found 15 ; lowest: 2.0770+0.3968i 1.9142+0.3999i 1.9079+0.4042i 2.0235+0.4080i
+ n=2^14, n*(mass scale) at Re b=1.90..2.08: 128.9..63.9 ; zeros found 18 ; lowest: 2.0619+0.3905i 1.9141+0.3938i 2.0344+0.3965i 1.9209+0.4112i
+torus zero, n=16, mk.py: (1.070820916840537+0.34496858677225395j)
+   second program : winding number on |b-z|=1e-3: 1.0
+   planted error (three plaquettes moved instead of four) : winding number on |b-z|=1e-3: 2.02839e-58

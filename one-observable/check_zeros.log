@@ -1,0 +1,27 @@
+## constants
+Chebyshev base 1.6403882032022077  1/log(2/base) 5.045045764048864  C0*eta 0.2967529296875  log 1.2148553729631657
+  k=0 m=111 2^j>=47.4  formula 48+5.8k=48.0 j=6
+  k=5 m=181 2^j>=75.9  formula 48+5.8k=77.0 j=7
+  k=10 m=251 2^j>=104.4  formula 48+5.8k=106.0 j=7
+  k=20 m=391 2^j>=161.4  formula 48+5.8k=164.0 j=8
+  k=40 m=670 2^j>=275.1  formula 48+5.8k=280.0 j=9
+  k=80 m=1230 2^j>=503.2  formula 48+5.8k=512.0 j=9
+## lemma: extremal check, f=eps*T_m-type growth: random polynomials/holomorphic f, |f|<=M on disc 1/2, small on [-1/4,0]
+## Ising sign: u per bond (energy) at n and 2n, K=.48
+  n=8 u(n)-u(2n)=1.288e-03
+  n=16 u(n)-u(2n)=-4.003e-05
+  n=32 u(n)-u(2n)=-1.386e-06
+## Ising: border, nearest zero of Z(n)Z(2n) to x1=K*(n/2^j)
+  n=16 j=1 x1=0.16774 radius=0.2645 step=0.11616 step/radius=0.439  lowest zero 0.4344+0.0261i, n*Im=0.418
+  n=16 j=2 x1=0.04397 radius=0.3866 step=0.23994 step/radius=0.621  lowest zero 0.4344+0.0261i, n*Im=0.418
+  n=32 j=1 x1=0.28391 radius=0.1527 step=0.07305 step/radius=0.478  lowest zero 0.4376+0.0131i, n*Im=0.420
+  n=32 j=2 x1=0.16774 radius=0.2679 step=0.18921 step/radius=0.706  lowest zero 0.4376+0.0131i, n*Im=0.420
+  n=64 j=1 x1=0.35695 radius=0.0817 step=0.04050 step/radius=0.495  lowest zero 0.4392+0.0066i, n*Im=0.421
+  n=64 j=2 x1=0.28391 radius=0.1543 step=0.11354 step/radius=0.736  lowest zero 0.4392+0.0066i, n*Im=0.421
+  n=128 j=1 x1=0.39745 radius=0.0423 step=0.02127 step/radius=0.503  lowest zero 0.4399+0.0033i, n*Im=0.421
+  n=128 j=2 x1=0.35695 radius=0.0825 step=0.06177 step/radius=0.749  lowest zero 0.4399+0.0033i, n*Im=0.421
+## 2D SU(2): same
+  n=4 x1=b*(n/2)=0.298 radius=2.644 radius/x1=8.86 step=2.316
+  n=8 x1=b*(n/2)=2.614 radius=3.438 radius/x1=1.32 step=7.101
+  n=16 x1=b*(n/2)=9.715 radius=15.148 radius/x1=1.56 step=27.714
+[22.1s]

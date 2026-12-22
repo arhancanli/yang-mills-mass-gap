@@ -1,0 +1,22 @@
+A. 1D Ising ring, Z_n=(2cosh b)^n+(2sinh b)^n, box number p_n=2logZ_n-logZ_2n (d=1 test)
+  n=4 zeros: |Im b|/(pi/4) in [1.000000000000,1.000000000000]
+  n=16 zeros: |Im b|/(pi/4) in [1.000000000000,1.000000000000]
+  n=64 zeros: |Im b|/(pi/4) in [1.000000000000,1.000000000000]
+  b=2 least n passing 265 ; n*(1-|psi(b)|)=9.533 ; log n / b=2.790 (harmonic exponent pi/2w=2.000)
+  b=4 least n passing 14638 ; n*(1-|psi(b)|)=9.818 ; log n / b=2.398 (harmonic exponent pi/2w=2.000)
+  b=6 least n passing 800689 ; n*(1-|psi(b)|)=9.839 ; log n / b=2.266 (harmonic exponent pi/2w=2.000)
+  b=8 least n passing 43723162 ; n*(1-|psi(b)|)=9.841 ; log n / b=2.199 (harmonic exponent pi/2w=2.000)
+B. 2D SU(2) torus, Z_A(b)=sum_k (2 I_k(b)/b)^A, A=n^2: number of zeros in the sector 0<|b|<12, |arg b|<phi
+  A=4: phi=0.40 -> 0.000 (max step 0.00), phi=0.80 -> -0.000 (max step 0.00), phi=1.20 -> -0.000 (max step 0.07)
+  A=16: phi=0.40 -> 0.000 (max step 0.00), phi=0.80 -> 0.000 (max step 0.00), phi=1.20 -> 2.000 (max step 0.40)
+C. exponents for 4D SU(2), b=4/g^2
+  C0=3pi^2/11=2.6917 ; largest possible half-width pi/(2C0)=0.5836
+  contraction L^-1: z<0.25, need C0*w>1.2566 rad=72.0 deg, w>0.4669, length exponent <3.3646
+  contraction L^-2: z<0.50, need C0*w>1.0472 rad=60.0 deg, w>0.3890, length exponent <4.0376
+  contraction L^-4: z<1.00, need C0*w>0.7854 rad=45.0 deg, w>0.2918, length exponent <5.3834
+D. two-constant step on 1D Ising, logs of |p_n| kept exactly (two earlier versions were wrong: underflow of t^n, then too few sample points near the end of the strip)
+  cases 16, violations 0, smallest slack in log 0.0115
+E. must-fail: theta=pi in 2D U(1), start point b=0: Z=sum_m c_m^A, c_m=sin(pi(m+1/2))/(pi(m+1/2))
+  n=2 D(b=0)=2.1377 (3 log 2 = 2.0794); at theta=0 D(b=0)=0 exactly
+  n=4 D(b=0)=2.0794 (3 log 2 = 2.0794); at theta=0 D(b=0)=0 exactly
+  n=8 D(b=0)=2.0794 (3 log 2 = 2.0794); at theta=0 D(b=0)=0 exactly

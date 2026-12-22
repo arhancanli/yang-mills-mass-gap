@@ -1,0 +1,16 @@
+1  bound (6.4): direct 3.290456e-04  heat-kernel route 3.290456e-04  claimed 3.2905e-04  ok=True
+1x planted (third colour shifted in one direction only): 4.904118e-04  caught=True
+1x planted (p_2 in Z instead of Z/4): 2.244154e-04  caught=True
+2  exact continuum limit of Gamma(l,4l): 3.279930e-04  below (6.4): True
+3  Gamma(2,8)=2.90993e-03 document 2.9099e-03 ok=True
+3  Gamma(3,12)=9.74838e-04 document 9.7484e-04 ok=True
+3  Gamma(4,16)=6.24235e-04 document 6.2423e-04 ok=True
+3  Gamma(6,24)=4.41538e-04 document 4.4154e-04 ok=True
+3  Gamma(8,32)=3.88625e-04 document 3.8862e-04 ok=True
+3  Gamma(8,24)=7.775e-03 (ratio 3, compare 1/88=1.136e-02)
+4  H(0)=1   4 sum_4 u - sum_8 u: M=4: -8.542e-04 (times M -3.417e-03), M=6: -4.681e-04 (times M -2.809e-03), M=8: -2.863e-04 (times M -2.291e-03), M=10: -1.909e-04 (times M -1.909e-03)
+4  planted H(0)=diag(4,1,1,1,1,1)   4 sum_4 u - sum_8 u: M=4: -5.869e-04 (times M -2.347e-03), M=6: -3.522e-04 (times M -2.113e-03), M=8: -2.716e-04 (times M -2.173e-03), M=10: -2.336e-04 (times M -2.336e-03)
+5  Lemma 4.2: 305523 cases, max |w_2|/eta=0.716 (claim 1.02), max dist/eta=0.716 (claim 1.1), min |W2W3+W3W2|=2.0000
+6  Prop 6.3 at P=1/88: S/P=1.0057<=1.01 p4/P=2.0230<=2.03 S4/P=2.0464<=2.06 D(2n)/P^2=12.421<=13; rate 0.7809
+6  1x1 torus: exact/Gaussian at 200 = 1.000627
+time 43.4 s

@@ -1,0 +1,7 @@
+ok   quarter bound proved by both
+ok   star beta_W equal
+ok   single link 0.3333 passes
+ok   forest data equal
+ok   star data equal
+ok   planted cases rejected by both
+RESULT AGREE star beta_W = 0.3609

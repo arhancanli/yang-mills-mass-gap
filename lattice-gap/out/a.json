@@ -1,0 +1,39 @@
+{
+ "quarter": true,
+ "quarter_info": {
+  "zero_order_z_x": [
+   [
+    1,
+    "1/8"
+   ],
+   [
+    2,
+    "1/432"
+   ]
+  ],
+  "cells": 60,
+  "min_margin_y>=1/32": 1.5053507394221845e-06
+ },
+ "forest": {
+  "one_forest_link_per_plaquette": true,
+  "straight_lines": true,
+  "active_partners": [
+   12
+  ]
+ },
+ "star": {
+  "same_star_graph": true,
+  "pairs": 24,
+  "each_link_enters_six_stars_once": true
+ },
+ "star_beta_W_1e-4": 3609,
+ "star_alpha_at_that": "[0.999892601811377 +/- 2.61e-16]",
+ "s(9/100)": "[1.84308420697 +/- 3.49e-12]",
+ "single_3333": true,
+ "planted_rejected": {
+  "const_0.249": true,
+  "single_0.34": true,
+  "star_0.362": true,
+  "forest_altered": true
+ }
+}

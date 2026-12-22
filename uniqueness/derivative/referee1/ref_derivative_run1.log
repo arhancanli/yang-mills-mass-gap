@@ -1,0 +1,46 @@
+./uniqueness/derivative/referee1/ref_derivative.py:34: RuntimeWarning: overflow encountered in exp
+  h3=np.exp(-u*Fc-Fu)-1; h5=np.exp(u*q)-1
+./uniqueness/derivative/referee1/ref_derivative.py:35: RuntimeWarning: invalid value encountered in multiply
+  val=np.sum(base*h3*h5)
+./uniqueness/derivative/referee1/ref_derivative.py:37: RuntimeWarning: overflow encountered in multiply
+  der=np.sum(base*((br-QB)*h3*h5+(-Fc*np.exp(-u*Fc-Fu))*h5+h3*q*np.exp(u*q)))
+./uniqueness/derivative/referee1/ref_derivative.py:37: RuntimeWarning: overflow encountered in exp
+  der=np.sum(base*((br-QB)*h3*h5+(-Fc*np.exp(-u*Fc-Fu))*h5+h3*q*np.exp(u*q)))
+./uniqueness/derivative/referee1/ref_derivative.py:37: RuntimeWarning: invalid value encountered in add
+  der=np.sum(base*((br-QB)*h3*h5+(-Fc*np.exp(-u*Fc-Fu))*h5+h3*q*np.exp(u*q)))
+./uniqueness/derivative/referee1/ref_derivative.py:37: RuntimeWarning: invalid value encountered in multiply
+  der=np.sum(base*((br-QB)*h3*h5+(-Fc*np.exp(-u*Fc-Fu))*h5+h3*q*np.exp(u*q)))
+./uniqueness/derivative/referee1/ref_derivative.py:38: RuntimeWarning: overflow encountered in multiply
+  der_nofrozen=np.sum(base*((1/(2*u)-A**2/(2*C)-QB)*h3*h5+(-Fc*np.exp(-u*Fc-Fu))*h5+h3*q*np.exp(u*q)))
+./uniqueness/derivative/referee1/ref_derivative.py:38: RuntimeWarning: overflow encountered in exp
+  der_nofrozen=np.sum(base*((1/(2*u)-A**2/(2*C)-QB)*h3*h5+(-Fc*np.exp(-u*Fc-Fu))*h5+h3*q*np.exp(u*q)))
+./uniqueness/derivative/referee1/ref_derivative.py:38: RuntimeWarning: invalid value encountered in add
+  der_nofrozen=np.sum(base*((1/(2*u)-A**2/(2*C)-QB)*h3*h5+(-Fc*np.exp(-u*Fc-Fu))*h5+h3*q*np.exp(u*q)))
+./uniqueness/derivative/referee1/ref_derivative.py:38: RuntimeWarning: invalid value encountered in multiply
+  der_nofrozen=np.sum(base*((1/(2*u)-A**2/(2*C)-QB)*h3*h5+(-Fc*np.exp(-u*Fc-Fu))*h5+h3*q*np.exp(u*q)))
+./uniqueness/derivative/referee1/ref_derivative.py:40: RuntimeWarning: overflow encountered in multiply
+  dom=np.sum(base*(((1+dG)/2+u*A**2/(2*C)+u*np.abs(QB))*np.abs(h3*h5)+np.abs(u*Fc)*np.exp(np.abs(u*Fc)+np.abs(Fu))*np.abs(h5)
+./uniqueness/derivative/referee1/ref_derivative.py:40: RuntimeWarning: overflow encountered in exp
+  dom=np.sum(base*(((1+dG)/2+u*A**2/(2*C)+u*np.abs(QB))*np.abs(h3*h5)+np.abs(u*Fc)*np.exp(np.abs(u*Fc)+np.abs(Fu))*np.abs(h5)
+./uniqueness/derivative/referee1/ref_derivative.py:40: RuntimeWarning: overflow encountered in add
+  dom=np.sum(base*(((1+dG)/2+u*A**2/(2*C)+u*np.abs(QB))*np.abs(h3*h5)+np.abs(u*Fc)*np.exp(np.abs(u*Fc)+np.abs(Fu))*np.abs(h5)
+./uniqueness/derivative/referee1/ref_derivative.py:41: RuntimeWarning: overflow encountered in multiply
+  +np.abs(h3)*np.abs(u*q)*np.exp(np.abs(u*q))))/u
+./uniqueness/derivative/referee1/ref_derivative.py:40: RuntimeWarning: invalid value encountered in multiply
+  dom=np.sum(base*(((1+dG)/2+u*A**2/(2*C)+u*np.abs(QB))*np.abs(h3*h5)+np.abs(u*Fc)*np.exp(np.abs(u*Fc)+np.abs(Fu))*np.abs(h5)
+A  u   rel.err(3.2)   rel.err planted(no n_F)   planted(thresholds in Z)   |der|/abs.bound   |der|*u/|val|
+     40  2.1e-05   0.01   0.05   0.000   113.10
+     60  5.0e-05   0.01   2.51   0.000   172.60
+    100  1.4e-04   0.01   2.27   0.000   292.80
+    200  nan   nan   nan   nan   nan
+B  t      sup|disc|/t^2    sup|disc|/(t+t^2)
+  1e-01         1.2   0.107
+  1e-02        11.8   0.116
+  1e-03       117.6   0.118
+  1e-04      1176.5   0.118
+C  violations, worst ratio : (0, np.float64(0.08841670848498037))
+C  planted (cone numbers violating (1.3), K_{m-1}<1): (902, np.float64(6.514487333778125))
+D  ratio of the two sides of (4.2)
+  D= 4 6.05 20.00 6.05 20.00 6.05 20.00
+  D= 8 3.46 20.00 3.46 20.00 3.46 20.00
+time 18.7 s

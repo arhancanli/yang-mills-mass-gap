@@ -1,0 +1,31 @@
+T1 2D holonomy pi, |per-cell log det change| n= (3, 4, 5, 6, 8, 10) ['3.5e-06', '2.7e-06', '4.0e-08', '3.2e-09', '5.4e-12', '8.2e-15']
+   planted (no noise term)             ['1.7e+00', '9.3e-01', '5.8e-01', '3.9e-01', '2.1e-01', '1.3e-01']
+T2 two periods 13,16, V equal on radius 5 only, random elsewhere: |dC| 8.0e-15 |dE_xx| 1.1e-14 |d log window| 2.1e-15 |d E^2_xx| 3.2e-17 ; size |E| 0.20, E^2_xx 2.17e-03
+   planted (full inverse, same entries): 2.0e-11
+   V equal on radius 3 only: window covariance 8.0e-15, planted full inverse 4.3e-07
+T3 rooted sums vs n=14: cut ['0e+00', '9e-16', '0e+00', '0e+00'] uncut 4th ['2e-07', '4e-10', '1e-12', '4e-15'] uncut l1 ['9e-04', '4e-05', '2e-06', '1e-07']
+   t=11s
+T4 4D kappa=1 holonomy change per cell ['1.3e-01', '1.0e-02', '1.3e-03', '2.0e-04', '3.8e-05']  total (x n^4) ['2.1e+00', '8.3e-01', '3.2e-01', '1.2e-01', '4.9e-02']  successive differences theta=0 ['1.8e-01', '1.4e-02', '1.8e-03', '2.9e-04']
+T4 4D kappa=1e-08 holonomy change per cell ['3.5e+00', '6.6e-01', '2.0e-01', '8.0e-02']  total (x n^4) ['5.6e+01', '5.3e+01', '5.1e+01', '5.0e+01']  successive differences theta=0 ['2.9e+00', '4.7e-01', '1.2e-01']
+   t=15s
+T5 radius-1 cover numbers, side 8: mismatches for boxes 3,4,5 (allowed): [0, 0, 0]  planted box 7: 287 of 400
+T6 largest ratios: U_m/(3 sum i theta_i) 0.406, Lambda/(8.1) 0.181
+SUMMARY {'T1': np.True_, 'T1 planted fails': True, 'T2': np.True_, 'T2 radius 3': np.True_, 'T2 planted fails': True, 'T3': np.True_, 'T4': np.True_, 'T4 planted fails': True, 'T5': True, 'T5 planted fails': True, 'T6': np.True_} ALL OK 16s
+       15.77 real        14.63 user         0.19 sys
+           953745408  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               59703  page reclaims
+                   4  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   4  voluntary context switches
+                6381  involuntary context switches
+         56337584908  instructions retired
+         46335270914  cycles elapsed
+           940524624  peak memory footprint

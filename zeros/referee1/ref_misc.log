@@ -1,0 +1,17 @@
+C0 2.6917  pi/(4C0) 0.2918  pi/(2C0) 0.5836
+ D=1: allowed exponent 3.365; exponent forced by w<=pi/(4C0): >= 5.383; w needed 0.4669 (72.0 deg), flux only 0.2334
+ D=2: allowed exponent 4.038; exponent forced by w<=pi/(4C0): >= 5.383; w needed 0.3890 (60.0 deg), flux only 0.1945
+ D=4: allowed exponent 5.383; exponent forced by w<=pi/(4C0): >= 5.383; w needed 0.2918 (45.0 deg), flux only 0.1459
+ D=6: allowed exponent 6.729; exponent forced by w<=pi/(4C0): >= 5.383; w needed 0.2334 (36.0 deg), flux only 0.1167
+one-tube formula, coefficient 2.742: n sqrt(sigma), angle: 0.53/90.0 2.21/29.0 3.35/36.1 4.18/38.6  ; adding K^2/2: 1+K+K^2/2 at these points = 1/2; exp(K) has no zero
+2D SU(2) strip h=2.5: max_k |I_k/I_1| = 0.9271 (<1: dominance)  sigma/bound at b=0.1,1,3,6: [1.066, 1.199, 1.849, 5.873]
+2D: full sum first zero |t|=1.117 at 82.9 deg; neutral sum zero t=(0.0089+0.3927j), 88.7 deg
+MK n=2^14, Re b 2.90..3.16, zeros with .02<Im b<y: 0.2600:1 0.2650:1 0.2675:0 0.2700:5 1s
+MK n=2^15, Re b 2.90..3.16, zeros with .02<Im b<y: 0.2600:10 0.2650:22 0.2675:-1 0.2700:74 2s
+MK n=2^16, Re b 2.90..3.16, zeros with .02<Im b<y: 0.2600:163 0.2650:345 0.2675:-10 0.2700:1194 3s
+MK n=2^17, Re b 2.90..3.16, zeros with .02<Im b<y: 0.2600:2611 0.2650:5523 0.2675:-163 0.2700:16580 4s
+./zeros/referee1/ref_misc.py:30: RuntimeWarning: divide by zero encountered in log
+  a1=lambda b,K:-np.log(chain(b,K)[0][:,1].real)
+n=2^15 lowest: [(2.98562+0.26973j), (2.96789+0.28384j)]
+slope C of the tension at b=2.9..3.2: [  inf 3.042 3.261 3.59 ]
+4^4 joint, own combination: 2.2048(0.0023)+0.1361(0.0024)i  18s

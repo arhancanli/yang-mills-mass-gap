@@ -1,0 +1,8 @@
+K=0.100 Var(S)=34.8695  2Var(half)=29.8445  4Var(block)=25.1207  ordered: True
+K=0.300 Var(S)=78.3987  2Var(half)=53.7273  4Var(block)=37.5808  ordered: True
+K=0.441 Var(S)=64.5251  2Var(half)=41.3889  4Var(block)=27.1103  ordered: True
+K=0.600 Var(S)=14.0246  2Var(half)=9.6211  4Var(block)=6.6700  ordered: True
+K=1.000 Var(S)=0.3746  2Var(half)=0.2775  4Var(block)=0.2057  ordered: True
+link identity b=1.0 |N|=1.0: 0.72058117 0.72058117
+link identity b=2.3 |N|=4.0: 10.10345663 10.10345663
+link identity b=6.0 |N|=2.5: 6.76341609 6.76341609

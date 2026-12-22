@@ -1,0 +1,21 @@
+Tue Dec 22 13:30:33 +04 2026
+(local path) RuntimeWarning: divide by zero encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+(local path) RuntimeWarning: overflow encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+(local path) RuntimeWarning: invalid value encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+(1) unequal torus = cover: 120 cases, 0 failures; planted (arcs too long): 28 of 40 differ
+(2) kappa' <= 1/4 failures: 0 (largest 0.2500); smallness step failures: 0
+(3) 2D kappa=1: Bloch (3,5) 2.133763152457260, direct 2.133763152457260; exchange of axes (3,5)-(5,3) 0.0e+00; |f(R)-f(inf)|: {'(3, 3)': '1.3e-05', '(3, 5)': '1.5e-05', '(3, 16)': '1.5e-05', '(5, 5)': '4.6e-08', '(5, 16)': '2.6e-08', '(8, 8)': '5.3e-12', '(8, 16)': '2.6e-12'}
+(3) 2D kappa=1e-06: Bloch (3,5) -13.331042639736411, direct -13.331042640016607; exchange of axes (3,5)-(5,3) 0.0e+00; |f(R)-f(inf)|: {'(3, 3)': '1.2e+00', '(3, 5)': '6.8e-01', '(3, 16)': '2.4e-01', '(5, 5)': '3.7e-01', '(5, 16)': '1.1e-01', '(8, 8)': '1.3e-01', '(8, 16)': '5.8e-02'}
+(3) 4D, against (6,6,6,6): {'(3, 3, 3, 3)': '1.7e-02', '(3, 3, 3, 6)': '1.1e-02', '(3, 6, 6, 6)': '3.3e-03', '(4, 4, 4, 4)': '2.1e-03', '(4, 4, 4, 6)': '1.5e-03', '(4, 6, 6, 6)': '4.7e-04'} ; active links 244
+(3) largest difference of the two log det routes, times the inverse condition number: 1.5e-15
+(4) affine Hessians (12),(13),(23): rho=3 for a box with shortest side fixed: ['8.891922242592e-04', '8.891922242592e-04', '8.891922242592e-04']
+    planted per-axis rule rho=(k,k,2k): relative anisotropy |B12-B13|/B12: {1: '8.5e-02', 2: '8.1e-03', 3: '6.8e-04', 4: '5.2e-05', 5: '3.8e-06', 6: '2.7e-07'}
+(5) r_q formula error 3.5e-16; (L3) failures 0
+    q=1: K=2, B=8, log10 A=9.32, log10 threshold=-56.5, below the (L3) condition: True
+    q=2: K=10, B=16, log10 A=18.98, log10 threshold=-115.7, below the (L3) condition: True
+    q=3: K=51, B=53, log10 A=56.57, log10 threshold=-342.5, below the (L3) condition: True
+    q=8: K=164560, B=164567, log10 A=157056.73, log10 threshold=-942351.2, below the (L3) condition: True
+python3 -I check_unequal.py  33.62s user 0.35s system 84% cpu 40.207 total

@@ -1,0 +1,29 @@
+published (Snippe hep-lat/9701002, SU(2), units m = pi/l): l*dmA -> pi*(-0.0168265791(7)) = -0.05286225728560755  l*dmB -> pi*0.00006029(14) = 0.00018940662108492864
+l*dmA largest l: 24
+   1/l^2 and ln, 5 terms    exact solves on windows of even l ending at 20,22,24: -5.286420e-02  -5.286414e-02  -5.286248e-02
+   same, 7 terms            exact solves on windows of even l ending at 20,22,24: -5.285589e-02  -5.286929e-02  -5.285720e-02
+   no ln/l^2, 4 terms       exact solves on windows of even l ending at 20,22,24: -5.274250e-02  -5.276678e-02  -5.278416e-02
+   no ln/l^2, 6 terms       exact solves on windows of even l ending at 20,22,24: -5.279319e-02  -5.281006e-02  -5.281947e-02
+l*dmB largest l: 24
+   1/l^2 and ln, 5 terms    exact solves on windows of even l ending at 20,22,24: +1.882033e-04  +1.904543e-04  +1.891061e-04
+   same, 7 terms            exact solves on windows of even l ending at 20,22,24: +1.843505e-04  +1.974102e-04  +1.826436e-04
+   no ln/l^2, 4 terms       exact solves on windows of even l ending at 20,22,24: +3.082171e-04  +2.847079e-04  +2.673520e-04
+   no ln/l^2, 6 terms       exact solves on windows of even l ending at 20,22,24: +2.564028e-04  +2.433233e-04  +2.312096e-04
+sum largest l: 24
+   1/l^2 and ln, 5 terms    exact solves on windows of even l ending at 20,22,24: -5.267599e-02  -5.267368e-02  -5.267337e-02
+   same, 7 terms            exact solves on windows of even l ending at 20,22,24: -5.267154e-02  -5.267188e-02  -5.267455e-02
+   no ln/l^2, 4 terms       exact solves on windows of even l ending at 20,22,24: -5.243428e-02  -5.248208e-02  -5.251680e-02
+   no ln/l^2, 6 terms       exact solves on windows of even l ending at 20,22,24: -5.253678e-02  -5.256674e-02  -5.258826e-02
+c(l,4l) largest l: 24
+   1/l^2 and ln, 5 terms    exact solves on windows of even l ending at 20,22,24: +3.319108e-05  +3.318906e-05  +3.318838e-05
+   same, 7 terms            exact solves on windows of even l ending at 20,22,24: +3.318715e-05  +3.318850e-05  +3.318810e-05
+   no ln/l^2, 4 terms       exact solves on windows of even l ending at 20,22,24: +3.302002e-05  +3.305377e-05  +3.307820e-05
+   no ln/l^2, 6 terms       exact solves on windows of even l ending at 20,22,24: +3.309208e-05  +3.311345e-05  +3.312836e-05
+leading winding formula -32 K^2 (l dmA + l dmB) K_0(pi K), published masses, K=4: 3.293407981322481e-05  next terms are relatively O(e^{-(sqrt2-1) 4 pi}) = 0.005488166016071024
+Gamma_cont(4) = 3.27992974e-04 (winding sum); c_cont/Gamma_cont = 0.10119
+R -> 2R at weak coupling: D(2R)-D(R) = 2 b0 ln2 c_cont g^4 = +2.1366e-06 g^4, b0 = 11/(24 pi^2)
+K=1: c(l,Kl) for l=[4, 6, 8, 10, 12, 14, 16]: -3.252e-01 -1.182e-01 -4.706e-02 -1.803e-02 -2.682e-03 +6.723e-03 +1.301e-02 | extrapolated +3.6671e-02 (window one step smaller +3.9470e-02) | leading winding formula +4.9738e-02
+K=2: c(l,Kl) for l=[4, 6, 8, 10, 12, 14, 16]: +2.726e-03 +3.772e-03 +4.637e-03 +5.196e-03 +5.560e-03 +5.808e-03 +5.985e-03 | extrapolated +6.7804e-03 (window one step smaller +6.7785e-03) | leading winding formula +6.1797e-03
+K=3: c(l,Kl) for l=[4, 6, 8, 10, 12, 14, 16]: +4.942e-04 +3.932e-04 +4.115e-04 +4.322e-04 +4.476e-04 +4.588e-04 +4.670e-04 | extrapolated +5.0785e-04 (window one step smaller +5.0809e-04) | leading winding formula +4.9350e-04
+K=5: c(l,Kl) for l=[4, 6, 8, 10, 12, 14]: +3.112e-06 +1.944e-06 +1.843e-06 +1.849e-06 +1.867e-06 +1.885e-06 | extrapolated +2.0027e-06 (window one step smaller +1.9878e-06) | leading winding formula +1.9927e-06
+K=6: c(l,Kl) for l=[4, 6, 8, 10, 12, 14]: +2.097e-07 +1.198e-07 +1.097e-07 +1.082e-07 +1.083e-07 +1.087e-07 | extrapolated +1.1384e-07 (window one step smaller +1.1345e-07) | leading winding formula +1.1334e-07

@@ -1,0 +1,13 @@
+'QV.Threshold.BoxFamily.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Threshold.BoxFamily.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Threshold.BoxFamily.threshold_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Threshold.BoxFamily.gap_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Threshold.BoxFamily.P_le_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Threshold.BoxFamily.threshold_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Threshold.satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Threshold.variant_threshold_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Threshold.constant_four_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Threshold.variant_constant_three_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 144.32
+user 20.05
+sys 28.06

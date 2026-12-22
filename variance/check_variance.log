@@ -1,0 +1,90 @@
+
+## 1. 2D Ising (Kaufman): D=4F(n)-F(2n) at the border D=2^-13 [0.0s]
+n=  8 n(Kc-K*)=1.9255 D'/n=0.004455 D''/n^2=0.026197 D''/(log n)^2=0.38774 | at Kc: D'/n=1.2328 D''/n^2=-7.2737
+n= 16 n(Kc-K*)=2.5085 D'/n=0.00062088 D''/n^2=0.0030567 D''/(log n)^2=0.1018 | at Kc: D'/n=1.242 D''/n^2=-7.169
+n= 32 n(Kc-K*)=2.6795 D'/n=0.00053573 D''/n^2=0.0023143 D''/(log n)^2=0.1973 | at Kc: D'/n=1.2442 D''/n^2=-7.1151
+n= 64 n(Kc-K*)=2.7672 D'/n=0.00050056 D''/n^2=0.0020345 D''/(log n)^2=0.48179 | at Kc: D'/n=1.2447 D''/n^2=-7.0879
+n=128 n(Kc-K*)=2.8116 D'/n=0.00048446 D''/n^2=0.0019117 D''/(log n)^2=1.3305 | at Kc: D'/n=1.2449 D''/n^2=-7.0743
+fixed K=0.40: D''(n) = ['1146.7', '613.31', '16.048']   fixed K=0.48: ['-61.301', '-3.1282', '2.1648']
+   (first version of this test used n=8 against n=64 and MISSED the wrong statement: D'' at n=8 is a small-lattice value. Now n=16 against n=128.)
+   PLANTED WRONG statement (V), K_2 = C (log n)^2, 2D Ising in the window at the border (ratio n=128 over n=16 must stay below 3): FAILS
+   (V) with K_2=0 for 2D Ising exactly at K_c, n>=8 (holds: D''<0 there): holds
+
+## 2. 1D Ising D=2F(n)-F(2n); 2D SU(2), 2D U(1) D=4F(n)-F(2n) [3.9s]
+1D Ising n=  8 K*=0.30656 D'=0.0029942 D''=0.062478; sup over K in [.1,8] of D''=1.9029 inf=-1.3233
+1D Ising n= 64 K*=1.2907 D'=0.0023781 D''=0.041514; sup over K in [.1,8] of D''=1.85 inf=-1.3131
+1D Ising n=512 K*=2.3295 D'=0.0023691 D''=0.041238; sup over K in [.1,8] of D''=1.8417 inf=-1.3124
+2D SU2 n= 4 b*/n^2=0.16337 n^2 D'=0.0076683 n^4 D''=0.40218 ; sup_{b<=8b*} n^4 D''=4.3453 inf=-0.56386
+2D SU2 n= 8 b*/n^2=0.1518 n^2 D'=0.0087747 n^4 D''=0.50981 ; sup_{b<=8b*} n^4 D''=4.4021 inf=-0.56449
+2D SU2 n=16 b*/n^2=0.14621 n^2 D'=0.0087963 n^4 D''=0.51193 ; sup_{b<=8b*} n^4 D''=4.4168 inf=-0.56184
+2D U1 n= 4 b*/n^2=0.072458 n^2 D'=0.019919 n^4 D''=2.8256 ; sup_{b<=8b*} n^4 D''=80.136 inf=-16.291
+2D U1 n= 8 b*/n^2=0.054626 n^2 D'=0.031136 n^4 D''=6.5142 ; sup_{b<=8b*} n^4 D''=78.731 inf=-14.974
+2D U1 n=16 b*/n^2=0.047114 n^2 D'=0.030085 n^4 D''=6.0744 ; sup_{b<=8b*} n^4 D''=78.048 inf=-14.956
+
+## 3. 4D free scalar, S=(1/2)sum phi^2, coupling t=-M^2: D=16F(n)-F(2n) at the border; free photons: D''=const/b^2 [5.6s]
+n= 4 nM*=33.062 D'/n^2=4.0208e-07 D''/n^4=1.6573e-09  specific heat Var/n^4=0.0001
+n= 8 nM*=18.915 D'/n^2=1.6191e-06 D''/n^4=2.4945e-08  specific heat Var/n^4=0.0031
+n=16 nM*=15.410 D'/n^2=3.1244e-06 D''/n^4=8.7407e-08  specific heat Var/n^4=0.0103
+n=32 nM*=14.761 D'/n^2=3.6208e-06 D''/n^4=1.1547e-07  specific heat Var/n^4=0.0162
+n=64 nM*=14.608 D'/n^2=3.7544e-06 D''/n^4=1.2364e-07  specific heat Var/n^4=0.0211
+
+## 4. Block against torus, 2D Ising exact: 4[Var_n-Var_2n(S_B)] = D'' + loss, loss=Var_2n(S)-4Var_2n(S_B) >= 4 g(1) [17.6s]
+K=0.2500 n=3: 4(Var_n-Var_2n(S_B))=  85.124  D''=  55.826  loss=  29.298  loss/n=9.766  4g(1)=11.548  loss>=4g1:True
+K=0.2500 n=4: 4(Var_n-Var_2n(S_B))= 100.667  D''=  67.457  loss=  33.210  loss/n=8.303  4g(1)=13.978  loss>=4g1:True
+K=0.2500 n=5: 4(Var_n-Var_2n(S_B))=  94.058  D''=  54.218  loss=  39.840  loss/n=7.968  4g(1)=17.174  loss>=4g1:True
+K=0.4000 n=3: 4(Var_n-Var_2n(S_B))=  36.266  D''= -79.403  loss= 115.669  loss/n=38.556  4g(1)=29.543  loss>=4g1:True
+K=0.4000 n=4: 4(Var_n-Var_2n(S_B))=  89.405  D''=-114.915  loss= 204.320  loss/n=51.080  4g(1)=39.340  loss>=4g1:True
+K=0.4000 n=5: 4(Var_n-Var_2n(S_B))= 171.560  D''=-129.530  loss= 301.090  loss/n=60.218  4g(1)=47.897  loss>=4g1:True
+K=0.4407 n=3: 4(Var_n-Var_2n(S_B))=  26.030  D''= -68.199  loss=  94.229  loss/n=31.410  4g(1)=25.080  loss>=4g1:True
+K=0.4407 n=4: 4(Var_n-Var_2n(S_B))=  57.314  D''=-119.407  loss= 176.721  loss/n=44.180  4g(1)=35.441  loss>=4g1:True
+K=0.4407 n=5: 4(Var_n-Var_2n(S_B))= 100.158  D''=-184.706  loss= 284.864  loss/n=56.973  4g(1)=45.892  loss>=4g1:True
+   block inequality Var_2n(S_B) >= Var_n(S) - 1 at K=.40 (route (g) of FLOW): FAILS
+4D SU(2), b=0, n=3: Var_n(S)-Var_2n(S_B) = 37.1250 ; 1.5 n^3-0.375 n^2 = 37.1250
+4D SU(2), b=0, n=4: Var_n(S)-Var_2n(S_B) = 90.0000 ; 1.5 n^3-0.375 n^2 = 90.0000
+4D SU(2), b=0, n=6: Var_n(S)-Var_2n(S_B) = 310.5000 ; 1.5 n^3-0.375 n^2 = 310.5000
+4D SU(2), b=0, n=10: Var_n(S)-Var_2n(S_B) = 1462.5000 ; 1.5 n^3-0.375 n^2 = 1462.5000
+
+## 5. Mutual information: 0 <= log Z_n - n log lambda_1 <= I(x_0;x_{n/2}); min formula; step from b to b+h [44.8s]
+Ising strip w=4 n= 8  p_inf/I at K=.2,.3,.4,Kc,.48,.6:  5.68e-05/0.000114 0.00488/0.0097 0.088/0.161 0.181/0.303 0.29/0.441 0.552/0.651
+Ising strip w=6 n=12  p_inf/I at K=.2,.3,.4,Kc,.48,.6:  4.55e-07/9.1e-07 0.000463/0.000926 0.0584/0.11 0.186/0.309 0.355/0.506 0.64/0.684
+Ising strip w=8 n=16  p_inf/I at K=.2,.3,.4,Kc,.48,.6:  3.61e-09/7.22e-09 3.91e-05/7.82e-05 0.0363/0.0697 0.187/0.311 0.413/0.557 0.674/0.691
+   p_inf <= I on all strips: holds
+   PLANTED WRONG statement p_inf <= I/2: FAILS
+2D SU(2) heat kernel area  2.0: p_inf=0.4909 I=0.6972
+2D SU(2) heat kernel area  6.0: p_inf=0.1025 I=0.1831
+2D SU(2) heat kernel area 12.0: p_inf=0.01105 I=0.02178
+step K -> K+h, w=6: true p_inf(K+h); bound A = I_b + Jensen gap of 2Lambda (surface kept); bound B = surface removed
+  K=0.30 n=12 h=0.01: true 0.0008305  A 0.003227  B 0.002091
+  K=0.30 n=12 h=0.03: true 0.002518  A 0.02437  B 0.003715
+  K=0.30 n=12 h=0.06: true 0.01132  A 0.1163  B 0.01552
+  K=0.38 n=24 h=0.01: true 0.001706  A 0.007022  B 0.003648
+  K=0.38 n=24 h=0.03: true 0.007194  A 0.05707  B 0.00968
+  K=0.38 n=24 h=0.06: true 0.03941  A 0.2644  B 0.05929
+   both step bounds: holds
+
+## 6. Surface = fidelity susceptibility; I' = 2Cov(H,i), Var(H)=Cov(S_1,S_2) (Ising strips) [44.9s]
+w=4 K=0.30: Var_torus-Var_cylinder=7.75518  2chi_F=7.75518  2g(1)=5.77388  2chi_F/w=1.9388
+w=6 K=0.30: Var_torus-Var_cylinder=10.45573  2chi_F=10.45573  2g(1)=7.42414  2chi_F/w=1.7426
+w=8 K=0.30: Var_torus-Var_cylinder=12.53782  2chi_F=12.53782  2g(1)=9.04228  2chi_F/w=1.5672
+w=6 K=0.40: Var_torus-Var_cylinder=28.45881  2chi_F=28.43441  2g(1)=13.40947  2chi_F/w=4.7391
+I'=4.712202 2Cov(H,i)=4.712205 ; Var(H)=41.67959 Cov(S1,S2)=41.66742 ; Cauchy-Schwarz bound 7.3428
+
+## 7. One-torus test: converse bound, and I' at the border I=1/100 (2D Ising, square torus, must fail; 2D SU(2), torus n x 2n, must pass) [45.0s]
+   w=4 m=4 K=0.30: I=0.009699 <= 2E log a=0.1461 <= 2(r+r^2 max log a)=0.1549
+   w=6 m=6 K=0.30: I=0.0009258 <= 2E log a=0.04681 <= 2(r+r^2 max log a)=0.04776
+   w=8 m=8 K=0.35: I=0.0034 <= 2E log a=0.08468 <= 2(r+r^2 max log a)=0.08798
+   w=6 m=6 K=0.44: I=0.305 <= 2E log a=0.7488 <= 2(r+r^2 max log a)=1.093
+   w=8 m=4 K=0.50: I=0.6614 <= 2E log a=1.356 <= 2(r+r^2 max log a)=4.075
+   converse chain of Theorem 3(c): holds
+   2D Ising square torus n= 4: K_I=0.1735 n(Kc-K_I)=1.069 I'=0.2658 I'/n=0.0665 I'/log n=0.1918
+   2D Ising square torus n= 6: K_I=0.2486 n(Kc-K_I)=1.153 I'=0.3209 I'/n=0.0535 I'/log n=0.1791
+   2D Ising square torus n= 8: K_I=0.2910 n(Kc-K_I)=1.197 I'=0.3907 I'/n=0.0488 I'/log n=0.1879
+   2D Ising square torus n=10: K_I=0.3181 n(Kc-K_I)=1.226 I'=0.4634 I'/n=0.0463 I'/log n=0.2012
+   PLANTED WRONG statement I' <= C log n for 2D Ising at the border (I'/log n must not increase n=6,8,10): FAILS
+   2D SU(2) n=4: b_I/n^2=0.5973  n^2 I'=0.0922
+   2D SU(2) n=8: b_I/n^2=0.5750  n^2 I'=0.0924
+   2D SU(2) n=16: b_I/n^2=0.5692  n^2 I'=0.0924
+
+## END [50.9s]
+RESULT unexpected: none
+python3 -I check_variance.py  37.08s user 1.20s system 74% cpu 51.414 total

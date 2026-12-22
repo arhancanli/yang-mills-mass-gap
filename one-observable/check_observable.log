@@ -1,0 +1,53 @@
+
+## 1. 2D SU(2) and U(1), Wilson action exp(b*s_p): Z(A)=sum r_j^A (bulk removed) [0.0s]
+SU2 min over grid of d_b D (sign of u(n)-u(2n)): 8.100751873430724e-119
+  n=4 b*=2.614 K_n=4.793e-04
+  n=8 b*=9.715 K_n=1.371e-04
+  n=16 b*=37.429 K_n=3.436e-05
+  n=32 b*=148.231 K_n=8.591e-06
+U1 min over grid of d_b D (sign of u(n)-u(2n)): 2.9478508475585845e-99
+  n=4 b*=1.159 K_n=1.245e-03
+  n=8 b*=3.496 K_n=4.865e-04
+  n=16 b*=12.061 K_n=1.175e-04
+  n=32 b*=46.671 K_n=2.933e-05
+
+## 2. 2D Ising, Kaufman formula, Z normalised to 1 at K=0 [0.7s]
+Kaufman vs enumeration 3x3: 2.218131748599368 2.218131748599366  symmetric 4x7: 3.552713678800501e-15
+n=8  D: 1.16871 1.92487 2.07675   c: 1.14e-01 0.09207 2.64e-02  (K=.40,Kc,.48)
+n=32  D: 0.03896 1.92003 2.07950   c: 5.10e-03 0.09099 5.75e-05  (K=.40,Kc,.48)
+n=128  D: 0.00000 1.91975 2.07944   c: 8.88e-10 0.09093 3.64e-12  (K=.40,Kc,.48)
+min d_K D on grid: (np.float64(-0.08390183535625709), np.float64(0.4807692307692307), 16)
+  n=4 K*=0.043968 incr=None lower bound .7032 eta/K=7.65e-03 K_n=1.122e-02 K_n/n=2.80e-03 bound sqrt(2 eta G)=1.776e-01
+  n=8 K*=0.167743 incr=0.12378 lower bound .7032 eta/K=1.21e-02 K_n=7.088e-03 K_n/n=8.86e-04 bound sqrt(2 eta G)=3.792e-01
+  n=16 K*=0.283907 incr=0.11616 lower bound .7032 eta/K=8.64e-03 K_n=9.934e-03 K_n/n=6.21e-04 bound sqrt(2 eta G)=8.686e-01
+  n=32 K*=0.356952 incr=0.07305 lower bound .7032 eta/K=5.01e-03 K_n=1.714e-02 K_n/n=5.36e-04 bound sqrt(2 eta G)=2.009e+00
+  n=64 K*=0.397449 incr=0.04050 lower bound .7032 eta/K=2.68e-03 K_n=3.204e-02 K_n/n=5.01e-04 bound sqrt(2 eta G)=4.589e+00
+  n=128 K*=0.418721 incr=0.02127 lower bound .7032 eta/K=1.38e-03 K_n=6.201e-02 K_n/n=4.84e-04 bound sqrt(2 eta G)=1.032e+01
+  Kc=0.440687
+
+## 3. free photons on flat 4-tori, bulk removed; e = electric charge [1.2s]
+sum'1/m^4 = 16.532315959761668 (16.5323)  symmetry F(1;2,1,1)-F(2;1,1,1)=4.4e-16
+  e2=0.500 logZ*=5.4978 D=15logZ*=82.466  c(1;1,1,1)=0.45759  R dD/dR=0 exactly
+  e2=2.000 logZ*=3.4189 D=15logZ*=51.284  c(1;1,1,1)=0.58814  R dD/dR=0 exactly
+  e2=6.283 logZ*=2.1986 D=15logZ*=32.979  c(1;1,1,1)=0.47970  R dD/dR=0 exactly
+  e2=20.000 logZ*=3.4385 D=15logZ*=51.578  c(1;1,1,1)=0.58457  R dD/dR=0 exactly
+  min over e2 of c: (np.float64(0.4575805623149076), np.float64(200.0))
+
+## 4. q-state Potts 2D, exact transfer, n=2 vs n=4: is D <= 3 log q ? [1.8s]
+  check q=2 vs Kaufman (b=2K): 1.892003020391268 1.892003020391268
+  q=10 3log q=6.90776  max D=7.03881 at b/bc=1.067  D(2.2bc)=6.90802
+  q=20 3log q=8.98720  max D=9.14614 at b/bc=1.033  D(2.2bc)=8.98725
+  q=26 3log q=9.77429  max D=9.93783 at b/bc=1.000  D(2.2bc)=9.77431
+
+## 5. two coexisting phases (finite-size formula): D along zeta=V(f_d-f_o), 4D, q0 ordered sectors [9.6s]
+  q0=8 15log q0=31.192 max D=32.958 at zeta=0.000
+  q0=2 15log q0=10.397 max D=16.479 at zeta=0.000
+
+## 6. Lemma 3.1 on random spectra: sum y(1-y)^2 <= (1+S)^2 (e^c-1), and level split [9.6s]
+  min rhs/lhs = 0.9999997893803435
+
+## 7. 2D SU(2): c and D together; massive theory, both vanish [12.2s]
+  b=2 n=2 D=1.396e-01 c=3.247e-02
+  b=2 n=4 D=6.136e-06 c=1.534e-06
+  b=8 n=4 D=1.622e-01 c=3.724e-02
+  b=8 n=8 D=1.150e-05 c=2.875e-06

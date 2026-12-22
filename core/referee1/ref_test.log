@@ -1,0 +1,45 @@
+== 1a. charge: per-hypercube, reflection-odd after antisymmetrisation, half-integer on twisted tori
+PASS antisymmetrised cell sum = Q (max err 1.5e-14); Q in Z+(zz)/2 (err 0.0e+00)
+PASS determinant formulas for the lattice partition function (err 8.5e-14)
+== 1b. every link of the chain in Theorem 2
+   (n,kappa,D_pi,p_m(pi),p_m(0)): (2, 0.01, np.float64(102.596), np.float64(6.38), np.float64(5.687)) (2, 0.15, np.float64(47.867), np.float64(2.545), np.float64(1.984)) (2, 2, np.float64(97.28), np.float64(6.026), np.float64(6.026)) (4, 0.01, np.float64(92.982), np.float64(6.088), np.float64(5.395)) (4, 0.15, np.float64(38.254), np.float64(2.252), np.float64(1.692)) (4, 2, np.float64(87.666), np.float64(5.733), np.float64(5.733))
+PASS all steps, 22 cases; min D_pi = 38.2541 >= 1.1507
+PASS [planted wrong statement, must be refuted] "the odd-twist sector vanishes also at theta = 2 pi" (ratio -0.9734)
+   note: in this massless model p_m(0) >= 1.692 > log 2 too; the model does not separate theta = 0 from pi there
+PASS two-vacuum limit: p_m(pi) = 0.6931 = log 2 (step saturated), odd sectors 0, D = 10.397
+PASS [planted wrong statement, must be refuted] "p_m >= log 2 also at theta = 0" (confining limit: p_m = 0)
+PASS minimum of 8P0+4P1 on a grid 1.150734 = 4 log(4/3) = 1.150728; corollary constant 0.3418
+PASS Z(L0) is a power sum with nonnegative weights at theta = 0, pi (min eig 1.9e-03)
+== 1c. corollary and link reflection positivity in 2D U(1), Wilson weight
+   beta=6 n=8: D_0=0.0225 D_pi=2.0795 P(Q odd, side 16)=0.497; author: 0.0225, 2.0794, 0.497
+PASS [planted wrong statement, must be refuted] "theta = pi transfer matrix is positive (link reflection positivity)" (min eigenvalue at beta=0.5: -0.0318)
+== 2. Theorem A
+   tube with four free links: Monte Carlo 1.0433 +- 0.0028, character sum 1.0488
+PASS tube kernel K = sum u_j^4 chi_j chi_j
+   b=   2: D(2)=0.0796 (bound 0.35 n^2 = 1.4), p^Y(4)=0.0000, truncation change 2.2e-16, min eig -4.6e-18
+   b=   4: D(2)=2.4443 (bound 0.35 n^2 = 1.4), p^Y(4)=0.0154, truncation change 0.0e+00, min eig -6.1e-24
+   b=   6: D(2)=7.8975 (bound 0.35 n^2 = 1.4), p^Y(4)=0.3428, truncation change -4.7e-15, min eig 7.6e-28
+   b=  12: D(2)=10.4763 (bound 0.35 n^2 = 1.4), p^Y(4)=0.6998, truncation change -4.5e-06, min eig 6.1e-15
+PASS author table p^Y(4) = 0.015, 0.343, 0.700 at b = 4, 6, 12
+PASS D(2) >= 1.4 at b = 12
+PASS [planted wrong statement, must be refuted] "D(n) >= 0.35 n^2 without the condition b >= b_0" (b = 2)
+PASS [planted wrong statement, must be refuted] "same p >= 0.176 with the sign of H removed (integer j only)" (p^Y(4) = 0.1029)
+PASS n=2: the six generating twists touch 0 active plaquettes, so all 64 ratios are 1
+PASS n=4: the six generating twists touch 0 active plaquettes, so all 64 ratios are 1
+== 3. Lemma 2: 4D boxes, group Q8, weight exp((beta/2) sum tr U_p), twist -1 in plane (0,1)
+   (1, 1, 2, 1) ['0.0077<=0.0600', '0.0536<=0.2136', '0.3884<=0.5800', '0.9228<=0.9293', '0.9900<=0.9901']
+   (1, 1, 1, 2) ['0.0077<=0.0600', '0.0536<=0.2136', '0.3884<=0.5800', '0.9228<=0.9293', '0.9900<=0.9901']
+   (2, 1, 1, 1) ['0.1698<=0.4621', '0.4013<=0.7616', '0.7762<=0.9640', '0.9552<=0.9993', '0.9910<=1.0000']
+PASS 0 <= Z_1/Z_0 <= tanh(beta l0 l1)^L (15 cases, also with 2 and 3 exchanged), largest ratio to bound 0.9999
+PASS [planted wrong statement, must be refuted] "exponent L+2 instead of L" (11 violations)
+== 4. Gamma(l,L)
+   Gamma(l,4l), l=2,4,8,16: ['2.91e-03', '6.24e-04', '3.89e-04', '3.42e-04']  Gamma(16,48)=7.0e-03
+   l=6: Gamma e^{mL}       ['79.772', '86.510', '95.908', '105.576', '114.836', '123.651']
+        Gamma e^{mL}/L^0.5 ['23.028', '20.391', '19.577', '19.275', '19.139', '19.080']
+PASS [planted wrong statement, must be refuted] "Gamma(l,L) <= C(l) e^{-mL} for all L" (Gamma e^{mL} bounded)
+        predicted limit of Gamma e^(mL)/L^0.5: 64 sqrt(sinh m/2pi) = 18.670
+== 5. site law of Theorem H, and convexity of D in 2D SU(2)
+   (mass away from O) x lambda^0.5 at lambda = 5,20,80,320: ['0.226', '0.233', '0.238', '0.241']
+PASS mass away from the orbit O decays like lambda^(-1/2)
+   D''(beta), n=4: [(1, '9.9e-08'), (2, '1.9e-04'), (4, '1.1e-02'), (6, '1.7e-02'), (8, '1.0e-02'), (16, '-1.8e-03'), (32, '-1.5e-03'), (64, '-4.2e-04')]
+RESULT 20 of 20 as expected; seconds 23.5

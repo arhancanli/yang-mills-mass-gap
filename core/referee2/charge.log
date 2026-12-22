@@ -1,0 +1,70 @@
+START Tue Dec 22 13:15:10 +04 2026
+== mode 1: sum rule, Haar random links, N = 5,7,9 (R3=3 R4=8, 500 sweeps)
+haar                         N=5 skel_err=1e-15 cool=1e-04,1e-11 max_fine_angle=0.26 min trU_P/2=-0.979 Q=-0.8991
+haar                         N=7 skel_err=1e-15 cool=3e-04,1e-05 max_fine_angle=0.14 min trU_P/2=-0.979 Q=-0.9460
+haar                         N=9 skel_err=2e-15 cool=1e-04,4e-04 max_fine_angle=0.08 min trU_P/2=-0.979 Q=-0.9704
+RESULT twist=0 Q extrapolated N->inf (a^2,a^4 fit) = -1.0135, predicted in Z
+RESULT twist=0 predicted coset Z : dist to it N=5,7,9: 0.1009 0.0540 0.0296 ; dist to the other coset 0.3991 0.4460 0.4704
+haar                         N=5 skel_err=1e-15 cool=3e-16,3e-12 max_fine_angle=0.23 min trU_P/2=-0.926 Q=-0.8665
+haar                         N=7 skel_err=2e-15 cool=4e-16,7e-06 max_fine_angle=0.13 min trU_P/2=-0.926 Q=-0.9297
+haar                         N=9 skel_err=2e-15 cool=6e-11,2e-03 max_fine_angle=0.08 min trU_P/2=-0.926 Q=-0.9569
+RESULT twist=4 Q extrapolated N->inf (a^2,a^4 fit) = -0.9999, predicted in Z
+RESULT twist=4 predicted coset Z : dist to it N=5,7,9: 0.1335 0.0703 0.0431 ; dist to the other coset 0.3665 0.4297 0.4569
+haar                         N=5 skel_err=1e-15 cool=3e-16,3e-13 max_fine_angle=0.29 min trU_P/2=-0.913 Q=-0.0150
+haar                         N=7 skel_err=2e-15 cool=1e-09,3e-06 max_fine_angle=0.15 min trU_P/2=-0.913 Q=-0.0079
+haar                         N=9 skel_err=2e-15 cool=2e-08,1e-04 max_fine_angle=0.09 min trU_P/2=-0.913 Q=-0.0049
+RESULT twist=51 Q extrapolated N->inf (a^2,a^4 fit) = -0.0000, predicted in Z
+RESULT twist=51 predicted coset Z : dist to it N=5,7,9: 0.0150 0.0079 0.0049 ; dist to the other coset 0.4850 0.4921 0.4951
+haar                         N=5 skel_err=1e-15 cool=3e-16,1e-10 max_fine_angle=0.26 min trU_P/2=-0.981 Q=+0.4745
+haar                         N=7 skel_err=1e-15 cool=3e-13,3e-06 max_fine_angle=0.15 min trU_P/2=-0.981 Q=+0.4867
+haar                         N=9 skel_err=2e-15 cool=4e-10,8e-04 max_fine_angle=0.08 min trU_P/2=-0.981 Q=+0.4918
+RESULT twist=18 Q extrapolated N->inf (a^2,a^4 fit) = +0.5000, predicted in Z+1/2
+RESULT twist=18 predicted coset Z+1/2 : dist to it N=5,7,9: 0.0255 0.0133 0.0082 ; dist to the other coset 0.4745 0.4867 0.4918
+haar                         N=5 skel_err=1e-15 cool=3e-16,1e-10 max_fine_angle=0.28 min trU_P/2=-0.943 Q=-1.2981
+haar                         N=7 skel_err=2e-15 cool=3e-16,2e-05 max_fine_angle=0.14 min trU_P/2=-0.943 Q=-1.3938
+haar                         N=9 skel_err=2e-15 cool=6e-12,3e-04 max_fine_angle=0.09 min trU_P/2=-0.943 Q=-1.4349
+RESULT twist=33 Q extrapolated N->inf (a^2,a^4 fit) = -1.4999, predicted in Z+1/2
+RESULT twist=33 predicted coset Z+1/2 : dist to it N=5,7,9: 0.2019 0.1062 0.0651 ; dist to the other coset 0.2981 0.3938 0.4349
+haar                         N=5 skel_err=1e-15 cool=2e-11,3e-10 max_fine_angle=0.26 min trU_P/2=-0.994 Q=+1.3637
+haar                         N=7 skel_err=2e-15 cool=2e-07,5e-05 max_fine_angle=0.14 min trU_P/2=-0.994 Q=+1.4284
+haar                         N=9 skel_err=2e-15 cool=6e-06,3e-04 max_fine_angle=0.08 min trU_P/2=-0.994 Q=+1.4561
+RESULT twist=63 Q extrapolated N->inf (a^2,a^4 fit) = +1.4999, predicted in Z+1/2
+RESULT twist=63 predicted coset Z+1/2 : dist to it N=5,7,9: 0.1363 0.0716 0.0439 ; dist to the other coset 0.3637 0.4284 0.4561
+== mode 2: cell by cell, N = 5 (R3=3 R4=8, 900 sweeps)
+base                         N=5 skel_err=1e-15 cool=2e-06,3e-16 max_fine_angle=0.25 min trU_P/2=-0.979 Q=-0.8993
+  w_c = -0.10 -0.02 -0.05 +0.37 -0.02 +0.20 +0.50 -0.06 +0.00 -0.28 -0.08 -0.31 +0.23 -0.06 -0.03 -0.19 
+RESULT same links, other random starts              max|dw|=0.00006 mean=0.00001 cells off by >0.01:
+RESULT gauge transformed: w same                    max|dw|=0.00006 mean=0.00001 cells off by >0.01:
+RESULT reflection of axis 0, cell to itself: w odd  max|dw|=0.00001 mean=0.00000 cells off by >0.01:
+RESULT   planted: w even under it                   max|dw|=0.45039 mean=0.19562 cells off by >0.01: 0:+0.1988 1:+0.0455 2:+0.0925 3:+0.2601 ...
+RESULT reflection of axis 2: w odd                  max|dw|=0.00005 mean=0.00001 cells off by >0.01:
+RESULT swap of axes 1,3: w odd                      max|dw|=0.00008 mean=0.00001 cells off by >0.01:
+RESULT links outside cell 0 redrawn                 dw(cell 0)=0.00000, mean over other cells=0.242
+RESULT planted: one link U->-U at fixed z, w same   max|dw|=0.49612 mean=0.14045 cells off by >0.01: 4:-0.0706 5:+0.3790 6:+0.4961 7:+0.2801 ...
+base                         N=5 skel_err=1e-15 cool=3e-16,3e-16 max_fine_angle=0.26 min trU_P/2=-0.981 Q=+1.2901
+  w_c = -0.09 -0.48 +0.25 -0.23 +0.20 -0.28 -0.25 +0.19 +0.24 +0.24 +0.25 -0.25 +0.26 +0.27 -0.08 +0.05 
+RESULT same links, other random starts              max|dw|=0.00000 mean=0.00000 cells off by >0.01:
+RESULT gauge transformed: w same                    max|dw|=0.00000 mean=0.00000 cells off by >0.01:
+RESULT reflection of axis 0, cell to itself: w odd  max|dw|=0.00000 mean=0.00000 cells off by >0.01:
+RESULT   planted: w even under it                   max|dw|=0.49490 mean=0.37759 cells off by >0.01: 0:+0.1705 1:-0.0466 2:+0.4931 3:+0.4688 ...
+RESULT reflection of axis 2: w odd                  max|dw|=0.00000 mean=0.00000 cells off by >0.01:
+RESULT (U,z)->(sU,z ds): w same                     max|dw|=0.00000 mean=0.00000 cells off by >0.01:
+RESULT   planted: U->sU, z not moved, w same        max|dw|=0.45879 mean=0.10376 cells off by >0.01: 0:+0.1216 1:-0.3939 4:-0.0394 5:-0.2121 ...
+RESULT links outside cell 0 redrawn                 dw(cell 0)=0.00000, mean over other cells=0.235
+RESULT planted: one link U->-U at fixed z, w same   max|dw|=0.34750 mean=0.05010 cells off by >0.01: 4:+0.0123 5:+0.3475 6:-0.0446 7:-0.0126 ...
+== mode 3: hedgehog, eps = 0, N = 4,6,8,10; then eps = 0.05, N = 8, three seeds
+hedgehog                     N=4 skel_err=4e-16 cool=3e-16,3e-11 max_fine_angle=0.30 min trU_P/2=+0.333 Q=-1.5988
+RESULT q_c slab 0: -0.400 +0.400 -0.400 -0.400 -0.400 -0.400 +0.400 -0.400 | slab 1: +0.000 +0.000 +0.000 -0.000 +0.000 -0.000 -0.000 +0.000 
+hedgehog                     N=6 skel_err=6e-16 cool=3e-16,3e-07 max_fine_angle=0.14 min trU_P/2=+0.333 Q=-0.0000
+RESULT q_c slab 0: +0.453 -0.453 +0.453 +0.453 -0.453 -0.453 +0.453 -0.453 | slab 1: +0.000 -0.000 -0.000 -0.000 -0.000 -0.000 -0.000 -0.000 
+hedgehog                     N=8 skel_err=4e-16 cool=1e-12,2e-05 max_fine_angle=0.08 min trU_P/2=+0.333 Q=+2.8396
+RESULT q_c slab 0: +0.473 -0.473 +0.473 +0.473 +0.473 +0.473 +0.473 +0.473 | slab 1: -0.000 +0.000 +0.000 -0.000 -0.000 +0.000 -0.000 +0.000 
+hedgehog                     N=10 skel_err=4e-16 cool=1e-08,2e-04 max_fine_angle=0.05 min trU_P/2=+0.333 Q=+3.8620
+RESULT q_c slab 0: +0.483 +0.483 +0.483 +0.483 +0.483 +0.483 +0.483 +0.483 | slab 1: -0.000 -0.000 +0.000 -0.000 +0.000 +0.000 -0.000 +0.000 
+hedgehog                     N=8 skel_err=2e-15 cool=2e-12,3e-05 max_fine_angle=0.08 min trU_P/2=+0.225 Q=+0.0000
+RESULT q_c slab 0: +0.471 -0.484 +0.466 -0.451 +0.457 -0.444 -0.447 +0.434 | slab 1: +0.000 +0.000 -0.001 +0.001 +0.000 -0.001 +0.000 +0.000 
+hedgehog                     N=8 skel_err=2e-15 cool=1e-12,1e-05 max_fine_angle=0.08 min trU_P/2=+0.165 Q=-1.8930
+RESULT q_c slab 0: -0.466 -0.467 -0.484 +0.469 -0.468 +0.456 -0.474 -0.458 | slab 1: -0.000 -0.000 -0.000 +0.000 +0.000 -0.000 -0.000 +0.000 
+hedgehog                     N=8 skel_err=1e-15 cool=3e-12,3e-05 max_fine_angle=0.08 min trU_P/2=+0.151 Q=+0.0000
+RESULT q_c slab 0: -0.437 +0.441 +0.419 -0.423 +0.466 -0.471 -0.448 +0.453 | slab 1: +0.000 -0.000 -0.000 +0.000 +0.000 +0.000 -0.000 +0.000 
+END Tue Dec 22 13:16:26 +04 2026

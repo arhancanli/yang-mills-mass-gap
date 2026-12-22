@@ -1,0 +1,23 @@
+A. SU(2), twist in the l x l torus: Gamma(l,L) (two polarisations, three colours); target 1/88 = 0.011363636363636364
+  l= 1 K=1: 6.474e+00  K=2: 1.450e+00  K=3: 2.787e-01  K=4: 5.095e-02  K=5: 9.165e-03
+  l= 2 K=1: 9.028e+00  K=2: 5.710e-01  K=3: 3.922e-02  K=4: 2.910e-03  K=5: 2.222e-04
+  l= 4 K=1: 5.465e+00  K=2: 2.125e-01  K=3: 1.131e-02  K=4: 6.242e-04  K=5: 3.437e-05
+  l= 8 K=1: 3.795e+00  K=2: 1.584e-01  K=3: 7.775e-03  K=4: 3.886e-04  K=5: 1.926e-05
+  l=16 K=1: 3.518e+00  K=2: 1.468e-01  K=3: 7.038e-03  K=4: 3.424e-04  K=5: 1.649e-05
+   untwisted colour (0,0) has a zero mode: smallest eigenvalue 0, Gamma = +infinity, the test must fail (also U(1)).
+B. spin analogue on a circle of l sites with twist R=diag(1,-1,..): odd/even top ratio <= tanh(beta l); gaps x l
+  O(2) beta=1.0 l=1: odd/even=0.620802 <= 0.761594 True; -log ratio*l=0.4767; even-sector gap*l=2.3867
+  O(2) beta=1.0 l=2: odd/even=0.797459 <= 0.964028 True; -log ratio*l=0.4526; even-sector gap*l=3.2720
+  O(2) beta=1.0 l=3: odd/even=0.861795 <= 0.995055 True; -log ratio*l=0.4462; even-sector gap*l=3.6125
+  O(2) beta=1.0 l=4: odd/even=0.892513 <= 0.999329 True; -log ratio*l=0.4549; even-sector gap*l=3.7852
+  O(2) beta=2.0 l=1: odd/even=0.938121 <= 0.964028 True; -log ratio*l=0.0639; even-sector gap*l=1.7806
+  O(2) beta=2.0 l=2: odd/even=0.995252 <= 0.999329 True; -log ratio*l=0.0095; even-sector gap*l=2.5945
+  O(2) beta=2.0 l=3: odd/even=0.999289 <= 0.999988 True; -log ratio*l=0.0021; even-sector gap*l=2.8607
+  O(2) beta=2.0 l=4: odd/even=0.999818 <= 1.000000 True; -log ratio*l=0.0007; even-sector gap*l=2.9745
+  O(4) beta=1.0 l=1: odd/even=0.383214 <= 0.761594 True; -log ratio*l=0.9592; even-sector gap*l=2.9302
+  O(4) beta=1.0 l=2: odd/even=0.391855 <= 0.964028 True; -log ratio*l=1.8737; even-sector gap*l=4.8571
+  O(4) beta=2.0 l=1: odd/even=0.833153 <= 0.964028 True; -log ratio*l=0.1825; even-sector gap*l=1.9408
+  O(4) beta=2.0 l=2: odd/even=0.900285 <= 0.999329 True; -log ratio*l=0.2101; even-sector gap*l=2.8550
+  O(4) beta=3.0 l=1: odd/even=0.976503 <= 0.995055 True; -log ratio*l=0.0238; even-sector gap*l=1.7188
+  O(4) beta=3.0 l=2: odd/even=0.996958 <= 0.999988 True; -log ratio*l=0.0061; even-sector gap*l=2.5940
+python3 -I check_corridor.py  3.06s user 0.10s system 81% cpu 3.867 total

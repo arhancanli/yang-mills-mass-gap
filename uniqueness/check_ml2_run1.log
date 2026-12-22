@@ -1,0 +1,20 @@
+A identity rel.err 2.0e-02 | max |delta_m|/bound 0.001 | max |A_N-1|/bound 0.000
+B1 ordered, h=0 (two exact vacua):
+  l=2 ext 2.4e-01 sym 4.4e-01 S(l) 1.76764 S(2l) 1.94708 delta(l) 2.37e-01 delta(2l) 5.32e-02 tail 5.0e-03
+  l=3 ext 1.2e-01 sym 2.2e-01 S(l) 1.88468 S(2l) 1.98973 delta(l) 1.17e-01 delta(2l) 1.03e-02 tail 1.3e-03
+  l=4 ext 5.4e-02 sym 1.0e-01 S(l) 1.94708 S(2l) 1.99809 delta(l) 5.32e-02 delta(2l) 1.91e-03 tail 2.7e-04
+  l=5 ext 2.4e-02 sym 4.7e-02 S(l) 1.97651 S(2l) 1.99965 delta(l) 2.35e-02 delta(2l) 3.50e-04 tail 5.5e-05
+  l=6 ext 1.0e-02 sym 2.0e-02 S(l) 1.98973 S(2l) 1.99994 delta(l) 1.03e-02 delta(2l) 6.30e-05 tail 1.1e-05
+B2 ordered, tiny field (2 levels -> 1):
+  l=2 ext 2.4e-01 sym 4.4e-01 S(l) 1.76762 S(2l) 1.94571 delta(l) 2.37e-01 delta(2l) 5.46e-02 tail 5.0e-03
+  l=3 ext 1.1e-01 sym 2.2e-01 S(l) 1.88450 S(2l) 1.97014 delta(l) 1.17e-01 delta(2l) 2.99e-02 tail 1.3e-03
+  l=4 ext 4.3e-02 sym 8.3e-02 S(l) 1.94571 S(2l) 1.95053 delta(l) 5.46e-02 delta(2l) 4.95e-02 tail 2.7e-04
+  l=5 ext 1.1e-02 sym 2.2e-02 S(l) 1.96955 S(2l) 1.92384 delta(l) 3.05e-02 delta(2l) 7.62e-02 tail 5.5e-05
+  l=6 ext 1.8e-03 sym 3.5e-03 S(l) 1.97014 S(2l) 1.89220 delta(l) 2.99e-02 delta(2l) 1.08e-01 tail 1.1e-05
+B3 planted: critical point (test must fail):
+  l=2 ext 4.7e-01 sym 7.0e-01 S(l) 1.43594 S(2l) 1.45262 delta(l) 5.82e-01 delta(2l) 5.55e-01 tail 1.7e-02
+  l=3 ext 4.3e-01 sym 6.5e-01 S(l) 1.44724 S(2l) 1.45660 delta(l) 5.64e-01 delta(2l) 5.49e-01 tail 1.2e-02
+  l=4 ext 4.1e-01 sym 6.2e-01 S(l) 1.45262 S(2l) 1.45792 delta(l) 5.55e-01 delta(2l) 5.46e-01 tail 7.8e-03
+  l=5 ext 4.1e-01 sym 6.0e-01 S(l) 1.45523 S(2l) 1.45850 delta(l) 5.51e-01 delta(2l) 5.46e-01 tail 6.0e-03
+  l=6 ext 4.0e-01 sym 5.9e-01 S(l) 1.45660 S(2l) 1.45882 delta(l) 5.49e-01 delta(2l) 5.45e-01 tail 5.1e-03
+RESULT A ok: False | B extensive+symmetric: False | B contraction+monotone: True | planted critical point caught: True | planted missing condition number, ratio 0.0 caught: False

@@ -1,0 +1,20 @@
+n=16 zero: (1.070820916840538+0.3449685867722545j)  document 1.07082+0.34497i
+check a_1 at level 1, b=1.6+.3i: (0.3709589883176269+0.07332543386126551j)
+n=2^6 window (1.9, 2.16, 0.24, 0.34) zeros counted: {'Z': -0.0, 'twisted': -0.0, 'neutral': -0.0}  document(Z): 0 ; max phase step 0.00 ; nonzero windings of Q_k: [] ; 0s
+n=2^7 window (1.9, 2.16, 0.24, 0.34) zeros counted: {'Z': -0.0, 'twisted': 1.0, 'neutral': -0.0}  document(Z): 0 ; max phase step 0.15 ; nonzero windings of Q_k: [] ; 0s
+n=2^8 window (1.9, 2.16, 0.24, 0.34) zeros counted: {'Z': 9.0, 'twisted': 8.0, 'neutral': 8.0}  document(Z): 8 ; max phase step 0.69 ; nonzero windings of Q_k: [2] ; 0s
+n=2^9 window (1.9, 2.16, 0.24, 0.34) zeros counted: {'Z': 126.0, 'twisted': 126.0, 'neutral': 125.0}  document(Z): 39 ; max phase step 0.68 ; nonzero windings of Q_k: [2, -1] ; 1s
+n=2^10 window (1.9, 2.16, 0.24, 0.34) zeros counted: {'Z': 2002.0, 'twisted': 2004.0, 'neutral': 2000.0}  document(Z): at least 27 ; max phase step 0.70 ; nonzero windings of Q_k: [2, -1, 4] ; 1s
+  n=2^8 Z        zeros with Im b < 0.2920: 1.9395+0.2846i 1.9571+0.2860i ; 2s
+  n=2^8 twisted  zeros with Im b < 0.2920: 1.9482+0.2812i ; 2s
+  n=2^8 neutral  zeros with Im b < 0.2920: 1.9447+0.2881i 1.9510+0.2888i ; 3s
+  n=2^9 Z        zeros with Im b < 0.2853: 1.9547+0.2749i 1.9423+0.2750i 1.9411+0.2774i 1.9532+0.2802i 1.9419+0.2804i 1.9549+0.2810i ; 5s
+  n=2^9 twisted  zeros with Im b < 0.2853: 1.9563+0.2747i 1.9409+0.2748i 1.9541+0.2766i 1.9568+0.2776i 1.9541+0.2805i 1.9450+0.2805i ; 7s
+  n=2^9 neutral  zeros with Im b < 0.2853: 1.9408+0.2760i 1.9564+0.2761i 1.9423+0.2766i ; 9s
+  n=2^10 Z        zeros with Im b < 0.2892: 1.9551+0.2734i 1.9556+0.2743i 1.9404+0.2751i 1.9446+0.2752i 1.9529+0.2754i 1.9432+0.2758i ; 20s
+  n=2^10 twisted  zeros with Im b < 0.2892: 1.9554+0.2733i 1.9558+0.2745i 1.9413+0.2746i 1.9528+0.2755i 1.9538+0.2761i 1.9545+0.2770i ; 29s
+  n=2^10 neutral  zeros with Im b < 0.2892: 1.9529+0.2753i 1.9563+0.2807i 1.9460+0.2822i 2.1335+0.2848i 1.9731+0.2877i 1.9622+0.2895i ; 39s
+PLANTED tile power 3 instead of 4: n=16 zero -> None  ; n=2^8 count -> {'Z': 0.0, 'twisted': 0.0, 'neutral': 0.0}
+PLANTED three plaquettes moved: n=16 zero -> None  ; n=2^8 count -> {'Z': -0.0, 'twisted': -0.0, 'neutral': -0.0}
+total 39s
+python3 -I ref_mk.py  23.45s user 1.01s system 61% cpu 39.500 total

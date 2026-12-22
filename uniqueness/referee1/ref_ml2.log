@@ -1,0 +1,11 @@
+A R=100 |A-1| N=4: 8.4e-06 N=10: 1.2e-05  identity 1e-39  bound 3.7e+00
+A R=400 |A-1| N=4: 2.6e-12 N=10: 3.2e-12  identity 1e-33  bound 1.1e-06
+A R=1600 |A-1| N=4: 2.8e-38 N=10: 3.4e-38  identity 7e-08  bound 9.2e-33
+A planted (error does not decay in the level), R=100: |A-1| at N=4,7,10: ['1.2e+00', '1.7e+05', '7.9e+10']
+B real exponent m>=K-1: violations 0, largest ratio 0.317; planted m<K-1 (non-integer): violations 1977
+C three equal phases     sym 1e-14 kappa 1.8e-02 defects 2.63e-02 -> 9.56e-05 tau 9.1e-11 ineq True planted(5) False  largest increase of log Zhat -2.9e-03
+C field 1e-3             sym 1e-14 kappa 8.7e-03 defects 3.09e-02 -> 7.07e-02 tau 9.0e-11 ineq True planted(5) False  largest increase of log Zhat -3.4e-03
+C field 1e-2             sym 1e-14 kappa 8.9e-04 defects 1.73e-01 -> 6.04e-01 tau 8.2e-11 ineq True planted(5) False  largest increase of log Zhat -1.9e-02
+C b=1.6 field 3e-3       sym 8e-15 kappa 9.6e-02 defects 1.90e-01 -> 2.04e-01 tau 2.0e-07 ineq True planted(5) False  largest increase of log Zhat -2.1e-02
+C critical (control)     sym 2e-15 kappa 7.0e-01 defects 1.20e+00 -> 1.16e+00 tau 7.1e-05 ineq True planted(5) False  largest increase of log Zhat -6.6e-02
+time 14 s

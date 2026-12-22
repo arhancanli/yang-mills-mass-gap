@@ -1,0 +1,22 @@
+A 4D sheet zeros: coefficient 2.742; n sqrt(sigma)=|s|^.5 and angle phi=arg(s)/2 (deg): [(np.float64(2.21), np.float64(29.0)), (np.float64(3.35), np.float64(36.1)), (np.float64(4.18), np.float64(38.6)), (np.float64(4.87), np.float64(39.9)), (np.float64(5.48), np.float64(40.8)), (np.float64(6.02), np.float64(41.4)), (np.float64(6.52), np.float64(41.8))]
+A 2D O(4) particle zeros: |x|, angle (deg): [(np.float64(4.09), np.float64(62.1)), (np.float64(10.33), np.float64(76.9)), (np.float64(16.59), np.float64(81.1)), (np.float64(22.86), np.float64(83.1))]
+B local C=-d log(a sqrt sigma)/db at Re b=2.2, 2.31: 2.63 2.92
+B 4D n=4 predicted zeros b: ['2.161+0.200i', '2.010+0.295i', '1.924+0.352i']
+B 4D n=6 predicted zeros b: ['2.305+0.174i', '2.168+0.247i', '2.089+0.287i']
+B 4D n=8 predicted zeros b: ['2.398+0.161i', '2.270+0.224i', '2.196+0.257i']
+B 2D O(4) n=3 predicted zeros b: [(1.606+0.853j), (1.729+1.039j)]
+B 2D O(4) n=4 predicted zeros b: [(1.589+0.761j), (1.711+0.986j)]
+B 2D O(4) n=5 predicted zeros b: [(1.589+0.675j), (1.698+0.94j)]
+B 2D O(4) n=6 predicted zeros b: [(1.605+0.602j), (1.688+0.898j)]
+B 2D O(4) n=8 predicted zeros b: [(1.658+0.498j), (1.676+0.825j)]
+C d=4 gauge scale dimension 2
+  one period of Re b from 3.2: lowest point outside the basin of confinement: Re b=3.24, y=0.280; pi/(2 dim C)=0.2872, angle dim*C*y=87.8 deg
+  Re b=3.2: Re of mass scale(b+iy)/(b) at y=.05...25: [0.963 0.856 0.686 0.46  0.185]  cos(dim C y): [0.963 0.854 0.682 0.459 0.202]
+  Re b=3.4: Re of mass scale(b+iy)/(b) at y=.05...25: [0.964 0.857 0.689 0.473 0.222]  cos(dim C y): [0.963 0.854 0.682 0.459 0.202]
+C d=2 spin scale dimension 1
+  one period of Re b from 3.2: lowest point outside the basin of confinement: Re b=3.26, y=0.400; pi/(2 dim C)=0.3879, angle dim*C*y=92.8 deg
+  Re b=3.2: Re of mass scale(b+iy)/(b) at y=.05...25: [0.98  0.921 0.826 0.697 0.541]  cos(dim C y): [0.98  0.919 0.821 0.689 0.53 ]
+  Re b=3.4: Re of mass scale(b+iy)/(b) at y=.05...25: [0.98  0.921 0.825 0.696 0.539]  cos(dim C y): [0.98  0.919 0.821 0.689 0.53 ]
+D level-3 zero from mk.py: (0.899921740424361+0.318496269470135j)
+   second program : winding number on |b-z|=1e-3: 1.0
+   planted error (power 3) : winding number on |b-z|=1e-3: 0.0

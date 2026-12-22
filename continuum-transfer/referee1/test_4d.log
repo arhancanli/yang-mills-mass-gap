@@ -1,0 +1,27 @@
+4D done 7.2s
+brute-force agreement (max |dlogZ|): 0.00e+00  7.2s
+3D done 7.2s
+box shapes tested in (iii): {'M1 4D scalar': 1659, 'M2 4D two phases': 4297}
+identities, max residual: {'exchange': 6.8e-16, 'telescoping': 4.3e-16, 'axis symmetry': 9.1e-13}
+largest value/claimed bound:
+   p>=0 (reversed)        0
+   (a) S<=e^p-1           0.5
+   (b) p<=2S              1
+   (c) S(2n)<=S(n)^2      0.9912
+   (2.1) p(4r)<=3Q        0.6667
+   (i) D(2r)<=C0 e^2      0.0001071
+   max D(2r)/e^2          0.2504
+   (iii) p<=K D           0.001157
+   (iii) S<=1.157 K D     0.0005
+   max p(L;w)/D(L)        2
+violations of the claimed statements: 0 []
+PLANTED wrong constants (identity residual, or value/bound; caught if >1e-6 resp. >1):
+   exchange 2->1        0.000564  CAUGHT
+   telescoping 4->3     0.000288  CAUGHT
+   (2.1) 3Q->1.5Q       1.33  CAUGHT
+   (i) C0->0.1          2.5  CAUGHT
+   (iii) 1728->1.2      1.67  CAUGHT
+topological order, 4D gauged scalar (gapped, unique infinite-volume vacuum): (n,S,D)= [(4, 6.7557, np.float64(31.195)), (6, 6.983, np.float64(31.192)), (8, 6.9989, np.float64(31.192))]  limit S=7, D=15 log 8=31.192
+deconfined 3D Z2 gauge: D(1),D(2)= []  limit 7 log 4=9.704
+RESULT done 7.2s
+python3 -I test_propA.py 4d  4.74s user 0.12s system 66% cpu 7.328 total

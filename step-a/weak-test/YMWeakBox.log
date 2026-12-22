@@ -1,0 +1,8 @@
+'QV.WeakBox.BoxFamily.weak_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.WeakBox.BoxFamily.weak_test_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.WeakBox.BoxFamily.test_of_partition_functions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.WeakBox.BoxFamily.weak_test_of_partition_functions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.WeakBox.satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.WeakBox.variant_index_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.WeakBox.variant_L4_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+RESULT YMWeakBox exit=0

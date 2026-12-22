@@ -1,0 +1,72 @@
+== A. constants, exact rationals
+ok   step (2) margin/u^2 at 0.06 = 0.4394, decreasing
+ok   t<=2u(1+2u) at u=0.06
+ok   three sides: ['0.01111', '0.02272', '0.04750', '0.10402'], factor^2=87.636<=90
+ok   P<=1/46 forces t<0.011<1/90
+   D(2^k L) bounds k=8,9,10: ['0.00188', '0.000109', '3.93e-07'] 2^-13=0.000122 ; gap from (90s)^(1/L): 0.0110/L, from D(2^9L): 0.00259/L
+ok   first k that reaches 2^-13 is 9
+== B. 2D Ising, direct diagonalisation (n<=8) and free-fermion flow
+ok   crossing Z(a;b)=Z(b;a)
+ok   p(1;4)<=4h(1;2): 82 cases, largest ratio 0.99995
+ok   step (2) and time doubling: 7 cases with u<=0.06
+ok   free-fermion formula = direct spectrum
+   2D Ising 0.90 Kc P: 0.8636 0.7216 0.4883 0.1621 0.01207 4.884e-05 5.889e-10 0
+   2D Ising 0.97 Kc P: 0.8809 0.8029 0.7528 0.6573 0.409 0.105 0.004729 7.031e-06
+   2D Ising 1.00 Kc P: 0.882 0.8135 0.791 0.7865 0.7854 0.7851 0.785 0.785
+   2D Ising 1.03 Kc P: 0.88 0.8129 0.7862 0.7598 0.718 0.695 0.6932 0.6931
+ok   2D rule with 0.2306 holds
+ok   planted 2D threshold 0.8 is caught by the critical point
+== C. 3D Ising, L=1, transverse up to 4x4
+   K=0.00 s=0.00401 t(1;4,4)=0.01612<=0.01641 t(2;4,4)=1.6e-05<=0.000269
+   K=0.00 s=0.00802 t(1;4,4)=0.03248<=0.03367 t(2;4,4)=6.4e-05<=0.00113
+   K=0.00 s=0.01205 t(1;4,4)=0.04910<=0.05182 t(2;4,4)=0.000144<=0.00268
+   K=0.00 s=0.01610 t(1;4,4)=0.06596<=0.07087 t(2;4,4)=0.000256<=0.00502
+   K=0.01 s=0.02015 t(1;4,4)=0.08307<=0.09088 t(2;4,4)=0.0004<=0.00826
+   K=0.01 s=0.02422 t(1;4,4)=0.10044<=0.11187 t(2;4,4)=0.000576<=0.0125
+ok   3D crossing
+ok   3D p(1;4,w')<=4h(1;2,w'): 34 cases, largest 0.99950, smallest 0.710
+ok   3D two-side chain, 6 cases
+== D. free fields in 4D
+ok   determinant = trace over positive levels, time in each of 4 directions (scalar, Majorana)
+ok   4D p(1;4,w')<=4h(1;2,w'): 191 cases, largest 0.999989
+ok   4D step (2)
+ok   Theorem 2 end to end (t and D at later sizes): 7 theory-size pairs with P<=1/46; closest P=0.0156 (scalar m2=9, L=4)
+   massless lattice Majorana (T>=0, isotropic) P: 5.3836 14.0902 11.1907 4.0556 2.8735
+ok   massless field does not pass 1/46
+ok   PLANTED threshold 3 (> 2.657) is caught: massless field would pass
+   L=32: 2.7065 (continuum 2.6569)
+ok   lattice massless Majorana tends to the Weyl value
+ok   Majorana tuned to P(2)=1/46: s=0.01093, t at the doubled shape 7.39e-06 <= 90 s^2=0.0108; P there 1.48e-05
+ok   Majorana tuned to P(4)=1/46: s=0.01093, t at the doubled shape 9.99e-07 <= 90 s^2=0.0107; P there 2e-06
+ok   Majorana tuned to P(8)=1/46: s=0.01093, t at the doubled shape 1.24e-06 <= 90 s^2=0.0107; P there 2.48e-06
+ok   scalar tuned to P(2)=1/46: s=0.01093, t at the doubled shape 1.48e-05 <= 90 s^2=0.0108; P there 2.97e-05
+ok   scalar tuned to P(4)=1/46: s=0.01093, t at the doubled shape 2.91e-06 <= 90 s^2=0.0107; P there 5.82e-06
+ok   scalar tuned to P(8)=1/46: s=0.01093, t at the doubled shape 1.33e-05 <= 90 s^2=0.0108; P there 2.65e-05
+   massless lattice Majorana, E_2*M for M=2..64: 3.1336 4.2029 4.9796 5.3087 5.4069 5.4327 -> pi sqrt3=5.4414
+ok   E_2*M strictly increasing in a massless theory (settles the strict form of 3.2(e))
+   2D Majorana: P=0.7081 D/log2=1.500000
+   d=2 recursion fixed point s=0.13196 P=0.2306
+   d=3 recursion fixed point s=0.03944 P=0.0758
+   d=4 recursion fixed point s=0.01175 P=0.0232
+ok   planted constant 3 in p<=4h is violated in 150 4D cases
+== E. continuum Weyl and photons
+ok   Weyl crossing
+ok   Weyl cube (2/3)log 2 [also exact: 16(1-2^-s)(1-2^(1-s))zeta(s)zeta(s-1) at s=0]
+ok   photon crossing incl. flux sums
+   Weyl P=2.6569 D/log2=10.000000 ; P*46=122.2
+   photon P at g2=0.5, 2pi, 12: ['7.8192', '5.6495', '5.5333'] ; minimum over g2 5.5327 at g2=3.39
+   photons, g2=2pi: E=3.142 for q=1..12; E=6.283 for q=13..84; E=8.886 for q=85..108; E=9.425 for q=109..412; E=10.883 for q=413..428 ; q=1000: E=12.566 for q=717..1778
+== F. extrapolation lemma and Theorem 3
+ok   lemma 2.3: 250 cases incl. nearly equal bases, largest ratio 0.998582 (0.9 x bound violated in 118)
+   q=2, c=40: Lambda=1.761e+09 log10 A=12.784 E*M=6*3*ln A=529.9 ; old 4196.1
+   q=   2 ln Lambda/K: B=(q+1)c (as stated) 2.62 [ln(4q+6)=2.64];  B=2qc 2.28 ; E*M/(qK): 23.6 vs 27.3
+   q=   3 ln Lambda/K: B=(q+1)c (as stated) 2.87 [ln(4q+6)=2.89];  B=2qc 2.28 ; E*M/(qK): 22.9 vs 27.3
+   q=   8 ln Lambda/K: B=(q+1)c (as stated) 3.61 [ln(4q+6)=3.64];  B=2qc 2.28 ; E*M/(qK): 24.4 vs 27.3
+   q=  30 ln Lambda/K: B=(q+1)c (as stated) 4.80 [ln(4q+6)=4.84];  B=2qc 2.28 ; E*M/(qK): 29.8 vs 27.3
+   q= 100 ln Lambda/K: B=(q+1)c (as stated) 5.97 [ln(4q+6)=6.01];  B=2qc 2.28 ; E*M/(qK): 36.2 vs 27.3
+   q=1000 ln Lambda/K: B=(q+1)c (as stated) 8.24 [ln(4q+6)=8.30];  B=2qc 2.28 ; E*M/(qK): 49.5 vs 27.3
+== G. other statements
+ok   flat Z_2 fields: 2^(V+3) on three boxes, so Z/c^V=8 with one c
+ok   eight equal levels: e_9=0, e_8=1
+   critical 2D Ising lattice, E_2*n for n=2,4,..,256: 0.871169 0.810043 0.790673 0.786672 0.785714 0.785477 0.785418 0.785403 pi/4=0.785398
+FAILURES: 0  time 4 s

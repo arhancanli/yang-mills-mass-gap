@@ -1,0 +1,65 @@
+
+## 1. 1D Ising: gap log coth K against Green function of the strip |Im K|<pi/4 [0.0s]
+ max |gap - G| on K=0.1..4: 1.942890293094024e-16
+
+## 2. 2D Ising, periodic slices of w sites: dominance region, bound gap>=log(c/sinh2K), flow constant [0.0s]
+ w=4 dominated for |sinh2z|<0.85; min gap/bound=1.2670 at K=0.020; at Kc m=0.20251 (pi/4w=0.19635) dm/dK=-2.000 C=-dlogm=9.876 C/w=2.469
+   zeros of Tr T^16 in |sinh2z|<0.82: 0
+   zeros of Tr T^16 in |sinh2z|<1.06: 52
+   zeros of Tr T^64 in |sinh2z|<0.82: 0
+   zeros of Tr T^64 in |sinh2z|<1.06: 228
+ w=6 dominated for |sinh2z|<0.90; min gap/bound=1.2438 at K=0.020; at Kc m=0.13253 (pi/4w=0.13090) dm/dK=-2.000 C=-dlogm=15.090 C/w=2.515
+ w=8 dominated for |sinh2z|<0.90; min gap/bound=1.2438 at K=0.020; at Kc m=0.09883 (pi/4w=0.09817) dm/dK=-2.000 C=-dlogm=20.236 C/w=2.529
+
+## 3. ratio formula: dlog(delta)/db = E_grad[Q]-E_sq[Q], delta=1-lam2/lam1 [17.5s]
+ Ising w=4 K=Kc: lhs -8.909749 rhs -8.909749  (E_grad -6.9531, E_sq 1.9567)
+ Ising w=6 K=Kc: lhs -14.112537 rhs -14.112537  (E_grad -10.9433, E_sq 3.1692)
+ Ising w=8 K=Kc: lhs -19.252382 rhs -19.252383  (E_grad -14.9182, E_sq 4.3341)
+
+## 4. 2D SU(2) and U(1) (one site): where is |I_nu(z)|<|I_nu0(z)| for all nu>nu0? strip half-width y1; sectors |arg z|<=th, |z|>=R [17.5s]
+ SU2 strip dominated up to |Im z|=2.60 | 45 deg: R=0.0, exponent 2.000 | 60 deg: R=0.0, exponent 1.500 | 75 deg: R=7.4, exponent 1.200 | 85 deg: R=35.7, exponent 1.059 | 88 deg: R=120.2, exponent 1.023
+   b*(-dlog m/db) at b=1,10,100: 0.6472 1.0482 1.0050
+ U1 strip dominated up to |Im z|=1.40 | 45 deg: R=0.0, exponent 2.000 | 60 deg: R=3.1, exponent 1.500 | 75 deg: R=9.3, exponent 1.200 | 85 deg: R=43.5, exponent 1.059 | 88 deg: R=134.7, exponent 1.023
+   b*(-dlog m/db) at b=1,10,100: 0.9842 1.0585 1.0051
+
+## 5. one-observable flow (F): sup over sizes of D'/(D log 1/D) where D<=2^-13 [107.7s]
+ Ising K=0.300 sup ratio 9.433 (n=24,D=3.3e-06) | -dlogm/dK=8.118, times (Kc-K)=1.142
+ Ising K=0.350 sup ratio 14.268 (n=32,D=4.6e-05) | -dlogm/dK=11.903, times (Kc-K)=1.079
+ Ising K=0.380 sup ratio 20.812 (n=48,D=5.8e-05) | -dlogm/dK=17.290, times (Kc-K)=1.049
+ Ising K=0.400 sup ratio 29.284 (n=96,D=1.3e-06) | -dlogm/dK=25.352, times (Kc-K)=1.031
+ Ising K=0.415 sup ratio 47.043 (n=128,D=1.8e-05) | -dlogm/dK=39.678, times (Kc-K)=1.019
+ 2D SU2 b*sup ratio at b=1,4,16,64,256: 0.726 1.230 1.169 1.162 1.149
+ 2D U1 b*sup ratio at b=1,4,16,64,256: 1.173 1.471 1.259 1.234 1.228
+
+## 6. 2D O(4), slices of 1 and 2 sites (periodic: double bond), singlet and vector sectors [110.9s]
+ vector basis orthogonality error 4.3e-14
+ b=0.5  w=2: m=1.87649 (next singlet 4.3049) b*C=0.6132 | w=1: m=2.08975 b*C=0.4688
+ b=1    w=2: m=1.09193 (next singlet 3.3435) b*C=0.9757 | w=1: m=1.42631 b*C=0.6472
+ b=2    w=2: m=0.49438 (next singlet 3.1676) b*C=1.2394 | w=1: m=0.83672 b*C=0.8979
+ b=4    w=2: m=0.21482 (next singlet 3.3616) b*C=1.1462 | w=1: m=0.41848 b*C=1.0667
+ b=8    w=2: m=0.10007 (next singlet 3.4511) b*C=1.0681 | w=1: m=0.19937 b*C=1.0586
+ b=16   w=2: m=0.04840 (next singlet 3.4900) b*C=1.0326 | w=1: m=0.09671 b*C=1.0309
+ w=2 dominated (2 sectors) for |z|<1.4; gap/log(c/b) at b=.1,.5,1: 1.380 1.823 3.245
+
+## 7. Hamiltonian virial form, 2D O(4), 2 sites: H=K/b+bV; b dm/db=-m+2 b dV; need dK/(b m)<=(1+Cb)/2 [113.6s]
+ b=0.5  m=2.76856 b dm/db=-3.193957, -m+2bdV=-3.193957; dK/(bm)=1.0768, dV sign -1
+ b=1    m=1.14355 b dm/db=-1.601557, -m+2bdV=-1.601557; dK/(bm)=1.2003, dV sign -1
+ b=2    m=0.44505 b dm/db=-0.550766, -m+2bdV=-0.550766; dK/(bm)=1.1188, dV sign -1
+ b=4    m=0.20146 b dm/db=-0.218165, -m+2bdV=-0.218165; dK/(bm)=1.0415, dV sign -1
+ b=8    m=0.09693 b dm/db=-0.100390, -m+2bdV=-0.100390; dK/(bm)=1.0178, dV sign -1
+ b=16   m=0.04764 b dm/db=-0.048431, -m+2bdV=-0.048431; dK/(bm)=1.0083, dV sign -1
+
+## 8. Theorem A pattern: 2D model of class angles, kernel sum u_j^4 chi_j chi_j; slice of w squares [113.6s]
+ w=2 m(b=2,4,5,6,7,8,10,12)= 3.28e+00 1.34e+00 8.72e-01 5.60e-01 3.50e-01 2.11e-01 6.77e-02 1.95e-02 | C at 5,6,7,8,10,12: 0.43 0.45 0.49 0.53 0.60 0.64
+ w=3 m(b=2,4,5,6,7,8,10,12)= 3.28e+00 1.30e+00 8.00e-01 4.57e-01 2.33e-01 1.05e-01 1.61e-02 2.15e-03 | C at 5,6,7,8,10,12: 0.52 0.61 0.74 0.86 0.99 1.02
+ w=4 m(b=2,4,5,6,7,8,10,12)= 3.28e+00 1.30e+00 7.74e-01 4.07e-01 1.72e-01 5.64e-02 4.08e-03 2.58e-04 | C at 5,6,7,8,10,12: 0.56 0.74 1.00 1.22 1.37 1.39
+
+## 9. Ising in a field h (Lee-Yang): gap >= 2h for all K, all w [115.1s]
+ w=2 min gap/(2h)=1.4457 at K=0.200 h=1.500
+ w=4 min gap/(2h)=1.4556 at K=0.200 h=1.500
+ w=6 min gap/(2h)=1.4556 at K=0.200 h=1.500
+ w=8 min gap/(2h)=1.4556 at K=0.200 h=1.500
+ disc step x=0.25: factor 0.4097, cost per rho 3.570
+ disc step x=0.50: factor 0.2163, cost per rho 3.062
+ disc step x=0.60: factor 0.1609, cost per rho 3.045
+total 115.2s

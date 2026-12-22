@@ -1,0 +1,17 @@
+1. shape: flat?, |d1 d0|, dim ker d1 - 3V, action second variation vs |d1 A|^2/2, logdet' - 3 logdet Lap, closed form
+   (1, 1, 2, 2) 0.0e+00 0.0e+00 0 0.999998 -1.4e-14 +7.1e-15 min eig 4.0000
+   (1, 1, 3, 3) 0.0e+00 0.0e+00 0 0.999998 +5.7e-14 -1.4e-14 min eig 4.0000
+   (2, 2, 2, 2) 0.0e+00 0.0e+00 0 0.999998 -5.7e-14 +0.0e+00 min eig 2.0000
+   (2, 1, 3, 2) 0.0e+00 0.0e+00 0 0.999997 -2.8e-14 +2.8e-14 min eig 2.0000
+2. single-site law e^{lam(tr h^4+tr k^4+tr(hk)^4)}: probability of the frame orbit h^2=k^2=(hk)^2=-1
+   lambda=  10: P(frame)=0.9265  (1-P)*sqrt(lambda)=0.232
+   lambda=  40: P(frame)=0.9595  (1-P)*sqrt(lambda)=0.256
+   lambda= 160: P(frame)=0.9790  (1-P)*sqrt(lambda)=0.266
+   lambda= 640: P(frame)=0.9866  (1-P)*sqrt(lambda)=0.338
+   link identity: 0.0
+3. loop cone: int tr(AUBU)dU + tr(AB^-1)/2 (Monte Carlo) +0.0001
+   beta=0.5: coefficient of tr(AB) +0.03062, of tr((AB)^2) -0.000153 (leading order -0.000163)
+   beta=2.0: coefficient of tr(AB) +0.39408, of tr((AB)^2) -0.020186 (leading order -0.041667)
+   beta=8.0: coefficient of tr(AB) +2.74590, of tr((AB)^2) -0.392826 (leading order -10.666667)
+4. min of 8P0+4P1 under the theta=pi constraint: 1.15073 = 4log(4/3) = 1.15073; P(Q odd) >= 0.3418
+python3 -I check_lemmas.py  3.89s user 0.17s system 92% cpu 4.368 total

@@ -1,0 +1,53 @@
+b(SU2)=0.3715 b(SU3)=0.8359
+(16.6) SU2 j=4: log L >= 16.00*(c_beta+1), L>=10^6.95
+(16.6) SU3 j=4: log L >= 16.00*(c_beta+1), L>=10^6.95
+(16.6) SU2 j=5: log L >= 25.00*(c_beta+1), L>=10^10.86
+(16.6) SU3 j=5: log L >= 25.00*(c_beta+1), L>=10^10.86
+(16.6) SU2 j=6: log L >= 36.00*(c_beta+1), L>=10^15.63
+(16.6) SU3 j=6: log L >= 36.00*(c_beta+1), L>=10^15.63
+--- literal schedule r=x^2, varpi=exp(y^2), t=beta^-1/2 varpi
+t<1                                                                y>=  2.618  log beta>=     13.71  beta>=10^5.953
+r>=1e5 (path cut r/1e5 at least one fine unit, p114)               y>=  5.756  log beta>=     316.2  beta>=10^137.3
+tails: exp(-c r/1e5)<=beta^-5/2, c=1 (p114,p185)                   y>= 12.429  log beta>=   2.5e+05  beta>=10^1.086e+05
+p118: r^4 t/t_large<1, t_large=ghat^.98                            y>=  9.760  log beta>= 1.733e+04  beta>=10^7528
+p47: t'^3<ghat^(11/5), polynomial factor set to 1                  y>=  5.380  log beta>=     217.1  beta>=10^94.28
+p47: (1+r+varpi)^1 g^3<ghat^(11/5), C_L=1                          y>=  3.313  log beta>=     27.48  beta>=10^11.93
+p47: (1+r+varpi)^2 g^3<ghat^(11/5), C_L=1                          y>=  4.708  log beta>=     110.8  beta>=10^48.13
+p47: (1+r+varpi)^4 g^3<ghat^(11/5), C_L=1                          y>=  5.828  log beta>=     339.6  beta>=10^147.5
+p47: (1+r+varpi)^8 g^3<ghat^(11/5), C_L=1                          y>=  6.842  log beta>=     936.2  beta>=10^406.6
+p47: (1+r+varpi)^12 g^3<ghat^(11/5), C_L=1                         y>=  7.406  log beta>=      1645  beta>=10^714.5
+p47: (1+r+varpi)^20 g^3<ghat^(11/5), C_L=1                         y>=  8.094  log beta>=      3276  beta>=10^1423
+p47: (1+r+varpi)^50 g^3<ghat^(11/5), C_L=1                         y>=  9.285  log beta>= 1.078e+04  beta>=10^4680
+p47: (1+r+varpi)^100 g^3<ghat^(11/5), C_L=1                        y>= 10.158  log beta>=  2.58e+04  beta>=10^1.12e+04
+p138: frozen links 4(20r)^4L^4, 3/2 log beta each<varpi^2/8, logL=1.1 y>=  6.147  log beta>=     467.3  beta>=10^203
+p138: frozen links 4(20r)^4L^4, 3/2 log beta each<varpi^2/8, logL=16.0 y>=  8.957  log beta>=      7765  beta>=10^3372
+p195 loop delay: M_pow=1 c_beta=0: y>=32.0
+p195 loop delay: M_pow=1 c_beta=9: y>=101.2
+p195 loop delay: M_pow=4 c_beta=0: y>=64.0
+p195 loop delay: M_pow=4 c_beta=9: y>=202.4
+p195 loop delay: M_pow=12 c_beta=0: y>=110.9
+p195 loop delay: M_pow=12 c_beta=9: y>=350.5
+p195 loop delay: M_pow=100 c_beta=0: y>=320.0
+p195 loop delay: M_pow=100 c_beta=9: y>=1011.9
+--- p217: sum_m (B+b m log3)^(-1.1+e+n)<1e-3 c*, c*=1
+ eps+nu=0: beta>=10^43.9
+ eps+nu=0.02: beta>=10^56.1
+ eps+nu=0.05: beta>=10^93.8
+--- re-tuned schedule (ours): r=(5/2)log beta/mu ; varpi^2=8*4(20r)^4 L^4 (3/2)log beta ; t=g varpi
+ L=        3 cut 1e-5    : r t<1 needs beta>=10^56;  t^3<g^(11/5) needs beta>=10^162
+ L=        3 window 1/25 : r t<1 needs beta>=10^33;  t^3<g^(11/5) needs beta>=10^105
+ L=        3 rate 1      : r t<1 needs beta>=10^23;  t^3<g^(11/5) needs beta>=10^82
+ L= 8.89e+06 cut 1e-5    : r t<1 needs beta>=10^83;  t^3<g^(11/5) needs beta>=10^263
+ L= 8.89e+06 window 1/25 : r t<1 needs beta>=10^61;  t^3<g^(11/5) needs beta>=10^207
+ L= 8.89e+06 rate 1      : r t<1 needs beta>=10^52;  t^3<g^(11/5) needs beta>=10^185
+--- best case (ours): varpi^2=12 log beta, r=2.5 log beta/log 2, L=3
+ r t<1: beta>=10^5.5
+ t^3<g^(11/5): beta>=10^9.0
+row 17: log beta>=3.03e+05, beta>=10^1.32e+05
+row 23, C=4, C_L=L^4, logL=1.1: y>=4.69
+row 23, C=4, C_L=L^4, logL=16.0: y>=8.09
+section 4: beta=10^6: t=10^-0.0, t^3/cap=10^6.6
+section 4: beta=10^20: t=10^-3.6, t^3/cap=10^11.1
+section 4: beta=10^50: t=10^-15.2, t^3/cap=10^9.3
+section 4: beta=10^94: t=10^-34.4, t^3/cap=10^0.1
+section 4: beta=10^150: t=10^-60.2, t^3/cap=10^-15.5
