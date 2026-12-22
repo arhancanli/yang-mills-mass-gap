@@ -1,0 +1,31 @@
+
+[A  Lemma 3.1 constants]
+s = 0.01098990  90 s = 0.98909106  e^-g = 0.98910973  sharp rate -log(90 s) = 0.01096888
+sides 2->4, three times, from 1/90: ['0.01111', '0.02272', '0.04750', '0.10402'] closing factor 87.636 <= 90
+k=7: P <= 0.00547, 1/108 = 0.00926; k=6: 0.01103 (planted, too large)
+k=9: D <= 4.411e-03   2^-13 = 1.221e-04  1/6912 = 1.447e-04
+k=10: D <= 1.621e-05   2^-13 = 1.221e-04  1/6912 = 1.447e-04
+planted threshold 1/45: s = 0.011237 > 1/90 = 0.011111 -> does not close
+the term log(2401)/L_k is absorbed by the rounding of gamma from k = 19
+
+[B  a gap in lambda_2/lambda_1 on every box does not bound the trace (T>=0, symmetric sides)]
+X=2: ratio per fine step e^(-1/X) on all boxes; D at fine side 8 = 1.504e+04; at fine side 64 = 7.9e-05
+X=4: ratio per fine step e^(-1/X) on all boxes; D at fine side 128 = 6.638e+07; at fine side 1024 = 4.4e-75
+X=8: ratio per fine step e^(-1/X) on all boxes; D at fine side 2048 = 2.745e+11; at fine side 16384 = 0.0e+00
+
+[C  sum aa_i/r_i of condition S34: which r?]
+disk radius bh^(1-1/50) : partial sums to 10^4,8,..,24: ['8.91e-13', '8.91e-09', '8.91e-05', '3.36e-01', '1.64e+00', '2.34e+00']
+localisation radius (log bh)^2 : partial sums to 10^4,8,..,24: ['3.74e-01', '3.74e+03', '3.74e+07', '3.23e+11', '9.75e+14', '2.91e+18']
+
+[D  depth dependence of the metric, d=4, L=3, J=4 (kappa=1): N=K+1 against K]
+line filter times its adjoint [1.1, -0.7, 0.4, 2.0] |dH|: 3.1e-03 2.7e-04 2.9e-05 3.2e-06 3.6e-07  ratios: 11.31 9.23 9.03 9.00
+line filter times its adjoint [3.0, 2.9, 2.8, -3.1] |dH|: 1.6e-07 4.1e-09 3.8e-10 4.2e-11 4.6e-12  ratios: 38.36 10.66 9.17 9.02
+planted: adjoint left out, odd phase stays [1.1, -0.7, 0.4, 2.0] |dH|: 7.7e-03 9.4e-04 2.3e-04 7.2e-05 2.3e-05  ratios: 8.19 4.04 3.26 3.07
+planted: adjoint left out, odd phase stays [3.0, 2.9, 2.8, -3.1] |dH|: 1.6e-07 4.6e-09 8.1e-10 2.5e-10 8.4e-11  ratios: 34.03 5.68 3.20 2.99
+
+[E  recursion of Prop. 5.2 with equality, constants at their caps; ratio u_q / (bh_K^(1/4) x^(2-eta))]
+eta=0.25, D_J = L^(eta/2): ['1.64e+00', '1.64e+00', '1.64e+00', '1.64e+00']
+eta=0.10, D_J = L^(eta/2): ['1.48e+01', '2.49e+01', '2.49e+01', '2.49e+01']
+planted D_J = L^(2 eta), eta=0.25 (s2 violated): ['8.99e+02', '1.83e+08', '2.59e+19', '4.10e+37']
+
+RESULT done

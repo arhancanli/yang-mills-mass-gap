@@ -167,3 +167,11 @@ Next: (1) referee for Theorems 2, 3, 5, 6; (2) an upper bound for P by comparing
 ## 8. Files
 check_infrared.py, check.log: (2.1) and p <= 27 P on 63 lattice-scalar cases (0 violations, largest ratio 0.19), sheet model, kernel k and s^6 G_Theta, running minima, constants. One program, floating point, 2 s. Run: python3 -I check_infrared.py. Nothing running, nothing committed.
 Pages read: 14, 18-28, 260-266, 331-333, 349-354, 376-393, 396-399, 408-411 (part), 605-606, 666, 749-755.
+
+## Revision 1 (22 Dec 2026, coordinator, after referee1/REPORT.md)
+Referee 1: no error in Theorem 1 (i)-(v), Theorem 2 (first excitation on side 4L at most (4.5 + 27 P(L))/L), Theorem 3 (i), Theorem 4 (existence), Theorem 5, Theorem 6 (A)-(C), Theorem 7, Theorem 8, or in the verdicts on the eight candidate contradictions. Corrections:
+1. FALSE and withdrawn: section 6, scenario IV. The named fact does not exclude it (example: a gapped theory times an invisible sheet model). It needs in addition sup P < infinity, a uniform margin, and Theorem 3 on the boxes used in (T_q); short proof in the report, itself unrefereed.
+2. FALSE formula in Theorem 3 (ii): the factor e^(d eps_i) was missing; repaired in the report.
+3. FALSE and withdrawn: "if (PL) fails there is no scaling limit" (example: a massless generalised free field).
+4. Not proved: "never its own infrared limit" along subsequences; Theorem 1 (vi) for periods outside the sequence 2^k R_0; Theorem 4 "only if".
+5. Overstated: row 5 and section 6 read Theorem 8 as a gap length; it concerns the first passing size. Section 5 property (3) does not separate SU(2) from adjoint scalars.

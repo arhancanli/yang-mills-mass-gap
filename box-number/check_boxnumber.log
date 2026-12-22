@@ -1,0 +1,18 @@
+A scalars: cases 24 violations {'E': np.int64(0), 'thm': 0, 'F27': np.int64(0)} largest ratios {'E': 0.5, 'F': 0.8178, 'PD': 0.2487, 'DF': 15.9997, 'p27': 0.7703}
+A line model: Phi(2T)/X = 4.0   P(2T)/P(T) = 8.0
+A PLANTED: constant t/a in place of t/(a-T): 0 violations (must be > 0); Phi(2T) <= 3X in the line model violated: True
+B brute force 3x4: 10.6060141271 10.6060141271 | 15.2202504828 15.2202504828
+B K/Kc=0.950 D: [np.float64(1.8103), np.float64(1.5884), np.float64(1.1001), np.float64(0.374), np.float64(0.0276), np.float64(0.0001), np.float64(0.0)]  P: [np.float64(0.7881), np.float64(0.6968), np.float64(0.4899), np.float64(0.1679), np.float64(0.0131), np.float64(0.0001), np.float64(0.0)]  sum of increases of D: 0.000
+B K/Kc=0.995 D: [np.float64(1.9351), np.float64(1.902), np.float64(1.8726), np.float64(1.8139), np.float64(1.671), np.float64(1.3066), np.float64(0.6124)]  P: [np.float64(0.8126), np.float64(0.7882), np.float64(0.7793), np.float64(0.7654), np.float64(0.722), np.float64(0.5785), np.float64(0.273)]  sum of increases of D: 0.000
+B K/Kc=1.000 D: [np.float64(1.9459), np.float64(1.9249), np.float64(1.9209), np.float64(1.92), np.float64(1.9198), np.float64(1.9198), np.float64(1.9197)]  P: [np.float64(0.8135), np.float64(0.791), np.float64(0.7865), np.float64(0.7854), np.float64(0.7851), np.float64(0.785), np.float64(0.785)]  sum of increases of D: 0.000
+B K/Kc=1.005 D: [np.float64(1.956), np.float64(1.9455), np.float64(1.9604), np.float64(1.9912), np.float64(2.0347), np.float64(2.0721), np.float64(2.0812)]  P: [np.float64(0.8141), np.float64(0.7925), np.float64(0.7887), np.float64(0.7861), np.float64(0.7747), np.float64(0.7423), np.float64(0.7039)]  sum of increases of D: 0.136
+B K/Kc=1.030 D: [np.float64(1.9987), np.float64(2.0191), np.float64(2.0596), np.float64(2.0806), np.float64(2.08), np.float64(2.0794), np.float64(2.0794)]  P: [np.float64(0.8129), np.float64(0.7862), np.float64(0.7598), np.float64(0.718), np.float64(0.695), np.float64(0.6932), np.float64(0.6931)]  sum of increases of D: 0.082
+B plane model P = 12 n^2 p_2D, K=1.03Kc: [np.float64(156.1), np.float64(603.8), np.float64(2334.1), np.float64(8823.0), np.float64(34160.4)]
+B sign of dD/dK at K/Kc=0.95: [np.float64(7.6291), np.float64(20.3404), np.float64(44.6873), np.float64(41.82), np.float64(6.8528), np.float64(0.0599), np.float64(0.0)]
+B sign of dD/dK at K/Kc=1.03: [np.float64(3.3061), np.float64(4.7778), np.float64(3.9679), np.float64(0.6354), np.float64(-0.1961), np.float64(-0.0023), np.float64(0.0)]
+C b^3 Z: ['0.1257(0.0025)', '0.1554(0.0010)', '0.1845(0.0010)', '0.2164(0.0035)', '0.2426(0.0010)']
+C slope per unit log b: [np.float64(0.0129), np.float64(0.01265), np.float64(0.01385), np.float64(0.0114)] predicted 1/(8 pi^2) = 0.01267 ; PLANTED 1/(4 pi^2) = 0.02533
+C normalisation Z(0+)= 0.906 +- 0.242
+D 2D SU(2) P(area): [np.float64(2.3799), np.float64(2.0182), np.float64(1.6505), np.float64(1.2748), np.float64(0.8903), np.float64(0.5037), np.float64(0.1685), np.float64(0.0163)] decreasing: True ; growth as A->0: P - 1.5 log(1/A): [np.float64(-1.074), np.float64(-0.396), np.float64(0.276)]
+E criterion 1+t <= 1/(pi c^2): violations 0 largest ratio 1.0 ; PLANTED without pi: 108 violations (must be > 0)
+time 17.1 s
