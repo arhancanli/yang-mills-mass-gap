@@ -1,0 +1,51 @@
+1. Four constant su(2) fields. x_4 integrated exactly, 3x3 singular values by quadrature (not the lane's 3x4 formula)
+   slope of h^3 J per unit log h: [816.36  913.559 946.166 956.578 959.869 960.909 961.237]  b/a=-3.188
+   <h q>: [2.6084 2.764  2.8397 2.8811 2.9062 2.9227 2.9344 2.943 ]  3-1/(log h+b/a): [2.2944 2.7312 2.834  2.8799 2.9059 2.9227 2.9344 2.943 ]
+   one-site slope 0.012663, 1/(8 pi^2)=0.012665
+    OK   Lemma 3 and the value 1/(8 pi^2)
+    OK   PLANTED 'no logarithm' (<hq>=3) is rejected at h=1e9
+2. Lemma 4, step (4), sentence 'an unflagged field is within M^C t of a flat field'. Constant field x1=s e1, x2=s e2, M=8
+   s=1e-02: largest plaquette t=2.00e-04, distance per link to flat fields >= 7.07e-03, distance/t=35.3, distance/sqrt t=0.500
+   s=1e-03: largest plaquette t=2.00e-06, distance per link to flat fields >= 7.07e-04, distance/t=354, distance/sqrt t=0.500
+   s=1e-04: largest plaquette t=2.00e-08, distance per link to flat fields >= 7.07e-05, distance/t=3.54e+03, distance/sqrt t=0.500
+    OK   the sentence is false (ratio grows like t^-1/2); the true scale is sqrt t
+3. Zero-mode count of Lemma 4 on the untwisted 2^4 torus, V=16, heat bath: b<S> -> (9V-3)/2 - 1/(log b+c) + O(V/b)
+   b<S>: {60.0: '70.56(0.04), halves 70.56 70.57', 120.0: '70.45(0.04), halves 70.46 70.44', 240.0: '70.38(0.04), halves 70.39 70.38'}  (9V-3)/2=70.5, (9V-9)/2=67.5, 9V/2=72
+   1/b removed: 70.32(0.10); expected 70.5 - about 1/(log b+c), i.e. 70.2 to 70.4
+    OK   count 9V-3
+    OK   PLANTED counts 9V-9 and 9V are rejected
+4. Gaussian constants per colour, f=-sum' log Delta + (1/2) log V
+   P: {1: 5.663, 2: 7.665, 4: 5.3453, 8: 4.2537, 16: 4.0754, 24: 4.0458}
+   D: {2: 40.3315, 4: 30.7182, 8: 26.395, 16: 25.716, 24: 25.6047}
+    OK   P rises from T=1 to 2 (+2.0) and falls afterwards; D(16)=25.7
+   metric term in D, H(0)=1: {4: -11.9105, 8: -3.0117, 16: -0.8096, 24: -0.3818}  times T^2: {4: -190.57, 8: -192.75, 16: -207.25, 24: -219.93}
+   PLANTED log-singular metric: {4: -0.948, 8: -3.46, 16: -5.608, 24: -6.835}
+    OK   bounded Gaussian constant (error O(1/M^2)) when H(0)=1
+    OK   PLANTED metric drifts with log M
+5. Range of Theorem 1: u=(c1(1+r)-kappa) log L_(N+1), with log L(j) >= j^2 (text, (16.6) and p.197)
+   log bbar=1e+03: u > log bbar as soon as J_(N+1) > 90.03 (r=0)
+   log bbar=5.91e+09: u > log bbar as soon as J_(N+1) > 2.189e+05 (r=0)
+   lower bound of the text for the first ratio with J_0=5: L >= e^25 = 7.20e+10; then L^4<=bbar^(1/8) asks bbar >= 10^347 (the table uses L=3: 10^15.3)
+6. The statement (Tr): arithmetic
+   kappa=0.172/log 2=0.24814, 1/kappa=4.0299, (3/2)C0=4.0376, (2/3)c1=0.24767, loss exponent 4-6 kappa/c1=-0.0076
+   needs D > 1.9886 in Theorem A; needs |b_K/(c1 s_K)-1| < 0.00190; so s_K >= 1420 bbar and b_K >= 528 bbar; from |r|<=1/(c1 J^2): J >= 37.7 on most levels
+   first step starts at b_0 in (0.1613, 0.3333]; (Tr) is stated for b' >= 1/3. With the proved base up to 0.3626 the uncovered b' are (0.1906, 0.3333), 83% of the residues
+   doubling keeps a pass: P <= [0.021623, 0.021157, 0.020254, 0.018562] 1/46=0.021739
+    OK   pass at T gives pass at 2^k T
+    OK   budget 3.355e-5+0.0217<=1/46
+   sum of errors in Lemma 2 (ii): n/(4500 n)=2.22e-04, stated 1/2000
+7. (Tr) against the moving border. Toy families P(T;b)=F(T/l(b)), F(x)=(1/46)exp(-4.5(x-1)) near the border
+   A: l=e^(10 b): K_k= [0.978 0.978 0.978] bounded, so sum 1/K_k=infinity, border moves for ever; (Tr) holds: False
+   B: l = steep staircase under the line: slope at the steps gives K_k of order [ 10.8  43.4 173.6] , grows like 4^k; (Tr) holds: True
+    OK   border condition does not imply (Tr)
+    OK   (Tr) does not imply the border condition
+   Theorem 5 gives 0.172 per doubling only if K_k <= 4.99e-04 = 4.09 eta; asymptotic freedom gives K about 24.3 eta, so it yields only 0.029 per doubling
+8. Section 4, 'no path shortens this'. Decoupled 2D layers (coupling b' in plane 12, zero elsewhere): exactly solvable, passes for every b'
+   b'=1e+02: smallest passing T=20, T/sqrt(b')=2.00
+   b'=1e+04: smallest passing T=237, T/sqrt(b')=2.37
+   b'=1e+06: smallest passing T=2690, T/sqrt(b')=2.69
+    OK   log(passing size) is unbounded at couplings where the test is proved
+9. Spot check of a table entry: 2D SU(2), b=200, T=4
+   P(8;200)=0.6256, P(4;50)=0.6215, PLANTED b/8: +0.3719; exponent (s5): log10 bbar=2.567e+09
+    OK   entry 0.6256 / 0.6215 / +0.372
+failures: 0  time 39 s

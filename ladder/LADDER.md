@@ -146,3 +146,12 @@ What a proof must use: Wilson action (patterned couplings and bulk transitions b
 
 ## 8. Files
 check_ladder.py/.log (20 s; sections S, B, Z, G, T, I, N, M), check_o4.c/.log (cc -O3 check_o4.c -lm; about 1 minute). Nothing running, nothing committed.
+
+## Revision 1 (22 Dec 2026, coordinator, after referee1/REPORT.md). This replaces the earlier text where they differ.
+Certified: Lemmas 1, 2, 3, 5; Corollary 2 along the couplings beta_N(M;h); Theorem 3 (i)-(iv) in the range of item 2; the lower bounds on the number of rungs; the error budget 0.0217. Corrections:
+1. **Lemma 4, step (4) contains a false sentence** (near the central flat fields the distance to a flat field is of order t^(1/2), not M^C t). The lemma is true; the report gives the repair. H_1 is larger than the threshold of (s5), and h itself should be taken as the reference value.
+2. **Theorem 1 claimed too much.** It holds for interior N with (c1(1+r) - kappa) log L_(N+1) <= log bbar, so at a fixed reference coupling only for finitely many N: NOT uniformly in the cutoff. It needs a power of bbar, not of H_1, and it is proved for D only, not for P.
+3. **(Tr) was not sufficient as printed.** Corrected form: fix K with M/a_K >= 2^11 S_n (S_n = top of the orbit). For **every b' in (1/3 - 0.172, b_K - 0.172]** and T on the dyadic orbits, P(T;b') <= 1/46 implies P(2T; b' + 0.172) <= 1/46. With both conditions it implies the gap, relative to the construction. The condition on K leaves a margin of only 0.19% with the drop 0.172 and asks b_K >= about 528 bbar; a drop of 0.18 leaves 4.9%.
+4. **"Equivalent content" was false.** (Tr) on all orbits holds if and only if sup{b : the test passes at size S_j on [0,b]} >= min(1/3 + 0.172 j, b_K) for every j. This is stronger than the end-point form (c) of the paper. (Tr) and OBSERVABLE Theorem 5 are independent of each other.
+5. **"No path shortens this" (section 4) was false.** Decoupled layers of 2D SU(2) (coupling b' on one plane, zero on the others) pass the test at size about 2 to 2.7 sqrt(b') for every b', so there are proved base points of any length. The sentence holds only for bases with log l = O(1). Whether a path from such a base stays in the passing region is open.
+6. Corollary 2 gives limsup log l(b)/b >= 2.692, not a statement at every b. In (M): "for each M some h in the window", not "all pairs".
