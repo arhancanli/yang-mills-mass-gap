@@ -1,0 +1,36 @@
+ok    step 2 on 4^4, box side 3: tree 80, free links 136, plaquettes (inside, links in box) {(True, 4): 216, (False, 1): 432, (False, 0): 888}; |X S_p - Sig.F| <= 3e-10; sticking out: excess 0e+00; |F-Sig|/e_2 <= 0.998; q_l/(sum of rectangles) <= 1.000
+ok    [planted, must be refused] wrong sign of the third link in Sig_p: defect 2.00
+ok    step 2 on 5^4, box side 3: tree 80, free links 136, plaquettes (inside, links in box) {(True, 4): 216, (False, 1): 432, (False, 0): 3102}; |X S_p - Sig.F| <= 2e-10; sticking out: excess 0e+00; |F-Sig|/e_2 <= 1.000; q_l/(sum of rectangles) <= 1.000
+ok    step 2 on 6^4, box side 5: tree 624, free links 1376, plaquettes (inside, links in box) {(True, 4): 2400, (False, 1): 2400, (False, 0): 2976}; |X S_p - Sig.F| <= 6e-10; sticking out: excess 0e+00; |F-Sig|/e_2 <= 1.000; q_l/(sum of rectangles) <= 1.000
+ok    [planted, must be refused] n = 2m+1 allowed (box wraps): {(True, 4): 486}
+ok    b E sin^2(theta) = 3 E cos(theta) at b = 1
+ok    [planted, must be refused] divergence 2 cos
+ok    b E sin^2(theta) = 3 E cos(theta) at b = 7
+ok    lattice sums of box (1320, 46, 33, 33): enumeration = one-dimensional means, [0.50344, np.float64(0.33707), np.float64(237.69769), np.float64(40.03875)]
+ok    table, b = 1e8, box (1320, 46, 33, 33), needs n >= 2642: 1.00762 <= 2 b sbar <= 2.97973, b J <= 0.98605 (x = 20.75); printed as bounds: 1.005 ok, 2.980 ok, 0.99 ok
+ok    same box for all b in [1e8, 1e14], x = x0 + 0.6 log(b/1e8): largest b J bound 0.9861
+ok    lattice sums of box (2720, 95, 68, 68): enumeration = one-dimensional means, [0.50167, np.float64(0.23432), np.float64(486.72531), np.float64(81.36353)]
+ok    table, b = 1e9, box (2720, 95, 68, 68), needs n >= 5442: 1.12165 <= 2 b sbar <= 2.28012, b J <= 0.57924 (x = 22.75); printed as bounds: 1.122 ROUNDED THE WRONG WAY, 2.282 ok, 0.58 ok
+ok    table, b = 1e10, box (5760, 201, 144, 144), needs n >= 11522: 1.21676 <= 2 b sbar <= 1.96128, b J <= 0.37226 (x = 24.5); printed as bounds: 1.217 ROUNDED THE WRONG WAY, 1.961 ROUNDED THE WRONG WAY, 0.37 ROUNDED THE WRONG WAY
+ok    table, b = 1e12, box (25440, 890, 636, 636), needs n >= 50882: 1.35066 <= 2 b sbar <= 1.68754, b J <= 0.16844 (x = 27.75); printed as bounds: 1.350 ok, 1.688 ok, 0.17 ok
+ok    table, b = 1e14, box (115200, 4031, 2880, 2880), needs n >= 230402: 1.42546 <= 2 b sbar <= 1.58298, b J <= 0.07876 (x = 31.25); printed as bounds: 1.425 ok, 1.583 ok, 0.079 ok
+      isotropic boxes: worst constants against 3, 14.4, 5.3 of the text
+ok    sup over m = 1..60: [2.368 6.958 2.833 0.996]; at m = 60: [2.338 6.721 1.665 0.996]
+ok    closed form, b J/(log b/b)^(1/6), upper and lower deviation, m, eps: 1e9: 24.54, 19.22, 5.33, 62, 0.563; 1e12: 16.79, 9.98, 6.82, 563, 0.187; 1e15: 16.18, 8.59, 7.59, 5221, 0.061; 1e20: 16.11, 8.13, 7.98, 220141, 0.009; 1e40: 16.11, 8.05, 8.05, 811005304341, 0.000
+ok    scan 1e12..1e60: largest constant 16.79
+ok    [planted, must be refused] constant 21 at b = 1e9: 24.5
+      the constant 21 holds from b = 10^9.56; with the exact limits 7/3, 6.69, 1.64 of the lattice sums and m ~ 0.22 t^-2 it would be about 10.9
+ok    zeta(x) x^(3/2) increases, x from 0.01 to 1e5
+ok    tail bound (2 e b s/3)^(3/2) e^(-b s) from Theorem A, b s >= 3/2
+ok    log 1/zeta <= min(b, 1 + 1.5 log b) for b >= 1; at b = 1: 0.8775
+      Proposition 2 at T = 2 with the free mean: P <= 0.02323 at b = 0.022, 0.02539 at 0.023; leading form 48 b^2 = 0.02323
+ok    P = 3/2, B = 0.05: normalised coefficients [1.0, 0.00648, 0.000616, -3.94e-05, 8.9e-06] (negative at 2j = 3)
+ok    mixed action b = 2, adjoint -0.1: first negative coefficient at dimension r = 5, relative size -7.6e-04
+ok    mixed action b = 8, adjoint -0.5: first negative coefficient at dimension r = 8, relative size -5.8e-04
+ok    raising 10 -> 12: multiplier ratio at r = 1, 5, 20, 60: [1.0, 1.23, 9.24, 9920.0]
+ok    Corollary 4: with x = D/(3/2+2 eta) and x = 2D/3, D = del-eta: both exponents >= D^2; eta at b = 2e12: 0.365
+ok    one link, 20000 surroundings: extra action for s_p >= s0 at most 6 s0 (largest ratio 0.988); 6 s0 < 10.767 for s0 < 1.794
+      fixed n = 2: b sbar -> 3/4 - 1/64 = 0.73438; 21 (log b/b)^(1/6) = 0.01268 at b = 1e21, less than 1/64 = 0.01562
+      b = 0.515: S_h/u = 4.088, root 2.022, break-even share 0.571, cube 4 + ... = 4.000, 16.7, 37.6
+      exponents: 1/(2 b0 g^2) = 2.6917 b, 4 times = 10.767 b
+RESULT OK  28 s

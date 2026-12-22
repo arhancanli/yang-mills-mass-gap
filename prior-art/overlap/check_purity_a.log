@@ -1,0 +1,25 @@
+1. analytic rows (margins: phi(R)-a, c/3-C(b), b-Re^(c/L), -logR-mL-c(1+1/L))
+  L>=256 a<=.058 True ['2.981e-5', '0.0008509', '0.0001901', '0.0002796']
+  L>=64 a<=.055 True ['1.334e-5', '0.001115', '0.0001186', '0.0005185']
+  must fail: a<=.0590 at L>=256: False  b=.0301: False  c/3=1.150: False
+2. single sizes, recursion then barrier: L, a, closing size, certified gap*L
+   1 0.030 (101, 0.05934068212101883)
+   2 0.025 (15, 0.8301185021307577)
+   2 0.040 (50, 0.24252654711107047)
+   2 0.044 (223, 0.05407023111264006)
+   3 0.049 (247, 0.07327379651507807)
+   4 0.052 (461, 0.05222426399269438)
+   must fail: L=1 a=.035 None  L=4 a=.060 None
+3. every L=4..63 at a<=0.052: failures []  least gap*L 0.0522, largest closing size 1257
+   every L=1..63 at a<=0.030: failures []  least gap*L 0.0593
+4. continuum limit of the method: R* = 0.03064221047  p* = phi(R*) = 0.05942572197  t* = e^(p*/2)-1 = 0.030158693  TV* = 1-e^(-p*/4) = 0.014746618
+   p<0.058 : gap*R0 > 0.0353481
+   p<0.055 : gap*R0 > 0.111791
+   p<0.05 : gap*R0 > 0.246177
+   p<0.04 : gap*R0 > 0.548427
+   p<0.03 : gap*R0 > 0.917131
+   p<1/46 : 1.30844   p<2^-13 : 6.70195   p<1/4097 : 6.00719
+5. total variation: -4log(1-1/70)= 0.0575549 <= .058 ; 1-e^(-.0145)= 0.0143954 ; -4log(1-1/200)= 0.0200502
+6. consequence: 30e^(-12.5)= 0.000111800 < 2^-13 = 0.000122070 < 1/6912 = 0.000144676
+RESULT A OK
+$P -I check_purity_a.py  1.15s user 0.11s system 25% cpu 4.949 total

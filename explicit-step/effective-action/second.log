@@ -1,0 +1,14 @@
+A. V-plaquettes: chord <= delta + 4 r2; first links t <= r1, second links t <= r2
+PASS   delta 0, r2 0, r1 0: D_0 = 2.000, D_2,3 = 8.000, joint g = 1.172 (first links keep 4.000)
+PASS   delta 0.001, r2 0.001, r1 0.001: D_0 = 1.755, D_2,3 = 2.844, joint g = 1.034 (first links keep 3.754)
+PASS   delta 0.005, r2 0.003, r1 0.003: D_0 = 1.239, D_2,3 = 1.641, joint g = 0.7156 (first links keep 3.167)
+PASS   delta 0.005, r2 0.005, r1 0.005: D_0 = 0.7949, D_2,3 = 1.073, joint g = 0.4493 (first links keep 2.627)
+PASS   delta 0.01, r2 0.005, r1 0.005: D_0 = 0.6116, D_2,3 = 1.280, joint g = 0.3405 (first links keep 2.412)
+PASS   delta 0.01, r2 0.006, r1 0.006: D_0 = 0.3132, D_2,3 = 1.086, joint g = 0.1718 (first links keep 1.977)
+PASS (planted, refused)   delta 0.02, r = 0.015
+B. flat field: smallest eigenvalue after integrating the first links: 2.0000 (links of direction 0), 8.0000 (directions 2,3); joint 1.5279
+PASS (planted, refused)   D_0 = 2.2 at the flat field
+PASS   Hessian against a second difference: 3.521911e-03 3.521925e-03
+PASS   random fields at the edge of the region, delta 0.005, r 0.003: S - bound: smallest eigenvalue 0.761 (bound D_0 = 1.239, D_2 = 1.641)
+PASS   random fields at the edge of the region, delta 0.01, r 0.006: S - bound: smallest eigenvalue 1.685 (bound D_0 = 0.313, D_2 = 1.086)
+RESULT OK 3 s

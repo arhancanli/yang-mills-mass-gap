@@ -1,0 +1,7 @@
+1 orders: smallest spread of the sum 0.1515 [(0, 1, 2, 3)]
+2 orders: smallest spread of the sum 0.1656 [(0, 1, 2, 3), (2, 1, 0, 3)]
+3 orders: smallest spread of the sum 0.0689 [(0, 1, 2, 3), (2, 1, 0, 3), (3, 1, 0, 2)]
+4 orders: smallest spread of the sum 0.0687 [(0, 1, 2, 3), (1, 2, 0, 3), (2, 0, 1, 3), (3, 0, 1, 2)]
+5 orders: smallest spread of the sum 0.1376 [(0, 1, 2, 3), (0, 2, 1, 3), (1, 2, 0, 3), (2, 3, 0, 1), (3, 1, 0, 2)]
+6 orders: smallest spread of the sum 0.1378 [(0, 1, 2, 3), (0, 1, 3, 2), (1, 2, 0, 3), (2, 1, 0, 3), (3, 1, 0, 2), (3, 1, 2, 0)]
+one fixed order: 0.1515 per step, so 15.2 after 100 steps

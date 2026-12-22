@@ -1,0 +1,14 @@
+H0(0,0)*G residual at the diagonal -5.5e-12; sum |H0 G~ - 1| = 2.96e-06 (exact integers)
+rate m = 0.00: sum e^(md)|H0^-1| <= 0.7061   (residual 3.0e-06)
+rate m = 0.10: sum e^(md)|H0^-1| <= 0.8733   (residual 1.9e-05)
+rate m = 0.20: sum e^(md)|H0^-1| <= 1.1193   (residual 1.5e-04)
+rate m = 0.30: sum e^(md)|H0^-1| <= 1.5081   (residual 1.3e-03)
+rate m = 0.40: sum e^(md)|H0^-1| <= 2.2084   (residual 1.3e-02)
+rate m = 0.50: sum e^(md)|H0^-1| <= 4.1088   (residual 1.4e-01)
+rate m = 0.60: sum e^(md)|H0^-1| <= inf   (residual 1.5e+00)
+G00 = 0.09983, largest eigenvalue of H0 on the grid 32.000, smallest 4.000
+m = 0.0: entries off the diagonal 18.3588, area sum 11.2805 (comb order (0, 2, 3, 1)) -> kappa_V/delta <= 40.920
+m = 0.1: entries off the diagonal 23.8438, area sum 16.6447 (comb order (0, 2, 3, 1)) -> kappa_V/delta <= 57.133
+m = 0.2: entries off the diagonal 31.9856, area sum 25.9636 (comb order (0, 2, 3, 1)) -> kappa_V/delta <= 83.913
+m = 0.3: entries off the diagonal 44.8642, area sum 43.8265 (comb order (0, 2, 3, 1)) -> kappa_V/delta <= 132.517
+planted: unweighted norm below 0.70 -> REFUSED ; 62 s

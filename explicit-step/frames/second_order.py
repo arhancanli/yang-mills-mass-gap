@@ -51,24 +51,48 @@ def thin(k, q, L, e, n, kk, m, mid=True):
                 pe = np.exp(1j*p[:,e])[:,None,None]; pd = np.exp(1j*p[:,d])[:,None,None]; g = .5*(g+g*pe+fr[...,e]*(1-pd))
             tot = tot+sg*2*(f/L**4)[:,None,None]*g*fl
     return tot
+def dens(r, J, alias):                                      # density w.r.t. dk/(2 pi)^4 of the multi-scale law; alias: shifted by 2 pi n/2^i, n in {-1,0,1}^4
+    wrap = lambda x: abs((x+np.pi)%(2*np.pi)-np.pi); out = 0
+    for s in range(J+1):
+        if not alias: out = out+2.**(4*s)*(wrap(r).max(1) <= np.pi/2**s); continue
+        for i in range(J+1):
+            h = sum((wrap(r-2*np.pi*n/2**i) <= np.pi/2**s) for n in (-1,0,1))/3; out = out+2.**(4*s)*np.prod(h,1)/(J+1)
+    return out/(J+1)
+def draw(rng, N, J, alias):
+    s = rng.integers(0,J+1,N); r = rng.uniform(-np.pi,np.pi,(N,4))/2.**s[:,None]
+    if alias: r = r+2*np.pi*rng.integers(-1,2,(N,4))/2.**rng.integers(0,J+1,N)[:,None]
+    return r
 def sample(rng, N, J, side=None):
+    """pairs (k,q): half independent, half with k+q small modulo the reciprocal lattices of the coarse levels; returns weights for both integrals"""
     if side:
-        n = rng.integers(0, side, (N,4)); n = np.where((n==0).all(1)[:,None], rng.integers(0,side,(N,4)), n); ok = ~(n==0).all(1)
-        return 2*np.pi*n/side, np.where(ok, 1., 0.)*(1-side**-8.)            # measure (1/side^4) sum over non-zero momenta (repeat draw corrected)
-    s = rng.integers(0, J+1, N); k = rng.uniform(-np.pi, np.pi, (N,4))/2.**s[:,None]
-    a = abs(k).max(1); pdf = sum(np.where(a <= np.pi/2**i, 2.**(4*i), 0) for i in range(J+1))/(J+1); return k, 1/pdf
+        n = rng.integers(0, side**4-1, (2,N))+1; f = lambda x: 2*np.pi*np.stack([(x//side**i)%side for i in range(4)],1)/side
+        c = 1-side**-4.; return f(n[0]), f(n[1]), c*c*np.ones(N), c*np.ones(N)
+    k = draw(rng,N,J,False); q = draw(rng,N,J,False); B = rng.random(N) < .6; r = draw(rng,N,J,True); q = np.where(B[:,None], r-k, q)
+    q = (q+np.pi)%(2*np.pi)-np.pi; fk = dens(k,J,False); return k, q, 1/(fk*(.4*dens(q,J,False)+.6*dens(k+q,J,True))), 1/fk
 def run(j, N, e, m, rng, side=None, scales=False, only='all'):
-    k, wk = sample(rng, N, j+1, side); q, wq = sample(rng, N, j+1, side)
-    G = lambda p: 1/np.maximum((4*np.sin(p/2)**2).sum(1),1e-30); wt = wk*wq*G(k)*G(q); w = Waves(k,q); psi = plaq(w,e,m); recs = []
+    k, q, wkq, wk = sample(rng, N, j, side)
+    G = lambda p: 1/np.maximum((4*np.sin(p/2)**2).sum(1),1e-30); wt = wkq*G(k)*G(q); w = Waves(k,q); psi = plaq(w,e,m); recs = []
     o = [d for d in range(4) if d not in (e,m)]
     for i in range(j):
         for D in range(4): psi = step(w, D, psi, e, m)
         v = plaq(w,e,m); recs.append(v)
     L = 2**j; Qav = v[2]-psi[2]; Qth = v[2]-thin(k,q,L,e,o[0],o[1],m)
     f = lambda Q: 3*(abs(Q)**2).sum((1,2))*wt
-    v1 = 3*0+((abs(v[0])**2).sum((1,2))*wk*G(k))             # b x variance per colour
+    v1 = ((abs(v[0])**2).sum((1,2))*wk*G(k))             # b x variance per colour
     r = [f(Qav), f(Qth), v1]; return [(x.mean(), x.std()/np.sqrt(N)) for x in r]
-if __name__ == '__main__':
+def slope(J, N, e, m, rng):                                  # averaged frames only, the same samples for every number of steps
+    k, q, wkq, wk = sample(rng, N, J); G = lambda p: 1/np.maximum((4*np.sin(p/2)**2).sum(1),1e-30); wt = 3*wkq*G(k)*G(q); w = Waves(k,q); psi = plaq(w,e,m); out = []
+    for i in range(J):
+        for D in range(4): psi = step(w, D, psi, e, m)
+        Q = plaq(w,e,m)[2]-psi[2]; out.append((abs(Q)**2).sum((1,2))*wt)
+    return np.array(out)
+if __name__ == '__main__' and len(sys.argv) > 2:
+    rng = np.random.default_rng(int(sys.argv[2])); t0 = time.time(); print('averaged frames, common samples: b^2 E|Q|^2 after j = 1..5 steps')
+    for (e,m) in ((3,0),(1,0),(3,2)):
+        X = np.concatenate([slope(5, 5000, e, m, rng) for _ in range(int(sys.argv[1])//5000)], 1); n = X.shape[1]
+        print('  plane (%d,%d): ' % (e,m)+', '.join('%.3f +- %.3f' % (x.mean(), x.std()/n**.5) for x in X)+'; increments '+', '.join('%.3f +- %.3f' % (d.mean(), d.std()/n**.5) for d in np.diff(X,axis=0)), flush=True)
+    print('time %.0f s' % (time.time()-t0))
+elif __name__ == '__main__':
     t0 = time.time(); rng = np.random.default_rng(5)
     # invariance test: a pure gauge change must rotate V and Psi in the same way, so Q does not change when a gradient is added to one wave
     k = rng.uniform(-2,2,(50,4)); q = rng.uniform(-2,2,(50,4)); L = 4
@@ -93,9 +117,9 @@ if __name__ == '__main__':
     print('b^2 E|Q|^2 (sum of three components), infinite lattice; b x variance of the flux per colour')
     for (e,m) in ((3,0),(1,0),(3,2)):
         for j in range(1,6):
-            R = [run(j, N//4, e, m, rng) for _ in range(4)]; M = [np.mean([r[i][0] for r in R]) for i in range(3)]; S = [np.sqrt(sum(r[i][1]**2 for r in R))/4 for i in range(3)]
+            R = [run(j, N//8, e, m, rng) for _ in range(8)]; M = [np.mean([r[i][0] for r in R]) for i in range(3)]; S = [np.sqrt(sum(r[i][1]**2 for r in R))/8 for i in range(3)]
             print('  plane (%d,%d) j=%d: averaged frames %.4f +- %.4f; thin frames %.3f +- %.3f; variance %.4f +- %.4f' % (e,m,j,M[0],S[0],M[1],S[1],M[2],S[2]), flush=True)
     for j in (1,2):
-        R = [run(j, N//4, 3, 0, rng, side=8) for _ in range(4)]; M = [np.mean([r[i][0] for r in R]) for i in range(3)]; S = [np.sqrt(sum(r[i][1]**2 for r in R))/4 for i in range(3)]
+        R = [run(j, N//8, 3, 0, rng, side=8) for _ in range(8)]; M = [np.mean([r[i][0] for r in R]) for i in range(3)]; S = [np.sqrt(sum(r[i][1]**2 for r in R))/8 for i in range(3)]
         print('  8^4, plane (3,0) j=%d: averaged frames %.4f +- %.4f; thin %.3f +- %.3f; variance %.4f +- %.4f' % (j,M[0],S[0],M[1],S[1],M[2],S[2]), flush=True)
     print('time %.0f s' % (time.time()-t0))

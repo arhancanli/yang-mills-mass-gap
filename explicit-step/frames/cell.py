@@ -74,21 +74,21 @@ class Cell:
                     newW = .5*(s.W+s.sh(s.W,D,k))
         s.Dev = [(s.Dev[q]+s.sh(s.Dev[q],D,k) if q == D else s.Dev[q]+.5*Aold[ix(D,q)])*SAFE for q in range(4)]
         s.A, s.R, s.W = new, newR*SAFE, newW; s.sp[D] *= 2
-def exponent(C, b, th, lam, parts=False, cost=1.0):
-    """log of the Chernoff bound on the event that all c_p <= d."""
+def exponent(C, b, th, lam, chi=.5, parts=False, cost=1.0):
+    """log of the Chernoff bound on the event that all c_p <= d; of 2 lam R_p at most chi b goes into the exponential moment, the rest is paid with c_p <= d"""
     R, W = C.R, C.W; sel = W > 0; w = W[sel]; ln = C.len[sel]
-    eps = 1.65*ln/b                                          # frame clouds: 4 x 0.41 E tau, E tau <= phi/(b sin phi), phi <= 0.1
-    kap = np.sqrt(2/b); nu = 2*lam*R*(1+lam*w.max()/(.1*b)); # last factor: centre of the bridge against Umid
-    add = lam*w*eps; n1 = nu[C.t].copy(); n1[sel] += add/kap; nu[C.t] = n1
-    if not np.isfinite(nu).all() or nu.max() >= .9*b: return np.inf
+    eps = 2.01*ln/b                                          # frame clouds: 4 x (E tau)/2, E tau <= phi/(b sin phi), phi <= 0.1
+    kap = np.sqrt(2/b); full = 2*lam*R*(1+lam*w.max()/((1-chi)*b))   # last factor: centre of the bridge against Umid
+    add = lam*w*eps; n1 = full[C.t].copy(); n1[sel] += add/kap; full[C.t] = n1
+    nu = np.minimum(full, chi*b); rest = .5*(full-nu).sum()*C.d**2
     nl = b-nu[C.t][sel]; s = lam*w/nl
     if s.max() > .5: return np.inf
     g = (nl*(1-np.sqrt(1-s**2))).sum(); x = lam*2*np.sin(th/2)
     fr = .5*(add*kap).sum(); noise = -1.5*np.log1p(-nu/b).sum(); lead = -(x-np.log(2*x)+np.log1p(-np.exp(-2*x)))
-    t = lead+cost*g+fr+noise
-    return (t, lead, g, fr, noise) if parts else t
+    t = lead+cost*g+fr+noise+rest
+    return (t, lead, g, fr, noise, rest) if parts else t
 def best(C, b, th, cost=1.0):
-    s2 = (C.W**2).sum(); return min((exponent(C,b,th,f*b*th/s2,cost=cost), f*b*th/s2) for f in np.linspace(.1,1.3,49))
+    s2 = (C.W**2).sum(); return min((exponent(C,b,th,f*b*th/s2,chi,cost=cost), f*b*th/s2, chi) for f in np.linspace(.1,1.1,26) for chi in (.02,.08,.25,.5))
 def nplaq(C): return int((C.A[C.t]+C.R > 0).sum())           # plaquettes that occur in the bound
 def tailA(b, d):                                             # Theorem A: P(c_p >= d) <= min e^(-nu d^2/2) (b/(b-nu))^(3/2)
     x = b*d*d/2; return (x/1.5)**1.5*np.exp(1.5-x) if x > 1.5 else 1.
@@ -98,7 +98,7 @@ def cell(j, e, m, d, quad=1.0):
     if key not in CACHE: CACHE[key] = Cell(j,e,m,d,quad=quad)
     return CACHE[key]
 def total(j, e, m, b, th, d, cost=1.0, quad=1.0):
-    C = cell(j,e,m,d,quad); t, lam = best(C,b,th,cost); return np.exp(min(t,50))+nplaq(C)*tailA(b,d), lam, C
+    C = cell(j,e,m,d,quad); t, lam, chi = best(C,b,th,cost); return np.exp(min(t,50))+nplaq(C)*tailA(b,d), lam, C
 if __name__ == '__main__':
     import time
     for j in (1,2,3):

@@ -1,0 +1,27 @@
+tori: S3 2x1x1: 7776 configurations, 6 plaquettes, Q8 2x1x1: 32768 configurations, 6 plaquettes, S3 2x2x1: 10077696 configurations, 12 plaquettes, S4 1x1x1: 13824 configurations, 3 plaquettes, A5 1x1x1: 216000 configurations, 3 plaquettes, S4 2x1x1: 7962624 configurations, 6 plaquettes, S3 1x1x1x1: 1296 configurations, 6 plaquettes, S3 3x1x1: 279936 configurations, 9 plaquettes, S3 2x1x1x1: 279936 configurations, 12 plaquettes
+ok    Theorem 1, S3 on 2x1x1: largest Z[w]/(prod C_p Z[kappa]) = 0.8501; Corollary 1: largest Z(cut)/Z = 1.0000
+ok    Theorem 1, Q8 on 2x1x1: largest Z[w]/(prod C_p Z[kappa]) = 0.7352; Corollary 1: largest Z(cut)/Z = 1.0000
+ok    Theorem 1, S3 on 2x2x1: largest Z[w]/(prod C_p Z[kappa]) = 0.6336; Corollary 1: largest Z(cut)/Z = 0.9997
+ok    Theorem 1, S4 on 1x1x1: largest Z[w]/(prod C_p Z[kappa]) = 0.8644; Corollary 1: largest Z(cut)/Z = 1.0000
+ok    Theorem 1, A5 on 1x1x1: largest Z[w]/(prod C_p Z[kappa]) = 0.7694; Corollary 1: largest Z(cut)/Z = 1.0000
+ok    Theorem 1, S4 on 2x1x1: largest Z[w]/(prod C_p Z[kappa]) = 0.6566; Corollary 1: largest Z(cut)/Z = 1.0000
+ok    Theorem 1, S3 on 1x1x1x1: largest Z[w]/(prod C_p Z[kappa]) = 0.9052; Corollary 1: largest Z(cut)/Z = 1.0000
+ok    Theorem 1, S3 on 3x1x1: largest Z[w]/(prod C_p Z[kappa]) = 0.7803; Corollary 1: largest Z(cut)/Z = 0.9958
+ok    Theorem 1, S3 on 2x1x1x1: largest Z[w]/(prod C_p Z[kappa]) = 0.7997; Corollary 1: largest Z(cut)/Z = 0.9703
+ok    [planted, must be refused] constant = ratio at the trivial representation: violated 146 times
+ok    [planted, must be refused] Corollary 1 without positive type (S3, 3x1x1, one time step cut): exact ratio Z(cut)/Z = 46.854
+ok    S3: Z/zeta^plaquettes increases with b, so E e^(-nu S) >= prod zeta(b+nu)/zeta(b)
+ok    [planted, must be refused] E e^(-S) <= prod zeta(b+1)/zeta(b) at b = 2: ratio 3.886
+      position-dependent weights, S3 on 2x1x1: smallest normalised coefficient of one plaquette against the rest: 0.00e+00
+      position-dependent weights, Q8 on 2x1x1: smallest normalised coefficient of one plaquette against the rest: 0.00e+00
+      position-dependent weights, S3 on 2x2x1: smallest normalised coefficient of one plaquette against the rest: 0.00e+00
+      position-dependent weights, S4 on 1x1x1: smallest normalised coefficient of one plaquette against the rest: 1.11e-01
+      position-dependent weights, A5 on 1x1x1: smallest normalised coefficient of one plaquette against the rest: 4.00e-02
+      position-dependent weights, S4 on 2x1x1: smallest normalised coefficient of one plaquette against the rest: -2.28e-18
+      position-dependent weights, S3 on 1x1x1x1: smallest normalised coefficient of one plaquette against the rest: 2.50e-01
+      position-dependent weights, S3 on 3x1x1: smallest normalised coefficient of one plaquette against the rest: 0.00e+00
+      position-dependent weights, S3 on 2x1x1x1: smallest normalised coefficient of one plaquette against the rest: 0.00e+00
+ok    Proposition 2 (1 + t <= [zeta e^(b sbar)]^(-2)): 16 cases, largest log ratio 0.776
+ok    rectangle means W(0..4) = [1.     0.9509 0.9126 0.8839 0.8639]: log-convex, 1 - W(k) <= k(1 - W(1))
+ok    [planted, must be refused] 1 - W(3) <= 1.2 (1 - W(1)): 2.363
+RESULT OK  59 s

@@ -12,10 +12,8 @@
    tau=0.1 phi=0.3: 0.962701503 0.962701503
    tau=0.5 phi=1.0: 0.811112139 0.811112139
    tau=2.0 phi=0.7: 0.377105566 0.377105566
-3. CERTIFIED: 1 - E z <= 0.41 tau for 0 < phi <= 0.2 and all tau > 0
-   tau in [0.25, 2.6]: False (343 boxes)
-Traceback (most recent call last):
-  File "./explicit-step/frames/bridge.py", line 44, in <module>
-    r = certify('0.25','2.6','0.41'); print('   tau in [0.25, 2.6]: %s (%d boxes)' % r); assert r[0]
-                                                                                                ~^^^
-AssertionError
+3. CERTIFIED on [0.25, 2]: 1 - E z <= tau/2 for 0 < phi <= 0.1 (then for all tau > 0, see the two lines after it)
+   tau in [0.25, 2]: True (1922 boxes)
+   [planted] 0.36 tau on [0.25, 0.5]: refused
+   tau >= 2: E z >= 0 is enough. Numerator terms: u = 1/2 vanishes, 3/2 <= u <= 15 positive, the rest below e^(-225); min E z on a grid = 0.0000
+   tau <= 0.25: leading image gives 1 - E z <= tau/8 + (tau/(2 phi)) tan(phi/2) <= 0.376 tau, other images below e^(-60); largest (1 - E z)/tau on a grid = 0.3751

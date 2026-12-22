@@ -1,0 +1,10 @@
+1. 2D SU(2): f(theta)-f(0) - 2b(1-cos(theta/2)) against the one-loop term; [difference] x b
+  theta 0.2: one loop -0.003542; exact minus classical -0.003487 -0.003515 -0.003529 -0.003536  remainder x b: 0.0011 0.0011 0.0011 0.0011 PASS
+  theta 0.6: one loop -0.032385; exact minus classical -0.031875 -0.032137 -0.032263 -0.032324  remainder x b: 0.0102 0.0099 0.0097 0.0097 PASS
+  theta 1.0: one loop -0.092944; exact minus classical -0.091476 -0.092234 -0.092595 -0.092771  remainder x b: 0.0294 0.0284 0.0279 0.0277 PASS
+  coefficient of theta^2/2 as theta -> 0: -0.176777 = -1/(4 sqrt 2) = -0.176777; planted -0.25: REFUSED
+2. nested.py, 2D, momentum 2 pi/64: -0.17708 PASS
+3. U(1), Wilson action: additive shift of b after n complete steps (total after infinitely many: -1/4, the mean plaquette)
+  n = 1: 01: -0.23486  02: -0.23486  03: -0.23486  12: -0.23486  13: -0.23486  23: -0.23486
+  n = 2: 23: -0.24967  01: -0.24967
+RESULT OK 104 s
