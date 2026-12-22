@@ -179,3 +179,11 @@ and replace "Nothing about the continuum is in Lean." by:
 - Next: a fresh referee for sections 1 to 3 and 5; a referee for the logarithmic-time test; a person to read version 5, Section 13.3.
 
 Files: check_purity_a.py and .log (ball arithmetic), check_purity_b.py and .log (decimal arithmetic with outward slack; tests). Run with `python3 -I`; they need python-flint and numpy. Both end with RESULT ... OK.
+
+## Revision 1 (23 Dec 2026, coordinator, after referee1/REPORT.md). This replaces the earlier text where they differ.
+Referee 1 (internal AI, own program): no error in Theorem 1 (threshold 0.058, all shapes with sides >= 2L), the table of section 1.3, Corollary 2, Theorem 3 (gap 0.035/R_0 and 1.30/R_0, relative to the construction and to the paper's steps 2 and 3) and Theorem 4 (total variation 1/70). Exact texts are in the report. Changes:
+1. **Every L is proved:** L >= 64 by monotone conditions, L = 1 to 63 by two programs at all sizes. New: 0.058 suffices already from L = 17 (two programs; the gap constant 0.01/L there by one).
+2. **theta = pi:** 1/46 need not be kept. Theorem 1 applied to Z(2t;2v) gives 0.058 for even L >= 512, on even sides.
+3. **Section 5, false remark:** a bound uniform in the cutoff for the information exists: I <= entropy of the weights <= 2 log Z(L/2;w) - log Z(L;w) (SYLforge, Lemma 5). The overlap form with the marginals is also in their text.
+4. **Section 7:** "the inequality is open in all of them" is false for OpenAI's one- and two-dimensional models, where it is proved. Credit also SYLforge's conditional continuum step (their Section 6) and Rajabu, 12 Dec (same ratio at strong coupling, second-hand).
+5. If the paper adopts 0.058 in hypothesis (a), then Theorem 3.0, Lemma 3.1, steps 1 and 5, Form 1 and Remark 3.3 change too.

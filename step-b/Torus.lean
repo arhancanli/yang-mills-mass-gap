@@ -75,15 +75,16 @@ lemma variance_split {P : ι → ℝ} {a : ι → ℂ} {o : ι} (P0 : ∀ i, 0 �
     have h2 : HasSum (fun i => P i * ‖μ‖ ^ 2) ((1 + κ) * ‖μ‖ ^ 2) := by
       have h := hP.hasSum.mul_right (‖μ‖ ^ 2); rwa [hκ] at h
     have h3 := (ha.hasSum.sub (h1.mul_left 2)).add h2
-    convert h3 using 1
-    · funext i
-      have e1 : ‖a i - μ‖ ^ 2 = ‖a i‖ ^ 2 - 2 * (conj μ * a i).re + ‖μ‖ ^ 2 := by
+    have hv : (∑' i, P i * ‖a i‖ ^ 2) - (1 + κ) * ‖μ‖ ^ 2
+        = (∑' i, P i * ‖a i‖ ^ 2) - 2 * ((1 + κ) * ‖μ‖ ^ 2) + (1 + κ) * ‖μ‖ ^ 2 := by ring
+    rw [hv]
+    refine h3.congr_fun fun i => ?_
+    · have e1 : ‖a i - μ‖ ^ 2 = ‖a i‖ ^ 2 - 2 * (conj μ * a i).re + ‖μ‖ ^ 2 := by
         rw [Complex.sq_norm, Complex.sq_norm, Complex.sq_norm, Complex.normSq_sub]
         rw [mul_comm (a i) (conj μ)]; ring
       have e2 : (conj μ * ((P i : ℂ) * a i)).re = P i * (conj μ * a i).re := by
         rw [mul_left_comm, Complex.re_ofReal_mul]
       rw [e1, e2]; ring
-    · ring
   -- split off the index `o`
   have hoff : ‖a o - μ‖ ^ 2 ≤ κ * ((∑' i, P i * ‖a i - μ‖ ^ 2) - ‖a o - μ‖ ^ 2) := by
     set b : ι → ℂ := fun i => a i - μ with hb
@@ -128,8 +129,8 @@ lemma variance_split {P : ι → ℝ} {a : ι → ℂ} {o : ι} (P0 : ∀ i, 0 �
       · rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (P0 i), ← mul_assoc,
           Real.mul_self_sqrt (P0 i)]
     have h2 : ‖b o‖ ≤ √κ * √((∑' i, P i * ‖b i‖ ^ 2) - ‖b o‖ ^ 2) := by
-      rw [k3, norm_neg, ← k3]
-      refine (norm_tsum_le_tsum_norm ?_).trans ?_
+      have k4 : ‖b o‖ = ‖∑' i, (if i = o then 0 else (P i : ℂ) * b i)‖ := by rw [k3, norm_neg]
+      refine (le_of_eq k4).trans ((norm_tsum_le_tsum_norm ?_).trans ?_)
       · simpa only [hn] using h.1
       · simpa only [hn] using h.2
     have h3 : 0 ≤ (∑' i, P i * ‖b i‖ ^ 2) - ‖b o‖ ^ 2 := by
@@ -342,7 +343,7 @@ theorem lemmaB {X Y : ι → ι → ℂ} (hX : HS X) (hY : HS Y) {ρ : ℝ}
           = L.r k ^ (s - s₁) * (L.r k ^ s₁ * (‖X k o‖ * ‖Y k o‖)) := by rw [h1]; ring
         _ ≤ ρ ^ (s - s₁) * (L.r k ^ s₁ * (‖X k o‖ * ‖Y k o‖)) :=
             mul_le_mul_of_nonneg_right h2 (mul_nonneg (hr0 _ _) (by positivity))
-        _ = _ := by rw [← h3]; ring
+        _ = _ := by linear_combination (-(ρ ^ (s - s₁) * (‖X k o‖ * ‖Y k o‖))) * h3
   have hsum := hcs.1.mul_left (ρ ^ (s - s₁))
   -- the full sum converges
   have hfull : Summable fun k => conj (X k o) * ((L.r k ^ s : ℝ) : ℂ) * Y k o := by
@@ -368,8 +369,9 @@ theorem lemmaB {X Y : ι → ι → ℂ} (hX : HS X) (hY : HS Y) {ρ : ℝ}
     have hz : ∀ X, (fun k => g X k ^ 2) = fun _ => 0 := fun X => by
       funext k; rw [g2, if_pos (hno k)]
     have hz' : ∀ k, g X k * g Y k = 0 := fun k => by simp [g, hno k]
-    rw [← gv hX, ← gv hY, hz X, hz Y]
-    simp [hz']
+    have hl : ∑' k, g X k * g Y k = 0 := by simp only [hz', tsum_zero]
+    rw [← gv hX, ← gv hY, hz X, hz Y, hl]
+    simp only [tsum_zero, Real.sqrt_zero, mul_zero, le_refl]
 
 end Levels
 

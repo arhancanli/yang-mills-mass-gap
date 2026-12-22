@@ -4,5 +4,6 @@ comparison lemma, three cubes at one link (15 plaquettes), t=0.351 pi=0.250: 40 
 comparison lemma, chain of three cubes (16 plaquettes), t=0.351 pi=0.077: 33 merged polymers, P=0.00375, smallest mu/bound 1.4012 at |H|=6 |I|=0 (without the site costs 0.9944)
 comparison lemma, chain of three cubes (16 plaquettes), t=0.500 pi=0.077: 33 merged polymers, P=0.03095, smallest mu/bound 4.4422 at |H|=0 |I|=6 (without the site costs 0.9532)
 comparison lemma, chain of three cubes (16 plaquettes), t=0.351 pi=0.250: 33 merged polymers, P=0.00375, smallest mu/bound 555.2343 at |H|=0 |I|=6 (without the site costs 0.9924)
+joining sets: 2875 intervals in 300 random hypergraphs, 0 wrong
 covering inequality W(Z_2n) <= W(Z_n)^2: 44 cases, 0 violations, largest ratio 0.235341
 cube: int prod |f| = 5.3763e-04, site bound (8 sites) 5.8115e-04; signed 9.69e-05, exact 9.38e-05

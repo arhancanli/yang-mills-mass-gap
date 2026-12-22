@@ -147,3 +147,6 @@ Referee 1: no error in the proofs of Theorems 1 to 5 or in the formula and the "
 3. "Any coupling of two fields" is false as worded. Valid: two torus fields with slice 0 fixed to independent values x, x', each keeping its own conditional law. Couplings of vacuum chains do not bound beta.
 4. Theorem 2 (a): "the best J~ is M" is false (M has another marginal); repaired in the report. The reduction to trial vacua stands.
 5. (FL) stays a hypothesis; "Shannon from (FL)" is not certified. 6. Window uniformity in (K) is automatic for M >= C' s_K, so one coupling on the S* trajectory is enough: (K') in the report.
+
+## Revision 2 (23 Dec 2026, coordinator, after ../prior-art/overlap/referee1/REPORT.md)
+The remark that no bound uniform in the cutoff is proved for the information between two slices is wrong: SYLforge ("An information test on one Wilson torus", 13 Dec 2026, Lemma 5) gives I <= entropy of the transfer weights <= 2 log Z(L/2;w) - log Z(L;w). Their threshold for the mutual information is 0.029; the total-variation threshold improves from 1/200 to 1/70 (../prior-art/overlap/OVERLAP.md, Theorem 4).

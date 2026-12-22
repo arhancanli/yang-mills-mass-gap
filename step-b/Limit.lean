@@ -127,7 +127,7 @@ theorem decay_of_torus_bounds {S : W →ₗ[ℂ] ℂ} (hS : T.OSState S)
     obtain ⟨d, hd⟩ := bound F hF H hH t htD ht0
     -- the filter of the iterated limit along good cutoffs
     let l : Filter (ℕ × ℕ) := (atTop.curry atTop) ⊓ 𝓟 {x | x.2 ∈ good x.1}
-    haveI hl : l.NeBot := by
+    have hl : l.NeBot := by
       refine Filter.inf_principal_neBot_iff.mpr fun U hU => ?_
       have h1 : ∀ᶠ j in atTop, ∀ᶠ N in atTop, (j, N) ∈ U := eventually_curry_iff.mp hU
       obtain ⟨j, hj, hg⟩ := (h1.and hgood).exists

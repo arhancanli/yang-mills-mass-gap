@@ -18,7 +18,7 @@ PROVED = proof written here or checked line by line. CHECKED = computed. READ = 
 **E1. "In all of them the box inequality is open" is false (section 7, PAPER and README).** The list includes OpenAI's manuscripts on the Haldane gap and on the two-dimensional O(4) model. There the initial inequality is part of what is proved, and our own paper uses the O(4) case as an example where form 2 holds (section 9). For the spin chain I rely on the related-work page of da Silva Junior ("a uniform spectral gap from two initial purities"); I did not open the manuscript. Misumi's theorem has no box inequality at all. Exact text in 5.1 and 5.4.
 
 **E2. Two statements on the information test are wrong (section 5, last paragraph; section 6, row "Test on two slices").**
-(a) *"for the information no bound uniform in the cutoff is proved"* is false. The SYLforge draft, Lemma 3 (Section 5 there), has the upper bound I <= -sum p_j log p_j. It is the known bound of the accessible information of a pure state by its entropy. With it, for even L, PROVED:
+(a) *"for the information no bound uniform in the cutoff is proved"* is false. The SYLforge draft, Lemma 5 (Section 5 there), has the upper bound I <= -sum p_j log p_j. It is the known bound of the accessible information of a pure state by its entropy. With it, for even L (first step: Holevo's theorem, quoted; second step: proved here):
 
     I(L;w)  <=  -sum p_j log p_j  <=  2 log Z(L/2;w) - log Z(L;w)  =  p(L/2;w).
 
@@ -89,7 +89,7 @@ What is true in 1.1: the proof *as written* uses odd times, and there step 1 can
 In the first bullet: "m_* = 0.035/R_0" in place of "m_* = 0.01/R_0".
 
 **4.7, section 5.** Theorem 4: write "(i), for the product of the marginals, is contained in the proof of (ii) in SYLforge's draft." Replace the last sentence of the section by:
-> All three have bounds without cutoff. For the information this is SYLforge's Lemma 3: I <= -sum p_j log p_j, hence I <= 2 log Z(L/2;w) - log Z(L;w), the box number at half the time side. What we have proved only for log(1+S) is that it converges when the cutoff is removed (INFORMATION.md, Theorem 3).
+> All three have bounds without cutoff. For the information this is SYLforge's Lemma 5: I <= -sum p_j log p_j, hence I <= 2 log Z(L/2;w) - log Z(L;w), the box number at half the time side. What we have proved only for log(1+S) is that it converges when the cutoff is removed (INFORMATION.md, Theorem 3).
 
 **4.8, section 6.** Row "Test on two slices", second column: "BH Proposition 123, Theorem 63. SY: information 0.029, and in its proof the overlap with the product of the marginals". Third column: "The overlap with any product law, total variation 1/70, and the limit of log(1+S) without cutoff". Row "Passage to the fields", add: "SY, one-box draft, Section 6: conditional, common gap in all phases". Row "Strong coupling", add: "Rajabu, 12 December: our ratio below 0.022 for b <= 0.45 and time side >= 460 (second-hand)".
 In section 3, bullet on the logarithmic-time test, add: "Its conclusion is a common gap in every phase; it does not say that there is one phase."
@@ -148,4 +148,4 @@ check_referee.py, output check_referee.log, 45 s, run with `python3 -I` (needs n
 
 ## 7. Scope
 
-Not checked: the construction; steps 2 and 3 of the paper; Theorem V; the proofs in any outside source. READ in our copies of the sources: SYLforge one-box draft, Theorems 1, 2, Lemma 3, Section 6; logarithmic-time draft, Theorem 1; "Six tori", main theorems; Sussman and Alpoege, box definition and the theorems on one label and on one cutoff; da Silva Junior, documentation and the Lean statements of the bridge, the purity theorem and the single phase. Not opened by me: the works of Bhattacharjee et al. (only their repository page), Grover, Maloney, Remondiere, rStation, Rajabu, Yan, Misumi and OpenAI's low-dimensional manuscripts. For these I compared the text only with the lane's notes.
+Not checked: the construction; steps 2 and 3 of the paper; Theorem V; the proofs in any outside source. READ in our copies of the sources: SYLforge one-box draft, Theorems 1, 2, Lemma 5, Section 6; logarithmic-time draft, Theorem 1; "Six tori", main theorems; Sussman and Alpoege, box definition and the theorems on one label and on one cutoff; da Silva Junior, documentation and the Lean statements of the bridge, the purity theorem and the single phase. Not opened by me: the works of Bhattacharjee et al. (only their repository page), Grover, Maloney, Remondiere, rStation, Rajabu, Yan, Misumi and OpenAI's low-dimensional manuscripts. For these I compared the text only with the lane's notes.
