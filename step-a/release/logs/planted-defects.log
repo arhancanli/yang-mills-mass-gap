@@ -1,0 +1,35 @@
+clean                    word test on   exit 0  as-expected   RESULT OK: 3 files; all declarations use propext, Classical.choice, Quot.sound only
+recursive_function       word test on   exit 0  as-expected   RESULT OK: 3 files; all declarations use propext, Classical.choice, Quot.sound only
+no_print_line            word test on   exit 0  as-expected   RESULT OK: 3 files; all declarations use propext, Classical.choice, Quot.sound only
+wrong_proof_imported     word test on   exit 1  as-expected   RESULT FAIL: lake build (see check.log)
+wrong_proof_main         word test on   exit 1  as-expected   RESULT FAIL: lake build (see check.log)
+file_missing             word test on   exit 1  as-expected   RESULT FAIL: lake build (see check.log)
+sorry_used               word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:1:theorem Stub.base : 1 + 1 = 2 := sorry
+sorry_used               word test off  exit 1  as-expected   RESULT FAIL: a file has an unfinished proof (see check.log)
+sorry_unused             word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:3:theorem Stub.other : 2 + 2 = 4 := sorry
+sorry_unused             word test off  exit 1  as-expected   RESULT FAIL: a file has an unfinished proof (see check.log)
+sorry_on_print_line      word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:4:theorem Stub.x : 1 = 2 := sorry #print axioms Stub.x
+sorry_on_print_line      word test off  exit 1  as-expected   RESULT FAIL: a file has an unfinished proof (see check.log)
+sorry_by_tactic          word test on   exit 1  as-expected   RESULT FAIL: a file has an unfinished proof (see check.log)
+sorry_silent             word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:1:set_option warn.sorry false
+sorry_silent             word test off  exit 1  as-expected   RESULT FAIL: axiom check
+sorry_file_not_imported  word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Extra.lean:1:set_option warn.sorry false
+sorry_file_not_imported  word test off  exit 1  as-expected   RESULT FAIL: axiom check
+axiom_unused             word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:4:axiom Stub.x : 1 = 2
+axiom_unused             word test off  exit 1  as-expected   RESULT FAIL: axiom check
+axiom_used               word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:1:axiom Stub.x : 1 + 1 = 2
+axiom_used               word test off  exit 1  as-expected   RESULT FAIL: axiom check
+axiom_by_program         word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:6:run_cmd liftCoreM <| addDecl <| .axiomDecl { name := `Stub.x, levelP
+axiom_by_program         word test off  exit 1  as-expected   RESULT FAIL: axiom check
+native_decide            word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:3:theorem Stub.other : 2 + 2 = 4 := by native_decide
+native_decide            word test off  exit 1  as-expected   RESULT FAIL: axiom check
+theorem_missing          word test on   exit 1  as-expected   RESULT FAIL: axiom check
+theorem_is_axiom         word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Main.lean:12:axiom QV.LatticeGauge.gap_SU2 : 1 + 1 = 2
+theorem_is_axiom         word test off  exit 1  as-expected   RESULT FAIL: axiom check
+forged_output            word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:1:set_option warn.sorry false
+forged_output            word test off  exit 1  as-expected   RESULT FAIL: axiom check
+kernel_off               word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Base.lean:4:set_option debug.skipKernelTC true in
+kernel_off               word test off  exit 1  as-expected   RESULT FAIL: leanchecker: exit 1 on LatticeGap.Base (see check.log)
+root_not_empty           word test on   exit 1  as-expected   RESULT FAIL: LatticeGap.lean may only have import lines
+planted_accepted         word test on   exit 1  as-expected   RESULT FAIL: planted variants (errors before: 0, in planted_rate: 2, in planted_size: 0)
+RESULT OK: 34 runs, all as expected

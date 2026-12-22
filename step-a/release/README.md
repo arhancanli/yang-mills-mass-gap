@@ -25,15 +25,23 @@ Install [elan](https://github.com/leanprover/elan), then run in this folder:
 The last line is `RESULT OK` or `RESULT FAIL`, and the exit code is 0 only for OK. The full output is in `check.log`.
 
 - **Versions.** Lean 4.33.1 and Mathlib v4.33.1. `lake-manifest.json` pins the revision of every dependency.
-- **Disk.** About 8 GB for Mathlib and its cache.
-- **Time.** @@TIME@@
-- **Memory.** Each file imports all of Mathlib. If memory is short, set `LEAN_NUM_THREADS=2`; at most two files are then compiled at once.
+- **Disk.** About 8 GB for Mathlib and its cache, and 2.7 GB for Lean itself.
+- **Time.** 36 minutes in our run, without the download: 27 for the build, 2 for the axioms, 7 for the kernel. That was with two threads at low priority on a computer busy with other work. We have not timed it on an idle one.
+- **Memory.** Each file imports all of Mathlib, and one process can show up to 4.5 GB, most of it Mathlib files mapped from disk. If memory is short, set `LEAN_NUM_THREADS=2`; at most two files are then compiled at once.
 - `./check.sh --no-cache` skips the download if the compiled Mathlib is already in `.lake/packages`.
 - `test/test_check.sh` tests the check itself. It plants one defect at a time in a tiny project (a `sorry` in several disguises, a new axiom, a lost theorem, forged output lines, a proof hidden from the kernel, and others) and runs the same script. It needs only Lean.
 
 **What the check cannot tell you.** `leanchecker` uses Lean's own kernel, so it is not an independent implementation. It detects declarations that reached the compiled files without passing the kernel. No program can check that the definitions mean what the text says: for that, read the next section.
 
-@@TESTED@@
+### What we tested
+
+On one computer (macOS, Apple silicon), 22 December 2026:
+
+- **The whole check, from an empty build folder: `RESULT OK`** (`logs/full-check.log`). The compiled Mathlib of the pinned revision was already unpacked. The cache tool found it up to date.
+- **The download, in an empty folder.** Lake cloned all dependencies at the pinned revisions, and the cache tool downloaded Mathlib's files (0.4 GB). One file failed on the first try and came on the second, so `check.sh` tries up to three times. Only a small part was unpacked there, 70 modules.
+- **The planted defects: 34 runs, all as expected** (`logs/planted-defects.log`).
+
+Not tested: unpacking all of Mathlib in a fresh clone and building on it there, Linux, Windows, and any other computer.
 
 ## Definitions to read
 
@@ -133,4 +141,4 @@ Write b for beta and P(T;b) for the number tested at L = T (`boxNumber`). The bo
 | `SUN.lean` | SU(N) is a compact second countable group; its Haar measure |
 | `YMBox.lean` | an earlier version of the criterion, with threshold 1/4096; `Wilson.lean` uses it |
 
-`scripts/CheckAxioms.lean` and `test/` belong to the check.
+`scripts/CheckAxioms.lean` and `test/` belong to the check, `logs/` holds the output of our runs.

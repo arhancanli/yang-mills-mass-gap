@@ -37,6 +37,8 @@ Everything about the continuum is relative to the construction in OpenAI, "Conti
 
 ## Lean
 
+**To check the Lean part yourself: `step-a/release/`, one command (`./check.sh`), Lean 4.33.1 with a pinned Mathlib; no local setup is assumed.** A full check from an empty build folder passed on 22 December. What was not tested (Linux, other computers, a completely fresh unpacking of Mathlib) is listed in its README. The other folders under `step-a/` are the working copies.
+
 Lean 4.33.1 with Mathlib. The files were compiled inside an existing project with a compiled Mathlib; `step-a/final/check_all.sh` compiles all eleven files of the final theorem from a clean folder and checks the axioms; its log is `check_all.log`. In Lean the test itself is proved only for beta <= 1/8832. Axioms used: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Not included

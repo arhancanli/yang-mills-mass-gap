@@ -174,7 +174,8 @@ theorem range_trivial (κ b0 : ℝ) (T0 : ℕ) :
 `0.172`), given the quoted base: `1012` passes on `[0, 1/3]`.  Any end point `bK`. -/
 theorem variant_of_form3 {κ : ℝ} (hκ : κ * Real.log 2 = 0.172) (H : SU2Transport κ 1012)
     (base : ∀ b ∈ Icc (0 : ℝ) (1 / 3), boxNumber (SU.incl 2) (SU.haar 2) 1012 b ≤ 1 / 46) (bK : ℝ) :
-    ∀ (j : ℕ) (b' : ℝ), 1 / 3 - 0.172 < b' → b' ≤ min (1 / 3 + 0.172 * j) (bK - 0.172) →
+    ∀ (j : ℕ) (b' : ℝ), 1 / 3 - 0.172 < b' →
+      b' ≤ min ((1 : ℝ) / 3 + 0.172 * (j : ℝ)) (bK - 0.172) →
       boxNumber (SU.incl 2) (SU.haar 2) (2 ^ j * 1012) b' ≤ 1 / 46 →
         boxNumber (SU.incl 2) (SU.haar 2) (2 ^ (j + 1) * 1012) (b' + 0.172) ≤ 1 / 46 := by
   intro j b' h1 h2 h3

@@ -1,0 +1,35 @@
+1. Theorem A: P(all of Y irregular) <= eps^|Y|, any set Y, any torus
+PASS   r = 0.0300, b = 6980 (KERNEL: 9100): 25 eps < 0.01  25 eps = 0.0095220
+PASS   r = 0.0600, b = 1745 (KERNEL: 2290): 25 eps < 0.01  25 eps = 0.0096058
+PASS   one plaquette, angle >= 0.0100, b = 251000: eps <= 4e-4  eps = 0.00038451
+PASS   one plaquette, angle >= 0.0300, b = 27900: eps <= 4e-4  eps = 0.00038307
+PASS   one plaquette, angle >= 0.250, b = 404: eps <= 4e-4  eps = 0.00037869
+PASS [planted, refused]   r = 0.03, b = 6000  
+PASS   stage-2 cells, h = 0.220, b = 475 (STAGE2: 889): eps < 0.004  eps = 0.0033606
+PASS   stage-2 cells, h = 0.500, b = 209 (STAGE2: 391): eps < 0.004  eps = 0.0032876
+PASS   stage-2 cells, h = 1.00, b = 105 (STAGE2: 196): eps < 0.004  eps = 0.0027005
+PASS [planted, refused]   stage-2 cells, h = 0.22, b = 420  
+2. Theorem C: one complete step, order of the sub-steps 0,1,2,3; plaquettes of the cell: 148
+   plane (0, 1): time direction 1; sum w^2 = 0.5625; sum mu = 66.8, max mu = 3.03; sum Abs = 4.52
+   plane (0, 2): time direction 2; sum w^2 = 0.5625; sum mu = 63.0, max mu = 2.72; sum Abs = 4.56
+   plane (0, 3): time direction 3; sum w^2 = 0.5625; sum mu = 46.8, max mu = 2.02; sum Abs = 4.60
+   plane (1, 2): time direction 1; sum w^2 = 0.5625; sum mu = 58.1, max mu = 2.39; sum Abs = 4.44
+   plane (1, 3): time direction 3; sum w^2 = 0.5625; sum mu = 41.9, max mu = 1.69; sum Abs = 4.48
+   plane (2, 3): time direction 2; sum w^2 = 0.5625; sum mu = 29.1, max mu = 1.11; sum Abs = 4.36
+PASS   P(angle of the block plaquette >= 0.01) <= 4e-4 for b = 390000, all six planes  worst 3.73e-04 (groups); b th^2 = 39
+PASS   P(angle of the block plaquette >= 0.03) <= 4e-4 for b = 54500, all six planes  worst 3.68e-04 (groups); b th^2 = 49
+PASS   P(angle of the block plaquette >= 0.06) <= 4e-4 for b = 17700, all six planes  worst 3.46e-04 (groups); b th^2 = 64
+PASS   P(angle of the block plaquette >= 0.12) <= 4e-4 for b = 6400, all six planes  worst 3.39e-04 (groups); b th^2 = 92
+PASS   P(angle of the block plaquette >= 0.25) <= 4e-4 for b = 2400, all six planes  worst 7.73e-05 (absolute); b th^2 = 150
+PASS [planted, refused]   the same with th = 0.06, b = 13000  
+PASS [planted, refused]   the same with th = 0.12, b = 5000  
+PASS   all of Y irregular <= 0.01^|Y|, any Y (tilings and orientations, factor 24): th = 0.06, b = 80000  worst q = 1.34e-50 (groups)
+PASS   all of Y irregular <= 0.01^|Y|, any Y (tilings and orientations, factor 24): th = 0.12, b = 29000  worst q = 1.33e-50 (absolute)
+PASS   all of Y irregular <= 0.01^|Y|, any Y (tilings and orientations, factor 24): th = 0.25, b = 9500  worst q = 1.33e-50 (absolute)
+3. Thick flux: sharp Gaussian numbers, and U(1) with the Villain action after j steps
+PASS   3 components: (y/3)^(3/2) e^(-(y-3)/2) < 4e-4 at y = b th^2/sigma^2 = 25.1  0.00038448
+PASS   9 components (one frame per time step): y = 37.5  0.00039843
+PASS [planted, refused]   3 components, y = 24  
+PASS   U(1), th = 0.06, b = 2300: q <= 4e-4 for all j = 2..100  j = 2, 100: 0.00031408, 0.00018013
+PASS [planted, refused]   U(1), the same at j = 118  
+RESULT OK

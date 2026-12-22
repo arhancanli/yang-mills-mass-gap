@@ -19,7 +19,7 @@ mk() {  # mk folder : a fresh tree
       for n in $(sed -n 's/^#print axioms //p' $R/../$f.lean); do
         print "theorem $n ${em}$([ $f = YMLadder ] && echo YMFinal_ok || echo Classical.em) p\n#print axioms $n"; done } > $A/ladder/$f.lean
   done
-  print "import Ladder\ntheorem control : 1 = 1 := rfl\ntheorem planted_rate : 1 = 2 := rfl\ntheorem planted_size : 2 = 3 := rfl" > $A/ladder/Planted.lean }
+  print "import Ladder\ntheorem control_ok : 1 = 1 := rfl\ntheorem planted_rate : 1 = 2 := rfl\ntheorem planted_size : 2 = 3 := rfl" > $A/ladder/Planted.lean }
 run() {  # run name wanted
   local out r got=FAIL; out=$(JOBS=1 $A/ladder/check.sh 2>&1); r=$?; [ $r -eq 0 ] && got=OK
   print "$([ $got = $2 ] && echo 'as wanted ' || echo 'NOT WANTED') wanted=$2 got=$got exit=$r  $1 :: $(print -r -- $out | grep RESULT | cut -c1-130 | sed "s#$A/##g")" }
@@ -30,7 +30,7 @@ for c in $@; do k=$((k+1)); mk $W/$k; want=FAIL; L=$A/ladder
     clean) want=OK;;
     planted_true_1) sed -i '' 's/planted_rate : 1 = 2/planted_rate : 1 = 1/' $L/Planted.lean;;
     planted_true_2) sed -i '' 's/planted_size : 2 = 3/planted_size : 2 = 2/' $L/Planted.lean;;
-    control_broken) sed -i '' 's/control : 1 = 1/control : 1 = 0/' $L/Planted.lean;;
+    control_broken) sed -i '' 's/control_ok : 1 = 1/control_ok : 1 = 0/' $L/Planted.lean;;
     error_new) print "theorem bad : 1 = 2 := rfl" >> $L/LadderBox.lean;;
     error_old) print "theorem bad : 1 = 2 := rfl" >> $A/threshold/YMThreshold.lean;;
     missing) mv $A/final/Reorder.lean $A/final/Reorder.txt;;
