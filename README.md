@@ -12,8 +12,8 @@ Everything about the continuum is relative to the construction in OpenAI, "Conti
 
 | Part | Status | Where |
 |---|---|---|
-| One box of side L passing a test (threshold 1/4096) forces a transfer gap on every cubic box of side 2^k L, at the same coupling (lattice) | Proved in Lean for the Wilson action. The passage to other box shapes is a paper proof | `step-a/` |
-| Better threshold 1/46; weaker test with finitely many low levels (with larger constants than on paper) | Proved in Lean for an abstract family of boxes, not yet joined to the Wilson action | `step-a/threshold`, `step-a/weak-test` |
+| One box passing a test (threshold 1/46) at one side L forces a gap in the transfer-matrix weights, at the same coupling, on every box with sides at least 2L and within a factor two of each other (lattice, finite boxes) | Proved in Lean for the Wilson action of a compact group, with SU(N) and SU(2) as instances. The full check passed on 22 December; an independent reading of the statements is in progress | `step-a/final/` |
+| Weaker test with finitely many low levels (with larger constants than on paper), on boxes 2^k times a fixed list | Proved in Lean for the Wilson action | `step-a/final/` |
 | The gap passes to the continuum theory | Paper proof, refereed | `continuum-transfer/` |
 | Reduction to one inequality for one box size, also with unequal sides | Paper proofs, refereed | `two-periods/` |
 | Every compact connected simple group | Reduced to the simply connected case, refereed | `cover-groups/` |
@@ -35,7 +35,7 @@ Everything about the continuum is relative to the construction in OpenAI, "Conti
 
 ## Lean
 
-Lean 4.33.1 with Mathlib. The files were compiled inside an existing project with a compiled Mathlib; the scripts `build.sh` and `check.sh` in each folder show the commands and contain local paths. Axioms used: `propext`, `Classical.choice`, `Quot.sound`.
+Lean 4.33.1 with Mathlib. The files were compiled inside an existing project with a compiled Mathlib; `step-a/final/check_all.sh` compiles all eleven files of the final theorem from a clean folder and checks the axioms; its log is `check_all.log`. In Lean the test itself is proved only for beta <= 1/8832. Axioms used: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Not included
 

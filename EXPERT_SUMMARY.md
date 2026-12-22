@@ -22,7 +22,7 @@ trace is dominated by one state in all directions.
 ## 2. What is proved (relative to the construction)
 
 **Theorem 1 (doubling).** If D(n) <= 2^-13 then D(2^k n) tends to 0 doubly exponentially, and the ratio of the second to the first transfer eigenvalue is at most 2^(-1/n)
-on every torus of side 2^k n, in every direction. (Lean version: threshold 2^-12, doubling constant 512, with the transfer-operator representation as hypothesis.)
+on every torus of side 2^k n, in every direction. (Lean version for the Wilson action itself: `step-a/final/YMFinal.lean`, threshold 1/46, transverse sides at least 2n and within a factor two of each other. It speaks about the weights x_i in Z = sum of x_i^T and does not name the operator.)
 
 **Theorem 2 (passage to the continuum).** Suppose that for every large admitted period R the test D <= 2^-13 holds at physical side R_0, at the coupling beta_N(R), for all large N.
 Then every infinite-volume theory of the construction along such periods has a Hamiltonian gap of at least (log 2)/R_0 on the whole vacuum complement, a unique vacuum,

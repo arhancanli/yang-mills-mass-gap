@@ -13,7 +13,7 @@ D_N(R_0; b) = 16 log Z(side R_0) - log Z(side 2R_0) at one bare coupling and lat
       sup over |b - beta-bar| <= eps(R_0) of D_infinity(R_0; b) < 2^-13,                                    (*)
 then every infinite-volume theory of the construction on that trajectory has: Hamiltonian gap >= (log 2)/R_0 on the whole vacuum complement, unique vacuum,
 exponential clustering in every Euclidean direction, one phase, joint spectrum in {0} u {p^2 >= ((log 2)/R_0)^2}. [B_PROOF 3, 5.4]
-The lattice half (doubling forces the gap) is also proved in Lean with constant 512 (step-a/); the paper proof uses 2431.
+The lattice half (one passing box forces the gap) is also proved in Lean for the Wilson action, with threshold 1/46 (step-a/final/).
 
 **Theorem 3 (weaker target, cover-groups/COVER.md, one internal referee).** (T_q), 'at most q low torus levels' for one fixed finite q, at one R_0 and the couplings of the periods 2^k R_0, already gives a gap in every vacuum phase.
 It follows from ONE inequality (*_q) for the limits of the ratios Z(jL,wL)/Z(L,wL)^j at one R_0 (UNEQUAL.md, final inequality). So step C may aim at (T_q). Every compact connected simple G reduces to its simply connected cover.
