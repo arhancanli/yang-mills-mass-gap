@@ -1,0 +1,39 @@
+2026-12-23 01:55 +0400  Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+YMBox exit=0 reused sha256=ba5eee95d1695dd1
+Trace exit=0 reused sha256=8dba9c50d8efdf91
+Fock exit=0 reused sha256=1f95c6289feccdc8
+YMThreshold exit=0 reused sha256=e46296f3aa334bd8
+SUN exit=0 reused sha256=6ef9f68a98d00ac6
+Lattice exit=0 reused sha256=9b7202c11d8cb220
+YMWeakBox exit=0 reused sha256=95bf3948fa752140
+Reorder exit=0 reused sha256=a5e465a9e53f086b
+Shapes exit=0 reused sha256=4bd91b154df27b9c
+Wilson exit=0 reused sha256=be60bd1a7ff47312
+YMFinal exit=0 reused sha256=f26d88b10183f333
+Ladder exit=0 reused sha256=0a500d39519ee17b
+LadderBox exit=0 reused sha256=24494485f4d5134f
+YMLadder exit=0 reused sha256=0a7f36b89aaff5e3
+Purity exit=0 reused sha256=de64b57148b2b9db
+Growth exit=0 reused sha256=4482d23e8c2b918a
+Rows exit=0 reused sha256=845b688dbb4a3672
+RowsData exit=0 reused sha256=7acf4d19566d47cb
+OneBox exit=0 reused sha256=c03c5a56f3c01ed8
+Wilson58 exit=0 reused sha256=faa7c37cd39c9c52
+Ladder58 exit=0 reused sha256=46cd23d2b5326ead
+'QV.LatticeGauge.gap_of_one_box_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_of_one_box_058_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.tail_of_one_box_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_of_one_box_055' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_of_one_box_052' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_of_one_box_049' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_of_box_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_of_one_box_030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.test_double_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_SU_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_SU2_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_SU2_box_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_SU2_030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Growth.start_070_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Growth.start_one_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_of_transport_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.SU2_gap_of_transport_058' depends on axioms: [propext, Classical.choice, Quot.sound]

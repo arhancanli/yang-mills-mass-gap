@@ -1,0 +1,6 @@
+b = 0.85: bound of W_tt: straight string 1.02083, own 1.04224; at 2b: 2.5059, own 3.3937
+24 cells up to 0.8, largest value: first program 0.0215618, with own bounds 0.0215618; second program 0.0217042, with own bounds 0.0217042; cells of the second program above 0.0217: 1, 1
+gap for P <= 0.0218: 0.51716
+gap for P <= 0.0219: 0.51456
+gap for P <= 0.022: 0.51198
+RESULT cells080: done

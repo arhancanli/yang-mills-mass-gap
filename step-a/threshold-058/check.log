@@ -37,3 +37,13 @@ Ladder58 exit=0 time=330s sha256=46cd23d2b5326ead
 'QV.Growth.start_one_false' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QV.LatticeGauge.gap_of_transport_058' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QV.LatticeGauge.SU2_gap_of_transport_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+Planted.lean:34:31: error: unsolved goals
+⊢ False
+Planted.lean:40:36: error: unsolved goals
+⊢ False
+Planted.lean:45:67: error: Tactic `decide` failed for proposition
+did not reduce to `isTrue` or `isFalse`.
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+Planted: errors before=0 planted_070=1 planted_one=1 planted_table=1
+RESULT OK: all files compile; the 17 theorems use propext, Classical.choice, Quot.sound only; the three planted variants are rejected

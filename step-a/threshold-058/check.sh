@@ -1,13 +1,14 @@
 #!/bin/zsh
 # check.sh : compile every file this folder needs, in order, into a new temporary folder, check the
-# axioms of the final theorems and check that each planted variant is rejected at its number.
+# axioms of the final theorems and check that each planted variant is rejected.
 # Prints one line per file and a RESULT line (exit 0 = all good); the text is kept in check.log.
 # REUSE=folder takes the .olean files of the older parts from there if the source checksums agree
 # (name.res files as written by this script, by ../ladder/check.sh or by ../final/check_all.sh).
 # JOBS files are compiled side by side (default 1).  WAITMEM=20 waits for 20 per cent free memory (macOS).
 # Needs a Lake project with Lean 4.33.1 and Mathlib v4.33.1 already built; it is only read.
 # Give its folder in the variable LEAN_PROJECT.
-F=${0:A:h}; A=${F:h}; LOG=$F/check.log; JOBS=${JOBS:-1}; WAITMEM=${WAITMEM:-0}
+# REUSEALL=1 takes the files of this folder from REUSE too; LOGNAME changes the name of the log.
+F=${0:A:h}; A=${F:h}; LOG=$F/${LOGNAME:-check.log}; JOBS=${JOBS:-1}; WAITMEM=${WAITMEM:-0}
 OUT=$(mktemp -d "${TMPDIR:-/tmp}/qv-ym-058.XXXXXX") || exit 1
 : > $LOG
 say() { print -r -- "$*" | tee -a $LOG }
@@ -21,9 +22,9 @@ NEW=("$F/Purity.lean" "$F/Growth.lean" "$F/Rows.lean" "$F/RowsData.lean" "$F/One
 sha() { shasum -a 256 $1 | cut -c1-16 }
 comp() {  # comp file : writes name.olean, name.log, name.res
   local f=$1 m=${1:t:r} s=$SECONDS r
-  if [ -n "$REUSE" ] && [ ${f:h} != $F ] && [ -s $REUSE/$m.olean ] &&
+  if [ -n "$REUSE" ] && [ ${f:h} != $F -o -n "$REUSEALL" ] && [ -s $REUSE/$m.olean ] &&
      grep -q " exit=0 .*sha256=$(sha $f)" $REUSE/$m.res; then
-    cp $REUSE/$m.olean $OUT/; print -r -- "$m exit=0 reused sha256=$(sha $f)" > $OUT/$m.res; return
+    cp $REUSE/$m.olean $OUT/; [ -e $REUSE/$m.log ] && cp $REUSE/$m.log $OUT/; print -r -- "$m exit=0 reused sha256=$(sha $f)" > $OUT/$m.res; return
   fi
   if [ $WAITMEM -gt 0 ]; then
     while [ $(memory_pressure | tail -1 | grep -oE '[0-9]+') -lt $WAITMEM ]; do sleep 20; done

@@ -19,9 +19,9 @@ typedef unsigned __int128 U; typedef uint64_t u64; typedef long double LD;
 #define ML 32
 static int LX,LY,NS,NL,NF,J[MS],leg[MS][4],ef[ML],of[ML],pe[MS][2],po[MS][2],end1[ML],end2[ML];
 static LD fac[200];
-/* all memory goes through xm/xr/xf: live bytes are counted and the program stops above LAYER_GB (default 4) */
+/* all memory goes through xm/xr/xf: live bytes are counted and the program stops above LAYER_GB (default 1.4) */
 static size_t live,peak,capb;
-static void chk(void){if(!capb){const char*e=getenv("LAYER_GB");capb=(size_t)((e?atof(e):4.0)*1e9);}if(live>peak)peak=live;if(live>capb){fprintf(stderr,"memory cap reached: %.2f GB wanted\n",live/1e9);exit(4);}}
+static void chk(void){if(!capb){const char*e=getenv("LAYER_GB");capb=(size_t)((e?atof(e):1.4)*1e9);}if(live>peak)peak=live;if(live>capb){fprintf(stderr,"memory cap reached: %.2f GB wanted\n",live/1e9);exit(4);}}
 static void *xm(size_t n){live+=n;chk();size_t*p=malloc(n+16);if(!p){fprintf(stderr,"memory\n");exit(2);}p[0]=n;return p+2;}
 static void xf(void*q){if(q){size_t*p=(size_t*)q-2;live-=p[0];free(p);}}
 static void *xr(void*q,size_t n){if(!q)return xm(n);size_t*p=(size_t*)q-2;live+=n;chk();live-=p[0];p=realloc(p,n+16);if(!p){fprintf(stderr,"memory\n");exit(2);}p[0]=n;return p+2;}
@@ -195,7 +195,7 @@ static void evenblock(const BL*B){int k[ML];for(int l=0;l<NL;l++)k[l]=B->k[l];TR
             if(v==0)continue;if(id<0)id=dlabel(d,1);loc=L[x];nloc=nL[x];cloc=cL[x];addloc(dl[id].first+ix,n[tw]&1,w,v);L[x]=loc;nL[x]=nloc;cL[x]=cloc;}}}
       for(l=0;l<NL;l++){if(d[l]+2<=hi[l]){d[l]+=2;break;}d[l]=lo[l];}if(l==NL)break;}
     int f=0;for(;f<NF;f++){if(++n[f]<=NM)break;n[f]=0;}if(f==NF)break;}
-  for(int x=0;x<NC;x++){if(nen+nL[x]>cen){cen=2*(nen+nL[x])+4096;en=xr(en,cen*sizeof(EN));en2=xr(en2,cen*16);}
+  for(int x=0;x<NC;x++){if(nen+nL[x]>cen){cen=(nen+nL[x])+(nen>>2)+4096;en=xr(en,cen*sizeof(EN));en2=xr(en2,cen*16);}
     for(int i=0;i<nL[x];i++){EN*e=&en[nen];e->d=L[x][i].d;e->c=B->first+x;for(int q=0;q<3;q++)for(int p=0;p<2;p++)e->w[2*q+p]=L[x][i].w[q][p];en2[2*nen]=L[x][i].w[3][0];en2[2*nen+1]=L[x][i].w[3][1];nen++;}}}
 static long*cs;static int*cc;static double*cw;     /* even half sorted by d */
 static double*out;static int nc,na;

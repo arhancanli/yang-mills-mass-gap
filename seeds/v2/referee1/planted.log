@@ -1,0 +1,38 @@
+ok   b = 0.85 log Z_3, twists 0 0.01366 <= 0.01400(0.00022) <= 0.01386
+ok   b = 0.85 log Z_3, twists 1 0.00614 <= 0.00620(0.00021) <= 0.00632
+ok   b = 0.85 log Z_3, twists 2 -0.00141 <= -0.00130(0.00019) <= -0.00115
+ok   b = 0.85 log Z_3, twists 3 -0.00868 <= -0.00842(0.00019) <= -0.00839
+ok   b = 0.85 log Z(2,4,4,4) 0.15948(0.00341) <= 0.18012
+ok   b = 0.85 log Z(4,2,2,2), k = 0 0.08562(0.00109) <= 0.09014
+ok   b = 0.85 log Z(4,2,2,2), k = 1 0.05496(0.00100) <= 0.05910
+ok   b = 0.85 log Z(4,2,2,2), k = 2 0.02634(0.00107) <= 0.02879
+ok   b = 0.85 log Z(4,2,2,2), k = 3 -0.00531(0.00104) <= -0.00091
+ok   b = 0.85 log Z(4,4,2,2), m_yz = 0 0.11052(0.00160) <= 0.11950
+ok   b = 0.85 log Z(4,4,2,2), m_yz = 1 0.05045(0.00148) <= 0.05878
+ok   b = 0.85 log Z(4,4,4,4) 0.31758 <= 0.32480(0.00600)
+    P(2;0.85): sampled -0.006(0.009), bound 0.0427
+ok   b = 0.80 log Z_3, twists 0 0.01060 <= 0.01057(0.00028) <= 0.01071
+ok   b = 0.80 log Z_3, twists 3 -0.00706 <= -0.00740(0.00028) <= -0.00690
+ok   b = 0.80 log Z(2,4,4,4) 0.11935(0.00391) <= 0.12168
+ok   b = 0.80 log Z(4,2,2,2), k = 0 0.06336(0.00149) <= 0.06602
+ok   b = 0.80 log Z(4,2,2,2), k = 1 0.03896(0.00148) <= 0.04169
+ok   b = 0.80 log Z(4,2,2,2), k = 2 0.01450(0.00142) <= 0.01780
+ok   b = 0.80 log Z(4,2,2,2), k = 3 -0.00732(0.00141) <= -0.00571
+open pieces at 0.85:  (2, 2, 2, 2) open 15: 0.002491(0.000180); (4, 2, 2) open 6: 0.000984(0.000160); (4, 4, 2) open 4: 0.004823(0.000363); (4, 4, 4) open 0: 0.019530(0.001148); bounds I^4 >= 0.002485, ring 0.001238, layer <= 0.004970, 4^3 <= 0.020168 (cert2.log)
+ok   signs in W_0p for b = 0.02 to 0.92, twisted plaquette outside p smallest product, divided by its power of u: 0.007
+ok   planted: signs of the twists reversed (k -> 3-k) 0.0856(0.0011) > -0.0009
+NOT separable by sampling: product of the two classes in place of the average of squares, 0.1783 against 0.1801, sampled 0.1595(0.0034); decided by the proof of Lemma 1 only
+ok   planted: only the class k = 3 
+ok   planted: open blocks, 256 log Z(I^3) replaced by 128 0.3571 against 0.3248(0.0060)
+ok   planted: open blocks, 64 log Z(4 x I^2) by 32 0.3572 against 0.3248(0.0060)
+ok   planted: open blocks, 16 log Z(4^2 x I) by 8 0.3573 against 0.3248(0.0060)
+ok   planted: open blocks, 4 log Z(4^3) by 2 0.3579 against 0.3248(0.0060)
+ok   planted: adjacent strings in a plain plane without the term 2 u^2 0.0872(0.0006) > 0.0097
+ok   planted: hexagon with half of the vacuum term 0.0916(0.0007)
+ok   planted: untwisted plaquette used in the class k = 3 0.4270 against 0.4101(0.0007)
+order u^8 of log z_k, largest deviation from the own count: correct formulas 0.04
+ok   planted: sign of the staircase term in Z_3 deviation 96.0
+ok   planted: 8 k u^6 in place of 16 k u^6 in Z_3 deviation 64.0
+ok   planted: adjacent strings counted as 2 per plane deviation 96.0
+ok   planted: twisted plane treated as plain deviation 192.0
+RESULT planted: all ok
