@@ -22,7 +22,7 @@ print("A5 max_l l log v - log u: u=.075 %.1e, largest u allowed by l=2: %.4f; mi
   min((v(l,u+1e-4)-2*v(l,u)+v(l,u-1e-4))/1e-8 for l in np.linspace(1,2,21) for u in np.linspace(1e-4,.075,76)),np.log(1+.15/(1+.075**2)),v(2,.075)/.075))
 # ---------- B: a family gives h(a;w)=log(1+t) and E(w); every check uses only these
 class Rec:
-    def __init__(s,n): s.n=n; s.v=dict.fromkeys(["identity","step2","step3","step4","P<=2/9 => t0","v^l","monotone","(2.1)"],0); s.p=dict.fromkeys(["4->3 step2","4->3.9 step2","(l-1)->(l-1)/3","4->1/2 in (2.1)","4u^2->u^2/2"],0); s.N=s.N2=0; s.r=[0,0,0]
+    def __init__(s,n): s.n=n; s.v=dict.fromkeys(["identity","step2","step3","step4","P<=2/9 => t0","v^l","monotone","(2.1)"],0); s.p=dict.fromkeys(["4->3 step2","4->3.9 step2","(l-1)->(l-1)/3","1/4->4 in (2.1)","4u^2->u^2/2"],0); s.N=s.N2=0; s.r=[0,0,0]
 def run(R,h,E,T,gap=None,wide=True):
     H=lambda a,w:h(a,w); a=H(T,2*T); u=np.expm1(a); e=1e-9*max(1,abs(T*E(4*T)))*1e-3+1e-12
     if not 1e-6<u: return
@@ -33,12 +33,12 @@ def run(R,h,E,T,gap=None,wide=True):
     if P<=2/9: R.v["P<=2/9 => t0"]+=u>.1265
     if u<=.1265:
         t4=np.expm1(H(T,4*T)); s=np.expm1(H(2*T,4*T)); R.v["step3"]+=t4>2*u*(1+3*u)+e; R.v["step4"]+=s>4*u*u*(1+3*u)**2+e; R.p["4u^2->u^2/2"]+=s>u*u/2+e; R.r[1]=max(R.r[1],s/u**2)
-        if gap is not None: R.v["(2.1)"]+=T*gap<A(u)-e; R.p["4->1/2 in (2.1)"]+=T*gap<np.log(2/u)-6*u
+        if gap is not None: R.v["(2.1)"]+=T*gap<A(u)-e; R.p["1/4->4 in (2.1)"]+=T*gap<np.log(4/u)-6*u
     if u<=.075 and wide:
         for S in range(T,2*T+1):
             l=S/T; q=np.expm1(H(S,2*S)); R.N2+=1; R.v["v^l"]+=q>v(l,u)**l*(1+1e-7)+e; R.v["monotone"]+=q>u*(1+1e-9)+e
             x=np.expm1(H(T,2*S)); R.p["(l-1)->(l-1)/3"]+=x>v(l,u,1/3)*(1+1e-7)+e; R.v["v^l"]+=x>v(l,u)*(1+1e-7)+e
-def show(R): print("B %-26s boxes %5d, pairs (T,S) %6d | violations %s | PLANTED caught %s | max lhs/h %.3f, max t(2T;4T)/t^2 %.3f"%(R.n,R.N,R.N2,sum(R.v.values()) and R.v or 0,{k:x for k,x in R.p.items() if x},R.r[0],R.r[1]))
+def show(R): print("B %-26s boxes %5d, pairs (T,S) %6d | violations %s | PLANTED caught %s | max lhs/h %.3f, max t(2T;4T)/t^2 %.3f"%(R.n,R.N,R.N2,sum(R.v.values()) and R.v or 0,{k:int(x) for k,x in R.p.items() if x},R.r[0],R.r[1]))
 def dense(Am,f,w):                                                # spins 0..q-1, bond matrix Am (psd), site weight f
     q=len(Am); s=np.array(list(itertools.product(range(q),repeat=w))); d=np.ones(len(s))
     for i in range(w): d=d*np.sqrt(Am[s[:,i],s[:,(i+1)%w]])*np.sqrt(f[s[:,i]])
@@ -104,4 +104,19 @@ for x in(4,4.13,4.618,5): h,p=Pd(x); print("D x=%.3f dual channel: t=%.4f P=%.4f
 c1=1/np.pi; l2=np.log(2)
 for n,b,d,e in(("x=4 32->64",(2.0064+2.2435)/2,.2371,.0019),("x=4 64->128",(2.2435+2.4745)/2,.2311,.0026),("x=2 32->64",(2.2403+2.4642)/2,.2238,.0036),("x=2 64->128",(2.4642+2.6945)/2,.2303,.0054),("small 32->64",(2.6162+2.8396)/2,.2234,.0041)):
     q=c1*l2*(1+1/(2*np.pi*b)); print("E %-13s mean b %.2f drop %.4f(%.0f): two loops %.4f, below it by %.1f s.e.; above c1 log 2 by %.1f, above .1471 by %.0f, above .1103 by %.0f s.e."%(n,b,d,1e4*e,q,(q-d)/e,(d-c1*l2)/e,(d-c1*l2/1.5)/e,(d-c1*l2/2)/e))
+# ---------- F: own Monte Carlo (mc_ref.log) against the lane's b*, slopes d log W/db from the lane's table of runs
+import os; here=os.path.dirname(os.path.abspath(__file__))
+Q={}
+for l in open(os.path.join(here,"..","mc_data.txt")):
+    f=l.split()
+    if f[0]=="W": Q.setdefault(int(f[1][2:]),[]).append((float(f[2][2:]),float(f[3][2:]),float(f[4][4:])))
+mine=[[float(y.split("=")[1]) for y in l.split()] for l in open(os.path.join(here,"mc_ref.log"))]
+lane={(.0602,32):(2.0064,.0014),(.0602,64):(2.2435,.0012),(.0602,128):(2.4745,.0023),(.2617,32):(2.2403,.0021),(.2617,64):(2.4642,.0030),(.2617,128):(2.6945,.0045),(.5,32):(2.6162,.0026),(.5,64):(2.8396,.0031)}
+B={}
+for T,b,_,_,W,e in mine:
+    if T==1: print("F T=1 b=1.2: W=%.5f(%.0f), exact 0.58312"%(W,1e5*e)); continue
+    W0=min((.0602,.2617,.5),key=lambda z:abs(np.log(W/z))); d=Q[int(min(T,64))]; d=np.array(d); po=np.polyfit(d[:,0]-2.3,np.log(d[:,1]),3,w=d[:,1]/d[:,2]); sl=float(np.polyval(np.polyder(po),(b if T<=64 else b-.23)-2.3)); bs=b-np.log(W/W0)/sl; er=e/W/sl; L0=lane[W0,int(T)]; w=(er**-2,L0[1]**-2); B[W0,int(T)]=(bs,er,(bs*w[0]+L0[0]*w[1])/sum(w),sum(w)**-.5)
+    print("F T=%3d level %.4f: own b*=%.4f(%.0f), lane %.4f(%.0f), difference %+.1f s.e. (slope %.2f)"%(T,W0,bs,1e4*er,L0[0],1e4*L0[1],(bs-L0[0])/np.hypot(er,L0[1]),sl))
+for (W0,T) in B:
+    if (W0,2*T) in B: p,q=B[W0,T],B[W0,2*T]; r,s=lane[W0,T],lane[W0,2*T]; print("F level %.4f, %3d->%3d: drop own %.4f(%.0f), lane %.4f(%.0f), both %.4f(%.0f)"%(W0,T,2*T,q[0]-p[0],1e4*np.hypot(p[1],q[1]),s[0]-r[0],1e4*np.hypot(r[1],s[1]),q[2]-p[2],1e4*np.hypot(p[3],q[3])))
 print("run time %.0f s"%(time.time()-t00))

@@ -132,11 +132,28 @@ def features(row,G,T,rails=1):
             for j in {i,row.mir[i]}:
                 t=x[:,j]; s=1-t*t; r=one(t/s**2,((1+3*t*t)/s**3)[:,None]*J[:,j],J[:,j],lap[:,j],(J[:,j],HJ[:,j,j],J[:,j],HJ[:,j,j])); tt=r if tt==0 else (tt[0]+r[0],tt[1]+r[1])
             extra.append(tt)
-        if row.n==2 and rails>1:                          # reducible fields: Dt = 1-a^2-b^2-c^2+2abc = 0
-            a,b,c=x.T; Dt=1-a*a-b*b-c*c+2*a*b*c; gg=np.stack([-2*a+2*b*c,-2*b+2*a*c,-2*c+2*a*b],1); HH=np.zeros((N,3,3)); HH[:,[0,1,2],[0,1,2]]=-2; HH[:,0,1]=HH[:,1,0]=2*c; HH[:,0,2]=HH[:,2,0]=2*b; HH[:,1,2]=HH[:,2,1]=2*a
-            gD=np.einsum('ni,nih->nh',gg,J); HD=np.einsum('ni,nihj->nhj',gg,A)+np.einsum('nij,nih,njk->nhk',HH,J,J,optimize=True); lD=np.trace(HD,axis1=1,axis2=2)                             # Laplacian on the orbit space needs the orbit volume:
-            lD=np.einsum('ni,ni->n',gg,lap)+np.einsum('nij,nih,njh->n',HH,J,J,optimize=True); hD=np.einsum('nhj,nj->nh',HD,gD)
-            for f,df in ((np.ones(N),np.zeros((N,3))),(a*a+b*b,np.stack([2*a,2*b,0*a],1)),(c*c,np.stack([0*a,0*a,2*c],1))): extra.append(one(f/Dt**2,np.einsum('ni,nih->nh',df,J)/Dt[:,None]**2-2*(f/Dt**3)[:,None]*gD,gD,lD,(gD,hD,gD,hD)))
+        if row.n in (2,3) and rails>1:                    # reducible fields: all pairs commute. D_ij = 1-a^2-b^2-c^2+2abc, Sg = sum of the D_ij
+            def delta(i,j,k):
+                a,b,c=x[:,i],x[:,j],x[:,k]; q=[i,j,k]; gg=np.stack([-2*a+2*b*c,-2*b+2*a*c,-2*c+2*a*b],1); HH=np.zeros((N,3,3)); HH[:,[0,1,2],[0,1,2]]=-2; HH[:,0,1]=HH[:,1,0]=2*c; HH[:,0,2]=HH[:,2,0]=2*b; HH[:,1,2]=HH[:,2,1]=2*a; Jq=J[:,q]
+                return 1-a*a-b*b-c*c+2*a*b*c,np.einsum('ni,nih->nh',gg,Jq),np.einsum('ni,ni->n',gg,lap[:,q])+np.einsum('nij,nih,njh->n',HH,Jq,Jq,optimize=True),np.einsum('ni,nihj->nhj',gg,A[:,q])+np.einsum('nij,nih,njk->nhk',HH,Jq,Jq,optimize=True)
+            at=lambda u: row.sup.index(u)
+            if row.n==2: Ds=[delta(0,1,2)]; mr=[0]
+            else: Ds=[delta(0,1,at((0,1))),delta(1,2,at((1,2))),delta(0,2,at((0,2)))]; mr=[1,0,2]
+            Sg=sum(d[0] for d in Ds); gS=sum(d[1] for d in Ds); nd=len(Ds); fr=[(d[1],d[2],d[3]) for d in Ds]; seen=set()
+            hh=lambda i,j: np.einsum('nhj,nj->nh',fr[i][2],fr[j][0])                                          # Hess D_i (grad D_j)
+            pre=[(np.ones(N),np.zeros((N,h)))]
+            if row.n==2: a,b,c=x.T; pre+=[(a*a+b*b,2*a[:,None]*J[:,0]+2*b[:,None]*J[:,1]),(c*c,2*c[:,None]*J[:,2])]
+            else: pre+=[(x[:,0]**2+x[:,2]**2,2*x[:,0,None]*J[:,0]+2*x[:,2,None]*J[:,2]),(x[:,1]**2,2*x[:,1,None]*J[:,1])]
+            for i in range(nd):
+                for j,k in [(j,k) for j in range(nd) for k in range(j,nd)]+[(-1,-1)]:
+                    o1=(i,j,k); o2=(mr[i],)+(tuple(sorted((mr[j],mr[k]))) if j>=0 else (-1,-1))
+                    if o1 in seen or o2 in seen or (row.n==2 and j<0): continue
+                    seen.add(o1); seen.add(o2)
+                    for f,df in pre:
+                        tt=0
+                        for (p,q,r) in {o1,o2}:
+                            e=2 if q>=0 else 1; res=one(f/Sg**e,df/Sg[:,None]**e-e*(f/Sg**(e+1))[:,None]*gS,fr[p][0],fr[p][1],None if q<0 else (fr[q][0],hh(q,p),fr[r][0],hh(r,p))); tt=res if tt==0 else (tt[0]+res[0],tt[1]+res[1])
+                        extra.append(tt)
     K=len(T)+len(extra); B=np.zeros((N,K,h,h,h)); Z=np.zeros((N,K,h,h))
     for q,o in enumerate(T):
         for e,a,b,c in o:
@@ -148,7 +165,7 @@ def crit(V,B,Z,gF,c,cls='R',sgn=-1,full=False):           # matrix of the criter
     return (M,s) if full else M
 def primal(V,B,Z,gF,c=None,cls='R',tol=3e-3,verbose=False):
     """maximise mu + tau sum log det(M(c) - mu) by damped Newton."""
-    N,K,h=B.shape[:3]; sc=1/np.sqrt(np.quantile((Z**2).sum((2,3)),.6,axis=0)+1e-30); B=B*sc[None,:,None,None,None]; Zt=-Z*sc[None,:,None,None]+np.einsum('ni,nkijl->nkjl',gF,B,optimize=True); Bs=B if cls=='R' else (B+np.swapaxes(B,2,3))/2
+    N,K,h=B.shape[:3]; sc=1/np.sqrt(np.quantile((Z**2).sum((2,3)),.6,axis=0)+1e-30); B=np.array(B); B*=sc[None,:,None,None,None]; Zt=-Z*sc[None,:,None,None]+np.einsum('ni,nkijl->nkjl',gF,B,optimize=True); Bs=B if cls=='R' else (B+np.swapaxes(B,2,3))/2
     c=np.zeros(K) if c is None else c/sc
     def ev(c): s=np.tensordot(Bs,c,(1,0)); return V+np.tensordot(Zt,c,(1,0))-np.einsum('nijk,nijl->nkl',s,s),s
     low=lambda c:np.linalg.eigvalsh(ev(c)[0]).min()
