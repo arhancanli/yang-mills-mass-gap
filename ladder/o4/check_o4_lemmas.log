@@ -1,0 +1,28 @@
+A1 tau(u) <= 2u(1+3u) on (0,.1316]: ok
+A2 t from P=2/9: 0.12641 (used .1265); 4t^2(1+3t)^2 at .1265 = 0.12181 < .1265
+A3 limit of the method: t = 0.13196, P = 0.23064
+B1 v(l,u)^l <= u, u=.075: max of l log v - log u = -4.44e-16; max v/u = 3.634; PLANTED u=.10: 0.399; t from P=.138: 0.07440
+I0 Kaufman formula against enumeration 3x4, K=.3, .5: 2.1e-14 -1.8e-14
+I1 515 boxes, K <= .98 Kc: violations of p(T;4T)<=4h, t(T;4T)<=tau, t(2T;4T)<=tau^2, Lemma 2 bound, monotone: [np.int64(0), np.int64(14), np.int64(0), np.int64(0), np.int64(0)] ; PLANTED 3h in place of 4h: 490 violations
+I2 at Kc: smallest P(T), T=2..64 = 0.7851, smallest t = 0.7889 (must stay above 2/9 and .1265)
+M1 one loop c1 log 2 = 0.2206; critical mean drop c1 log2/(1+D/2): D->2 0.1103, D->1 0.1471
+  level W=0.0602 (x=4, P=.249): b* = 2:0.3573(5) 4:0.9193(9) 8:1.3925(8) 16:1.7337(8) 32:2.0061(11) 64:2.2436(11)
+    drop   2->  4 = 0.5621(10)  two-loop 0.2756  over critical(D->2) 5.09  over critical(D->1) 3.82 | rung with 1.0 c1: ok, PLANTED 1.3 c1: ok
+    drop   4->  8 = 0.4731(12)  two-loop 0.2510  over critical(D->2) 4.29  over critical(D->1) 3.22 | rung with 1.0 c1: ok, PLANTED 1.3 c1: ok
+    drop   8-> 16 = 0.3412(11)  two-loop 0.2431  over critical(D->2) 3.09  over critical(D->1) 2.32 | rung with 1.0 c1: ok, PLANTED 1.3 c1: ok
+    drop  16-> 32 = 0.2725(13)  two-loop 0.2394  over critical(D->2) 2.47  over critical(D->1) 1.85 | rung with 1.0 c1: ok, PLANTED 1.3 c1: FAILS
+    drop  32-> 64 = 0.2374(16)  two-loop 0.2372  over critical(D->2) 2.15  over critical(D->1) 1.61 | rung with 1.0 c1: ok, PLANTED 1.3 c1: FAILS
+Traceback (most recent call last):
+  File "./ladder/o4/check_o4_lemmas.py", line 63, in <module>
+    B={T:bstar(T,W0) for T in sorted(D) if min(q[1] for q in D[T])<W0*1.05 and max(q[1] for q in D[T])>W0*.99}
+         ^^^^^^^^^^^
+  File "./ladder/o4/check_o4_lemmas.py", line 57, in bstar
+    c=np.polyfit(d[:,0]-d[:,0].mean(),z+(e*rng.normal(size=len(z)) if i else 0),dg,w=1/e); r=np.roots(c); r=r[abs(r.imag)<1e-9].real+d[:,0].mean(); r=r[np.argmin(abs(r-d[np.argmin(abs(z)),0]))]
+                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "(local path)", line 1452, in argmin
+    return _wrapfunc(a, 'argmin', axis=axis, out=out, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "(local path)", line 54, in _wrapfunc
+    return bound(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^
+ValueError: attempt to get argmin of an empty sequence

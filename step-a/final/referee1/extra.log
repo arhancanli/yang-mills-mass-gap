@@ -1,0 +1,6 @@
+'QV.LatticeGauge.test_of_two_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.small_beta_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.gap_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.tail_of_weak_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.LatticeGauge.weak_test_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

@@ -1,0 +1,9 @@
+check_all.sh as delivered (sha256 971463f0c0e00659), copies with planted defects
+as wanted  wanted=OK got=OK exit=0  clean :: RESULT OK: all files compile; the 2 theorems use propext, Classical.choice, Quot.sound only
+as wanted  wanted=FAIL got=FAIL exit=1  error_import :: RESULT FAIL: Fock
+as wanted  wanted=FAIL got=FAIL exit=1  error_final :: RESULT FAIL: YMFinal
+as wanted  wanted=FAIL got=FAIL exit=1  missing :: RESULT FAIL: Reorder
+as wanted  wanted=FAIL got=FAIL exit=1  sorry :: RESULT FAIL: forbidden word: final/SUN.lean:2:theorem bad : 1 = 2 := by 
+as wanted  wanted=FAIL got=FAIL exit=1  axiom :: RESULT FAIL: forbidden word: YMBox.lean:2:axiom cheat : False
+as wanted  wanted=FAIL got=FAIL exit=1  hidden_sorry_used :: RESULT FAIL: axioms (1 of 2 lines as expected)
+NOT WANTED wanted=FAIL got=OK exit=0  hidden_sorry_unused :: RESULT OK: all files compile; the 11 theorems use propext, Classical.choice, Quot.sound only

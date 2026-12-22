@@ -6,7 +6,7 @@ from fractions import Fraction as F
 from math import isqrt,factorial
 import numpy as np
 P=json.load(open(sys.argv[1])); plant=0
-for s in sys.argv[2:]:
+for s in [t for t in sys.argv[2:] if '=' in t]:
     k,v=s.split("=")
     if k=="plant": plant=int(v)
     else: P[k]=v
@@ -103,28 +103,34 @@ def odd(coef):       # bounds for sum_k coef(k) E|s|^(2k+1), coef >= 0
     e=F(4,3); t=F(0)
     for k in range(16): t+=coef(k)*e; e*=F(2*k+2,2*k+5)
     return t/PI[1],t/PI[0]
-mh=odd(lambda k:b**(2*k+1)/factorial(2*k+1)); mh=(mh[0]/c1[1],(mh[1]+F(1,10**30))/c1[0])
-sh=odd(lambda k:4*b**(2*k+1)/factorial(2*k+1)*F(2*k+2,2*k+5)); sh=(sh[0]/c1[1],(sh[1]+F(1,10**30))/c1[0])     # E g_h 4 s^2
-c1h=(sh[0]-mh[1],sh[1]-mh[0])
-M=2000; rt=[F(isqrt((M*M-k*k)<<80),M<<40) for k in range(M+1)]        # lower bounds for sqrt(1-(k/M)^2)
-ch=[]
-for k in range(M+1):
-    z=(b*F(k,M))**2; t=F(1); a=F(0)
-    for i in range(10): a+=t; t*=z/((2*i+1)*(2*i+2))
-    ch.append((rnd(rnd(a,0)/c1[1]-1,0),rnd((rnd(a,1)+F(1,10**20))/c1[0]-1,1)))
-lo=hi=clo=chi=F(0)
-for k in range(M):   # cell [k/M,(k+1)/M]; f_i increasing in |s|; both signs of s give the factor 2
-    x,y=ch[k][0],ch[k+1][1]; gl=F(0) if x<0<y else min(abs(x),abs(y)); gu=max(abs(x),abs(y))
-    wl=2*rt[k+1]/M*2/PI[1]; wu=2*(rt[k]+F(1,1<<39))/M*2/PI[0]; lo+=gl*wl; hi+=gu*wu
-    e0,e1=4*F(k,M)**2-1,4*F(k+1,M)**2-1
-    clo+=min(e0*gl*wl,e0*gu*wu); chi+=max(e1*gl*wl,e1*gu*wu)
-mi,c1i=(rnd(lo,0),rnd(hi,1)),(rnd(clo,0),rnd(chi,1))
 def dat(m,c,n2,top):
     r=sq_up(n2-m[0]**2); return rnd(m[1],1),r,max(rnd(max(abs(c[0]),abs(c[1]))/3,1),r/5),rnd(max(top-m[0],m[1]),1)
-DH=dat(mh,c1h,nh2,(eb[1]-em[0])/2/c1[0]); DI=dat(mi,c1i,ni2,max((eb[1]+em[1])/2/c1[0]-1,1-1/c1[1]))
+M=2000; rt=[F(isqrt((M*M-k*k)<<80),M<<40) for k in range(M+1)]        # lower bounds for sqrt(1-(k/M)^2)
+def csh(x):
+    z=x*x; t=F(1); a=F(0)
+    for i in range(10): a+=t; t=rnd(t*z/((2*i+1)*(2*i+2)),1)
+    return rnd(a,0)-F(1,2**140),rnd(a,1)+F(1,10**20)
+def data(ba,bz):   # data valid for every b in [ba,bz]
+    ca,cz=c0(ba),c0(bz)
+    mh=(odd(lambda k:ba**(2*k+1)/factorial(2*k+1))[0]/ca[1],(odd(lambda k:bz**(2*k+1)/factorial(2*k+1))[1]+F(1,10**30))/cz[0])
+    sh=(odd(lambda k:4*ba**(2*k+1)/factorial(2*k+1)*F(2*k+2,2*k+5))[0]/ca[1],(odd(lambda k:4*bz**(2*k+1)/factorial(2*k+1)*F(2*k+2,2*k+5))[1]+F(1,10**30))/cz[0])     # E g_h 4 s^2
+    c1h=(sh[0]-mh[1],sh[1]-mh[0])
+    ch=[]
+    for k in range(M+1):
+        ch.append((rnd(csh(ba*F(k,M))[0]/cz[1]-1,0),rnd(csh(bz*F(k,M))[1]/ca[0]-1,1)))
+    lo=hi=clo=chi=F(0)
+    for k in range(M):   # cell [k/M,(k+1)/M]; f_i increasing in |s|; both signs of s give the factor 2
+        x,y=ch[k][0],ch[k+1][1]; gl=F(0) if x<0<y else min(abs(x),abs(y)); gu=max(abs(x),abs(y))
+        wl=2*rt[k+1]/M*2/PI[1]; wu=2*(rt[k]+F(1,1<<39))/M*2/PI[0]; lo+=gl*wl; hi+=gu*wu
+        e0,e1=4*F(k,M)**2-1,4*F(k+1,M)**2-1
+        clo+=min(e0*gl*wl,e0*gu*wu); chi+=max(e1*gl*wl,e1*gu*wu)
+    mi,c1i=(rnd(lo,0),rnd(hi,1)),(rnd(clo,0),rnd(chi,1))
+    nh=(c0(2*bz)[1]-1)/2/cz[0]**2; ni=(c0(2*bz)[1]+1)/(2*cz[0]**2)-1; e1,e2=ex(bz),ex(-bz)
+    DH=dat(mh,c1h,nh,(e1[1]-e2[0])/2/cz[0]); DI=dat(mi,c1i,ni,max((e1[1]+e2[1])/2/cz[0]-1,1-1/cz[1]))
+    return DH,DI,mi
 # star inequality: explicit lists. edges of K4: 01 02 03 12 13 23 = 0..5
 TRI=[(0,1,3),(0,2,4),(1,2,5),(3,4,5)]; CYC=[(0,3,5,2),(0,4,5,1),(1,3,4,2)]; OPP={0:5,5:0,1:4,4:1,2:3,3:2}
-def star(ty):
+def star(ty,DH,DI):
     D=[None if t==0 else (DH if t==1 else DI) for t in ty]; on=[e for e in range(6) if D[e]]
     def rest(a):
         r=F(1)
@@ -155,10 +161,21 @@ def star(ty):
         for e in on: w*=D[e][1]
         t+=w
     return t
-good=True
-for n in range(1,3**6):
-    ty=[n//3**k%3 for k in range(6)]; good&=star(ty)<=kh**ty.count(1)*ki**ty.count(2)
-ck("C4 star inequality, 728 types",good,"full star %.8f < %.8f; m_i in [%.8f, %.8f]"%(float(star([1]*6)),float(kh**6),float(mi[0]),float(mi[1])))
+def allok(DH,DI):
+    for n in range(1,3**6):
+        ty=[n//3**k%3 for k in range(6)]
+        if star(ty,DH,DI)>kh**ty.count(1)*ki**ty.count(2): return False
+    return True
+DH,DI,mi=data(b,b); ck("C4 star inequality, 728 types",allok(DH,DI),"full star %.8f < %.8f; m_i in [%.8f, %.8f]"%(float(star([1]*6,DH,DI)),float(kh**6),float(mi[0]),float(mi[1])))
+b0=F(23,100); ck("C9a",(ex(b0)[1]-ex(-b0)[0])/2<kh and (ex(b0)[1]+ex(-b0)[1])/2-1<ki)
+if "noscan" not in sys.argv:
+    z=b; n=0; step=F(1,2000); fine=True      # intervals from the top down, length adapted
+    while z>b0 and fine:
+        a=max(b0,z-step); 
+        if allok(*data(a,z)[:2]): n+=1; z=a; step*=2
+        else:
+            step/=2; fine=step>F(1,10**6)
+    ck("C9b star inequality on [0.23, b]",fine,"%d intervals"%n)
 def powq(k): return ex(ln(k)[1]*(1-F(1,T))**2)[1]
 E=ex(A+d)[1]; X0,Y0=powq(kh)*E,powq(ki)*E
 ck("C5",X0*C4<tau*(1+Y),"%.8f"%float(X0*C4/(1+Y))); ck("C6",Y0*C4<Y,"%.8f"%float(Y0*C4))

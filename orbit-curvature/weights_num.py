@@ -166,6 +166,13 @@ def start(pc,r):                                      # rails start at w = sin(t
         for q in own[gi]: a[len(a)-len(pl)+pl.index(q)]=.98 if len(own[gi])==1 else .3
         out.append(a)
     return np.concatenate(out)
+def decay(z,c,r,deg):                                 # share of log w_l that depends on plaquettes at distance > k, measured in the vacuum
+    x,J=GH[0],GH[1]; f=poly(x,exf)[0]@(c[:-1]*sc); w=np.exp(-2*(f-f.min())); w/=w.sum(); sw=np.sqrt(w)[:,None]; q=0
+    val=lambda pl: np.concatenate([poly(x,exps(deg,[i for i in range(m) if set(loopsupp[i])<=set(pl)],cost))[0],.5*np.log(1-x[:,pl]**2)],1)
+    for gi,o in enumerate(own):
+        F=val(near(o,r)); u=F@z[q:q+F.shape[1]]; q+=F.shape[1]; u=u-w@u; sd=np.sqrt(w@u**2); t=[]
+        for k in range(r+1): A=np.concatenate([np.ones((len(x),1)),val(near(o,k))],1)*sw; b_=u*sw[:,0]; t.append(np.linalg.norm(b_-A@np.linalg.lstsq(A,b_,rcond=1e-9)[0])/sd)
+        print(f'   links {groups[gi]} own plaquettes {o}: std of log w {sd:.3f}, relative part beyond distance 0,1,..:',' '.join(f'{a:.3f}' for a in t))
 def best(c,WP,WT,z=None,r=0,rounds=4,mod=None):         # solve on Ntr fields, add the worst fields of the pool, repeat; validate on te
     R,pc=pieces(po,c,WP); Rt,pt=pieces(te,c,WT); idx=np.arange(Ntr); z=start(pc,r) if z is None else z
     for k in range(rounds):
@@ -185,3 +192,4 @@ if __name__=='__main__':
             if r==rs_[0]: s+=f' | no weights {no:.3f}'
             s+=f' | range {r}: mu {mu:.3f} pool {pm:.3f} valid {val.min():.3f} (1e-3: {np.quantile(val,.001):.3f})'
         print(s,f'[{time.time()-t00:.0f}s]',flush=True)
+        if 'dec' in arg: decay(z,c,rs_[-1],deg)

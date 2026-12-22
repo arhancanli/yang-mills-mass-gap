@@ -1,0 +1,42 @@
+PASS d=2: symmetry group transitive on the 4 plaquettes
+PASS d=3: symmetry group transitive on the 12 plaquettes
+PASS d=4: symmetry group transitive on the 24 plaquettes
+PASS Lambda_4(1) > 3.87   value 3.87812  (1 cases, worst l from ((0, 2),))
+PASS Lambda_4(3/2) > 3.20   value 3.20871  (1 cases, worst l from ((0, 2),))
+PASS Lambda_4(2) > 2.55   value 2.55428  (1 cases, worst l from ((0, 2),))
+PASS Lambda_4(5/2) > 2.05   value 2.05564  (5 cases, worst l from ((0, 2), (0, 3)))
+PASS Lambda_4(3) > 1.54   value 1.54730  (5 cases, worst l from ((0, 2), (0, 3)))
+PASS Lambda_4(7/2) > 1.02   value 1.02425  (5 cases, worst l from ((0, 2), (0, 3)))
+PASS Lambda_4(4) > 0.48   value 0.482239  (5 cases, worst l from ((0, 2), (0, 3)))
+FAIL Lambda_4(9/2) > 0.011   value -0.181620  (29 cases, worst l from ((0, 2), (0, 4), (0, 6)))
+PASS Lambda_3(1/4) > 3.09   value 3.09020  (1 cases, worst l from ((0, 2),))
+FAIL Lambda_3(1/2) > 2.70   value 2.64304  (1 cases, worst l from ((0, 2),))
+FAIL Lambda_3(3/4) > 2.37   value 2.25994  (1 cases, worst l from ((0, 2),))
+FAIL Lambda_3(1) > 2.05   value 1.90381  (1 cases, worst l from ((0, 2),))
+PASS Lambda_3(3/2) > 1.22   value 1.22515  (1 cases, worst l from ((0, 2),))
+PASS Lambda_3(2) > 0.56   value 0.562753  (1 cases, worst l from ((0, 2),))
+PASS Lambda_3(5/2) > 0.06   value 0.0625750  (4 cases, worst l from ((0, 2), (0, 3)))
+PASS Lambda_2(1/4) > 1.16   value 1.16011  (1 cases, worst l from ((0, 2),))
+PASS Lambda_2(1/2) > 0.71   value 0.719224  (1 cases, worst l from ((0, 2),))
+PASS Lambda_2(3/4) > 0.33   value 0.332255  (1 cases, worst l from ((0, 2),))
+PASS Lambda_2(9/10) > 0.10   value 0.111774  (1 cases, worst l from ((0, 2),))
+PASS [planted, must be refused] Lambda_4(2) > 2.77 (false: one plaquette at -1 gives 5 - sqrt 5 = 2.7639)
+PASS [planted, must be refused] Lambda_4(4) > 0.84 (false: two plaquettes at -1 give 4 - sqrt 10 = 0.8377)
+PASS [planted, must be refused] Lambda_4(47/10) > 0
+Table: d, h, m, smallest integer b with bound < 0.004; then bound at that b and K
+ d=4 h=2  m<=0: b>=18 (0.0011; K>48.0)  m<=1/4: b>=21 (0.0026; K>55.6)  m<=1/2: b>=26 (0.0026; K>68.4)  m<=3/4: b>=33 (0.0033; K>86.3)  m<=1: b>=45 (0.0020; K>1.17e+2)  m<=3/2: b>=107 (0.0036; K>2.75e+2)
+ d=4 h=3  m<=0: b>=12 (0.0010; K>20.6)  m<=1/4: b>=13 (0.0031; K>22.1)  m<=1/2: b>=15 (0.0024; K>25.2)  m<=3/4: b>=18 (0.00080; K>29.9)  m<=1: b>=20 (0.0040; K>32.9)  m<=3/2: b>=30 (0.0019; K>48.4)  m<=2: b>=50 (0.0027; K>79.4)
+ d=4 h=7/2  m<=0: b>=10 (0.0020; K>12.2)  m<=1/4: b>=11 (0.0026; K>13.3)  m<=1/2: b>=13 (0.00057; K>15.3)  m<=3/4: b>=14 (0.0021; K>16.3)  m<=1: b>=16 (0.0019; K>18.4)  m<=3/2: b>=22 (0.00096; K>24.5)  m<=2: b>=31 (0.0029; K>33.8)
+ d=4 h=4  m<=0: b>=9 (0.00096; K>6.34)  m<=1/4: b>=10 (0.00065; K>6.82)  m<=1/2: b>=11 (0.00064; K>7.30)  m<=3/4: b>=12 (0.00097; K>7.79)  m<=1: b>=13 (0.0022; K>8.27)  m<=3/2: b>=17 (0.0011; K>10.2)  m<=2: b>=22 (0.0037; K>12.6)
+ d=3 h=1  m<=0: b>=27 (0.0021; K>53.4)  m<=1/8: b>=32 (0.0028; K>62.9)  m<=1/4: b>=39 (0.0035; K>76.2)  m<=1/2: b>=67 (0.0029; K>1.30e+2)  m<=3/4: b>=159 (0.0036; K>3.05e+2)
+ d=3 h=3/2  m<=0: b>=18 (0.0020; K>24.1)  m<=1/8: b>=20 (0.0027; K>26.5)  m<=1/4: b>=23 (0.0022; K>30.2)  m<=1/2: b>=31 (0.0022; K>40.0)  m<=3/4: b>=45 (0.0023; K>57.1)
+ d=3 h=2  m<=0: b>=13 (0.0040; K>9.32)  m<=1/8: b>=15 (0.0014; K>10.4)  m<=1/4: b>=16 (0.0025; K>11.0)  m<=1/2: b>=20 (0.0018; K>13.3)  m<=3/4: b>=25 (0.0028; K>16.1)
+ d=2 h=1/2  m<=0: b>=37 (0.0027; K>28.6)  m<=1/16: b>=43 (0.0039; K>32.9)  m<=1/8: b>=53 (0.0035; K>40.1)  m<=1/4: b>=89 (0.0033; K>66.0)
+ d=2 h=3/4  m<=0: b>=24 (0.0038; K>9.97)  m<=1/16: b>=27 (0.0037; K>11.0)  m<=1/8: b>=31 (0.0030; K>12.3)  m<=1/4: b>=41 (0.0035; K>15.6)
+ d=2 h=9/10  m<=0: b>=20 (0.0037; K>4.24)  m<=1/16: b>=22 (0.0037; K>4.46)  m<=1/8: b>=25 (0.0026; K>4.79)  m<=1/4: b>=31 (0.0031; K>5.46)
+PASS d=4, h=4, all b >= 11, walls with min S <= 1/2: excluded < 0.006
+PASS d=4, h=4, all b >= 12, walls with min S <= 3/4: excluded < 0.006
+PASS d=4, h=4, all b >= 13, walls with min S <= 1: excluded < 0.006
+PASS d=4, h=4, all b >= 17, walls with min S <= 3/2: excluded < 0.006
+PASS [planted, must be refused] d=4, h=4, b = 9, m <= 1: excluded < 0.006
+RESULT FAIL

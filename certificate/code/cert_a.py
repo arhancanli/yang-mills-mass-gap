@@ -7,7 +7,7 @@ import itertools
 ctx.prec=200
 here=os.path.dirname(os.path.abspath(__file__)); P=json.load(open(sys.argv[1]))
 plant=0
-for s in sys.argv[2:]:
+for s in [t for t in sys.argv[2:] if '=' in t]:
     k,v=s.split("=")
     if k=="plant": plant=int(v)
     else: P[k]=v
@@ -29,21 +29,6 @@ ck("C2 touching probability bound <= h",hh<h,hh.str(8))
 pi=Y/(1+Y); ck("C3 1-n pi^2 >= (1-pi)^(n pi), n=1..5",all(1-n*pi**2>(1-pi)**(n*pi) for n in range(1,6)))
 K=(1+Y)**2; K2=(1-pi)**(-8*(h+5*pi)); C4=(1+Y)*(K if K>K2 else K.max(K2))/(1-h)**2
 # Lemma 2: data (mean m, L2 norm rho of g-m, operator bound sig, sup bound sup) for g_h=|f_h|, g_i=|f_i|; s=cos(t), weight (2/pi) sin^2 t
-cc=c0(b); pi_=arb.pi()
-def integ(f,lo,hi): return acb.integral(lambda z,_:f(z),acb(lo),acb(hi),rel_tol=arb(2)**-80,abs_tol=arb(2)**-80).real*2/pi_
-def moments(f,cut):   # f even in s; f>=0 on (0,cut), f<=0 on (cut,pi/2)
-    out=[]
-    for e in (lambda c:acb(1),lambda c:4*c*c-1):
-        F_=lambda z:f(z.cos())*z.sin()**2*e(z.cos())
-        out.append(2*(integ(F_,arb(0),cut)-(integ(F_,cut,pi_/2) if cut is not HALF else 0)))
-    return out
-HALF=pi_/2
-mh,c1h=moments(lambda c:(acb(b)*c).sinh()/acb(cc),HALF)
-cut=((cc.acosh())/b).acos(); mi,c1i=moments(lambda c:(acb(b)*c).cosh()/acb(cc)-1,cut)
-n2h=(c0(2*b)-1)/2/cc**2; n2i=(c0(2*b)+1)/(2*cc**2)-1
-def mx(x,y): return x.max(y)
-def dat(m,c1,n2,top): r=(n2-m*m).sqrt(); return m,r,mx(abs(c1)/3,r/5),mx(top-m,m)
-DH=dat(mh,c1h,n2h,b.sinh()/cc); DI=dat(mi,c1i,n2i,mx(b.cosh()/cc-1,1-1/cc))
 E6=list(itertools.combinations(range(4),2)); SUBS=[]
 for r in range(3,7):
     for a in itertools.combinations(range(6),r):
@@ -67,16 +52,48 @@ def Bd(a,dg,D):
                 x,y=[e for e in a if e!=hub and v in E6[e]]; val*=mn([D[x][1]*D[y][2],D[x][2]*D[y][1]])
         return val
     return prod(D[e][1] for e in a)
-good=True; full=None
-for ty in itertools.product((0,1,2),repeat=6):
-    D={e:(DH if t==1 else DI) for e,t in enumerate(ty) if t}
-    if not D: continue
-    tot=prod(D[e][0] for e in D)
-    for a,dg in SUBS:
-        if all(e in D for e in a): tot+=prod(D[e][0] for e in D if e not in a)*Bd(a,dg,D)
-    good&=bool(tot<=kh**ty.count(1)*ki**ty.count(2))
-    if ty==(1,)*6: full=tot
-ck("C4 sup norms <= 1 and star inequality for all 728 types",good and b.sinh()/cc<1 and b.cosh()/cc-1<1,"full star %s < %s"%(full.str(8),(kh**6).str(8)))
+def star(b):      # b may be a ball: then the statement holds for every coupling in it
+    cc=c0(b); pi_=arb.pi()
+    def integ(f,lo,hi): return acb.integral(lambda z,_:f(z),acb(lo),acb(hi),rel_tol=arb(2)**-40,abs_tol=arb(2)**-40).real*2/pi_
+    def moments(f,cut):   # f even in s; f>=0 on (0,cut), f<=0 on (cut,pi/2)
+        out=[]
+        for e in (lambda c:acb(1),lambda c:4*c*c-1):
+            F_=lambda z:f(z.cos())*z.sin()**2*e(z.cos())
+            out.append(2*(integ(F_,arb(0),cut)-(integ(F_,cut,pi_/2) if cut is not HALF else 0)))
+        return out
+    HALF=pi_/2
+    mh,c1h=moments(lambda c:(acb(b)*c).sinh()/acb(cc),HALF)
+    cut=((cc.acosh())/b).acos(); mi,c1i=moments(lambda c:(acb(b)*c).cosh()/acb(cc)-1,cut)
+    n2h=(c0(2*b)-1)/2/cc**2; n2i=(c0(2*b)+1)/(2*cc**2)-1
+    def mx(x,y): return x.max(y)
+    def dat(m,c1,n2,top): r=(n2-m*m).sqrt(); return m,r,mx(abs(c1)/3,r/5),mx(top-m,m)
+    DH=dat(mh,c1h,n2h,b.sinh()/cc); DI=dat(mi,c1i,n2i,mx(b.cosh()/cc-1,1-1/cc))
+    good=True; full=None
+    for ty in itertools.product((0,1,2),repeat=6):
+        D={e:(DH if t==1 else DI) for e,t in enumerate(ty) if t}
+        if not D: continue
+        tot=prod(D[e][0] for e in D)
+        for a,dg in SUBS:
+            if all(e in D for e in a): tot+=prod(D[e][0] for e in D if e not in a)*Bd(a,dg,D)
+        good&=bool(tot<=kh**ty.count(1)*ki**ty.count(2))
+        if ty==(1,)*6: full=tot
+    return good and bool(b.sinh()/cc<1 and b.cosh()/cc-1<1),full,DH,DI
+good,full,DH,DI=star(b)
+ck("C4 sup norms <= 1 and star inequality for all 728 types",good,"full star %s < %s"%(full.str(8),(kh**6).str(8)))
+# C9: the same kappa for every smaller coupling: sup norms up to b0 = 0.23, balls from b0 to b
+b0=A_("23/100"); ck("C9a sup norms of f_h, f_i at 0.23 <= kappa_h, kappa_i",b0.sinh()<kh and b0.cosh()-1<ki)
+def scan(b1,b2,depth=0):
+    m=(b1+b2)/2; r=(b2-b1)/2
+    x=arb(fmpq(m.numerator,m.denominator),0)+arb(0,1)*arb(fmpq(r.numerator,r.denominator))
+    try: g=star(x)[0]
+    except Exception: g=False
+    if g: return 1
+    if depth>9: return -10**6
+    return scan(b1,m,depth+1)+scan(m,b2,depth+1)
+if "noscan" not in sys.argv:
+    prec=ctx.prec; ctx.prec=64; n=0; bb=F(P["b"]); lo=F(23,100)
+    while lo<bb: hi=min(bb,lo+F(1,50)); n+=scan(lo,hi); lo=hi
+    ctx.prec=prec; ck("C9b star inequality on [0.23, b]",n>0,"%d balls"%n)
 q=(1-1/L)**2; x0=kh**q*(A+d).exp(); y0=ki**q*(A+d).exp()
 ck("C5 x0*C <= tau*(1+Y)",x0*C4<tau*(1+Y),(x0*C4/(1+Y)).str(8)); ck("C6 zeta0*C <= Y",y0*C4<Y,(y0*C4).str(8))
 S=h+15*pi**2*(3*h+125*pi**3); ck("C7 2*S <= A",2*S<A,(2*S).str(8))

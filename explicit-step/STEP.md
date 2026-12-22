@@ -145,3 +145,13 @@ What changes for the 2D O(4) model: the cell of a block-2 decimation has one cen
 
 ## 9. Files
 cell_certificate.py/.log (1 s), cell_check.py/.log (3 min), typical_mc.py/.log (3.5 min), stages.py/.log (5 s), full_step_check.py/.log (30 s). Python with numpy, scipy, python-flint. Nothing running, nothing committed.
+
+## Revision 1 (22 Dec 2026, coordinator, after referee1/REPORT.md). This replaces the earlier text where they differ.
+Referee 1 (internal AI, own program): no error in Proposition 1, the cell structure, the Hessian, Theorems 1 to 4, Corollaries 1 and 2, all seven table rows, the stage gaps 6, 4, 2. Corrections (exact texts in the report):
+1. **"About 50" does not follow as printed (0.4, 6, 7.1, 8(d)).** Theorem 1 leaves a room of 0.95 b at stage 2 and 0.227 b at stage 3, not half of the gaps 4 and 2. The estimate 50 is only for log-concavity of all three stages outside rare cells, and needs TWO coupling lemmas (losses below 0.95 b and 0.227 b) and a tail estimate for coupled cells, all OPEN. If the coupling costs half of the free gaps, the tail bound alone asks for b >= 54 and 110. Even then the inequality of section 2 is not obtained.
+2. **Scope of stage 1.** Controlled from b = 26 on in cells whose walls have m(W) <= 1/2 (about 99.7 per cent of cells, CHECKED). In a large box some cells are always outside; for them only the two-sided bounds of Theorem 3 hold.
+3. **The range is not shortened yet.** A step that can be iterated, with threshold near 50, would leave a few hundred doublings; no such step exists here, and thin-line decimation cannot be iterated.
+4. **The numbers 10^9, 10^80, exp(exp(16)) are not comparable with 26 or 50.** They belong to a complete step that reproduces its class (../weak-end/CONSTANTS.md); ours concern one part of one step.
+5. **Proposition 2** needs (S_eta) for every even l (l_0 grows with J), the limsup of the mean of eta below (1/2) log 2, and the quoted base P(1012;b) <= 3.4e-5 for b <= 1/3 (../ladder Lemma 1). It holds for schedule S*. Full statement and proof: report, R2. (Tr) is meant in the form of ../ladder, Revision 1.
+6. Section 1, extremal case: 7 - h - sqrt(1+h^2) is the lowest value found at h = 2 only; for h <= 1 the worst case found is the action spread evenly over the 24 plaquettes (4.07 at h = 1). Section 5: the Ricci term rescues all configurations for b < 1/6 (PROVED) and not beyond about 0.204 (CHECKED).
+7. "Intrinsic": only the volume-factor item has a proof, and only for arguments that use a window per cell.
