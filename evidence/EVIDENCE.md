@@ -86,7 +86,7 @@ The model is right to about 20 percent where P is 0.3 to 2.5, and somewhat high 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | b*(T) | 0.119 | 1.28(1) | 1.90(4) | 2.08(7) | 2.18(4) | 2.257(17) | 2.371(12) | 2.448(12) | 2.506(11) | 2.597(10) | 2.668(10) | 2.729(11) | 2.837(13) |
 
-Errors include the model range 0.7 to 1.4. The T = 2 fit with one more coefficient gives 1.21(6).
+Errors include the model range 0.7 to 1.4. The T = 2 fit with one more coefficient gives 1.22(5).
 
 **Drop of P itself.** Worst case = opposite ends of the ranges at T and 2T.
 | T -> 2T | 1->2 | 2->4 | 3->6 | 4->8 | 5->10 | 6->12 | 8->16 | **10->20** | 12->24 | 16->32 |

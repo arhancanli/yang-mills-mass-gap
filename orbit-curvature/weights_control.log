@@ -1,0 +1,30 @@
+--- 1. trial field grad t_p at g = infinity: E = 1/2 + <S> + 1/3 against the volume
+   row of n plaquettes, middle one: 1:2.994 2:2.559 3:2.118 5:1.836 9:1.729 15:1.718
+   3D torus N^3: 3:1.082 5:1.082 ; true gap 3, no-weight lower bound 0.7
+FAIL 1 one plaquette gives 3  
+PASS 1 the 3D value respects the bound 1.172  
+--- 2. Euclidean Wilson measure: constants of Theorem 5
+PASS 2 plaquette eigenvalue formula  
+PASS 2 c_* = (1+sqrt 2)/4  a=0.42678 c_*=0.603553 (without weights 1)
+   best possible leading constant with one weight function per plaquette: 0.5895
+   d=3: ranges in b=4/g^2: Ricci only 0.1250, with S 0.1750, with S and weights 0.2617; quadratic coefficient 0.9952
+   d=4: ranges in b=4/g^2: Ricci only 0.0833, with S 0.1071, with S and weights 0.1580; quadratic coefficient 2.8339
+--- 3. double well, V = -lam sum (tr U_p)^2, g^2 = 1, one plaquette: (W) against the gap
+n=1 links 4 loops 1 | gradient test 2.2e-07 Hessian formula 3.8e-06 blocks 0.0 | Laplacian of single loops 0.0
+   lam=0: gap of L 3.00000; (W) with w = |d(psi_1/psi_0)|: 3.00000..3.00026
+   lam=1: gap of L 1.29303; (W) with w = |d(psi_1/psi_0)|: 1.29303..1.29329
+   lam=2: gap of L 0.42887; (W) with w = |d(psi_1/psi_0)|: 0.42882..0.42912
+   lam=3: gap of L 0.13710; (W) with w = |d(psi_1/psi_0)|: 0.13695..0.13734
+PASS 3 the double well shows its small gap  
+PASS PLANTED wrong sign of the weight term is rejected  -43.28
+PASS PLANTED constant weight is rejected  -21.57
+--- 4. U(1), one plaquette: best mu is 0 at every coupling
+   x=0.0: gap 1.0000, best mu 2.0e-13
+PASS 4 U(1) x=0.0  
+   x=0.5: gap 1.2965, best mu 3.6e-06
+PASS 4 U(1) x=0.5  
+   x=2.0: gap 2.5543, best mu 1.4e-04
+PASS 4 U(1) x=2.0  
+   x=8.0: gap 5.3942, best mu 3.0e-03
+PASS 4 U(1) x=8.0  
+RESULT FAILED ['1 one plaquette gives 3']

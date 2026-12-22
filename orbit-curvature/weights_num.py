@@ -138,9 +138,9 @@ def solve(R,pc,z=None,taus=None,sg=1):                 # damped Newton for the c
         for i,p in enumerate(pc): a=z[q0[i]:q0[i+1]]; gu=np.tensordot(Gs[i],a,(1,0)); M+=sg*(LBs[i]@a-(gu**2).sum(1))[:,None,None]*p[2]; gus.append(gu)
         return M,gus
     def obj(z,tau): e=np.linalg.eigvalsh(ev(z)[0]); mn=e.min(); return mn-tau*np.log(np.exp(-(e-mn)/tau).sum())
-    e0=np.linalg.eigvalsh(ev(z)[0]).min(); tau=max(1.,.2*(3-e0)) if taus is None else taus
+    e0=np.linalg.eigvalsh(ev(z)[0]).min(); ez=np.linalg.eigvalsh(R).min(); z,e0=(np.zeros(T),ez) if ez>e0 else (z,e0); tau=min(max(.3,.1*(3-e0)),3.) if taus is None else taus
     while tau>=.0009:
-        for it in range(12):
+        for it in range(40):
             M,gus=ev(z); mn=np.linalg.eigvalsh(M)[:,0]; act=mn-mn.min()<32*tau; e,V=np.linalg.eigh(M[act]); lo=e.min(); x=np.exp(-(e-lo)/tau); Z=x.sum(); x/=Z; a=-e/tau
             da=a[:,:,None]-a[:,None,:]; near0=np.abs(da)<1e-6; Dd=np.where(near0,(x[:,:,None]+x[:,None,:])/2,(x[:,:,None]-x[:,None,:])/np.where(near0,1,da))
             Pt=[np.swapaxes(V,1,2)@p[2][act]@V for p in pc]; C=[LBs[i][act]-2*np.einsum('nkh,nh->nk',Gs[i][act],gus[i][act]) for i in range(len(pc))]
@@ -153,7 +153,7 @@ def solve(R,pc,z=None,taus=None,sg=1):                 # damped Newton for the c
             while t>1e-4 and obj(z+t*d,tau)<f0+.2*t*dec: t/=2
             if t<=1e-4: break
             z=z+t*d
-            if dec<.05*tau: break
+            if dec<.1*tau: break
         tau/=2.5
     return z*s
 def start(pc,r):                                      # rails start at w = sin(theta) of their own plaquette (exact for n = 1 at g = infinity)
