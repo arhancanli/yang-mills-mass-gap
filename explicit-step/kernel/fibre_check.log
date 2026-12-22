@@ -15,12 +15,12 @@ PASS 3 Theorem 2, random block field, large u: smallest eigenvalue of S'' - diag
    b=  100  mean plaquette 0.0076 (3/4b=0.0075)  min eig 3.644  with measure 3.684  min D 2.41  max angle u 0.141  block/fine action 0.428
    b= 1000  mean plaquette 0.0008 (3/4b=0.0008)  min eig 3.908  with measure 3.912  min D 3.53  max angle u 0.047  block/fine action 0.415
    b= 3000  mean plaquette 0.0003 (3/4b=0.0003)  min eig 3.946  with measure 3.947  min D 3.75  max angle u 0.025  block/fine action 0.420
-   6 s
-5 search at fixed plaquette angle th (block lattice 2x3x3x3, plaquette axes free, u=1 on the pins): min eigenvalue against 4 - 8 omega_4(th)
+   10 s
+5 search at fixed plaquette angle th (block lattice 2x4x4x2, plaquette axes free, u=1 on the pins): min eigenvalue against 4 - 8 omega_4(th)
    th=0.1: found 3.167, bound 3.160
    th=0.2: found 2.276, bound 2.243
    th=0.4: found 0.413, bound 0.190
    th=0.6: found -1.654, bound -2.126
-   10 s
+   14 s
 PASS 6 block Wilson form / fine Wilson form, random fields: 0.370 0.391 0.578 0.641 0.605 (smooth fields: <= 1 + O(angle))
-RESULT OK 10 s
+RESULT OK 14 s

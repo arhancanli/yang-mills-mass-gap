@@ -6,3 +6,16 @@
    b=  12: action check 2e-13, smallest eigenvalue 0.210, with the measure 0.543; fine-link metric 0.069
    b=  16: action check 2e-13, smallest eigenvalue 0.666, with the measure 0.916; fine-link metric 0.242
    b=  24: action check 2e-13, smallest eigenvalue 0.927, with the measure 1.093; fine-link metric 0.370
+   b=  40: action check 2e-13, smallest eigenvalue 1.260, with the measure 1.360; fine-link metric 0.554
+   85 s
+2/3. lattice 8^4. first sub-step: share of links with D_l <= 0, with star action > 0.38, with Phi_l > 4;  then b x mean plaquette after 0,1,2 complete steps
+   b=  12: D<=0 0.2098  star>0.38 0.9738  Phi>4 1.0000 | midpoints 0.759 0.373 0.196 | decimation 0.759 2.088 5.230
+   b=  16: D<=0 0.0295  star>0.38 0.8501  Phi>4 1.0000 | midpoints 0.756 0.401 0.196 | decimation 0.756 2.103 4.538
+   b=  24: D<=0 0.0003  star>0.38 0.3224  Phi>4 0.9997 | midpoints 0.752 0.360 0.213 | decimation 0.752 2.009 4.622
+   b=  40: D<=0 0.0000  star>0.38 0.0057  Phi>4 0.9378 | midpoints 0.749 0.344 0.192 | decimation 0.749 2.008 4.949
+   b=  80: D<=0 0.0000  star>0.38 0.0000  Phi>4 0.1426 | midpoints 0.760 0.378 0.226 | decimation 0.760 2.037 5.248
+   b= 160: D<=0 0.0000  star>0.38 0.0000  Phi>4 0.0000 | midpoints 0.763 0.376 0.244 | decimation 0.763 2.207 6.465
+   b= 320: D<=0 0.0000  star>0.38 0.0000  Phi>4 0.0000 | midpoints 0.749 0.365 0.192 | decimation 0.749 2.003 4.314
+   free theory for comparison (1.5 x variances of compare.py): midpoints 0.750 0.352 0.258; decimation 0.750 2.05 4.89
+   103 s
+RESULT OK (action reproduced in the 45 variables)

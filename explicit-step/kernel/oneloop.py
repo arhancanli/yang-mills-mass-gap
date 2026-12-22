@@ -4,7 +4,7 @@
 import sys,os,itertools,time; sys.dont_write_bytecode=True; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from fibre import *
-t0=time.time()
+t0=time.time(); np.seterr(all='ignore')
 def gamma(e,a,m,q,L,nmom,eps,Lp):
     D=[1]*4; D[q]=L; lat=Lat(D); y=lat.co[:,q]; p=2*np.pi*nmom/L; am=eps*np.cos(p*y); nxt=(y+1)%L
     ang=np.zeros((4,L)); ang[m]=am; x=np.zeros((4,L))
@@ -16,7 +16,7 @@ def gamma(e,a,m,q,L,nmom,eps,Lp):
     for i,r in enumerate(oth): K[:,r]=np.stack(np.meshgrid(ks,ks,ks,indexing='ij'),-1).reshape(-1,3)[:,i]
     K=K[K[:,oth[0]]<np.pi]     # k -> -k symmetry
     S,rec,H=evaluate(lat,e,V,u,a,k=K); H=(H+np.conj(np.swapaxes(H,-1,-2)))/2
-    ld=np.linalg.slogdet(H)[1].mean()*0.5
+    ld=np.linalg.slogdet(H)[1].mean()*0.5; assert np.isfinite(ld)
     return S, ld-2*np.log(np.cos(x)).sum(), np.linalg.eigvalsh(H[:4]).min()
 def delta(e,a,m,q,L,n,Lp,eps=.06):
     S0,G0,_=gamma(e,a,m,q,L,n,0.,Lp); r=[]
@@ -36,3 +36,12 @@ for e in range(4):
 allv=np.array(allv); print('largest |delta| %.4f, largest spread over p in one sub-step %.4f'%(abs(allv).max(),(allv.max(1)-allv.min(1)).max()))
 s={pl:sum(np.mean(z) for z in d.values()) for pl,d in tot.items()}
 print('sum over the four sub-steps at the smallest momentum, by plane:',{k:round(float(v),4) for k,v in s.items()},' mean %.4f ; continuum one-loop value -11 log 2/(3 pi^2) = %.4f'%(np.mean(list(s.values())),-11*np.log(2)/3/np.pi**2))
+
+print('gauge invariance: for one plane (e,m) the two momentum directions must agree as p -> 0 (L = 16, Lp = 10, extrapolated in 1-cos p)')
+print('(in too small a transverse box, e.g. L = 32, Lp = 6, the test fails: errors of size e^(-1.3 Lp)/p^2)'); good=True; c1,c2=1-np.cos(np.pi/8),1-np.cos(np.pi/4)
+for e,m in ((0,1),(1,0),(1,2),(3,0)):
+    a=[2]*e+[1]*(4-e); r=[]
+    for pol,q in ((e,m),(m,e)):
+        d1,d2=delta(e,a,pol,q,16,1,10),delta(e,a,pol,q,16,2,10); r.append((c2*d1-c1*d2)/(c2-c1))
+    g=abs(r[0]-r[1])<2e-3; good&=g; print('  e=%d, m=%d: %.4f and %.4f'%(e,m,r[0],r[1]),'PASS' if g else 'FAIL')
+print('RESULT','OK' if good else 'NOT OK','%.0f s'%(time.time()-t0))

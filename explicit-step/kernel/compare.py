@@ -4,30 +4,6 @@
 import numpy as np, itertools, time
 t0=time.time(); np.set_printoptions(precision=4,suppress=True,linewidth=150)
 # ---- 1. recursion C'(P) = 2^-4 sum_alias |s(p)|^2 |weight_m(p)|^2 C(p), C diagonal in Feynman gauge
-def grids(N): 
-    ax=2*np.pi*(np.arange(N)+0.5)/N; return np.meshgrid(ax,ax,ax,ax,indexing='ij',sparse=True)   # half-integer momenta: no zero mode
-def run(kind,par,J=3,Nf=8):
-    N=Nf*2**J; p=grids(N); ph=[4*np.sin(q/2)**2 for q in p]; p2=sum(ph); C=[1/p2]*4 ; out=[]
-    for j in range(J+1):
-        p=grids(N); ph=[4*np.sin(q/2)**2 for q in p]
-        F=ph[0]*C[1]+ph[1]*C[0]; out.append(float(np.mean(F)))
-        if j==J: break
-        p2=sum(ph)
-        if kind=='smear': s2=(1-par/6*p2)**2
-        elif kind=='flow': s2=np.exp(-2*par*p2)
-        elif kind=='avg': s2=1.
-        else: s2=1.
-        new=[]
-        for m in range(4):
-            w=s2*4*np.cos(p[m]/2)**2
-            if kind=='avg':
-                for r in range(4): w=w*np.cos(p[r]/2)**2
-            D=w*C[m]/16
-            h=N//2; D=D.reshape(2,h,2,h,2,h,2,h).sum(axis=(0,2,4,6)); new.append(D)
-        # momenta: p=(P+2 pi e)/2; with half-integer grids P = 2p mod 2pi is again the half-integer grid only for shifted indices
-        C=new; N//=2
-        out_grid='ok'
-    return out
 def runx(kind,par,J=4,Nf=6):   # exact alias handling on the grid P=2pi(n+1/2)/N -> p=(P+2pi e)/2 : recursive function evaluation
     def C(P,j):                # P: tuple of broadcast arrays
         if j==0:

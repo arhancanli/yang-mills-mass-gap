@@ -1,5 +1,26 @@
 # Changes to PAPER.md (22 December 2026)
 
+## From version 4 to version 5
+
+Version 4: sha256 030e34465956. "R n" is the replacement n of referee3/REPORT.md. R1 to R12 are applied with the texts of the report. Version 5 has not been read again by a referee. New file: APPENDIX.md. The main text is not longer than version 4 (7,852 words by wc).
+
+- Title and Status (R11): "a construction" in place of "the constructed theory"; the text is not peer reviewed, as far as we know; three internal AI referees read versions 1, 2 and 4. The sentence of R11c is worded as "version 5 applies the third report and has not been read again".
+- Section 2 (R1): eps(R) is defined, through the error terms theta_m of Proposition 4.1. "Projections" is removed from the list of rules, to agree with Appendix A.
+- Section 3: 4.037 with the exact bar 18 pi^2/44 (R8; also in 7.1 and twice in SUMMARY.md); for q = 1, (b) implies (a) (R10d).
+- Section 4: constants of (b) are those of TRANSFER (R10e); Proposition 4.1 defines "small support" and the normalised difference, and the reason is the finite range and locality of a step, not the mass (R6).
+- Sections 2, 5, 6.4 and 10 (R7): the proofs of Propositions 2.1 and 5.2, the list of words and the prose items 8 to 10 are in APPENDIX.md, A to D. PAPER_v3.md is not needed by the reader. The appendix also has the paragraphs before the table of conditions, which define the symbols of the table, and one line on the symbol A_0.
+- Section 6.1 (R9): a direct lattice proof needs steps 1 and 4 and one fixed size R_0; the sentence that this is also the form of the hypothesis of the preprint is removed.
+- Section 6.2: label of step-a/ladder (R11d): statements compared by one internal referee, Lean proofs not read. The log of the full check from scratch (14 files, none reused) agrees with the text. Label of Proposition 5.2: two internal referees, a third for the part on aliases, since the third referee read the proof again.
+- Section 6.4, item 1 (R10b).
+- Section 7: the finite, pointwise variant of form 3 with its sizes and couplings (R2); it is not known that a continuum gap implies form 1 (R2); Z_2 and U(1) with references (R10c); theta (R4).
+- Section 8: second stage refereed, five missing pieces, U(1) analogues (R5); small boxes (R10a).
+- Section 9: energy shifts (R3); label "one internal referee".
+- Section 10: labels (R7, R11d); two references added.
+- SUMMARY.md (R12): the implication, the open inequality, the two stronger statements, questions 1 and 2.
+- Labels checked against the folders: SHIFT and STAGE2 now have one internal referee each. WEIGHTS, MATRIX and EVIDENCE have none.
+- Moved to Appendix E, to keep the length: details of the q-level test in Lean, the caveats on the published Lean release, the numbers of the curvature result, the one-link results and the two-dimensional O(4) model.
+- Cut because said elsewhere: the list of the order of choice in section 2 (now in Appendix A); the closing paragraph of 6.4 (each item says where it is used, and 6.1 gives the items by step); the exponent 5/4 in step 6 (6.4, item 5); repeated credits to the preprint in section 3, Remark 3.3 and steps 4 and 7 (they remain in Status, section 1 and section 10); some single sentences.
+
 ## From version 3 to version 4
 
 Version 3 is kept as PAPER_v3.md (sha256 eb01737c9140). Not read again by a referee. Sections 1 to 6 keep their numbers; sections 7 to 10 are new or rewritten. New file: SUMMARY.md, one page.
@@ -76,3 +97,5 @@ Version 1: sha256 5d9a340ec4eb. "R n" is the row n of the verdict table in refer
 - Section 7, item 2 (new): the ladder form as an open problem with its margin, marked not refereed.
 - Section 7, item 4 (R6): the preprint's limit log 2 and its stronger result on wider boxes are named.
 - Section 8 (R5, R6): referee column updated; new column with the earlier statements of the preprint.
+
+- Version 5, after its completion (coordinator): section 8, "for the set {cell action <= 2}" added to the sentence on b = 26, and "bad cell" defined.

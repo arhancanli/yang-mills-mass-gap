@@ -77,7 +77,7 @@ for b in (6,8,10,12,16,24,40,100,1000,3000):
     print('   b=%5g  mean plaquette %.4f (3/4b=%.4f)  min eig %.3f  with measure %.3f  min D %.2f  max angle u %.3f  block/fine action %.3f'%(b,pl,.75/b,ev,ev+4/b,D.min(),t,W1/W0),flush=True)
 print('   %.0f s'%(time.time()-t0))
 # 5. how sharp: plaquette values chosen adversarially at fixed angle for the 8 plaquettes (Bianchi ignored)
-print('5 search at fixed plaquette angle th (block lattice 2x3x3x3, plaquette axes free, u=1 on the pins): min eigenvalue against 4 - 8 omega_4(th)')
+print('5 search at fixed plaquette angle th (block lattice 2x4x4x2, plaquette axes free, u=1 on the pins): min eigenvalue against 4 - 8 omega_4(th)')
 lat=Lat((2,4,4,2)); base=np.zeros((4,lat.N,4)); base[...,0]=1; L=[l for l in loops(0)]
 from numpy.linalg import eigh
 def form(vs,th):

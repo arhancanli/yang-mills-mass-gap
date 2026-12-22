@@ -26,4 +26,4 @@
   flow time 0.2 + decimation (hard)        2.0000
   flow time 0.5 + decimation (hard)        2.0000
   nested midpoints, four stages, same metric (xi moves two links): 2, 1, 2, 4 at the first step, 3, 1.5, 3, 6 at the fixed point
-  9 s
+  8 s
