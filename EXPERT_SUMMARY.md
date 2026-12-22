@@ -3,7 +3,7 @@
 Draft of 22 December 2026.
 
 **How this was checked.** The arguments were written with AI systems. The main proofs (Theorems 1 to 7 below) each had one internal, AI referee.
-No outside mathematician has read them. The lattice half (one box passing the test forces a gap on all larger boxes) is also proved in Lean, for the actual Wilson action of a compact group. Results marked "numerical" are floating point and not refereed.
+No outside mathematician has read them. Part of the lattice half is also proved in Lean for the actual Wilson action of a compact group: one box of side L passing the test forces a transfer gap on all cubic boxes of side 2^k L at the same coupling. Results marked "numerical" are floating point and not refereed.
 Everything about the continuum theory is relative to OpenAI, "Continuum Yang-Mills theory" (15 November 2026), whose estimates we take as given.
 
 ## 1. Setting

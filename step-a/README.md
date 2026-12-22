@@ -1,10 +1,14 @@
-# Step A: one finite box controls the full gap (4D)
-File: YMBox.lean. Checked 22 Dec 2026 with Lean 4.33.1 + Mathlib (project LEAN_PROJECT);
-axioms: propext, Classical.choice, Quot.sound only.
-Statement: D(k) = 16 log Z(box side 2^k n) - log Z(side 2^(k+1) n). If D(k0) <= 1/4096 then for all k
-512 D(k0+k) <= (1/8)^(2^k), and every non-leading transfer weight on that torus is <= (1/2)^(2^k) times the leading one,
-i.e. lambda_2/lambda_1 <= 2^(-1/(2^k0 n)) uniformly in k. Doubling constant proved: 512.
-Inputs taken as hypotheses (structure BoxFamily), true for the Wilson action of any compact group: Z = Tr K^side with K >= 0
-trace class in each axis direction, and invariance under permuting axes. Written proof still to be added in full.
-PRIOR ART: idea and 2D case in OpenAI's O(4) sharp-mass paper; the 4D reduction is also claimed by Bhattacharjee et al.,
-preprints.org 202611.1282 (unrefereed, seen through a search summary only). NOT NEW. It is our own checked foundation.
+# Lean files for the lattice half
+
+All files: Lean 4.33.1 with Mathlib; axioms `propext`, `Classical.choice`, `Quot.sound` only; no `sorry`. The definitions were compared with the Wilson measure of the construction by an internal referee (`referee-definitions/REPORT.md`).
+
+| Folder or file | What it proves |
+|---|---|
+| `YMBox.lean` | Abstract doubling: if 16 log Z(L) - log Z(2L) <= 1/4096 for one cube, the test improves doubly exponentially along 2^k L |
+| `transfer/` | For the Wilson action of any compact second countable group and any sides, Z is the sum of n-th powers of one nonnegative summable family, n = side in the chosen direction. Then `wilson_gap`: the theorem above for the Wilson theory |
+| `threshold/` | Threshold 1/46 for an abstract family of boxes; the constant 4 in its key step is sharp |
+| `weak-test/` | The weaker test with q low levels, any q >= 1, abstract family. Constants larger than in the paper proof (q = 2: shapes up to 28, not 16) |
+
+What the Wilson theorem says: at one fixed coupling, on the cubic tori of side 2^k L the ratio of the second to the first transfer weight per lattice step is at most 2^(-1/L), uniformly in k.
+What it does not say: nothing about other box shapes, an infinite-volume Hamiltonian, different couplings or the continuum; and not that any box passes the test at weak coupling (it does pass at very strong coupling).
+The idea of the one-box test is not new: see OpenAI's paper on the two-dimensional O(4) model, and an unrefereed preprint, preprints.org 202611.1282.

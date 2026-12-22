@@ -10,8 +10,8 @@ Everything about the continuum is relative to the construction in OpenAI, "Conti
 
 | Part | Status | Where |
 |---|---|---|
-| One box passing a test forces a gap on all larger boxes (lattice) | Proved in Lean for the Wilson action | `step-a/` |
-| Better threshold 1/46; weaker test with finitely many low levels | Proved in Lean for the abstract family; joining with the Wilson action to do | `step-a/threshold`, `step-a/weak-test` |
+| One box of side L passing a test (threshold 1/4096) forces a transfer gap on every cubic box of side 2^k L, at the same coupling (lattice) | Proved in Lean for the Wilson action. The passage to other box shapes is a paper proof | `step-a/` |
+| Better threshold 1/46; weaker test with finitely many low levels (with larger constants than on paper) | Proved in Lean for an abstract family of boxes, not yet joined to the Wilson action | `step-a/threshold`, `step-a/weak-test` |
 | The gap passes to the continuum theory | Paper proof, refereed | `continuum-transfer/` |
 | Reduction to one inequality for one box size, also with unequal sides | Paper proofs, refereed | `two-periods/` |
 | Every compact connected simple group | Reduced to the simply connected case, refereed | `cover-groups/` |
