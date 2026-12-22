@@ -1,6 +1,6 @@
 # SEEDS: a certified test on small boxes for 4D SU(2) lattice gauge theory
 
-22 December 2026. Wilson action, G = SU(2), b = 4/g^2. NOT refereed. Fixed b only: nothing here is about the continuum limit.
+22 December 2026. Wilson action, G = SU(2), b = 4/g^2. Refereed once by an internal AI referee (referee1/REPORT.md; see Revision 1 at the end), no outside review. Fixed b only: nothing here is about the continuum limit.
 Labels: PROVED (paper proof here, numbers in ball arithmetic, second program agrees), QUOTED, CHECKED (numerical evidence), ESTIMATE.
 
 ## 0. Answers
@@ -150,3 +150,17 @@ Units: P, D, log Z are pure numbers, the gap is in lattice units at fixed b. Lim
 
 ## 7. Sources
 A. Francescato (above): criterion with small steps, slice method. E. Sussman and L. Alpoge: 3D criterion on one box. Grover (arXiv:2611.07400) and OpenAI: purity doubling. SYLforge: thresholds by size. Bhattacharjee et al.: 4D one-box test. J. C. da Silva Junior; Y. Yan; H. T. Rajabu: earlier ranges in b. M. Luescher 1977; Osterwalder and Seiler 1978: transfer matrix. A. Guth 1980; J. Froehlich and T. Spencer 1982: massless phase of U(1). Edmonds: recoupling. Our TRANSFER.md, TARGET.md, EVIDENCE.md.
+
+
+## Revision 1 (23 Dec 2026, coordinator, after referee1/REPORT.md). Read together with the sections named.
+Referee 1 (internal AI, third program, exact Z_2 gauge theory, Monte Carlo): no false inequality in section 2 and 4.2 to 4.7; Lemma 2, the list of 368 states and both hexagon bounds are correct; 0.044423 on (0, 0.77], and the gaps 0.0111 and 0.266, stand for all integer sides >= 4 and all flux sectors, **once the two arguments below are added**. Monte Carlo at b = 0.77: log Z(2,4,4,4) = 0.092(2) against the bound 0.1103, log Z(4^4) = 0.184(4) against 0.1780.
+
+**(1) Section 4.6, charged sector A.** Without this rule the text only gives P(2;0.77) <= 0.04489, above the threshold.
+> Charged A of flux e (A = L a straight string, or A = t, the string deformed over one plaquette): the entry i = j = 0 vanishes. The entries with i = 0 or j = 0 give at most, for L, 2u^2 (m^2 + a^2) + 2u^4 (int V^2 L^2 - m^2 - a^2) with m = int V L^2, a = int V L L'; for t, 4u^2 k^2 + 2u^4 (int V^2 t^2 - 2k^2) with k = int V L t. For i, j != 0 the product phi_i phi_j must have flux e. Two states with E = 2 have together flux 0 or (1,1), so (V_A)_ij = 0 if both have E = 2, and no term of order u^4 appears. The rest is at most 32 u^6 int V^2 A^2 (one of the four strings, sup L^2 = 4, against E >= 4, in both orders) + s_4 int V^2 A^2, with s_4 = sum over E_i >= 4 of K_i^2 sup rho_i.
+
+**(2) Section 2, the time step.**
+> Proof. Let S_p = sum over i >= 2 of x_i^p and define r(q) <= 1/4 by D(qn;w) = d(r(q)). It is enough that log r(q)/q does not increase; replacing x_i^q by x_i, it is enough to show r'/r <= log r at q = 1. Put R = S_1, P = S_2, r = r(1). By purity x_i <= R <= r, and x_i/(1+P) < 1/(1+R), so
+> -(1/2) dD/dq = sum x_i log(1/x_i) [1/(1+R) - x_i/(1+P)] >= log(1/r) [R/(1+R) - P/(1+P)].
+> With v = 1/(1+R) and k = (1+r)^2/(1+r^2), D = d(r) says 1/(1+P) = k v^2, so the last bracket is k v^2 - v. It increases for v >= 1/(1+r), since 2k/(1+r) = 2(1+r)/(1+r^2) > 1; hence it is at least its value at R = r, which is r/(1+r) - r^2/(1+r^2) = r d'(r)/2. So d'(r) r' = dD/dq <= r d'(r) log r. QED
+
+**(3) Smaller additions** (exact texts in referee1/REPORT.md, items 3 to 11): purity for R > 1; the transverse step for odd sides; the closing beyond N; the facts on u_n; the corner bound in 4.4; two bounds in 4.6 and 4.7; the table in section 3 counts states with total doubled spin exactly E. The assertion of item 8 is now in cert.py and check.py, and both were run again.

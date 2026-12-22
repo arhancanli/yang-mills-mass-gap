@@ -132,6 +132,7 @@ def upper(x, T, strings=16):
     if not J.b < A.lo.a: return None
     qj = top((2*u**4*wp*iv.sqrt(yy)+iv.sqrt(J*cR))**2)
     if not (cc/A.lo**2+2*qj/A.lo**3+3*cc*J2/(A.lo**2*(A.lo-J)**2)).b < 1: return None
+    if not (cc/(A.lo-J)**2).b < 1: return None
     l1 = A.hi+cc/A.hi+qj/A.hi**2+cc*J2/(A.hi**2*(A.hi-J)); l2 = A.hi+cc/(A.hi-J); lam = I(min(l1.b, l2.b))
     e1 = top(4*u**4*((A.hi+w2)**2+2*wa**2+wd**2)+8*u**2*(8*u**4*(wi**2+xc**2)+u**6*(gl-A.lo**2))+16*u**8*gl+H(1, (1,0,0)))
     e2 = top(8*u**8*(gl+(4*gc+8*G)/3+gd)+H(2, (1,1,0))); e3 = top(H(3, (1,1,1)))

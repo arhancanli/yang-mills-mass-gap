@@ -1,0 +1,9 @@
+spectra tested 351365, violations {'purity': 0, 'C': 0, 'transverse': 0, 'time': 0, 'key': 0}; planted exponent 1.1 q violated 298887 times; spectra with sum >= 1 have D >= log 2 = 0.693 > d(1/4) = 0.386: True
+B increasing on (0,1/4]: True  d convex in log r: True  majorant holds: True
+s = 2, D <= 0.0330: gap > 0.266673
+s = 2, D <= 0.03278: gap > 0.271098
+s = 2, D <= 0.044423: gap > 0.0111944
+s = 2, D <= 0.0445: gap > 0.00701633
+s = 2, D <= 0.0446: fails
+two transverse sides only (planted: three dimensions): 0.34171  s = 3, 0.0499: 0.0033609
+RESULT threshold: all ok

@@ -11,4 +11,3 @@ must fail: threshold 0.05 -> rejected
 must fail: corrupted table (bound for neutral E = 6 times 1000) -> rejected
 must fail: 17 flux strings in place of 16 (contradicts P >= 0) -> rejected
 RESULT check: OK
-$PY -I check.py  20.84s user 0.83s system 23% cpu 1:31.03 total

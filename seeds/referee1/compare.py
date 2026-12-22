@@ -1,6 +1,6 @@
 # Referee program 6: every bound of section 4 against Monte Carlo truth (ov.log, mc_boxes.log) and against series coefficients;
 # planted wrong formulas must violate a truth value. usage: compare.py folder-with-tables
-import sys, os, numpy as np; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import bounds_ref as R
+import sys, os, numpy as np; sys.dont_write_bytecode=True; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import bounds_ref as R
 R.load(sys.argv[1]); ov={}; cur=None; bad=[]
 for l in open('ov.log'):
     w=l.split()

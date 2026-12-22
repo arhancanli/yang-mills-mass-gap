@@ -54,7 +54,8 @@ theorem trivial_slab : SlabFormula ρ₀ dU₀ := by
     rw [Z_one]
     simpa using hasSum_unique (fun _ : Unit => (1 : ℝ) ^ T)
   · intro k F _ _ _ _
-    exact (Set.toFinite _).summable _ |>.congr fun _ => rfl
+    change Summable fun _ : Unit × Unit => ‖F pt‖ ^ 2
+    exact (hasSum_fintype _).summable
   · intro k F _ _ _ _
     rw [Z_one, expect_pt]; simp
   · intro k s F H _ _ _ _ _ _
@@ -104,7 +105,9 @@ def trivialC : Construction ρ₀ dU₀ T₀ where
     simp only [expect_pt]; exact tendsto_const_nhds
   lim_period _ := tendsto_const_nhds
   cont_move _ := continuous_const
-  cont_pair _ _ _ _ := continuousOn_const
+  cont_pair F _ H _ := by
+    change ContinuousOn (fun _ : ℝ => T₀.prod F H) _
+    exact continuousOn_const
 
 theorem trivial_test (β : ℝ) (L : ℕ) : BoxTest ρ₀ dU₀ β L := by
   rw [BoxTest, Z_one, Z_one]; norm_num

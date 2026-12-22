@@ -203,14 +203,14 @@ def graphtail(x, kind, E0, fac):
             if w < E0: a, b = poly(be, nl-w), poly(bo, w); t -= sum((y*z for i, y in a.items() for k, z in b.items() if i+k < E0), I(0))
             tot += c*top(t)
     return top(tot)
-def lower(x):
+def lower(x, show=False):
     q, c = c1.ser(x); u, v = q[1], q[2]; rho = c1.ser(2*x)[1]/c**2; p = c1.ser(2*x)[0]; R = range(SZ)
     def ball(a, A):                                                 # loop chi_A dividing the surface of the cube into a and 6-a faces
         M = S(*A); return sum((int(M[n, m])*(n+1)*(m+1)*q[n]**a*q[m]**(6-a) for n in R for m in R if M[n, m]), I(0))+ERR
     I3 = ball(3, (0, 0)); assert abs(I3-sum(((n+1)**2*q[n]**6 for n in R), I(0))).b < 1e-14
     caps = sum((q[n]**4*sq(sum(((m+1)*q[m] for m in R if abs(n-m) == 1), I(0))) for n in R), I(0))+ERR
-    I4 = bot(sq(I3)+6*u**4*sq(ball(1, (1, 0)))+12*u**6*sq(ball(2, (1, 0)))+(4*u**6+6*u**8)*sq(ball(3, (1, 0)))+6*v**4*sq(ball(1, (0, 1)))+3*u**8*caps)
-    K = 12; mat = [[q[n]*q[m]*sum((int(S(k)[n, m]) if False else 1)*(k+1)*q[k] for k in range(abs(n-m), n+m+1, 2)) for m in range(K)] for n in range(K)]
+    I4 = bot(sq(I3)+6*u**4*sq(ball(1, (1, 0)))+12*u**6*sq(ball(2, (1, 0)))+(4*u**6+6*u**8)*sq(ball(3, (1, 0)))+6*v**4*sq(ball(1, (0, 1)))+3*u**8*sq(caps))
+    K = 12; mat = [[q[n]*q[m]*sum((k+1)*q[k] for k in range(abs(n-m), n+m+1, 2)) for m in range(K)] for n in range(K)]
     mm = [[mat[n][m]*q[n]*q[m] for m in range(K)] for n in range(K)]; m2 = [[sum((mm[a][k]*mm[k][b] for k in range(K)), I(0)) for b in range(K)] for a in range(K)]
     ring = top(sum((sq(m2[a][b]) for a in range(K) for b in range(K)), I(0))+ERR); x1 = ring-1
     fc = {0: p}
@@ -223,9 +223,10 @@ def lower(x):
     nl, cnt = ising('4x4'); assert cnt[4] == 24; x2 = top(lay-sq(a)); cr = nn(x2-16*u**4*sq(V1))
     J3 = top(rho**16*u**8*(16*tr(lambda n: fc[2][n], 1, p)+8*tr(lambda n: 2 if n else 1, 0, p))+4*cnt[6]*u**12*G16+graphtail(x, '4x4', 8, lambda n: (n+1)*rt(I(n+1)))*G16); jn = rt(J3)
     l2 = a+x2/a+sq(rt(u**8*sq(V1)*(16*V2+240*V11))+rt(jn*cr))/sq(a)+x2*J3/(sq(a)*(a-jn)); cube = top(l2**4+sq(J3+sq(x2)/sq(a)))
+    if show: print([iv.nstr(y, 9) for y in (iv.log(I4), iv.log(I3), iv.log(ring), iv.log(lay), iv.log(cube), J, J3, qa, cr)])
     return bot(256*iv.log(I4)-256*iv.log(I3)-64*iv.log(ring)-16*iv.log(lay)-4*iv.log(cube))
 if __name__ == '__main__':
-    dec = lambda s: I(s) ; thr = I('0.0445'); bad = 0
+    dec = lambda s: I(s); thr = I('0.0445'); bad = 0
     for s in ('0.3', '0.6', '0.77', '0.8', '0.82', '0.85'): print('b =', s, 'P(2;b) <=', iv.nstr(top(2*upper(dec(s))-lower(dec(s))), 8), flush=True)
     cells = [re.findall(r'[\d.]+', L)[:3] for L in open(os.path.join(HERE, 'cover2.log')) if L.startswith('[')]; prev = '0.0000'
     for lo, hi, val in cells:

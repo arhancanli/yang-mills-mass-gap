@@ -1,0 +1,4 @@
+2026-12-23 00:52 +0400  Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+words    OK
+build    step-a: compiled files reused; the 11 sources match step-a/final/check_all.log
+build    Torus.lean exit=0 time=159s sha256=5f9e7c472ecba018

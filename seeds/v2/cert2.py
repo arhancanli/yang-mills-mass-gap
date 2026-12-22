@@ -358,7 +358,7 @@ def cubes(b, detail=False):
     qj = hi(((u**8*V0p**2*(16*Vpp+240*Vpq)).sqrt()+(jj3*cr).sqrt())**2)
     l2 = hi(a+cc2/a+qj/a**2+cc2*j3/(a**2*(a-jj3))); tor = hi(l2**4+(j3+cc2**2/a**2)**2)
     r = lo(256*I4.log()-256*I3.log()-64*ring.log()-16*lay.log()-4*tor.log())
-    if detail: print(' open blocks: log I^4 %.6g I^3 %.6g ring %.6g layer %.6g (16 ring^.. j %.3g) torus4^3 %.6g (j %.3g, cr %.3g) -> log Z(4^4) >= %.6f; 4096 u^6 = %.6f, +36864 u^10 = %.6f' % (*(fl(x) for x in (I4.log(), I3.log(), ring.log(), lay.log(), jj, tor.log(), jj3, cr, r, 4096*u**6, 4096*u**6+36864*u**10)),))
+    if detail: print(' open blocks: log I^4 %.9g I^3 %.9g ring %.9g layer %.9g (j %.4g) torus4^3 %.9g (j %.4g, rest of the column %.4g) -> log Z(4^4) >= %.6f; 4096 u^6 = %.6f, +36864 u^10 = %.6f' % (*(fl(x) for x in (I4.log(), I3.log(), ring.log(), lay.log(), jj, tor.log(), jj3, cr, r, 4096*u**6, 4096*u**6+36864*u**10)),))
     return r
 def cover(b_end, thr, first=2500):
     """cells [b1,b2] in units of 1/10000: P(2;b) <= 2 up(b2) - low(b1) < thr, because the normalised Z of every periodic box is nondecreasing in b"""

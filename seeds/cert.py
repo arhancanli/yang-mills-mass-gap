@@ -152,6 +152,7 @@ def up_24444(b, detail=False):
     if not j < zl: raise ValueError('block J too large')
     qJ = hi(((4*u**8*W0p**2*YY).sqrt()+(j*cperp).sqrt())**2)
     assert cc/zl**2+2*qJ/zl**3+3*cc*j2/(zl**2*(zl-j)**2) < 1                  # the bound below increases with the vacuum entry
+    assert cc/(zl-j)**2 < 1                  # the second bound, a + cc/(a-j), increases too (referee1, item 8)
     lam = hi(zu+cc/zu+qJ/zu**2+cc*j2/(zu**2*(zu-j)))
     lam = min(lam, hi(zu+cc/(zu-j)), key=lambda x: float(x.mid()))
     A0 = hi(lam**4+(cc+j2)**2)

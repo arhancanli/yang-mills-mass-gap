@@ -9,7 +9,7 @@ from scipy.optimize import brentq
 np.seterr(all='ignore')
 print("F1 Migdal-Kadanoff, d=4: raise to the power 4 (moved plaquettes), then coefficients to the power 4 (tiling)")
 th=(np.arange(4000)+0.5)*np.pi/4000
-def mk(group,b,steps=4000):
+def mk(group,b,steps=2000):
     J=60
     if group=='SU2':
         X=np.array([np.sin((n+1)*th)/np.sin(th) for n in range(J)]); w=2/np.pi*np.sin(th)**2*(np.pi/4000); d=np.arange(1,J+1)
@@ -28,7 +28,6 @@ for G,bs in (('SU2',(1,2.3,3,4,6)),('U1',(0.8,1.2,1.5,2.0))):
 print("  (U(1) has a massless phase for b above about 1.01, quoted; a flow to zero there is a false signal)")
 print("F2 minimise  b*sum s(U'_p) - kappa*sum s(U'_l)  on the periodic 2^4 cell, b=1 (U = V* U')")
 rng=np.random.default_rng(1)
-def qm(a,b): return np.stack([a[...,0]*b[...,0]-(a[...,1:]*b[...,1:]).sum(-1), *( (a[...,0:1]*b[...,1:]+b[...,0:1]*a[...,1:]+np.cross(a[...,1:],b[...,1:])).T )],-1) if a.ndim==2 else None
 def mul(a,b):
     r=np.empty(np.broadcast(a,b).shape); r[...,0]=a[...,0]*b[...,0]-(a[...,1:]*b[...,1:]).sum(-1)
     r[...,1:]=a[...,:1]*b[...,1:]+b[...,:1]*a[...,1:]+np.cross(a[...,1:],b[...,1:]); return r
@@ -47,11 +46,11 @@ def energy(U,k):
         for n in range(m+1,4): e+=mul(mul(U[m],sh(U[n],m,-1)),cj(mul(U[n],sh(U[m],n,-1))))[...,0].sum()
     return e-k*U[...,0].sum()
 par=np.indices((2,)*4).sum(0)%2
-for k in (0.5,1,2,3,4,6,8,10,12,14,17):
+for k in (1,3,6,9,12,17):
     best=None
-    for tr in range(30):
+    for tr in range(4):
         U=rng.normal(size=(4,2,2,2,2,4)); U/=np.linalg.norm(U,axis=-1,keepdims=True)
-        for it in range(500):
+        for it in range(150):
             for d in range(4):
                 for p in (0,1):
                     h=-cj(staple(U,d)); h[...,0]+=k; h=h+0.7*(6+k)*0.3*U[d]; h/=np.linalg.norm(h,axis=-1,keepdims=True)
