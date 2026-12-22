@@ -160,7 +160,7 @@ for g2 in (8.,4.,2.,1.,.5):
     def crit(al,sgn=1): hp,hpp=2*np.sin(gr)*al,2*np.cos(gr)*al; Lw=-(hpp+2/np.tan(gr)*hp)+fd[:,0]*hp-hp**2; return (kap+sgn*Lw).min()
     al=minimize_scalar(lambda z:-crit(z),bounds=(0,6/g2),method='bounded'); best=max(crit(al.x),crit(0)); wrong=max(crit(z,-1) for z in np.linspace(-6/g2,0,60))
     glob=np.abs(fd[:,0]).max()/4; rows.append((g2,lam,kap.min(),mu0,best,glob*g2**2))
-    print(f'   g^2={g2:4.1f}  gap of L {lam:8.4f}  pointwise inf {kap.min():10.3f}  scalar average {mu0:8.4f}  one weight {best:8.4f}  sup|grad_l phi| g^4 {glob*g2**2:.3f} (bound 8)  E0 {float(e0):.6f}/{w0[0]:.6f}')
+    print(f'   g^2={g2:4.1f}  gap of L, all functions on the quotient {lam:8.4f}  pointwise inf {kap.min():10.3f}  scalar average {mu0:8.4f}  one weight {best:8.4f}  sup|grad_l phi| g^4 {glob*g2**2:.3f} (bound 8)  E0 {float(e0):.6f}/{w0[0]:.6f}')
 R=np.array(rows); say('F pointwise <= average <= gap; one weight <= average',(R[:,2]<=R[:,3]+1e-6).all() and (R[:,3]<=R[:,1]+1e-3).all() and (R[:,4]<=R[:,3]+1e-3).all())
 say('F the averaged criterion is positive at every coupling, the pointwise one is not',(R[:,3]>0).all() and R[-1,2]<0)
 say('F gradient estimate',(R[:,5]<=8).all()); say('PLANTED "pointwise curvature is >= 0 at all couplings" is rejected',R[:,2].min()<0)

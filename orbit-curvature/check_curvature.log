@@ -24,11 +24,11 @@ PASS D near a U(1)-reducible field Q grows like distance^-2  Q/|X|^2 = 3.329 11.
 PASS E Jacobian  z=-0.83
 PASS PLANTED "the flow preserves Haar measure" is rejected  z=-858.6
 --- F. one plaquette, gauge group pinned at one site: quotient = unit 3-sphere, Ric_M+Q = 2
-   g^2= 8.0  gap of L   3.0008  pointwise inf      1.916  scalar average   2.0009  one weight   1.9991  sup|grad_l phi| g^4 1.333 (bound 8)  E0 0.494793/0.494793
-   g^2= 4.0  gap of L   3.0124  pointwise inf      1.653  scalar average   2.0150  one weight   1.9862  sup|grad_l phi| g^4 1.331 (bound 8)  E0 0.958512/0.958512
-   g^2= 2.0  gap of L   3.1816  pointwise inf      0.458  scalar average   2.2216  one weight   1.7911  sup|grad_l phi| g^4 1.297 (bound 8)  E0 1.686720/1.686720
-   g^2= 1.0  gap of L   4.5012  pointwise inf     -5.556  scalar average   3.8591  one weight  -0.2224  sup|grad_l phi| g^4 1.081 (bound 8)  E0 2.333236/2.333236
-   g^2= 0.5  gap of L   8.3330  pointwise inf    -33.548  scalar average   7.9485  one weight -12.2145  sup|grad_l phi| g^4 0.711 (bound 8)  E0 2.669484/2.669484
+   g^2= 8.0  gap of L, all functions on the quotient   3.0008  pointwise inf      1.916  scalar average   2.0009  one weight   1.9991  sup|grad_l phi| g^4 1.333 (bound 8)  E0 0.494793/0.494793
+   g^2= 4.0  gap of L, all functions on the quotient   3.0124  pointwise inf      1.653  scalar average   2.0150  one weight   1.9862  sup|grad_l phi| g^4 1.331 (bound 8)  E0 0.958512/0.958512
+   g^2= 2.0  gap of L, all functions on the quotient   3.1816  pointwise inf      0.458  scalar average   2.2216  one weight   1.7911  sup|grad_l phi| g^4 1.297 (bound 8)  E0 1.686720/1.686720
+   g^2= 1.0  gap of L, all functions on the quotient   4.5012  pointwise inf     -5.556  scalar average   3.8591  one weight  -0.2224  sup|grad_l phi| g^4 1.081 (bound 8)  E0 2.333236/2.333236
+   g^2= 0.5  gap of L, all functions on the quotient   8.3330  pointwise inf    -33.548  scalar average   7.9485  one weight -12.2145  sup|grad_l phi| g^4 0.711 (bound 8)  E0 2.669484/2.669484
 PASS F pointwise <= average <= gap; one weight <= average  
 PASS F the averaged criterion is positive at every coupling, the pointwise one is not  
 PASS F gradient estimate  
@@ -43,4 +43,4 @@ PASS PLANTED "gap >= (g^2/2) inf(Ric_M+Q)" is rejected for a double well
 PASS I gauge theory  curvature 11.998 (12), moving frequencies 1.0000 (1), difference 10.998 (11), unit C_A/(24 pi^2)
 PASS I O(4) spins  Ricci x fluctuation slope 2.00000, known N-2 = 2
 PASS PLANTED normal-coordinate factor 1/3 is rejected  3.00 and 0.67
-RESULT OK 61 s
+RESULT OK 55 s

@@ -1,0 +1,2 @@
+(eval):119: command not found: timeout
+timeout 420 $PY -I typical_mc.py  0.00s user 0.00s system 27% cpu 0.004 total

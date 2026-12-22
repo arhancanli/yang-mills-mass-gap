@@ -90,8 +90,8 @@ lemma exists_threshold : ∃ s : ℝ, 0 < s ∧ f (exp (-s)) = 1 / 46 := by
     unfold f
     refine ((continuousOn_const.add continuousOn_id).log ?_).const_smul (2 : ℝ) |>.sub
       ((continuousOn_const.add (continuousOn_id.pow 2)).log ?_)
-    · intro x hx; have := hx.1; simp only [id]; positivity
-    · intro x _; simp only [id]; positivity
+    · intro x hx; have := hx.1; change (1 : ℝ) + x ≠ 0; positivity
+    · intro x _; change (1 : ℝ) + x ^ 2 ≠ 0; positivity
   have f0 : f 0 = 0 := by unfold f; norm_num
   have f1 : f 1 = log 2 := by unfold f; norm_num; ring
   have hl : (1 : ℝ) / 2 ≤ log 2 := by
@@ -119,14 +119,14 @@ lemma exF_P {q : ℕ} (hq : 1 ≤ q) {ε : ℝ} (h0 : 0 < ε) (h1 : ε < 1) (T :
   have e2 : 2 * T * (8 * T ^ 3) = 8 * T ^ 4 * 2 := by ring
   change 2 * log ((q : ℝ) + ε ^ ∏ j, (![T, 2 * T, 2 * T, 2 * T] : Fin 4 → ℕ) j)
     - log ((q : ℝ) + ε ^ ∏ j, (![2 * T, 2 * T, 2 * T, 2 * T] : Fin 4 → ℕ) j) = _
-  rw [prod_sides, prod_sides, e1, e2, pow_mul]
+  rw [prod_sides, prod_sides, e1, e2, pow_mul ε (8 * T ^ 4) 2]
 
 /-! ## 3. A family where transport holds exactly up to a given `κ'` -/
 
 /-- One excited level with weight `exp (-m w₁w₂w₃)`, `m = exp (-(4b/κ'))`. -/
 def run (κ' b : ℝ) : BoxFamily :=
   exF 1 le_rfl (exp (-exp (-(4 * b / κ')))) (exp_pos _)
-    (exp_lt_one (neg_lt_zero.mpr (exp_pos _)))
+    (exp_lt_one_iff.mpr (neg_lt_zero.mpr (exp_pos _)))
 
 /-- The exponent `s = 8 T⁴ m` of the example. -/
 def expo (κ' : ℝ) (T : ℕ) (b : ℝ) : ℝ := 8 * (T : ℝ) ^ 4 * exp (-(4 * b / κ'))
@@ -267,7 +267,7 @@ lemma exF_two_fail (T : ℕ) :
     have a := one_sub_inv_le_log_of_pos (show (0 : ℝ) < 4 / 3 by norm_num)
     rw [log_div (by norm_num) (by norm_num), show (4 : ℝ) = 2 ^ 2 by norm_num, log_pow] at a
     norm_num at a ⊢; linarith
-  linarith
+  exact (by norm_num : (1 : ℝ) / 46 < 1 / 4).trans_le (h3.trans h2)
 
 open Classical in
 /-- **A short base range is not enough for the pointwise form.**  For `ε < κ log 2` there are box

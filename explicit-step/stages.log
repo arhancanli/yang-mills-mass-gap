@@ -1,0 +1,8 @@
+horizontal dimension of the full fibre per cell: 45 (45 expected); free links in the tree gauge: 45
+  gap 4-cell spokes given walls                            6.0000 at k/pi = [0. 0. 0. 0.]
+  gap 3-cell spokes given 2-skeleton (4-cells integrated)  4.0000 at k/pi = [0.67 1.   0.   1.  ]
+  gap 2-cell spokes given edges (3-, 4-cells integrated)   2.0000 at k/pi = [1.   0.67 1.33 1.33]
+  gap whole fibre given decimated block field              0.7085 at k/pi = [0. 0. 0. 0.]
+  gap same, hierarchical tree gauge                        0.1176 at k/pi = [0. 1. 1. 1.]
+largest period-2 set of links with no two in one plaquette: 16 of 64 (upper bound 16); solver status 0
+$PY -I stages.py  1.67s user 0.23s system 43% cpu 4.325 total
