@@ -59,13 +59,22 @@ o=(0,0,0,0); e1=(1,0,0,0); e2=(0,1,0,0); e4=(0,0,0,1)
 A=[(o,(0,1,2)),(e1,(0,1,2)),(e2,(0,1,2))]; B=[(o,(0,1,2)),(o,(0,1,3)),(o,(0,2,3))]
 for X,Y in ((.30,.0352),(.5,.10),(.8,.02)):
     test("three cubes, L shape",A,X,Y); test("three cubes at a 4D corner",B,X,Y)
-test("PLANTED: C replaced by C^0.9",A,.5,.10,0.9)
+test("PLANTED C=1 (must be < 1)",A,.3,.0352,0)
 rng=np.random.default_rng(1); N=4000000; U=rng.normal(size=(N,4,4)); U/=np.linalg.norm(U,axis=2,keepdims=True)
 f=np.ones(N)
 for i,j in itertools.combinations(range(4),2): f*=np.abs(2*(U[:,i]*U[:,j]).sum(1))
 m,s=f.mean(),f.std()/N**.5
-n53=(2**(5/3)*math.gamma(4/3)/(math.sqrt(math.pi)*math.gamma(17/6)))**.6
-print("K4 integral of |chi|^(x6): %.4f +- %.4f; Lemma 2 bound ||chi||_2^6 = 1 ok=%s; PLANTED exponent 5/3 gives %.4f, violated=%s"%(m,s,m<1,n53**6,m>n53**6))
+q2=16/(9*math.pi**2)*4; m1=8/(3*math.pi); rho=math.sqrt(1-m1*m1); c1=4*2*(8/(15*math.pi))-m1; sg=max(c1/3,rho/5); S=2-m1
+b1=m1**6+4*m1**3*rho*rho*sg+3*m1**2*(rho*sg)**2+6*m1*S*(rho*sg)**2+rho**6
+print("K4 integral of |chi|^(x6): %.4f +- %.4f; Lemma 1 bound %.4f holds=%s; PLANTED bound ||chi||_1^6 = %.4f violated=%s"%(m,s,b1,m<b1,m1**6,m>m1**6+5*s))
+def mulq(x,y): return np.stack([x[:,0]*y[0]-x[:,1:]@y[1:],*(x[:,0]*y[k]+x[:,k]*y[0]+(x[:,a]*y[b_]-x[:,b_]*y[a]) for k,a,b_ in ((1,2,3),(2,3,1),(3,1,2)))],1)
+wm=0; V=U[:400000]
+for _ in range(20):
+    f=np.ones(len(V))
+    for i,j in itertools.combinations(range(4),2):
+        M=rng.normal(size=4); M/=np.linalg.norm(M); f*=np.abs(2*(mulq(V[:,i],M)*V[:,j]).sum(1))
+    wm=max(wm,f.mean())
+print("largest value over 20 random choices of the shifts M_ij: %.4f"%wm)
 from scipy.special import iv
 from scipy.optimize import brentq
 u=lambda b:iv(2,b)/iv(1,b)

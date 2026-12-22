@@ -7,3 +7,5 @@ as wanted  wanted=FAIL got=FAIL exit=1  sorry :: RESULT FAIL: forbidden word: fi
 as wanted  wanted=FAIL got=FAIL exit=1  axiom :: RESULT FAIL: forbidden word: YMBox.lean:2:axiom cheat : False
 as wanted  wanted=FAIL got=FAIL exit=1  hidden_sorry_used :: RESULT FAIL: axioms (1 of 2 lines as expected)
 NOT WANTED wanted=FAIL got=OK exit=0  hidden_sorry_unused :: RESULT OK: all files compile; the 11 theorems use propext, Classical.choice, Quot.sound only
+as wanted  wanted=FAIL got=FAIL exit=1  hidden_axiom_used :: RESULT FAIL: axioms (1 of 11 lines as expected)
+as wanted  wanted=FAIL got=FAIL exit=1  native :: RESULT FAIL: forbidden word: YMBox.lean:2:theorem bad : 10 ^ 9 % 7 = 6 :

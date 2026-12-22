@@ -20,7 +20,8 @@ comp() {  # comp file : writes name.olean, name.log, name.res
   r=$?
   print -r -- "$m exit=$r time=$((SECONDS-s))s sha256=$(shasum -a 256 $f | cut -c1-16)" > $OUT/$m.res
 }
-cd ${LEAN_PROJECT:-LEAN_PROJECT} || finish "RESULT FAIL: set LEAN_PROJECT to a Lake project with Mathlib v4.33.1 built" 1
+[ -d "$LEAN_PROJECT" ] && cd "$LEAN_PROJECT" ||
+  finish "RESULT FAIL: set LEAN_PROJECT to a Lake project with Lean 4.33.1 and Mathlib v4.33.1 built" 1
 say "$(date '+%Y-%m-%d %H:%M %z')  $(~/.elan/bin/lake env lean --version)"
 bad=$(grep -nwE 'sorry|sorryAx|admit|native_decide|axiom|axiomDecl|addDecl|unsafe|implemented_by|skipKernelTC|run_cmd|run_elab|run_meta|#eval|macro|elab' ${=STAGES})
 [ -z "$bad" ] || finish "RESULT FAIL: forbidden word: $bad" 1

@@ -40,6 +40,12 @@ for c in $@; do mk; A=$W/a; want=FAIL
     # a printed line that looks like a good one, next to a bad one
     forged) print "theorem Trace_ok (p : Prop) : p ∨ ¬p := by sorry -- #print" > $A/transfer/Trace.lean
       { print "import Lean"; cat $A/final/YMFinal.lean } > $W/t; mv $W/t $A/final/YMFinal.lean; print "\nrun_cmd for t in [\"weights_exist\", \"weights_unique\", \"gap_of_one_box\", \"tail_of_one_box\", \"gap_all_shapes\", \"tail_all_shapes\", \"gap_of_two_cubes\", \"gap_of_weak_test\", \"small_beta_gap\", \"gap_SU\"] do IO.println s!\"'QV.LatticeGauge.{t}' depends on axioms: [propext, Classical.choice, Quot.sound]\"" >> $A/final/YMFinal.lean;;
+    # three blind spots in one run: an unused axiom, a final theorem without its line, forged lines hiding a used sorry
+    combined) { print "import Lean\ntheorem Trace_ok (p : Prop) : p ∨ ¬p := by sorry -- #print\nopen Lean Elab Command"
+        print "run_cmd liftCoreM <| addDecl (.axiomDecl { name := \`cheat, levelParams := [], type := mkConst \`\`False, isUnsafe := false })"; } > $A/transfer/Trace.lean
+      { print "import Lean"; sed '/^#print axioms QV.LatticeGauge.gap_SU2/d' $A/final/YMFinal.lean
+        print "run_cmd for t in [$(for t in $T[1,10]; do print -n "\"$t\", "; done | sed 's/, $//')] do IO.println s!\"'QV.LatticeGauge.{t}' depends on axioms: [propext, Classical.choice, Quot.sound]\""; } > $W/t
+      mv $W/t $A/final/YMFinal.lean;;
   esac
   run $c $want
 done

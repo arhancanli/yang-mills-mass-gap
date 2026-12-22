@@ -1,7 +1,0 @@
-223 dim 2^25 np 36 tau 0.280000 lambda in [0.002378871164, 1.051222167490] psi_hat per plaquette 0.000693798
-223 dim 2^25 np 36 tau 0.320000 lambda in [0.013774536012, 1.116767954952] psi_hat per plaquette 0.001533872
-223 dim 2^25 np 36 tau 0.340000 lambda in [0.034149000061, 1.177773096180] psi_hat per plaquette 0.002272576
-223 dim 2^25 np 36 tau 0.350000 lambda in [0.054200635752, 1.221123145193] psi_hat per plaquette 0.002774598
-223 dim 2^25 np 36 tau 0.370000 lambda in [0.138478206412, 1.353249222797] psi_hat per plaquette 0.004201507
-223 dim 2^25 np 36 tau 0.380000 lambda in [0.222644006754, 1.458591336587] psi_hat per plaquette 0.005242655
-./out/z2_layer 2 2 3 7 0 0.28 0.32 0.34 0.35 0.37 0.38  25.61s user 6.27s system 36% cpu 1:28.13 total

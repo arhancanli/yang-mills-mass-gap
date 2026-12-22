@@ -1,0 +1,42 @@
+== cert_a
+ok   C1 lambda_max(tau1) <= lambda_hi 1.137899497493
+ok   C2 touching probability bound <= h [0.034150552 +/- 3.76e-10]
+ok   C3 1-n pi^2 >= (1-pi)^(n pi), n=1..5 
+ok   C4 sup norms <= 1 and star inequality for all 728 types full star [0.00015741752 +/- 1.03e-12] < [0.00015795659 +/- 2.25e-12]
+ok   C9a sup norms of f_h, f_i at 0.23 <= kappa_h, kappa_i 
+ok   C9b star inequality on [0.23, b] 14 intervals
+ok   C5 x0*C <= tau*(1+Y) [0.28943924 +/- 3.96e-9]
+ok   C6 zeta0*C <= Y [0.037458306 +/- 3.98e-10]
+ok   C7 2*S <= A [0.073711321 +/- 3.65e-10]
+ok   C8 |D(T;b)| <= 1/46 [1.8034e-8 +/- 9.39e-14]
+star data (m,rho,sig,sup) half: ['0.2152514', '0.1361877', '0.04391512', '0.3053657'] integer: ['0.02692164', '0.01840849', '0.003681697', '0.07181653'] C 1.1985046
+RESULT PASS b = 103/200
+== cert_a, planted wrong inputs (each must end in REJECT)
+b=53/100: FAIL C4 sup norms <= 1 and star inequality for all 728 types full star [0.00018630293 +/-  RESULT REJECT b = 53/100 
+h=0.0300: FAIL C2 touching probability bound <= h [0.034150552 +/- 3.76e-10] RESULT REJECT b = 103/200 
+kappa_h=0.2255: FAIL C4 sup norms <= 1 and star inequality for all 728 types full star [0.00015741752 +/-  FAIL C9a sup norms of f_h, f_i at 0.23 <= kappa_h, kappa_i  RESULT REJECT b = 103/200 
+kappa_i=0.0270: FAIL C4 sup norms <= 1 and star inequality for all 728 types full star [0.00015741752 +/-  RESULT REJECT b = 103/200 
+Y=0.0340: FAIL C6 zeta0*C <= Y [0.037080488 +/- 2.76e-10] RESULT REJECT b = 103/200 
+lambda_hi=1.1370: FAIL C1 lambda_max(tau1) <= lambda_hi 1.137899497493 RESULT REJECT b = 103/200 
+plant=1: FAIL C1 lambda_max(tau1) <= lambda_hi 1.166712694036 RESULT REJECT b = 103/200 
+== cert_b
+ok   C1 1.137899500385 rounding bound 3.8e-13 free links 25 plaquettes 36
+ok   C2 0.03415055
+ok   C3 
+ok   C4 sup norms 
+ok   C4 star inequality, 728 types full star 0.00015742 < 0.00015796; m_i in [0.02692164, 0.02692164]
+ok   C9a 
+ok   C9b star inequality on [0.23, b] 14 intervals
+ok   C5 0.28943924
+ok   C6 0.03749632
+ok   C7 0.07371132
+ok   C8 1.80e-08
+RESULT PASS b = 103/200
+== cert_b, planted wrong inputs (each must end in REJECT)
+b=53/100: FAIL C4 star inequality, 728 types full star 0.00018630 < 0.00015796; m_i in [0.02848229,  RESULT REJECT b = 53/100 
+h=0.0300: FAIL C2 0.03415055 RESULT REJECT b = 103/200 
+kappa_h=0.2255: FAIL C4 star inequality, 728 types full star 0.00015742 < 0.00013149; m_i in [0.02692164,  FAIL C9a  RESULT REJECT b = 103/200 
+kappa_i=0.0270: FAIL C4 star inequality, 728 types full star 0.00015742 < 0.00015796; m_i in [0.02692164,  RESULT REJECT b = 103/200 
+Y=0.0340: FAIL C6 0.03711812 RESULT REJECT b = 103/200 
+lambda_hi=1.1370: FAIL C1 1.137899500385 rounding bound 3.8e-13 free links 25 plaquettes 36 RESULT REJECT b = 103/200 
+plant=1: FAIL C1 1.166712699103 rounding bound 3.9e-13 free links 25 plaquettes 36 RESULT REJECT b = 103/200 
