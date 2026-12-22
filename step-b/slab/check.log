@@ -35,3 +35,11 @@ build    SlabWilson.lean exit=0 time=184s sha256=98abac70a500e697
 'QV.Continuum.Slab.slabPicture_wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QV.Continuum.Slab.slabFormula_wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QV.Continuum.Slab.slabFormula_SU2' depends on axioms: [propext, Classical.choice, Quot.sound]
+build    SlabGap.lean exit=0 time=266s sha256=f1dbf757340d98ba
+'QV.Continuum.Wilson.osState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Wilson.mass_gap_of_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Wilson.mass_gap_SU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Wilson.mass_gap_SU2' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms   OK (17 theorems)
+planted  OK: both false variants rejected with a type mismatch, control accepted
+RESULT OK
