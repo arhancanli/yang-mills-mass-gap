@@ -1,17 +1,21 @@
 # CERTIFICATE: the box test for 4D SU(2) at couplings up to 0.515
 
-Lane certificate, 22 Dec 2026 (+04). PROVED = full argument here plus the finite checks of two programs, **NOT REFEREED**. QUOTED = theorem of others. CHECKED = floating point or Monte Carlo, evidence only. OPEN. No novelty is claimed.
+Lane certificate, 22 Dec 2026 (+04). PROVED = full argument here plus the finite checks of two programs; refereed once by an internal AI referee (referee1/REPORT.md), no outside review. QUOTED = theorem of others. CHECKED = floating point or Monte Carlo, evidence only. OPEN. No novelty is claimed.
 [BH] = preprints.org 202611.1282 v4 (not peer reviewed). Lean = ../step-a/final. b = 4/g^2, weight exp(b s_p), s_p = (1/2) Re tr U_p, each plaquette once.
 **Nothing here concerns the continuum or large b. The range from 0.515 to the crossover near 2.2, and everything above it, is open.**
 
 ## 0. Result
 
 **Theorem 1.** For every 0 <= b <= 0.515 and T = 65536:  |16 log Z(T^4;b) - log Z((2T)^4;b)| <= 2 x 10^-8 < 1/46.
+Here Z(T^4;b) is the integral of the product of exp(b s_p) over the torus of side T with normalised Haar measure, D(T;b) = 16 log Z(T^4;b) - log Z((2T)^4;b), P(T;b) = 2 log Z(T,2T,2T,2T;b) - log Z((2T)^4;b), and x_1 >= x_2 >= ... are the transfer weights of the spatial cube. Lean uses the weight exp(-b(1 - s_p)); the extra factor cancels in D and in P.
 With `gap_of_two_cubes` (Lean) this gives the lattice gap on all cubes of side 2^(k+1) T: x_i <= exp(-0.0109/T) x_1 for i >= 2. Also P(T;b) <= 1/46, since P <= D.
+
+**Corollary (found by the referee, re-derived by the coordinator).** For 0 <= b <= 0.515 and every integer T >= 65536, on the spatial cube of side 2T: log(x_1/x_2) >= d - log(1.01 x 384 A T^4)/T >= 2.7 x 10^-4, and the bound tends to d = 10^-3.
+Proof. C1 to C8 hold for every side T >= 65536 (T^4 e^(-dT) decreases for T > 4000). Let s_n be the sum over i >= 2 of (x_i/x_1)^n. Then P(T) = 2 log(1 + s_T) - log(1 + s_2T) >= log(1 + s_T), as s_2T <= s_T. So (x_2/x_1)^T <= s_T <= e^(D(T)) - 1 <= 1.01 x 384 A T^4 e^(-dT). The bound increases with T. QED
 The best range we had seen proved is 0.3626 ([BH] Prop. 41, Cor. 34). [BH] also treats the range up to 0.600203, but conditionally (its Thms. A15, A16, A18, Cors. A4 to A8).
 
 **Idea.** The strong coupling expansion is a sum over closed surfaces. Earlier bounds lose in two places: the size of one surface, and the number of surfaces.
-(i) Size: the six plaquettes that start at a site form a complete graph K4 on four links. Integrating them together costs 1.83 u per plaquette, u = I_2(b)/I_1(b), against 2.62 u for an L^6 bound and 4u for the maximum.
+(i) Size: the six plaquettes that start at a site form a complete graph K4 on four links. Integrating them together costs 1.83 u per plaquette, u = I_2(b)/I_1(b), against 2.64 u for an L^6 bound and 4.09 u for the maximum, all at b = 0.515.
 (ii) Number: the surfaces are not counted. Their sum is bounded by a probability in 4D Z2 gauge theory with positive weights, and that probability by one eigenvalue of a finite matrix (2^25 states).
 
 **Credit.** The polymers, the split into half-integer and integer spin and the form of the criterion are those of [BH] (Lemmas 86, 88, 115), who bound activities by L^6 norms or a vertex inequality and count surfaces by exploration. Different here: Lemmas 1 and 2, and the comparison with a Z2 probability (Lemmas 3 and 4). We have not searched the literature for these.
@@ -59,7 +63,7 @@ For one cut take the sites in the order of increasing coordinate sum. When v is 
 **Z2 surfaces.** For a set Q of plaquettes let W_t(Q) = sum of t^|H| over even H in Q; up to a factor this is the partition function of Z2 gauge theory with tanh K = t. Let h be a number with: for the full torus Lambda and every link e, (sum over even H that touch e of t^|H|)/W_t(Lambda) <= h.
 The same holds for every subset Q, because 1/(1 - probability) = W_t(Q)/W_t(Q without the plaquettes at e) = <prod_{p at e} (1 + t s_p)> is a sum of correlations with coefficients >= 0, which increase with Q (Griffiths-Kelly-Sherman).
 
-**Lemma 3 (closed polymers as events).** Let Y > 0, pi = Y/(1+Y), X = t(1+Y), and suppose 1 - n pi^2 >= (1-pi)^(n pi) for n = 1..5. Put C = (1+Y) max{ (1+Y)^2, (1-pi)^(-8(h + 5 pi)) } (1-h)^-2. Then for every link e of Lambda
+**Lemma 3 (closed polymers as events).** Let L >= 3, Y > 0, pi = Y/(1+Y), X = t(1+Y), and suppose 1 - n pi^2 >= (1-pi)^(n pi) for n = 1..5. Put C = (1+Y) max{ (1+Y)^2, (1-pi)^(-8(h + 5 pi)) } (1-h)^-2. Then for every link e of Lambda
   **sum over closed link-connected gamma = H + I, H even, gamma touching e, of (X/C)^|H| (Y/C)^|I| <= S := h + 15 pi^2 (3h + 125 pi^3).**
 Proof. Let mu be the probability measure on pairs (w_H, w_I) of disjoint sets, w_H even, with weights X^|w_H| Y^|w_I|. Then w_H has weights t^|w_H|, and given w_H the other plaquettes are in w_I independently with probability pi. The *core* is w_H together with the largest J in w_I such that w_H + J is closed. Its link-connected components are closed pairs (H,I) with H even.
 (a) *Claim: mu((H,I) is a component of the core) >= (X/C)^|H| (Y/C)^|I|.* Let N_0 be the plaquettes outside gamma with all four links in E(gamma), N_1 the others that share a link with gamma, Q the rest. Counting links, 4|N_0| + |N_1| <= 6|E(gamma)| - 4|gamma| <= 8|gamma|. Choose for each p in N_1 a link l(p) of p outside E(gamma).
@@ -77,13 +81,13 @@ Proof. psi(t) = log W_t(Lambda)/(6 L^4) is convex in log t, and its derivative t
 Collatz-Wielandt: lambda_max(M) <= max_S (Mv)(S)/v(S) for every v > 0. This is what the programs evaluate.
 
 **Proof of Theorem 1.** Constants (params.json): t = 0.29, t_1 = 0.328, lambda_max <= 1.137901, h = 0.0347, Y = 0.0375, A = 0.07375, d = 0.001, kappa_h = 0.2325, kappa_i = 0.0290, T = 65536. The programs check (C1) the eigenvalue; (C2) Lemma 4 <= h; (C3) the condition on pi; (C4) Lemma 2 at b = 0.515;
-(C5), (C6) C kappa_h^((1-1/T)^2) e^(A+d) <= X and C kappa_i^((1-1/T)^2) e^(A+d) <= Y; (C7) 2S <= A; (C9) Lemma 2 with the same kappa for all smaller b.
+(C5), (C6) C kappa_h^((1-1/T)^2) e^(A+d) <= X and C kappa_i^((1-1/T)^2) e^(A+d) <= Y; (C7) 2S <= A; (C9) Lemma 2 with the same kappa for all smaller b. The programs take L = T. The left sides of C2, C5 and C6 decrease when L grows, so they hold for L = 2T, and for every larger side.
 Then for each link e, sum over gamma touching e of |z(gamma)| e^((A+d)|gamma|) <= S <= A/2, and since gamma has at most 2|gamma| links, sum over gamma' incompatible with gamma of |z(gamma')| e^((A+d)|gamma'|) <= A |gamma|. This is the criterion of Kotecky and Preiss (1986, QUOTED) with a = A|gamma|, d(gamma) = d|gamma|.
 So log Xi = sum of cluster weights phi(X), and adding one-plaquette sets of activity 0 (with a = 2A): sum over clusters X containing p of |phi(X)| e^(d||X||) <= 2A, ||X|| = total number of plaquettes.
-A cluster with ||X|| < T leaves in each direction one of the T unit intervals unused, so it lies in a cut box; its weight is that of its lift to Z^4, and it has exactly |Lambda| translates. Hence these clusters give |Lambda| times the same number for both cubes and cancel in 16 log Z(T^4) - log Z((2T)^4), as do the factors c^|P|.
+A cluster with ||X|| < T leaves in each direction one of the T unit intervals unused, so it lies in a cut box. A cluster is link-connected, so its projection to each axis is a point or an arc that is not the whole circle; therefore no translation of the torus maps it to itself, its lift to Z^4 is unique up to translation, and links and incompatibilities are the same for the lift. Its weight is that of the lift, and it has exactly |Lambda| translates. Hence these clusters give |Lambda| times the same number for both cubes and cancel in 16 log Z(T^4) - log Z((2T)^4), as do the factors c^|P|.
 The rest is at most (16 x 6 T^4 + 6 (2T)^4) 2A e^(-dT) = 384 A T^4 e^(-dT) < 2 x 10^-8 (C8). QED
 
-**Smaller b (C9).** Up to b = 0.23 the suprema of g_h, g_i are below kappa_h, kappa_i, so Lemma 2 is trivial. From 0.23 to 0.515 the programs cover the interval by finitely many short intervals and bound the data on each. Program B uses that these increase with b: sinh(b|s|)/c(b), because |s| coth(b|s|) >= 1/b > c'/c for b < 2; ||f_i||_2, because I_(2j+1)(b)/I_1(b) does (QUOTED); and int |f_i| = 2 max_u [mu_b(|s| > u) - mu_0(|s| > u)],
+**Smaller b (C9).** Up to b = 0.23 the suprema of g_h, g_i are at most sinh b and cosh b - 1 (note 1 - 1/c <= c - 1 <= cosh b - 1), which is below kappa_h, kappa_i, so the conclusion of Lemma 2 is trivial. From 0.23 to 0.515 the programs cover the interval by finitely many short intervals and bound the data on each. Both programs use that these increase with b: sinh(b|s|)/c(b), because |s| coth(b|s|) >= 1/b > c'/c for b < 2; ||f_i||_2, because I_(2j+1)(b)/I_1(b) does: the coefficients of (b/2)^(2m+1) are 1/((m-j)!(m+j+1)!) (0 for m < j) and 1/(m!(m+1)!); their quotient, the product over i = 1..j of (m-i+1)/(m+i+1), increases with m, and a quotient of two power series with coefficients >= 0 increases when the quotient of the coefficients does; and int |f_i| = 2 max_u [mu_b(|s| > u) - mu_0(|s| > u)],
 mu_b = cosh(b s) dU/c(b), because cosh(bs)/cosh(b's) increases in |s| for b > b'.
 
 ## 5. The two programs
@@ -114,8 +118,8 @@ Re-run: see code/run_all.sh; about 5 minutes, 1.8 GB.
 | h = 0 and the better star constant | 0.74 |
 
 The largest loss is Lemma 4: at t = 0.29 it gives h = 0.034, while the leading order is 12 t^6 = 0.007. The loss comes from the difference quotient and from surfaces wound around the sides 2, 2, 3. The slice 2 x 3 x 3 would need 2^37 states (2^34 in the trivial winding sector), 2 x 2 x 4 needs 2^30 in that sector, about 8 GB per vector.
-- **End of this method.** Its Z2 comparison needs kappa_h(b) < 0.4142, where the self-dual point of 4D Z2 gauge theory lies. With the present kappa_h this means b < 0.95, with all other costs put to zero. More generally any criterion that sums |z| over the polymers at a link fails from b = 1.205 on ([BH] Prop. 121, QUOTED).
-  So **no absolutely convergent expansion of this kind reaches the crossover near 2.2.** Between about 1 and 2.2 the certificate has to use signs or positivity of the real SU(2) measure.
+- **End of this method.** Its Z2 comparison needs kappa_h(b) < 0.4142, where the self-dual point of 4D Z2 gauge theory lies. With the present star bound this means b < 0.94, with all other costs put to zero. More generally the criterion used here, sum over polymers at a link of |z| e^((a+d)|gamma|) <= a/2 with one constant a, fails from b = 1.21 on for every a > 0 and d >= 0 (CHECKED: the lower bound 12 c_6 e^(6(a+d)) + 180 c_10 e^(10(a+d)) of [BH] Prop. 121(a) exceeds a/2 there). The proposition itself states 1.205 for a <= 1/2 and 1.28 for every a > 0, both with d >= 13/2500. Criteria with other weights are not excluded by this.
+  So **this expansion, with one constant a, does not reach the crossover near 2.2.** Between about 1 and 2.2 the certificate has to use signs or positivity of the real SU(2) measure.
 - **T = 2 at b near 1.1.** Not done. By 2. it needs the logarithms of Z on 2 x 4^3 and 4^4 (768 and 1536 plaquettes) with absolute error 0.01, where u = 0.26. Enumeration of all closed clusters up to about 16 plaquettes would be accurate enough (MODEL), and it is feasible; what is missing is a bound for the rest of the series at that coupling.
 - **Effect on the ladder.** The base of (Tr) moves from 0.3626 to 0.515, that is (0.515 - 0.3626)/0.172 = 0.9 of a rung. The count of rungs in LADDER section 4 does not change in any useful way.
 

@@ -200,5 +200,5 @@ def powq(k): return ex(ln(k)[1]*(1-F(1,T))**2)[1]
 E=ex(A+d)[1]; X0,Y0=powq(kh)*E,powq(ki)*E
 ck("C5",X0*C4<tau*(1+Y),"%.8f"%float(X0*C4/(1+Y))); ck("C6",Y0*C4<Y,"%.8f"%float(Y0*C4))
 S=h+15*pi**2*(3*h+125*pi**3); ck("C7",2*S<A,"%.8f"%float(2*S))
-ck("C8",384*A*T**4*ex(-d*T)[1]<F(1,46),"%.2e"%float(384*A*T**4*ex(-d*T)[1]))
+ck("C8",384*A*T**4*ex(-d*T)[1]<F(1,5*10**7),"%.2e"%float(384*A*T**4*ex(-d*T)[1]))
 print("RESULT","PASS" if all(R) else "REJECT","b =",P["b"])

@@ -99,6 +99,6 @@ if "noscan" not in sys.argv:
 q=(1-1/L)**2; x0=kh**q*(A+d).exp(); y0=ki**q*(A+d).exp()
 ck("C5 x0*C <= tau*(1+Y)",x0*C4<tau*(1+Y),(x0*C4/(1+Y)).str(8)); ck("C6 zeta0*C <= Y",y0*C4<Y,(y0*C4).str(8))
 S=h+15*pi**2*(3*h+125*pi**3); ck("C7 2*S <= A",2*S<A,(2*S).str(8))
-D=384*A*L**4*(-d*L).exp(); ck("C8 |D(T;b)| <= 1/46",D<arb(1)/46,D.str(5))
+D=384*A*L**4*(-d*L).exp(); ck("C8 |D(T;b)| <= 2e-8",D<A_("1/50000000"),D.str(5))
 print("star data (m,rho,sig,sup) half:",[x.str(7,radius=False) for x in DH],"integer:",[x.str(7,radius=False) for x in DI],"C",C4.str(8,radius=False))
 print("RESULT","PASS" if all(R) else "REJECT","b =",P["b"])

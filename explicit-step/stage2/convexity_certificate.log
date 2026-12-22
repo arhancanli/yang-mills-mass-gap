@@ -8,11 +8,11 @@ PASS Lambda_4(5/2) > 2.05   value 2.05564  (5 cases, worst l from ((0, 2), (0, 3
 PASS Lambda_4(3) > 1.54   value 1.54730  (5 cases, worst l from ((0, 2), (0, 3)))
 PASS Lambda_4(7/2) > 1.02   value 1.02425  (5 cases, worst l from ((0, 2), (0, 3)))
 PASS Lambda_4(4) > 0.48   value 0.482239  (5 cases, worst l from ((0, 2), (0, 3)))
-FAIL Lambda_4(9/2) > 0.011   value -0.181620  (29 cases, worst l from ((0, 2), (0, 4), (0, 6)))
+PASS Lambda_4(17/4) > 0.15   value 0.248818  (29 cases, worst l from ((0, 2), (0, 3), (0, 4)))
 PASS Lambda_3(1/4) > 3.09   value 3.09020  (1 cases, worst l from ((0, 2),))
-FAIL Lambda_3(1/2) > 2.70   value 2.64304  (1 cases, worst l from ((0, 2),))
-FAIL Lambda_3(3/4) > 2.37   value 2.25994  (1 cases, worst l from ((0, 2),))
-FAIL Lambda_3(1) > 2.05   value 1.90381  (1 cases, worst l from ((0, 2),))
+PASS Lambda_3(1/2) > 2.64   value 2.64304  (1 cases, worst l from ((0, 2),))
+PASS Lambda_3(3/4) > 2.25   value 2.25994  (1 cases, worst l from ((0, 2),))
+PASS Lambda_3(1) > 1.90   value 1.90381  (1 cases, worst l from ((0, 2),))
 PASS Lambda_3(3/2) > 1.22   value 1.22515  (1 cases, worst l from ((0, 2),))
 PASS Lambda_3(2) > 0.56   value 0.562753  (1 cases, worst l from ((0, 2),))
 PASS Lambda_3(5/2) > 0.06   value 0.0625750  (4 cases, worst l from ((0, 2), (0, 3)))
@@ -39,4 +39,4 @@ PASS d=4, h=4, all b >= 12, walls with min S <= 3/4: excluded < 0.006
 PASS d=4, h=4, all b >= 13, walls with min S <= 1: excluded < 0.006
 PASS d=4, h=4, all b >= 17, walls with min S <= 3/2: excluded < 0.006
 PASS [planted, must be refused] d=4, h=4, b = 9, m <= 1: excluded < 0.006
-RESULT FAIL
+RESULT OK

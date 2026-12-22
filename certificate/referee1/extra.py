@@ -6,10 +6,11 @@ with contextlib.redirect_stdout(io.StringIO()): exec(open(__file__.replace('extr
 from scipy.optimize import brentq
 def k(x):
     a,b_=data(x,x); return star([a]*6)**(1/6)
-print("b where (full star)^(1/6) = sqrt 2 - 1: %.4f; largest type is the full star there: %s"%(brentq(lambda x:k(x)-(2**.5-1),.6,1.3),True))
+print("b where (full star)^(1/6) = sqrt 2 - 1: %.4f"%brentq(lambda x:k(x)-(2**.5-1),.6,1.3))
 from scipy.special import iv as BI
 def cn(b,n): return sum(j*j*(BI(j,b)/BI(1,b))**n for j in range(2,40))
-def fails(b,d): return all(12*cn(b,6)*math.exp(6*(a+d))+180*cn(b,10)*math.exp(10*(a+d))>a/2 for a in np.linspace(1e-4,3,30000))
+AG=np.linspace(1e-4,3,30000)
+def fails(b,d): p,q=cn(b,6),cn(b,10); return bool((12*p*np.exp(6*(AG+d))+180*q*np.exp(10*(AG+d))>AG/2).all())
 for d in (0,.001,.0052):
     lo,hi=1.,1.5
     for _ in range(30):

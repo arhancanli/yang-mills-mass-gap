@@ -1,6 +1,6 @@
 """Referee: the layer matrix of Lemma 4 on small slices, tested against direct enumeration. No code shared with the author programs.
 (1) 3D theory, slice 2x2: Tr M^2 and Tr M^3 against counting ALL even sets of plaquettes of the tori 2x2x2 and 2x2x3 (null space over GF(2)).
-(2) 4D theory, slice 2x2x2: M built by listing ALL 2^24 sets of slice plaquettes; largest eigenvalue by Lanczos; compare argv[1..2] (bracket of the authors' C program).
+(2) 4D theory, slice 2x2x2: M built by listing ALL 2^24 sets of slice plaquettes; largest eigenvalue by Lanczos; compare argv[1..2] (bracket printed by code/z2_layer.c for the slice 2 2 2).
 (3) 4D torus 2x2x2x3 computed twice, as Tr M(2,2,2)^3 and as Tr M(2,2,3)^2 (this tests the 2^25 matrix that the certificate uses).
 (4) the order of the numbers W^(1/volume) used in the upper bound of Lemma 4."""
 import sys,itertools,math
@@ -50,6 +50,9 @@ def wht(a):
     while h<N:
         r=a.reshape(-1,2,h); x=r[:,0,:]-r[:,1,:]; r[:,0,:]+=r[:,1,:]; r[:,1,:]=x; h*=2
     return a
+# input for cw223.c: argument --slice223
+if '--slice223' in sys.argv:
+    pl,ba,co,E=cycles((2,2,3)); print(len(ba),len(pl)); print(*ba); print(*[co(p) for p in pl]); sys.exit()
 # (1)
 pl,ba,co,E=cycles((2,2)); cyc,ln=lens(ba); N=len(cyc); M=np.zeros((N,N))
 for A in range(1<<len(pl)):

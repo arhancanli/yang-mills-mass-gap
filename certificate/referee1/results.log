@@ -1,0 +1,104 @@
+== third_check
+ok   C2 0.03415055162437013 0.03410551958620807
+ok   C3
+ok   C5 L=65536 x C/(1+Y) = 0.2894392360442684
+ok   C6 L=65536 y C = 0.037458306397414716
+ok   C5 L=131072 x C/(1+Y) = 0.2894327931235108
+ok   C6 L=131072 y C = 0.0374562828605037
+ok   C7 2S = 0.07371132063569318
+ok   C8 with the constant of Theorem 1, 2e-8 1.803390616087906e-08
+ok   C4 all 728 types smallest kappa-product/bound 1.003424 at type (1, 1, 1, 1, 1, 1); full star 1.57417591e-04 < 1.57956588e-04
+     data half ['0.2152514', '0.1361877', '0.0439151', '0.3053657'] integer ['0.0269216', '0.0184087', '0.0036817', '0.0718165']
+     u=0.127350 kappa_h/u=1.826, L6 norm/u=2.639, sup/u=4.088
+ok   C9a
+ok   C9b [0.23,b] covered 17 intervals, smallest ratio 1.001684, reached 0.515000
+ok   quoted monotonicity in b of the six data, grid 0.01..1
+ok   I_(2j+1)/I_1 increasing (grid, j=1..6)
+RESULT PASS
+== third_check, planted wrong inputs
+b=53/100: FAIL C4 all 728 types smallest kappa-product/bound 0.730575  RESULT REJECT 
+b=517/1000: FAIL C4 all 728 types smallest kappa-product/bound 0.979209  RESULT REJECT 
+h=0.0300: FAIL C2 0.03415055162437013 0.03410551958620807 RESULT REJECT 
+kappa_h=0.2255: FAIL C4 all 728 types smallest kappa-product/bound 0.835268  FAIL C9a RESULT REJECT 
+kappa_i=0.0270: FAIL C4 all 728 types smallest kappa-product/bound 0.667627  RESULT REJECT 
+Y=0.0340: FAIL C6 L=65536 y C = 0.037080487724834056 FAIL C6 L=131072 y C = 0.037078484598083106 RESULT REJECT 
+A=0.0735: FAIL C7 2S = 0.07371132063569318 RESULT REJECT 
+tau=0.285: FAIL C5 L=65536 x C/(1+Y) = 0.2894392360442684 FAIL C5 L=131072 x C/(1+Y) = 0.2894327931235108 RESULT REJECT 
+T=65000: FAIL C8 with the constant of Theorem 1, 2e-8 2.9826710014664 RESULT REJECT 
+== lemma3_full
+piece 1: 22 plaquettes, max 6 at a link, 16 even sets, 4469140 configurations, 122 polymers (H,I) | X=0.3009 Y=0.0375 h=0.00238
+  (a) violations 0; count 4N0+N1<=8|g| violations 0; C needed 1.04315, C of the lemma 1.12211; mu/(product before maximising) >= 1.05465; needed at |H|=0 |I|=14
+  (b) sum over polymers at a link 0.001491 <= touching prob 0.002383 <= S 0.002639 : ok
+  planted C=1+Y (no price for neighbours): violated, as it must be
+piece 1: 22 plaquettes, max 6 at a link, 16 even sets, 4469140 configurations, 122 polymers (H,I) | X=0.5000 Y=0.1000 h=0.03509
+  (a) violations 0; count 4N0+N1<=8|g| violations 0; C needed 1.11793, C of the lemma 1.71617; mu/(product before maximising) >= 1.78533; needed at |H|=0 |I|=14
+  (b) sum over polymers at a link 0.002457 <= touching prob 0.035093 <= S 0.059784 : ok
+  planted C=1+Y (no price for neighbours): violated, as it must be
+piece 1: 22 plaquettes, max 6 at a link, 16 even sets, 4469140 configurations, 122 polymers (H,I) | X=0.7000 Y=0.0200 h=0.34190
+  (a) violations 0; count 4N0+N1<=8|g| violations 0; C needed 1.09367, C of the lemma 2.52517; mu/(product before maximising) >= 103.26501; needed at |H|=0 |I|=6
+  (b) sum over polymers at a link 0.001821 <= touching prob 0.341904 <= S 0.347825 : ok
+  planted C=1+Y (no price for neighbours): violated, as it must be
+piece 2: 20 plaquettes, max 4 at a link, 16 even sets, 1118992 configurations, 186 polymers (H,I) | X=0.3009 Y=0.0375 h=0.00239
+  (a) violations 0; count 4N0+N1<=8|g| violations 0; C needed 1.04315, C of the lemma 1.12213; mu/(product before maximising) >= 1.07962; needed at |H|=14 |I|=0
+  (b) sum over polymers at a link 0.001495 <= touching prob 0.002391 <= S 0.002647 : ok
+  planted C=1+Y (no price for neighbours): violated, as it must be
+piece 2: 20 plaquettes, max 4 at a link, 16 even sets, 1118992 configurations, 186 polymers (H,I) | X=0.5000 Y=0.1000 h=0.03568
+  (a) violations 0; count 4N0+N1<=8|g| violations 0; C needed 1.11798, C of the lemma 1.71906; mu/(product before maximising) >= 2.16730; needed at |H|=14 |I|=0
+  (b) sum over polymers at a link 0.002441 <= touching prob 0.035687 <= S 0.060598 : ok
+  planted C=1+Y (no price for neighbours): violated, as it must be
+piece 2: 20 plaquettes, max 4 at a link, 16 even sets, 1118992 configurations, 186 polymers (H,I) | X=0.7000 Y=0.0200 h=0.35551
+  (a) violations 0; count 4N0+N1<=8|g| violations 0; C needed 1.09793, C of the lemma 2.63861; mu/(product before maximising) >= 134.52170; needed at |H|=0 |I|=6
+  (b) sum over polymers at a link 0.001402 <= touching prob 0.355516 <= S 0.361668 : ok
+  planted C=1+Y (no price for neighbours): violated, as it must be
+piece 0: 24 plaquettes, max 3 at a link, 128 even sets, 19497728 configurations, 38134 polymers (H,I) | X=0.3009 Y=0.0375 h=0.00185
+  (a) violations 0; count 4N0+N1<=8|g| violations 0; C needed 1.05710, C of the lemma 1.12092; mu/(product before maximising) >= 1.05595; needed at |H|=0 |I|=16
+  (b) sum over polymers at a link 0.001157 <= touching prob 0.001851 <= S 0.002076 : ok
+  planted C=1+Y (no price for neighbours): violated, as it must be
+piece 0: 24 plaquettes, max 3 at a link, 128 even sets, 19497728 configurations, 38134 polymers (H,I) | X=0.5000 Y=0.1000 h=0.03263
+  (a) violations 0; count 4N0+N1<=8|g| violations 0; C needed 1.15951, C of the lemma 1.70422; mu/(product before maximising) >= 2.41933; needed at |H|=0 |I|=16
+  (b) sum over polymers at a link 0.002002 <= touching prob 0.032631 <= S 0.056401 : ok
+  planted C=1+Y (no price for neighbours): violated, as it must be
+piece 0: 24 plaquettes, max 3 at a link, 128 even sets, 19497728 configurations, 38134 polymers (H,I) | X=0.7000 Y=0.0200 h=0.39804
+  (a) violations 0; count 4N0+N1<=8|g| violations 0; C needed 1.21313, C of the lemma 3.04503; mu/(product before maximising) >= 175.59339; needed at |H|=0 |I|=6
+  (b) sum over polymers at a link 0.000450 <= touching prob 0.398043 <= S 0.404929 : ok
+  planted C=1+Y (no price for neighbours): violated, as it must be
+== eigen_small
+3D 2x2x2: 24 plaquettes, 2^10 even sets, W=1.096854103696039, Tr M^2=1.096854103696040, rel diff 6.7e-16
+3D 2x2x3: 36 plaquettes, 2^14 even sets, W=1.064697148630319, Tr M^3=1.064697148630320, rel diff 1.1e-15
+   slice 2x2 (all with the 4 plaquettes kept distinct) lambda=1.018821639876
+slice 2x2x2: links 24 plaquettes 24 cycles 2^17
+   direct enumeration of 2^24 plaquette sets: lambda=1.160016222826 (residual 4.5e-15), second 0.242216
+   authors' program: [0.046207604022, 1.160016222827] contains it: True
+   orbits 840; W(2,2,2,3) = Tr M(2,2,2)^3 = 1.6178097826362
+slice 2x2x3: links 36 plaquettes 36 cycles 2^25; W(2,2,2,3) = Tr M(2,2,3)^2 = 1.6178097826363, rel diff 2.3e-14
+   W(2222)^(1/16)                                          1.033414210
+   W(2223)^(1/24)                                          1.020246963
+   lambda(222)^(1/8)                                       1.018727448
+   lambda(223)^(1/12), certified upper bound               1.010823601
+   lower bound (1+3t^6)(1+t^6) of the infinite lattice     1.004985497
+   decreasing: True
+== cw223
+slice 2x2x3, 2^25 cycles, 36 plaquettes, 12 steps: lambda_max <= 1.137899497492
+== z2_touch
+L=3 t=0.290: touched 0.007998 +- 0.000150, P_p 0.002670, 3 P_p 0.008011, leading order 12 t^6 = 0.007138
+L=4 t=0.290: touched 0.007919 +- 0.000091, P_p 0.002645, 3 P_p 0.007935, leading order 12 t^6 = 0.007138
+L=6 t=0.290: touched 0.007958 +- 0.000101, P_p 0.002659, 3 P_p 0.007977, leading order 12 t^6 = 0.007138
+== su2_tests
+(A) exact integrals: 574 cases; largest |integral|/bound: triangle 1.000000, 4-cycle 1.000000, K4 minus an edge 0.333333, K4 0.027778 (all must be <= 1)
+    planted c/4: triangle 1.3333, 4-cycle 1.7778 (must exceed 1)
+    hub sum_{j<=1}(2j+1)chi_j, other edges chi_1: value 0.3333, sup bound 1.0000, with L2 norm of the hub 0.3333
+    hub sum_{j<=2}(2j+1)chi_j, other edges chi_1: value 0.8889, sup bound 3.7778, with L2 norm of the hub 0.6479
+    hub sum_{j<=6}(2j+1)chi_j, other edges chi_1: value 0.8889, sup bound 50.4444, with L2 norm of the hub 2.3675
+(B) real g, all types: largest (integral)/(kappa product) 0.9285 +- 0.0006 at (0, 0, 0, 0, 0, 2); six half-integer edges, M=1: 0.8876 +- 0.0032 (must be <= 1)
+    planted kappa_h = ||f_h||_1 with M=1: 1.410 (must exceed 1)
+(C) open 2^4 cell, integral/(product of kappas): all h 0.1556+-0.0058, all i 0.1545+-0.0053, half and half 0.1599+-0.0067 (must be <= 1); planted kappa_h = 0.205: 3.19+-0.12 (must exceed 1)
+(D) cube surface: z(H) = 1.7063e-05 <= kappa_h^6 = 1.5796e-04; z(I) = 1.4855e-11 <= kappa_i^6 = 5.9482e-10; both by sum of d^2 u_d^6
+== extra
+b where (full star)^(1/6) = sqrt 2 - 1: 0.9401
+lower bound of [BH] Prop. 121(a) exceeds a/2 for every a > 0 from b = 1.2081 on, d = 0.0000
+lower bound of [BH] Prop. 121(a) exceeds a/2 for every a > 0 from b = 1.2067 on, d = 0.0010
+lower bound of [BH] Prop. 121(a) exceeds a/2 for every a > 0 from b = 1.2011 on, d = 0.0052
+T=65536: log D bound -17.831, gap on (2T)^3 at least 2.721e-04 (Lean corollary at T: 1.663e-07)
+T=131072: log D bound -80.594, gap on (2T)^3 at least 6.149e-04 (Lean corollary at T: 8.316e-08)
+T=1000000: log D bound -941.394, gap on (2T)^3 at least 9.414e-04 (Lean corollary at T: 1.090e-08)
+T=10000000: log D bound -9932.184, gap on (2T)^3 at least 9.932e-04 (Lean corollary at T: 1.090e-09)

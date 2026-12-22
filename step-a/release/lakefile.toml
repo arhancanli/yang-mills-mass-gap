@@ -1,0 +1,14 @@
+name = "LatticeGap"
+version = "1.0.0"
+defaultTargets = ["LatticeGap"]
+
+# Mathlib v4.33.1.  Every other dependency is pinned in lake-manifest.json.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+# The library is LatticeGap.lean and every file in LatticeGap/.
+[[lean_lib]]
+name = "LatticeGap"
+globs = ["LatticeGap.*"]

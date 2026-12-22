@@ -116,7 +116,7 @@ def terms(row,deg,local=None,parity=True,reach=None):    # monomial x (frame a) 
                 if k1 in seen or k2 in seen: continue
                 seen.add(k1); seen.add(k2); out.append([k1] if k1==k2 else [k1,k2])
     return out
-def features(row,G,T,rails=1):
+def features(row,G,T,rails=1,soft=.15):
     """B (N,K,h,h,h) and div B without the F part (N,K,h,h) in double precision."""
     x,J,lap,A=G['x'],G['J'],G['lap'],G['A']; N=len(x); h=row.h; exs=sorted({k[0] for o in T for k in o}); pos={e:i for i,e in enumerate(exs)}; v,g=poly(x,exs); g=np.einsum('nki,nih->nkh',g,J); Id=np.eye(h)
     HJ=np.einsum('nbhj,naj->nbah',A,J); extra=[]                                                               # Hess f_b (grad f_a)
@@ -139,7 +139,7 @@ def features(row,G,T,rails=1):
             at=lambda u: row.sup.index(u)
             if row.n==2: Ds=[delta(0,1,2)]; mr=[0]
             else: Ds=[delta(0,1,at((0,1))),delta(1,2,at((1,2))),delta(0,2,at((0,2)))]; mr=[1,0,2]
-            Sg=sum(d[0] for d in Ds); gS=sum(d[1] for d in Ds); nd=len(Ds); fr=[(d[1],d[2],d[3]) for d in Ds]; seen=set()
+            Sg=sum(d[0] for d in Ds)+(soft if row.n==3 else 0); gS=sum(d[1] for d in Ds); nd=len(Ds); fr=[(d[1],d[2],d[3]) for d in Ds]; seen=set()
             hh=lambda i,j: np.einsum('nhj,nj->nh',fr[i][2],fr[j][0])                                          # Hess D_i (grad D_j)
             pre=[(np.ones(N),np.zeros((N,h)))]
             if row.n==2: a,b,c=x.T; pre+=[(a*a+b*b,2*a[:,None]*J[:,0]+2*b[:,None]*J[:,1]),(c*c,2*c[:,None]*J[:,2])]
@@ -163,7 +163,7 @@ def features(row,G,T,rails=1):
 def crit(V,B,Z,gF,c,cls='R',sgn=-1,full=False):           # matrix of the criterion; sgn=+1 is the planted wrong sign
     b=np.einsum('nkijl,k->nijl',B,c,optimize=True); s=b if cls=='R' else (b+np.swapaxes(b,1,2))/2; M=V-np.einsum('nkjl,k->njl',Z,c)+np.einsum('ni,nijl->njl',gF,b)+sgn*np.einsum('nijk,nijl->nkl',s,s)
     return (M,s) if full else M
-def primal(V,B,Z,gF,c=None,cls='R',tol=3e-3,verbose=False):
+def primal(V,B,Z,gF,c=None,cls='R',tol=3e-3,verbose=False,rid=1e-10):
     """maximise mu + tau sum log det(M(c) - mu) by damped Newton."""
     N,K,h=B.shape[:3]; sc=1/np.sqrt(np.quantile((Z**2).sum((2,3)),.6,axis=0)+1e-30); B=np.array(B); B*=sc[None,:,None,None,None]; Zt=-Z*sc[None,:,None,None]+np.einsum('ni,nkijl->nkjl',gF,B,optimize=True); Bs=B if cls=='R' else (B+np.swapaxes(B,2,3))/2
     c=np.zeros(K) if c is None else c/sc
@@ -178,7 +178,7 @@ def primal(V,B,Z,gF,c=None,cls='R',tol=3e-3,verbose=False):
             Dt=np.einsum('nap,nkab,nbq->nkpq',L,Dk,L,optimize=True); g=np.concatenate([tau*np.einsum('nkpp->k',Dt),[1-tau*(1/w).sum()]]); H=np.zeros((K+1,K+1)); Tm=Dt.transpose(0,2,3,1).reshape(-1,K); H[:K,:K]=tau*Tm.T@Tm
             TT=np.zeros((N,h,h)); TT[:,range(h),range(h)]=1/w; H[:K,K]=H[K,:K]=-tau*np.einsum('nkpq,npq->k',Dt,TT); H[K,K]=tau*(1/w**2).sum()
             for q in range(0,N,400): Bt=np.einsum('nkija,nap->nijpk',Bs[q:q+400],L[q:q+400],optimize=True).reshape(-1,K); H[:K,:K]+=2*tau*Bt.T@Bt
-            sd=1/np.sqrt(np.diag(H)); d=sd*np.linalg.solve(H*sd*sd[:,None]+1e-10*np.eye(K+1),sd*g); dec=g@d; f0=obj(c,mu,tau); t=1.
+            sd=1/np.sqrt(np.diag(H)); d=sd*np.linalg.solve(H*sd*sd[:,None]+rid*np.eye(K+1),sd*g); dec=g@d; f0=obj(c,mu,tau); t=1.
             while t>1e-6 and obj(c+t*d[:K],mu+t*d[K],tau)<f0+.1*t*dec: t/=2
             if t<=1e-6: break
             c=c+t*d[:K]; mu+=t*d[K]

@@ -4,7 +4,7 @@ import os; os.environ.setdefault('OMP_NUM_THREADS','4')
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import time,numpy as np; from matlib import *
 t0=time.time(); n=int(sys.argv[1]); g2=float(sys.argv[2]); deg=int(sys.argv[3]); arg=dict(a.split('=') for a in sys.argv[4:]); cls=arg.get('cls','R'); rng=np.random.default_rng(50+n)
-xc=4/g2**2 if g2<1e3 else 0.; r=Row(n,cross13=int(arg.get('c13',1))>0); vac=Vacuum(r,rng,{2:11,3:6}[n],{2:2600,3:2200}[n]).solve(xc) if xc else None; proj=int(arg.get('proj',int(n>2)))>0
+xc=4/g2**2 if g2<1e3 else 0.; r=Row(n,reach=int(arg.get('reach',9)),cross13=int(arg.get('c13',1))>0); vac=Vacuum(r,rng,{2:11,3:6}[n],{2:2600,3:2200}[n]).solve(xc) if xc else None; proj=int(arg.get('proj',int(n>2)))>0
 def mk(U,w,deg=deg):
     G=r.geometry(U)
     if vac: F,gF,HF=vac.F(G); w=w*np.exp(-(F-F.min())); w/=w.sum(); return Dual(r,G,G['V']+HF,gF,w,deg,cls)
