@@ -62,7 +62,7 @@ Proof. Average over Gaussian h, one for each group; this makes the insertion gau
 ## 4. Theorem C: one complete step
 
 Block plaquette (y; e, m) after the four midpoint sub-steps in the order 0, 1, 2, 3; time direction e = one of its two directions; cell of 4 x 4 x 2 x 2 sites, 148 plaquettes. The 36 parallel plaquettes form 9 groups of 4 (time step, position along m), w_g = (1,2,1) x (1,2,1)/4, sum w_g = 4.
-**Lemma 1 (exact inequality). PROVED, matrix computed by certificate.py.** If c_p <= d on the cell,  |Vec V_c| <= sum_g w_g |Psi_g| + c^T M c,  and  angle V_c <= sum a_p angle_p, with explicit M >= 0 and a >= 0 (sum a_p between 4.35 and 4.60).
+**Lemma 1 (exact inequality). PROVED, matrix computed by certificate.py.** If c_p <= d on the cell,  |Vec V_c| <= sum_g w_g |Psi_g| + c^T M c,  and  angle V_c <= sum a_p angle_p, with explicit M >= 0 and a >= 0 (sum a_p between 4.36 and 4.60 at d = 0.08).
 Proof. Induction over the sub-steps, h(x) = holonomy of a plaquette of the current lattice, t = half the angle of a pin plaquette, p = 2 sin t.
 *Sub-step in the plane:* h_V = Ad(..) h_3^(1/2) h_2 h_1^(1/2) exactly (three plaquettes in a row, h_2 also transported). From abc - 1 = sum + pair products + triple product: Vec h_V = (1/2) Vec h_1 + Vec h_2 + (1/2) Vec h_3 + error, |error| <= (1+a)(a_3 a_2/2 + a_1 a_3/4 + a_1 a_2/2) + (a/15)(a_1^2 + a_3^2), a = largest angle.
 *Sub-step across the plane:* P = V u, P' = V u^(-1), P + P' = 2 cos t V, and (ab + a'b')/2 = mean(a) mean(b) + (a-a')(b-b')/4. This gives Vec h_V = (Vec h_+ + Vec h_-)/2 + error, |error| <= sum over the two copies of |h - 1| (t_3 + t_4)/2 + (p_1 p_2 + p_3 p_4)/4 + (t_1^2 + t_2^2) |Vec h_V|/2, where 1, 2 and 3, 4 are the pins of the two halves of the plaquette.

@@ -14,3 +14,39 @@
       y=8: P(|Phi| >= th) = 0.0000 (bound 0.357), per time step 0.0328 (bound 1.000)
    b=  400 (t,m)=(1,0): b mean s = 0.745; b E|Phi|^2/3 = 0.191 (bound 0.5625); b E sin^2/3 = 0.191; b x defect | |Vec V|-|Phi| |: mean 0.49 max 2.51; b mean N(all) = 221
    b=  400 (t,m)=(3,2): b mean s = 0.745; b E|Phi|^2/3 = 0.210 (bound 0.5625); b E sin^2/3 = 0.210; b x defect | |Vec V|-|Phi| |: mean 0.46 max 1.95; b mean N(all) = 221
+      log E exp(0.3 b sum of 24 plaquettes) = 5.88, bound 12.83
+      log E exp(0.6 b sum of 24 plaquettes) = 12.63, bound 32.95
+   b= 4000 (t,m)=(3,0): b mean s = 0.748; b E|Phi|^2/3 = 0.204 (bound 0.5625); b E sin^2/3 = 0.204; b x defect | |Vec V|-|Phi| |: mean 0.49 max 2.39; b mean N(all) = 221
+      y=2: P(|Phi| >= th) = 0.1437 (bound 1.000), per time step 0.8406 (bound 1.000)
+      y=4: P(|Phi| >= th) = 0.0109 (bound 0.934), per time step 0.4469 (bound 1.000)
+      y=8: P(|Phi| >= th) = 0.0000 (bound 0.357), per time step 0.0656 (bound 1.000)
+   b= 4000 (t,m)=(1,0): b mean s = 0.748; b E|Phi|^2/3 = 0.202 (bound 0.5625); b E sin^2/3 = 0.202; b x defect | |Vec V|-|Phi| |: mean 0.47 max 2.30; b mean N(all) = 221
+   b= 4000 (t,m)=(3,2): b mean s = 0.748; b E|Phi|^2/3 = 0.209 (bound 0.5625); b E sin^2/3 = 0.209; b x defect | |Vec V|-|Phi| |: mean 0.44 max 2.58; b mean N(all) = 221
+      log E exp(0.3 b sum of 24 plaquettes) = 5.84, bound 12.84
+      log E exp(0.6 b sum of 24 plaquettes) = 12.37, bound 32.98
+   time 7 s
+2. 2D SU(2) torus, exact: E prod phi against M^n (A plaquettes, spin sum), phi = e^(lam s) on n plaquettes
+   b=4 lam=2 n=4 area=16: 33.6217 <= 33.6555 
+   b=4 lam=2 n=16 area=16: 1.28141e+06 <= 1.28299e+06 
+   b=20 lam=10 n=16 area=16: 9.83982e+06 <= 1.21197e+07 
+   b=1 lam=0.5 n=16 area=64: 690.514 <= 690.514 
+3. Gaussian theory, one colour, orientation (0,1), infinite-volume momentum integral: thick flux after j steps
+   L=1: b x variance per block 0.5000 (bound |w|^2 = 1.0000), largest eigenvalue 0.9619 (bound 1), log E exp(lam b/2 sum Phi^2) per block and colour at lam=.5,.9,.99: 0.1488 0.3346 0.4019; bound 0.347 1.151 2.303
+   L=2: b x variance per block 0.2348 (bound |w|^2 = 0.5625), largest eigenvalue 0.6779 (bound 1), log E exp(lam b/2 sum Phi^2) per block and colour at lam=.5,.9,.99: 0.0635 0.1234 0.1384; bound 0.347 1.151 2.303
+   L=4: b x variance per block 0.1721 (bound |w|^2 = 0.4727), largest eigenvalue 0.6418 (bound 1), log E exp(lam b/2 sum Phi^2) per block and colour at lam=.5,.9,.99: 0.0458 0.0876 0.0978; bound 0.347 1.151 2.303
+   L=8: b x variance per block 0.1555 (bound |w|^2 = 0.4514), largest eigenvalue 0.6327 (bound 1), log E exp(lam b/2 sum Phi^2) per block and colour at lam=.5,.9,.99: 0.0413 0.0786 0.0878; bound 0.347 1.151 2.303
+4. The exact inequality of section 4 (matrix M from certificate.py) on fields: |Vec V| - sum w_g |Psi_g| <= c^T M c, angle V <= sum Abs angle
+   plane (0, 1): largest ratio defect / c^T M c = 0.065, angle / linear bound = 0.649, fields in the region: ['1.00', '0.95', '0.80']
+   plane (0, 2): largest ratio defect / c^T M c = 0.091, angle / linear bound = 0.678, fields in the region: ['1.00', '0.95', '0.84']
+   plane (0, 3): largest ratio defect / c^T M c = 0.075, angle / linear bound = 0.762, fields in the region: ['1.00', '0.93', '0.78']
+   plane (1, 2): largest ratio defect / c^T M c = 0.069, angle / linear bound = 0.729, fields in the region: ['1.00', '0.93', '0.77']
+   plane (1, 3): largest ratio defect / c^T M c = 0.093, angle / linear bound = 0.802, fields in the region: ['1.00', '0.93', '0.81']
+   plane (2, 3): largest ratio defect / c^T M c = 0.132, angle / linear bound = 0.893, fields in the region: ['1.00', '0.95', '0.77']
+   [planted] M/20 would be enough: refused ; [planted] without M: refused
+   the two sub-step inequalities of section 4 on random group elements: largest ratio 0.991 (in the plane), 0.995 (two copies)
+5. Two complete steps, 8^4: thick flux with thin frames against the block plaquette
+   b =  40, steps 1: b E|Phi|^2/3 = 0.230, b E sin^2/3 = 0.232, b x mean defect = 0.48, max 2.70
+   b =  40, steps 2: b E|Phi|^2/3 = 0.168, b E sin^2/3 = 0.162, b x mean defect = 0.81, max 2.90
+   b = 400, steps 1: b E|Phi|^2/3 = 0.231, b E sin^2/3 = 0.232, b x mean defect = 0.47, max 2.59
+   b = 400, steps 2: b E|Phi|^2/3 = 0.126, b E sin^2/3 = 0.123, b x mean defect = 0.93, max 3.95
+time 30 s
