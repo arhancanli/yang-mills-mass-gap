@@ -26,7 +26,7 @@ The last line is `RESULT OK` or `RESULT FAIL`, and the exit code is 0 only for O
 
 - **Versions.** Lean 4.33.1 and Mathlib v4.33.1. `lake-manifest.json` pins the revision of every dependency.
 - **Disk.** About 8 GB for Mathlib and its cache, and 2.7 GB for Lean itself.
-- **Time.** 36 minutes in our run, without the download: 27 for the build, 2 for the axioms, 7 for the kernel. That was with two threads at low priority on a computer busy with other work. We have not timed it on an idle one.
+- **Time.** 2 h 48 min in our last run, without the download: 88 minutes for the build, 16 for the axioms, 53 for the kernel, 9 for the planted variants. An earlier run, with one file less, took 36 minutes. Both ran with two threads at low priority on a computer busy with other work, much busier the second time. We have not timed it on an idle one.
 - **Memory.** Each file imports all of Mathlib, and one process can show up to 4.5 GB, most of it Mathlib files mapped from disk. If memory is short, set `LEAN_NUM_THREADS=2`; at most two files are then compiled at once.
 - `./check.sh --no-cache` skips the download if the compiled Mathlib is already in `.lake/packages`.
 - `test/test_check.sh` tests the check itself. It plants one defect at a time in a tiny project (a `sorry` in several disguises, a new axiom, a lost theorem, forged output lines, a proof hidden from the kernel, and others) and runs the same script. It needs only Lean.
@@ -35,7 +35,7 @@ The last line is `RESULT OK` or `RESULT FAIL`, and the exit code is 0 only for O
 
 ### What we tested
 
-On one computer (macOS, Apple silicon), 22 December 2026:
+On one computer (macOS, Apple silicon), 22 and 23 December 2026:
 
 - **The whole check, from an empty build folder: `RESULT OK`** (`logs/full-check.log`). The compiled Mathlib of the pinned revision was already unpacked. The cache tool found it up to date.
 - **The download, in an empty folder.** Lake cloned all dependencies at the pinned revisions, and the cache tool downloaded Mathlib's files (0.4 GB). One file failed on the first try and came on the second, so `check.sh` tries up to three times. Only a small part was unpacked there, 70 modules.

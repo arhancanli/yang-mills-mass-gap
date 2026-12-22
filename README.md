@@ -18,6 +18,7 @@ Everything about the continuum is relative to the construction in OpenAI, "Conti
 | For SU(2) in four dimensions the box test holds at every coupling 0 <= b <= 0.515 (b = 4/g^2, side 65536), hence a lattice gap there (strong coupling). **Not the largest known range.** Larger ranges are claimed in unrefereed preprints: the same box test for b <= 0.6246 (J. C. da Silva Junior, Zenodo 25303933, 16 Dec 2026), a lattice gap in infinite volume for b <= 0.672487 (Y. Yan, Zenodo 24245672, Nov 2026) and, for the state with free boundaries, for b <= 0.81379 (H. T. Rajabu, Zenodo 25434121, Dec 2026) | Paper proof with two programs, refereed (internal AI referee, third program) | `certificate/` |
 | The box test on the small box 2 x 4^3 holds for SU(2) at every coupling 0 < b <= 0.77 (threshold 0.0445 at this size), hence a gap on every periodic slice with all sides >= 4. Method after A. Francescato (three dimensions) | Paper proof with two programs, refereed once (internal AI referee, third program, Monte Carlo) | `seeds/` |
 | The gap passes to the continuum theory | Paper proof, refereed. The final version uses only a short list of facts about the construction | `continuum-transfer/final/` |
+| The same step in Lean 4: the box test, together with a listed set of facts about the construction (C0 to C2) and one lattice formula, implies a gap and a unique vacuum on the reconstructed Hilbert space | Proved in Lean as an implication (23 December). The listed facts and the lattice formula are hypotheses; the test is open. Statements not refereed yet. J. C. da Silva Junior has a Lean proof over the actual construction | `step-b/` |
 | Reduction to one inequality for one box size, also with unequal sides | Paper proofs, refereed | `two-periods/` |
 | Every compact connected simple group | Reduced to the simply connected case, refereed | `cover-groups/` |
 | Unique infinite-volume theory (original test) | Paper proof, refereed | `uniqueness/` |
@@ -27,7 +28,7 @@ Everything about the continuum is relative to the construction in OpenAI, "Conti
 
 ## Reading order
 
-1. `paper/SUMMARY.md`: one page, with the open inequality and three questions. `paper/PAPER.md`: the whole conditional theorem in one place, with one set of hypotheses (version 6, with an appendix and the referee reports on versions 1, 2 and 4; version 6 has not been refereed as a whole). `EXPERT_SUMMARY.md`: a shorter version, with questions for an expert.
+1. `paper/SUMMARY.md`: one page, with the open inequality and three questions. `paper/PAPER.md`: the whole conditional theorem in one place, with one set of hypotheses (version 7, with an appendix and the referee reports on versions 1, 2, 4 and 6; version 7 applies the last report). `EXPERT_SUMMARY.md`: a shorter version, with questions for an expert.
 2. `REDUCTION.md`: the chain in short form.
 3. `core/CORE.md`, `weak-target/TARGET.md`: what a proof of the open statement must do.
 4. In each folder: the main document, then its "Revision" section at the end, then `referee1/REPORT.md`. Revisions replace earlier text.

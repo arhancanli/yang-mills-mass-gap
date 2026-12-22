@@ -1,9 +1,9 @@
-2026-12-22 21:43 +0400  Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-22 22:46 +0400  Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-ok   words    16 source files (3 s)
-ok   cache    compiled Mathlib, try 1 (12 s)
-ok   build    lake build (1599 s)
-809 declarations in 16 modules; 45059 constants reachable; axioms: [propext, Classical.choice, Quot.sound]
+ok   words    17 source files (12 s)
+ok   cache    compiled Mathlib, try 1 (26 s)
+ok   build    lake build (5300 s)
+826 declarations in 17 modules; 45128 constants reachable; axioms: [propext, Classical.choice, Quot.sound]
 ok  'QV.LatticeGauge.weights_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
 ok  'QV.LatticeGauge.weights_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 ok  'QV.LatticeGauge.gap_of_one_box' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -50,12 +50,22 @@ ok  'QV.Ladder.run_rangeTransport' depends on axioms: [propext, Classical.choice
 ok  'QV.Ladder.run_not_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
 ok  'QV.Ladder.run_not_rangeTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
 ok  'QV.Ladder.point_base_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.Referee.range_vacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.Referee.range_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.Referee.range_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.Referee.rate_lt_of_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.Referee.not_range_of_no_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.Referee.orbit_of_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.Referee.orbit_of_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.Referee.conclusion_without_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.Referee.range_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.Referee.variant_of_form3' depends on axioms: [propext, Classical.choice, Quot.sound]
 ok  'QV.YangMills.Transfer.wilson_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
 ok  'QV.Threshold.BoxFamily.threshold_P' depends on axioms: [propext, Classical.choice, Quot.sound]
 ok  'QV.Threshold.constant_four_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 ok  'QV.WeakBox.BoxFamily.weak_test' depends on axioms: [propext, Classical.choice, Quot.sound]
-AXIOMS OK: 50 main theorems, 809 declarations
-ok   axioms   16 compiled files (121 s)
-ok   kernel   leanchecker on 15 compiled files (422 s)
-ok   planted  both false variants rejected (23 s)
-RESULT OK: 16 files; all declarations use propext, Classical.choice, Quot.sound only
+AXIOMS OK: 60 main theorems, 826 declarations
+ok   axioms   17 compiled files (985 s)
+ok   kernel   leanchecker on 16 compiled files (3196 s)
+ok   planted  both false variants rejected (536 s)
+RESULT OK: 17 files; all declarations use propext, Classical.choice, Quot.sound only

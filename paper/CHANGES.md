@@ -1,5 +1,23 @@
 # Changes to PAPER.md (22 and 23 December 2026)
 
+## From version 6 to version 7
+
+Version 6 is kept as PAPER_v6.md (sha256 8e52165c4454). "Rn" is the replacement n of referee4/REPORT.md, the report on version 6 as a whole. Version 7 applies that report and has not been read again. No new mathematics.
+
+- **R1, R3 (sections 8 and 9):** the two-ended plan was tried and fails in the form stated; the theorem, the measurement and what the measurement does not exclude. The open term in the tail for later steps is named, and no growth law is claimed for it.
+- **R2, R4, R5 (section 8; G.5, G.6):** "in any volume" is replaced by the sizes the proofs need; the status of frames and effective-action is "one internal referee"; the decay of the second derivatives rests on a repair without a second reader.
+- **R6 (step 2, 6.4 item 7a; SUMMARY, question 1):** what is the same at every period is the function, not its value.
+- **R7 (Status, section 1, References, Appendix F; SUMMARY):** classical sources, Sussman and Alpoege before Grover, A. R. Cohen, three more related works. Volume, first page and year of Luescher, of Osterwalder and Seiler, and of the first and last papers of Balaban's series were confirmed by a web search; the papers were not opened. Differences from the text of the report: in section 1 a clause says that the text uses repeated block averaging, because "in this sense" had nothing to refer to; the source of b <= 0.35 (Peev and Dogra) is a draft in their repository, not its README; the entry on Cohen is marked "Page", because the abstract was read for this version. Section 10, step 1, names Sussman and Alpoege too.
+- **R8 (Theorem 3.0; new Appendix H):** proof of SYLforge's theorem and of the constants in the continuum. Added to the text of the report: step 9, the proof of the second part of Lemma 3.1, taken from OVERLAP, Corollary 2.
+- **R9 (6.1), R12 (section 3, Theorem 3.0, 7.1), R13 (SUMMARY):** constants, the two thresholds and the condition on R_0.
+- **R10 (section 8, section 10, SUMMARY):** seeds has one internal referee. A further range, b <= 0.85, is named as being refereed, without details.
+- **R11 (SUMMARY, question 3):** applied before this version.
+- **R14 (6.2, SUMMARY):** step-b/check.log ends with RESULT OK (21 theorems, standard axioms, two false variants rejected), so the text of the report for that case is used: an abstract implication, with the facts about the construction as hypotheses. step-a/threshold-058/check.log had no result line when this version was finished, so 0.058 stays "no completed check on record".
+- **R15 (Status, first lines of the appendix):** which version was read by whom.
+- *Reading guide in section 1* (section 6 of the report): the list of complete proofs also names what they quote: a finite computation for L <= 255, the earlier version of Theorem 3.0, and Proposition A of B_PROOF.
+- prior-art/COMPARISON.md has a Revision 3: items 1 and 5 of its Revision 2 are superseded.
+- 6.70/M under (c), marked in the list below as not seen by a referee, was derived again in referee4, section 2.
+
 ## From version 5 to version 6
 
 Version 5 is kept as PAPER_v5.md (sha256 077c80e70418). Version 6 has not been read as a whole by a referee. "Report" means prior-art/overlap/referee1/REPORT.md. No new mathematics: every changed constant is taken from a file named here.

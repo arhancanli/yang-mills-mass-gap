@@ -31,7 +31,7 @@ def fmk(b):
         g=f**4; c=(X*(g*w)).sum(1)/d; tot+=6/16**k*4*np.log(c[0]); c=(c/c[0])**4; f=np.maximum((d[:,None]*c[:,None]*X).sum(0),0)
     return tot
 print("  F1b SU(2), b=2.3: upper bound for (log Z)/site %.3f ; true value <= 6 b u(b) = %.3f with u = 0.6023 (Monte Carlo, 8^4). Loss per site at least %.2f"%(fmk(2.3),6*2.3*0.6023,fmk(2.3)-6*2.3*0.6023))
-print("  (U(1) has a massless phase for b above about 1.01, quoted; a flow to zero there would be a false signal; none is seen in 2000 steps, Ito proves it, quoted)")
+print("  (U(1) has a massless phase for b above about 1.01, quoted; a flow to zero there would be a false signal; none is seen in 2000 steps)")
 print("F2 minimise  b*sum s(U'_p) - kappa*sum s(U'_l)  on the periodic 2^4 cell, b=1 (U = V* U')")
 rng=np.random.default_rng(1)
 def mul(a,b):

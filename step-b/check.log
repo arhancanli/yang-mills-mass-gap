@@ -6,3 +6,29 @@ build    Limit.lean exit=0 time=128s sha256=56788ad4e34ca10d
 build    Hilbert.lean exit=0 time=179s sha256=6214871cfec15687
 build    Model.lean exit=0 time=109s sha256=4b1d0a029385912a
 build    Box.lean exit=0 time=319s sha256=632d487ce1b1dca7
+build    Join.lean exit=0 time=689s sha256=ed4dec69b9e22846
+build    Trivial.lean exit=0 time=537s sha256=651988397cd4688e
+'QV.Continuum.Construction.decay_of_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Construction.mass_gap_of_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Construction.osState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Levels.lemmaA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Levels.lemmaA'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Levels.lemmaB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Model.model_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Model.model_excited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Model.model_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Model.two_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.SlabPicture.pair_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.SlabPicture.ratio_of_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.TimeOrdered.E_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.TimeOrdered.decay_of_torus_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.TimeOrdered.energy_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.TimeOrdered.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.TimeOrdered.spectrum_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.TimeOrdered.vacuum_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.Trivial.hypotheses_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.expect_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QV.Continuum.osPair_inSlab' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms   OK (21 theorems)
+planted  OK: both false variants rejected with a type mismatch, control accepted
+RESULT OK
