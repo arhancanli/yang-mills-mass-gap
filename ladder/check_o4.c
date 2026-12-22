@@ -29,7 +29,7 @@ static double E(int a,int l,double b,int sw,double*err){ /* mean of sum over lin
   B/=nb; *err=sqrt(fmax(0,B2/nb-B*B)/(nb-1)); return B; }
 int main(void){ s[0]=11;s[1]=22;s[2]=33;s[3]=44; for(int i=0;i<99;i++)U();
   /* check: two sites 1x2 : links: self (2x1), double bond; E exact at b via Bessel I2/I1 of 2b */
-  double er,e=E(1,2,0.8,200000,&er); double k=1.6,i1=0,i2=0,t1=k/2,t2=k*k/8; for(int m=0;m<30;m++){i1+=t1;i2+=t2;t1*=k*k/4/((m+1)*(m+2.));t2*=k*k/4/((m+1)*(m+3.));}
+  double er,e=E(1,2,0.8,4000000,&er); double k=1.6,i1=0,i2=0,t1=k/2,t2=k*k/8; for(int m=0;m<30;m++){i1+=t1;i2+=t2;t1*=k*k/4/((m+1)*(m+2.));t2*=k*k/4/((m+1)*(m+3.));}
   printf("check 1x2: E=%.5f(%.5f) exact %.5f\n",e,er,2+2*i2/i1);
   double step=0.15; int nK=21; double dP[3][22],eP[3][22],P[3][22],vP[3][22]; int sw[3]={240000,120000,60000};
   for(int q=0;q<3;q++){int T=1<<q; P[q][0]=0;vP[q][0]=0; for(int k=0;k<nK;k++){double b=k*step,e1,e2,a=E(T,2*T,b,sw[q],&e1),c=E(2*T,2*T,b,sw[q],&e2);
@@ -37,7 +37,7 @@ int main(void){ s[0]=11;s[1]=22;s[2]=33;s[3]=44; for(int i=0;i<99;i++)U();
     if(1){ dP[q][0]=(T==1)?dP[q][0]:0; }
     for(int k=1;k<nK;k++){ P[q][k]=P[q][k-1]+step*(dP[q][k]+dP[q][k-1])/2; vP[q][k]=vP[q][k-1]+step*step*eP[q][k]*eP[q][k]; } 
     printf("T=%d dP/db:",T); for(int k=0;k<nK;k+=2)printf(" %.3f(%.3f)",dP[q][k],eP[q][k]); printf("\n   P:"); for(int k=0;k<nK;k+=2)printf(" %.3f",P[q][k]); printf("\n   b dP/db at b=3: %.3f (limit 3/2)\n",3.0*dP[q][20]); }
-  double c1=1/M_PI,ds[3]={0.668*c1*M_LN2,c1*M_LN2,1.6*c1*M_LN2}; const char*nm[3]={"kappa=0.668 c1","kappa=c1","PLANTED kappa=1.6 c1"};
-  for(int z=0;z<3;z++) for(int q=0;q<2;q++){ printf("%s d=%.4f rung T=%d->%d, P(2T;b)-P(T;b-d) at b=0.6,1.2,..:",nm[z],ds[z],1<<q,2<<q);
-     for(int k=4;k<nK;k+=4){ double b=k*step-ds[z]; int j=(int)(b/step); double f=b/step-j; double p=P[q][j]+f*step*(dP[q][j]*(1-f/2)+dP[q][j+1]*f/2); printf(" %+.3f(%.3f)",P[q+1][k]-p,sqrt(vP[q+1][k]+vP[q][k])); } printf("\n"); }
+  double c1=1/M_PI,ds[4]={0.668*c1*M_LN2,c1*M_LN2,1.6*c1*M_LN2,4.0*c1*M_LN2}; const char*nm[4]={"kappa=0.668 c1","kappa=c1","kappa=1.6 c1 (false at large T; NOT visible here)","PLANTED kappa=4 c1"};
+  for(int z=0;z<4;z++) for(int q=0;q<2;q++){ printf("%s d=%.4f rung T=%d->%d, P(2T;b)-P(T;b-d) at b=0.6(1.2 if planted) in steps 0.6:",nm[z],ds[z],1<<q,2<<q);
+     for(int k=(z==3?8:4);k<nK;k+=4){ double b=k*step-ds[z]; int j=(int)(b/step); double f=b/step-j; double p=P[q][j]+f*step*(dP[q][j]*(1-f/2)+dP[q][j+1]*f/2); printf(" %+.3f(%.3f)",P[q+1][k]-p,sqrt(vP[q+1][k]+vP[q][k])); } printf("\n"); }
   return 0; }

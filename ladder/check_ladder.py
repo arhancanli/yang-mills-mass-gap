@@ -64,12 +64,12 @@ g2=J(0.0,lambda r2:np.exp(-2*r2))[0]; CN=(math.pi/2)**6/g2
 phi=lambda r2:np.exp(-2*r2)
 hs=[1e2,1e3,1e4,1e5,1e6,1e7,1e8]
 JJ=[J(h,phi) for h in hs]
-v=[CN*h**3*j[0] for h,j in zip(hs,JJ)]
+v=[float(CN*h**3*j[0]) for h,j in zip(hs,JJ)]
 sl=[(v[i+1]-v[i])/math.log(10) for i in range(len(v)-1)]
 a=sl[-1]; bb=v[-1]-a*math.log(hs[-1])
 pr("Z h^3 J:",[round(x,4) for x in v]," slopes:",[round(x,5) for x in sl])
 pr("Z error |h^3J-(a log h+b)| ratio per decade:",[ "%.2e"%abs(v[i]-a*math.log(hs[i])-bb) for i in range(5)])
-pr("Z <h q> :",[round(h*j[1]/j[0],5) for h,j in zip(hs,JJ)]," 3-1/(log h+b/a):",[round(3-1/(math.log(h)+bb/a),5) for h in hs])
+pr("Z <h q> :",[round(float(h*j[1]/j[0]),5) for h,j in zip(hs,JJ)]," 3-1/(log h+b/a):",[round(float(3-1/(math.log(h)+bb/a)),5) for h in hs])
 # one-site SU(2): Z = 16 (2 pi^2)^-4 int d^12v e^{-2 b q} ..., slope in log b = 16 (2pi^2)^-4 a/8  (Phi(0)=1)
 pr("Z one-site slope 16(2pi^2)^-4 a/8 = %.6f ; 1/(8 pi^2) = %.6f ; PLANTED 1/(4 pi^2) = %.6f"%(16*(2*math.pi**2)**-4*a/8,1/(8*math.pi**2),1/(4*math.pi**2)))
 
@@ -88,11 +88,19 @@ def f(sides):
     return -s+0.5*math.log(np.prod([float(n) for n in sides]))
 Ts=[1,2,4,8,16]
 P=[2*f((T,2*T,2*T,2*T))-f((2*T,)*4) for T in Ts]; D=[16*f((T,)*4)-f((2*T,)*4) if T>1 else float('nan') for T in Ts]
-pr("G per colour P(T):",[round(x,5) for x in P]," T^2 [P(T)-P(2T)]/(3/4):",[round(Ts[i]**2*(P[i]-P[i+1])/0.75,3) for i in range(4)])
-pr("G per colour D(T):",[round(x,5) for x in D]," T^2 [D(T)-D(2T)]/(3/4):",[round(Ts[i]**2*(D[i]-D[i+1])/0.75,3) for i in range(1,4)])
+pr("G per colour P(T):",[round(float(x),5) for x in P]," T^2 [P(T)-P(2T)]/(3/4):",[round(float(Ts[i]**2*(P[i]-P[i+1])/0.75),3) for i in range(4)])
+pr("G per colour D(T):",[round(float(x),5) for x in D]," T^2 [D(T)-D(2T)]/(3/4):",[round(float(Ts[i]**2*(D[i]-D[i+1])/0.75),3) for i in range(1,4)])
+def Pspec(T):   # per colour: log 8 + 2 sum_k log coth(omega_k T/2), k on (2T)^3
+    n=2*T; e=4*np.sin(np.pi*np.arange(T+1)/n)**2; w=np.full(T+1,2.0); w[0]=w[-1]=1
+    k2=e[:,None,None]+e[None,:,None]+e[None,None,:]; W=w[:,None,None]*w[None,:,None]*w[None,None,:]
+    k2=k2.ravel()[1:]; W=W.ravel()[1:]; x=np.arcsinh(np.sqrt(k2)/2)*T
+    return math.log(8)+2*(W*(np.log1p(np.exp(-2*x))-np.log(-np.expm1(-2*x)))).sum()
+PS={T:Pspec(T) for T in (1,2,4,8,16,32,64,96)}
+pr("G per colour P(T), spectral:",{T:round(float(x),5) for T,x in PS.items()}," T^2[P(T)-P(2T)]/(3/4), T=8,16,32:",[round(T*T*(PS[T]-PS[2*T])/0.75,3) for T in (8,16,32)])
+for bb_ in (20.,):
+    dd=kap*l2; pr("G photons (no running), rung b=20, T=32->64: %+.5f (must be >0: the rung fails)"%(1.5*math.log(bb_/(bb_-dd))+PS[64]-PS[32]))
 # free photon theory: no running, so the rung must FAIL by (3/2) d/b for T large
-b=50.; d=kap*l2; T=8
-pr("G photons, rung at b=50, T=8->16: P(2T;b)-P(T;b-d) = %.4f (lattice part %.4f, coupling part %.4f) ; at T=inf fails by +%.4f per rung"%(1.5*math.log(b/(b-d))+P[4]-P[3],P[4]-P[3],1.5*math.log(b/(b-d)),1.5*math.log(b/(b-d))))
+b=50.; d=kap*l2
 pr("G SU(2), same rung with one-loop matched constant: (3/2)(kappa-c1)log2/b = %.5f <0 ; PLANTED kappa=1.2 c1: %+.5f >0 (rung fails, as it must)"%(1.5*(kap-c1)*l2/b,1.5*(0.2*c1)*l2/b))
 
 # ---------- T: 2D SU(2) torus, Z(A;b)=sum_n (2 I_n(b)/b)^A
@@ -116,19 +124,18 @@ for T in (1,2,4,8,16):
     for b in np.arange(0.4,40,0.45):
         worst=max(worst,P2(2*T,b)-P2(T,b-d))
 pr("T 2D SU(2): largest value of P(2T;b)-P(T;b-0.172) over T=1..16, b=0.4..40: %.3e (rung holds if <= 0)"%worst)
-pr("T 2D SU(2): PLANTED drop to b/8 (exact continuum map is b/4), b=20,T=4: %+.4f (must be >0) ; map b/4: %+.4f"%(P2(8,20)-P2(4,2.5),P2(8,20)-P2(4,5.0)))
+pr("T 2D SU(2): b=200, T=4: P(2T;b)=%.4f  P(T;b/4)=%.4f (exact continuum map)  PLANTED map b/8: P(2T;b)-P(T;b/8)=%+.4f (must be >0)"%(P2(8,200),P2(4,50),P2(8,200)-P2(4,25)))
 
 # ---------- I: 2D Ising torus (Kaufman), rung with a drop d in K
 def lZis(m,n,K):   # m rows (power), n sites
     def g(q):
         c=math.cosh(2*K)**2/math.sinh(2*K)-math.cos(math.pi*q/n); return math.acosh(max(c,1.0))
     odd=[g(2*r+1) for r in range(n)]; ev=[2*K+math.log(math.tanh(K))]+[g(2*r) for r in range(1,n)]
-    lc=sum(math.log(2*math.cosh(m*x/2)) for x in odd)
-    ls_=sum(math.log(2*abs(math.sinh(m*x/2))) if x!=0 else -1e300 for x in odd)
-    ec=sum(math.log(2*math.cosh(m*x/2)) for x in ev)
-    es=sum(math.log(2*abs(math.sinh(m*x/2))) if x!=0 else -1e300 for x in ev); sg=1 if ev[0]>0 else -1
+    LC=lambda x: abs(m*x/2)+math.log1p(math.exp(-abs(m*x)))
+    LS=lambda x: abs(m*x/2)+math.log(-math.expm1(-abs(m*x))) if abs(m*x)>1e-300 else -1e9
+    lc=sum(map(LC,odd)); ls_=sum(map(LS,odd)); ec=sum(map(LC,ev)); es=sum(map(LS,ev)); sg=1 if ev[0]>0 else -1
     M=max(lc,ls_,ec,es)
-    s=math.exp(lc-M)+math.exp(ls_-M)+math.exp(ec-M)-sg*math.exp(es-M)
+    s=math.exp(lc-M)+math.exp(ls_-M)+math.exp(ec-M)+sg*math.exp(es-M)
     return m*n/2*math.log(2*math.sinh(2*K))-math.log(2)+M+math.log(s)
 import itertools
 def brute(m,n,K):

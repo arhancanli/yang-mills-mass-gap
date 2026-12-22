@@ -5,6 +5,7 @@ Version 1: sha256 5d9a340ec4eb. "R n" is the row n of the verdict table in refer
 - Status: version 1 had one internal AI referee; this version applies the report and has not been read again; "none" entries are in sections 6 and 8.
 - Status, prior art (R6): the preprint is described with its full scope (same quantity P, every compact simple group, larger boxes, continuum spectrum, unique vacuum, one phase, Theorems 11, 12, 14, 15).
 - Status, prior art (R6): removed credits for results that this paper does not contain.
+- Status and section 7, item 7: the published objection (PhilArchive NIETOA-3) has been read; its two substantial points are stated, with what follows here and what does not.
 - Section 1 (R6): the one-box mechanism is credited to the two-dimensional O(4) manuscript and the preprint; the passage to the fields is credited to the preprint under its hypothesis.
 - Section 1: the first thing to supply is now the comparison of couplings at two periods; the continuum limit of the box numbers is no longer needed.
 - Section 2.1 (R2): separate letters, r_m for the localisation length and zeta_m for the coupling-disk radius; the report writes rho_m, but rho is the representation here. One line says why the S34 sum converges.
