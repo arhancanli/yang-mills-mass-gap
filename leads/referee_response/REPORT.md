@@ -12,9 +12,9 @@ Written from the claim in the request alone; response/ was not read.
    - This holds for every local measure of eps (sup norm, conditional oscillation, rms). For e_x = -eps s_x all
      three equal eps, up to a factor 2.
    - In the 2D Ising model with a weak field, the reference passes with P = 0.03. Then e_x = -eps s_x makes it
-     fail (P' = 0.058) at eps_c = 0.684/(2 m* V_T). That is 0.171/(m* T^2) in 2D and 0.043/(m* T^4) in 4D.
+     fail (P' = 0.058) at eps_c = 0.674/(2 m* V_T). That is 0.1685/(m* T^2) in 2D and 0.042/(m* T^4) in 4D.
    - CHECKED exactly in 2D for T = 2 to 5 (response_ising.py): at T = 5, eps_c = 7.1e-3 against the predicted
-     7.0e-3, and C = 92 against 2 m* V_T = 97.
+     6.9e-3, and C = 92 against 2 m* V_T = 97.
    - The tolerance of 0.036 to 0.078 per site seen in the Ising ring does not survive: here it falls like T^-2,
      from 0.071 at T = 2 to 0.0071 at T = 5.
 2. **Exact identity (PROVED).** For S' = S + lambda sum_x e_x,
@@ -35,7 +35,7 @@ Written from the claim in the request alone; response/ was not read.
    |---|---|---|
    | particle | T \|dm/de\| + O(1) | 0.66/(T \|dm/de\|) |
    | string or torelon of length 2T (4D, flux sectors) | 2 T^2 \|dsigma/de\| | 0.33/(T^2 \|dsigma/de\|) |
-   | second phase (any d) | Delta V_T | 0.684/(Delta V_T) |
+   | second phase (any d) | Delta V_T | 0.674/(Delta V_T) |
 
    - Particle row, CHECKED in 2D (response_ising.py part B, beta = 0.2): C - 2T = -4.28 +- 0.03 for T = 4 to
      6, while |dm/de| = 2 exactly.
@@ -61,8 +61,8 @@ of their weights on the T-box, r = Z_B/Z_A of about e^(-Delta f V_T) (prefactors
 - The 2T-box has 2 V_T sites, so its ratio is r^2. Then P = 2 log(1+r) - log(1+r^2) + (P inside each phase).
 - A perturbation that lowers B by Delta per site gives r' = r e^(eps Delta V_T). For small r, P is about 2r, so
   log P' - log P = eps Delta V_T.
-- P = 0.03 needs r = 0.01523, and P = 0.058 needs r = 0.0302. So eps_c = log(0.0302/0.01523)/(Delta V_T) =
-  0.684/(Delta V_T).
+- P = 0.03 needs r = 0.01523, and P = 0.058 needs r = 0.02988. So eps_c = log(0.02988/0.01523)/(Delta V_T) =
+  0.674/(Delta V_T).
 
 **What a passing box says about phases.** A box of size T that passes certifies only that phases with
 Delta f V_T >= 4.2 are absent. A phase with any smaller excess density, down to 4.2/V_T, is invisible at T.
@@ -74,18 +74,18 @@ Delta f V_T >= 4.2 are absent. A phase with any smaller excess density, down to 
 **Check (2D Ising, beta = 0.6, m* = 0.9736; exact row transfer matrix of width 2T).** h_ref is set so that
 P = 0.03.
 
-| T | V_T | h_ref | eps_c | 0.684/(2 m* V_T) | C at h_ref | 2 m* V_T |
+| T | V_T | h_ref | eps_c | 0.674/(2 m* V_T) | C at h_ref | 2 m* V_T |
 |---|---|---|---|---|---|---|
-| 2 | 8 | 0.3458 | 7.14e-2 | 4.39e-2 | 8.4 | 15.6 |
-| 3 | 18 | 0.1325 | 2.39e-2 | 1.95e-2 | 26.3 | 35.1 |
-| 4 | 32 | 0.0698 | 1.17e-2 | 1.10e-2 | 55.5 | 62.3 |
-| 5 | 50 | 0.0436 | 7.13e-3 | 7.03e-3 | 92.4 | 97.4 |
+| 2 | 8 | 0.3458 | 7.14e-2 | 4.33e-2 | 8.4 | 15.6 |
+| 3 | 18 | 0.1325 | 2.39e-2 | 1.92e-2 | 26.3 | 35.1 |
+| 4 | 32 | 0.0698 | 1.17e-2 | 1.08e-2 | 55.5 | 62.3 |
+| 5 | 50 | 0.0436 | 7.13e-3 | 6.92e-3 | 92.4 | 97.4 |
 
 At small T, tunnelling and the fluctuations inside each phase reduce C. The approach to the two-phase formula is
 clear.
 
 **4D instances (MODEL).** The Ising model in 4D at low temperature with a field behaves the same way, with
-eps_c = 0.043/(m* T^4). For SU(2), the Wilson action itself has no known bulk metastable phase. The
+eps_c = 0.042/(m* T^4). For SU(2), the Wilson action itself has no known bulk metastable phase. The
 fundamental-adjoint plane has a first-order line ending at a point (QUOTED from memory, no numbers given). So a
 family of actions moving towards that line is a 4D gauge instance in which the claim fails with C proportional
 to V_T.

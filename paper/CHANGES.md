@@ -1,8 +1,29 @@
 # Changes to PAPER.md (22 and 23 December 2026)
 
+## Version 10 (from version 9 to version 10)
+
+Version 9 is kept as PAPER_v9.md. "Fn" is finding n of referee6/REPORT.md. Version 9 was read as a whole by referee6 (internal AI): no error in the mathematics, the constants or the Lean statement; ready after these changes. The corrections of version 10 have not been read again.
+
+- **F1:** the short statements of the Lean theorem say that the test is taken at the bare coupling of the late period (front page, SUMMARY, package README).
+- **F2, front page:** that transport is false for d > 0.2575 is relative to the text, on paper.
+- **F3, section 9 and SUMMARY:** the last sentence of the first item is removed; four items on the work of 23 December are added.
+- **F4:** who has read version 9 and the final `Frequent.lean` is brought up to date.
+- **F5, front page:** three rows now state their condition, or that the space is not R^4.
+- **F6:** "The mass gap is not proved" added to the banners of EXPERT_SUMMARY.md and REDUCTION.md, and to this file.
+- **F7, Appendix H:** the seven sizes are printed to five decimals; the number is now marked as checked by two programs.
+- **F8, section 8:** "named in this section".
+- **F9, front page:** the later theorems for 0.058 and 0.030 allow boxes of any shape.
+- **F10, front page:** not every folder has a referee report.
+- **F11, front page:** five folders closed on 23 December are listed.
+- **F12, SUMMARY:** the complete run had 43 files.
+- **F13:** the Main Theorem carries 0.07/R_0, on paper and in Lean; 0.035/R_0 is the number with one use of the closing step.
+- **F14, Appendix H:** the reason why C(h) increases is given.
+- **F15, leads/referee_response:** 0.674, 0.1685, 0.042 and r = 0.02988, with the table column and the predicted value that follow from them.
+- **F16, REDUCTION.md:** the unsupported remark that the Lean release "was checked by the Yang-Mills group" is removed.
+
 ## Version 9 (from version 8 to version 9)
 
-Version 8 is kept as PAPER_v8.md (sha256 c03b340ced91). It was read as a whole by referee5 (internal AI), who found no error in the Main Theorem, its constants or the complete proofs. Version 9 applies that report and has not been read again. "Fn" is finding n of referee5/REPORT.md, "Tn" its place n for a first reader (section 4 there).
+Version 8 is kept as PAPER_v8.md (sha256 c03b340ced91). It was read as a whole by referee5 (internal AI), who found no error in the Main Theorem, its constants or the complete proofs. Version 9 applies that report and has not been read again. In no version is the mass gap proved. "Fn" is finding n of referee5/REPORT.md, "Tn" its place n for a first reader (section 4 there).
 
 **Added after the final check of the Lean package (23 December, 09:47):** the Lean theorem with the test at infinitely many periods R_j in place of every large one; the result of the one complete run from an empty folder (43 files). Places: 6.2, L3; SUMMARY, "Machine-checked".
 

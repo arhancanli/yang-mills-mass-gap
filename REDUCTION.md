@@ -1,9 +1,8 @@
-> **Superseded (23 December 2026).** The current statement, with the looser threshold 0.058 and fuller credit to others, is in paper/SUMMARY.md and paper/PAPER.md. This page is kept for the record.
+> **Superseded (23 December 2026).** **The mass gap is not proved.** The current statement, with the looser threshold 0.058 and fuller credit to others, is in paper/SUMMARY.md and paper/PAPER.md. This page is kept for the record.
 
 # What is proved so far: the mass gap reduced to one inequality (22 Dec 2026)
 
-Everything here is RELATIVE to OpenAI, "Continuum Yang-Mills theory", 15 Nov 2026: its theorems and estimates are taken as given (its Lean
-release was checked by the Yang-Mills group; the estimates we quote were not checked by us). Our proofs have each had ONE internal
+Everything here is RELATIVE to OpenAI, "Continuum Yang-Mills theory", 15 Nov 2026: its theorems and estimates are taken as given (the estimates we quote were not checked by us). Our proofs have each had ONE internal
 referee, not an outside expert. Nothing here says whether the inequality is true.
 
 Setting: G compact, connected, simply connected, simple. One Wilson trajectory of the construction with stipulation S and schedule S'

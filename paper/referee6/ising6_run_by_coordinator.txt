@@ -1,0 +1,8 @@
+m* = 0.9736
+T 2  V_T   8  h_ref 0.3458  eps_c 7.137e-02  0.674/(2 m* V_T) 4.327e-02  C 8.4  2 m* V_T 15.6
+T 3  V_T  18  h_ref 0.1325  eps_c 2.391e-02  0.674/(2 m* V_T) 1.923e-02  C 26.3  2 m* V_T 35.0
+T 4  V_T  32  h_ref 0.0698  eps_c 1.172e-02  0.674/(2 m* V_T) 1.082e-02  C 55.5  2 m* V_T 62.3
+T 5  V_T  50  h_ref 0.0436  eps_c 7.128e-03  0.674/(2 m* V_T) 6.923e-03  C 92.4  2 m* V_T 97.4
+T 3  log(t2/t1)/(2 V_T eps) = 0.778 (Theorem G says <= 1)
+T 4  log(t2/t1)/(2 V_T eps) = 0.897 (Theorem G says <= 1)
+T 5  log(t2/t1)/(2 V_T eps) = 0.945 (Theorem G says <= 1)

@@ -1,0 +1,46 @@
+A  z = 3.5104266 3.5457748 3.5881999 3.6839983 3.8486539 4.2182256 4.9713419  c25 = 3.1363973  slope = 0.073397785
+   from printed 3.5104 at 1 -> 3.5457107 printed 3.545
+   from printed 3.545 at 2 -> 3.586885 printed 3.588
+   from printed 3.588 at 3 -> 3.6836144 printed 3.683
+   from printed 3.683 at 5 -> 3.8468471 printed 3.848
+   from printed 3.848 at 8 -> 4.2169324 printed 4.217
+   from printed 4.217 at 14 -> 4.96894 printed 4.970
+   printed values reproduce each other without carrying more digits: False (remark in the report; not an error)
+B  exact recursion, L = 300 : z(25L) = 5.34169, closing slope*L = 0.08968 True
+B  exact recursion, L = 1000 : z(25L) = 5.40044, closing slope*L = 0.09224 True
+C  limit of infinitely many sizes: 0.09601
+D  F at 0.058 = 0.035348139
+D  F at 0.0217391 = 1.3084427
+D  F at 0.00012207 = 6.7019476
+D  r_L = 0.029884162, 3C(0.0305) = 3.4834473
+D  C_0 = 2.69171, 1.5 C_0 = 4.03757, 2/(3C_0) = 0.24767, d = 0.171675, log2/C_0 = 0.257512
+D  closes with 0.058, 0.01/L:  {14: None, 15: None, 16: None, 17: 1440, 18: 260, 19: 160, 20: 140, 64: 120, 255: 260}
+D  closes with 0.030, 0.03/L:  {1: 80, 2: 80, 3: 80, 4: 80, 8: 80}
+OK   A: slope > 0.0733
+OK   A: z >= 3.5104
+OK   A: z >= 3.545
+OK   A: z >= 3.588
+OK   A: z >= 3.683
+OK   A: z >= 3.848
+OK   A: z >= 4.217
+OK   A: z >= 4.970
+OK   A: c25 <= 3.137
+OK   C increases on (0,1/4]: 2 - (17/32)/(4 log 1.25) > 0
+OK   C increases: 5000 grid differences
+OK   B: L=300 slope > 0.07
+OK   B: L=1000 slope > 0.07
+OK   C: about 0.096
+OK   D: F >= 0.035
+OK   D: F >= 1.30
+OK   D: F >= 6.70
+OK   D: F(0.0594) > 0 > F(0.0595)
+OK   D: step 7: r_L <= 0.0299, c <= 3.486
+OK   D: step 7: z_L >= 0.01 + c(1+1/256)
+OK   D: step 7: r_L e^(c/L) < h
+OK   D: 30 e^-12.5 < 2^-13 and < 1/6912
+OK   D: 2 e^-4.53 <= 1/46
+OK   D: phi(r)<log2 on (0,1/4], (1-r^2)log(1/r)>=1 at 1/4
+OK   D: 2.692, 4.0376, 0.2477, 0.1717, 0.2575
+OK   E planted: 0.0734 not reached
+OK   E planted: 0.0595 fails
+RESULT OK 27 of 27

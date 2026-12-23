@@ -2,7 +2,7 @@
 
 This Lean 4 package proves one implication about four-dimensional Yang-Mills theory:
 
-> Suppose that, for infinitely many periods, the lattice box of one fixed physical size R0 passes a numerical test at infinitely many lattice spacings. Assume also the facts about the construction of the limit that are listed below. Then the continuum theory, the limit of the lattice theories, has a mass gap of at least 0.07/R0 and a unique vacuum.
+> Suppose that, for infinitely many periods, the lattice box of one fixed physical size R0 passes a numerical test at infinitely many lattice spacings, at the bare coupling of that period. Assume also the facts about the construction of the limit that are listed below. Then the continuum theory, the limit of the lattice theories, has a mass gap of at least 0.07/R0 and a unique vacuum.
 
 **The mass gap is not proved here.** The test is an open hypothesis at the couplings that matter. The facts about the construction of the continuum theory are assumed; they are the fields of one structure, shown in full below.
 
@@ -233,7 +233,7 @@ The last line is `RESULT OK` or `RESULT FAIL`, and the exit code is 0 only for O
 
 On one computer (macOS, Apple silicon), 23 December 2026. The compiled Mathlib of the pinned revision was already unpacked; the cache tool found it up to date.
 
-**The complete run of the present text: `RESULT OK`, in one run from an empty build folder** (`logs/full-check-final.log`). 08:24 to 09:47: build 49 minutes, axioms 5, kernel 25, planted variants 5. 43 files, 121 main theorems, 2080 declarations. After this run only this section, the line on time above and the logs were changed.
+**The complete run of the present text: `RESULT OK`, in one run from an empty build folder** (`logs/full-check-final.log`). 08:24 to 09:47: build 49 minutes, axioms 5, kernel 25, planted variants 5. 43 files, 121 main theorems, 2080 declarations. After this run only this section, the line on time above, the first paragraph of the introduction, the section "Who has checked what" and the logs were changed.
 
 Runs 1 and 2 are runs of the previous text. Since then the following was added: `Frequent.lean`, the theorems `any_group_058` and `constants_vacuum_only` in `AnyGroup.lean`, one planted variant, and the lines of the check that belong to them. The namespace of `AnyGroup.lean` has a new name. Comments in the Lean files and this README were corrected. No other definition, statement or proof was changed.
 
@@ -318,5 +318,5 @@ None of the works named here is peer reviewed, as far as we know.
 - Lean's kernel has checked every proof.
 - One internal AI referee compared the assumptions and the statements of `Join.lean`, `Limit.lean`, `Hilbert.lean` and `Box.lean` with the paper and found no false assumption. AI referees also compared the definitions and statements of `YMFinal.lean`, `SUN.lean` and the ladder files with their description. Their corrections to the wording are included.
 - A second internal AI referee read `Slab*.lean`, `Gap58.lean`, `AnyGroup.lean` and this README, and checked the slab formula by exact sums over small finite groups. A third read the files on the threshold 0.058, with `LargeBox.lean`, and redid the recursion with his own program; it gives 0.0955/L where Lean has 0.07/L. Neither found an error in the Lean statements. Their corrections to this text and to the comments in the Lean files are included.
-- The theorem with infinitely many periods was proposed by the second referee. It has compiled a proof of the same form for exponential decay, from which the four conclusions follow. The final text of `Frequent.lean` and of `AnyGroup.lean`, and the corrected comments, have not been read again by a referee.
+- The theorem with infinitely many periods was proposed by the second referee. It has compiled a proof of the same form for exponential decay, from which the four conclusions follow. The final text of `Frequent.lean` and `AnyGroup.lean` was read later by a fourth internal AI referee (paper/referee6 in the main folder), who found the statements right. The corrected comments in the other files have not been read again.
 - The files were written by AI systems. No human expert has read them yet.
