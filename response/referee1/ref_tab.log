@@ -1,0 +1,24 @@
+free field: T, m2(P=1/92), delta to 1/46 in 2log(1+t), cos response/bound, d (gradient, m2 from P=1/92; and at fixed m2 -> d on the gradient part only), quartic dlogP/dlam with 3*16T^4 and with 3*16T^4/2
+  2 100.6095 31.7425 0.995  0.298 nan  -0.002 -0.001   lightest energy 4.631
+  4 10.4361 2.6128 0.973  0.179 0.575  -0.161 -0.080   lightest energy 2.514
+  8 1.2182 0.2692 0.940  0.144 0.339  -3.546 -1.773   lightest energy 1.054
+ 16 0.2539 0.0523 0.930  0.140 0.366  -21.971 -10.986   lightest energy 0.499
+quartic prefactor, one site T=3: numerical dP/dlam -2.115545; 3*(2T)(c2^2-c1^2) = -2.115552; with the printed extra 1/2: -1.057776
+double well mu=2: max|E'|/E 0.149; 2sup|S| over nu>1e-3, 1e-6, 1e-12 of max: [5.3 5.3 5.3]; E1' -0.0350 identity -0.0350; E1 0.2356
+double well mu=3: max|E'|/E 3.613; 2sup|S| over nu>1e-3, 1e-6, 1e-12 of max: [233.3 233.3 233.3]; E1' -0.2403 identity -0.2403; E1 0.0665
+double well mu=4: max|E'|/E 4.000; 2sup|S| over nu>1e-3, 1e-6, 1e-12 of max: [  2.5 340.3 340.3]; E1' -0.3033 identity -0.3033; E1 0.0758
+Theorem L, finite step a=0.1: max|log E'/E| 0.0279 <= eps_rel 0.0665 (kappa 1.014 tau 0.124)
+Theorem L, finite step a=0.2: max|log E'/E| 0.0565 <= eps_rel 0.1330 (kappa 1.014 tau 0.124)
+Theorem L, finite step a=0.4: max|log E'/E| 0.1161 <= eps_rel 0.3024 (kappa 0.961 tau 0.127)
+Ising w=10: K(P=0.029)=0.2326 E1=1.011
+  nn: tolerance 0.1066; C over E<3E1 1.98, over all states with E<40: 1.98
+  nnn: tolerance 0.0856; C over E<3E1 2.85, over all states with E<40: 2.85
+  four: tolerance 0.1267; C over E<3E1 1.47, over all states with E<40: 1.47
+  NN both directions: coupling change 0.0275 = half oscillation per site 0.0549
+  volume, K=0.2875, nearest neighbours, w=4,6,8,10: 2.30 2.71 2.82 2.85
+  volume, K=0.4000, nearest neighbours, w=4,6,8,10: 3.30 5.28 6.85 8.08
+T=2: K eps [0.347 0.842] | sup, plaquette [0.594 1.443] | one-link rms [0.082 0.199] | b shift [0.099 0.241]
+T=3: K eps [0.231 0.561] | sup, plaquette [0.297 0.722] | one-link rms [0.041 0.099] | b shift [0.05 0.12]
+T=4: K eps [0.173 0.421] | sup, plaquette [0.231 0.561] | one-link rms [0.032 0.077] | b shift [0.039 0.094]
+one loop 3pi^2/11=2.6917; allowed per step 0.0858 in b, per sub-step 0.0215; factors b*phi/allowed: [np.float64(13.2), np.float64(11.7), np.float64(15.8), np.float64(24.2)]
+time 15 s

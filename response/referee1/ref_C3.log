@@ -1,0 +1,4 @@
+[0.3553 0.2512 0.0167 0.2756 0.1249 0.1564 0.4058 0.2422 0.0808 0.3796
+ 0.4945 0.2667 0.2127 0.4336 0.0989]
+position space, 15 models (D1 = 1, D, general): min_k lambda_k(nu_t)-E_k^G for t=0,.25,.5,1: [0.15957 0.06213 0.01667 0.15957]
+PLANTED (U not convex): models with a violation 12 of 15, min -0.992

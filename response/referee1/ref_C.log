@@ -1,0 +1,14 @@
+N=1 D1=one flat=0 plant=1.0: 150 cases, min over k of partial-sum excess +9.55e-02, of single k +9.55e-02, max log t'/t -1.75e-01, violations of t'<=t: 0
+N=1 D1=one flat=1 plant=1.0: 60 cases, min over k of partial-sum excess +8.36e-05, of single k +8.36e-05, max log t'/t -1.86e-04, violations of t'<=t: 0
+N=1 D1=one flat=1 plant=0.9: 60 cases, min over k of partial-sum excess -3.77e+00, of single k -8.33e-01, max log t'/t +9.60e-01, violations of t'<=t: 60
+N=2 D1=one flat=0 plant=1.0: 60 cases, min over k of partial-sum excess +1.16e-01, of single k +3.28e-02, max log t'/t -1.88e-01, violations of t'<=t: 0
+N=2 D1=D   flat=0 plant=1.0: 60 cases, min over k of partial-sum excess +1.21e-01, of single k +1.21e-01, max log t'/t -2.18e-01, violations of t'<=t: 0
+N=2 D1=psd flat=0 plant=1.0: 60 cases, min over k of partial-sum excess +6.51e-02, of single k +4.84e-03, max log t'/t -1.68e-01, violations of t'<=t: 0
+N=2 D1=D   flat=1 plant=1.0: 20 cases, min over k of partial-sum excess +1.23e-02, of single k +1.23e-02, max log t'/t -7.74e-02, violations of t'<=t: 0
+N=2 D1=D   flat=1 plant=0.9: 20 cases, min over k of partial-sum excess -3.18e-02, of single k -4.07e-02, max log t'/t +2.57e-01, violations of t'<=t: 2
+N=2 D1=psd flat=1 plant=1.0: 20 cases, min over k of partial-sum excess +3.41e-02, of single k +1.94e-04, max log t'/t -1.20e-01, violations of t'<=t: 0
+N=2 D1=psd flat=1 plant=0.9: 20 cases, min over k of partial-sum excess -2.71e-02, of single k -7.10e-03, max log t'/t +4.21e-02, violations of t'<=t: 3
+time 3 s
+step (4): max over 12 models, k<=6 of log det G_1 + 2 sum_{j<=k} E_j^G = -3.86e-01 (must be <= 0)
+single k, 400 convex U: smallest E_k'-E_k^G = 0.0000 at k=1, om=[0.068 0.416] (smallest partial-sum excess there 0.0000)
+time 12 s

@@ -1,0 +1,52 @@
+A. disordered phase, K tuned to P0; tolerance per site (smaller sign) for P0 -> P1
+w=8 L=4 K=0.1526 E1=1.582 P0=0.0109->0.0217
+   NN both directions: 0.0257 [form 0.0251; C 5.34, thermal 4.14; (G) 5.4e-03; Thm1 4.2e-05]
+   nn: 0.1656 [form 0.1061; C 1.26, thermal 0.45; (G) 1.1e-02; Thm1 8.5e-05]
+   nnn: 0.1488 [form 0.0822; C 1.63, thermal 0.27; (G) 1.1e-02; Thm1 8.5e-05]
+   four: 0.2304 [form 0.1932; C 0.69, thermal 0.15; (G) 1.1e-02; Thm1 8.5e-05]
+   h: inf [form 49866534565606.0469; C 0.00, thermal 0.00; (G) 1.1e-02; Thm1 8.5e-05]
+w=8 L=4 K=0.1900 E1=1.293 P0=0.0290->0.0580
+   NN both directions: 0.0308 [form 0.0304; C 5.52, thermal 4.11; (G) 5.4e-03; Thm1 1.1e-04]
+   nn: 0.1557 [form 0.1086; C 1.55, thermal 0.62; (G) 1.1e-02; Thm1 2.3e-04]
+   nnn: 0.1306 [form 0.0798; C 2.10, thermal 0.47; (G) 1.1e-02; Thm1 2.3e-04]
+   four: 0.1918 [form 0.1802; C 0.93, thermal 0.27; (G) 1.1e-02; Thm1 2.3e-04]
+   h: inf [form 21255120401941.1289; C 0.00, thermal 0.00; (G) 1.1e-02; Thm1 2.3e-04]
+w=10 L=5 K=0.1978 E1=1.238 P0=0.0109->0.0217
+   NN both directions: 0.0241 [form 0.0240; C 5.60, thermal 4.39; (G) 3.5e-03; Thm1 2.7e-05]
+   nn: 0.1099 [form 0.0830; C 1.62, thermal 0.83; (G) 6.9e-03; Thm1 5.4e-05]
+   nnn: 0.0956 [form 0.0604; C 2.22, thermal 0.69; (G) 6.9e-03; Thm1 5.4e-05]
+   four: 0.1504 [form 0.1333; C 1.01, thermal 0.38; (G) 6.9e-03; Thm1 5.4e-05]
+   h: inf [form 62076895351469.5078; C 0.00, thermal 0.00; (G) 6.9e-03; Thm1 5.4e-05]
+w=10 L=5 K=0.2326 E1=1.011 P0=0.0290->0.0580
+   NN both directions: 0.0275 [form 0.0276; C 6.08, thermal 4.63; (G) 3.5e-03; Thm1 7.3e-05]
+   nn: 0.1066 [form 0.0849; C 1.98, thermal 1.06; (G) 6.9e-03; Thm1 1.5e-04]
+   nnn: 0.0856 [form 0.0590; C 2.85, thermal 1.03; (G) 6.9e-03; Thm1 1.5e-04]
+   four: 0.1267 [form 0.1141; C 1.47, thermal 0.60; (G) 6.9e-03; Thm1 1.5e-04]
+   h: inf [form 12795273156861.8828; C 0.00, thermal 0.00; (G) 6.9e-03; Thm1 1.5e-04]
+B. volume: K=0.2875 and 0.40 fixed, one-particle constant |E_1'|/E_1 and max over E<3E_1, for w=4,6,8,10
+ K 0.2875 nn 2.301/2.301  2.710/2.710  2.822/2.822  2.852/2.852
+ K 0.2875 nnn 3.023/3.023  4.035/4.035  4.309/4.309  4.383/4.383
+ K 0.2875 four 1.983/1.983  2.476/2.476  2.645/2.645  2.693/2.693
+ K 0.4 nn 3.297/3.297  5.279/5.279  6.845/6.845  8.077/8.077
+ K 0.4 nnn 4.391/4.391  8.195/8.195  11.160/11.160  13.481/13.481
+ K 0.4 four 3.487/3.487  6.436/6.436  8.821/8.821  10.698/10.698
+C. ordered phase in a small field: tolerance in h against (G)
+w=6 K=0.6 P0=0.0109: h=0.17619, tolerance 0.031066, (G) allows 0.019253, ratio true/(G) 1.614, Thm1 1.5e-04; |E1'|/E1=5.5=1/h 5.7; P(L,2L,4L)=0.0109,1.3e-05,4.5e-11; at h=0 P=0.730,0.690
+w=6 K=0.6 P0=0.0290: h=0.13377, tolerance 0.025204, (G) allows 0.019248, ratio true/(G) 1.309, Thm1 4.0e-04; |E1'|/E1=7.4=1/h 7.5; P(L,2L,4L)=0.0290,1.8e-04,1.5e-08; at h=0 P=0.730,0.690
+w=6 K=0.8 P0=0.0109: h=0.14716, tolerance 0.020201, (G) allows 0.019253, ratio true/(G) 1.049, Thm1 1.5e-04; |E1'|/E1=6.8=1/h 6.8; P(L,2L,4L)=0.0109,5.2e-05,1.4e-09; at h=0 P=0.696,0.693
+w=6 K=0.8 P0=0.0290: h=0.11861, tolerance 0.020105, (G) allows 0.019248, ratio true/(G) 1.045, Thm1 4.0e-04; |E1'|/E1=8.4=1/h 8.4; P(L,2L,4L)=0.0290,4.0e-04,8.2e-08; at h=0 P=0.696,0.693
+w=8 K=0.6 P0=0.0109: h=0.08881, tolerance 0.013199, (G) allows 0.010830, ratio true/(G) 1.219, Thm1 8.5e-05; |E1'|/E1=11.2=1/h 11.3; P(L,2L,4L)=0.0109,3.2e-05,5.0e-10; at h=0 P=0.707,0.693
+w=8 K=0.6 P0=0.0290: h=0.07036, tolerance 0.012326, (G) allows 0.010827, ratio true/(G) 1.138, Thm1 2.3e-04; |E1'|/E1=14.2=1/h 14.2; P(L,2L,4L)=0.0290,3.1e-04,4.9e-08; at h=0 P=0.707,0.693
+w=8 K=0.8 P0=0.0109: h=0.08185, tolerance 0.011008, (G) allows 0.010830, ratio true/(G) 1.016, Thm1 8.5e-05; |E1'|/E1=12.2=1/h 12.2; P(L,2L,4L)=0.0109,5.9e-05,1.7e-09; at h=0 P=0.693,0.693
+w=8 K=0.8 P0=0.0290: h=0.06625, tolerance 0.011136, (G) allows 0.010827, ratio true/(G) 1.029, Thm1 2.3e-04; |E1'|/E1=15.1=1/h 15.1; P(L,2L,4L)=0.0290,4.3e-04,9.2e-08; at h=0 P=0.693,0.693
+w=10 K=0.6 P0=0.0109: h=0.05469, tolerance 0.007615, (G) allows 0.006931, ratio true/(G) 1.099, Thm1 5.4e-05; |E1'|/E1=18.3=1/h 18.3; P(L,2L,4L)=0.0109,4.8e-05,1.1e-09; at h=0 P=0.698,0.693
+w=10 K=0.6 P0=0.0290: h=0.04395, tolerance 0.007495, (G) allows 0.006929, ratio true/(G) 1.082, Thm1 1.5e-04; |E1'|/E1=22.7=1/h 22.8; P(L,2L,4L)=0.0290,3.9e-04,7.4e-08; at h=0 P=0.698,0.693
+w=10 K=0.8 P0=0.0109: h=0.05231, tolerance 0.007018, (G) allows 0.006931, ratio true/(G) 1.013, Thm1 5.4e-05; |E1'|/E1=19.1=1/h 19.1; P(L,2L,4L)=0.0109,6.0e-05,1.8e-09; at h=0 P=0.693,0.693
+w=10 K=0.8 P0=0.0290: h=0.04236, tolerance 0.007114, (G) allows 0.006929, ratio true/(G) 1.027, Thm1 1.5e-04; |E1'|/E1=23.6=1/h 23.6; P(L,2L,4L)=0.0290,4.3e-04,9.4e-08; at h=0 P=0.693,0.693
+D. term on ONE time slice (one in B1, two at distance L in B2), P0=0.029 -> 0.058
+ w=8 nn: one slice inf / inf   all 4 slices 0.1557 / 0.5356   ratio inf
+ w=8 nnn: one slice inf / inf   all 4 slices 0.1306 / 0.3315   ratio inf
+ w=8 four: one slice inf / inf   all 4 slices 0.1918 / 0.4764   ratio inf
+ w=10 nn: one slice 0.763 / inf   all 5 slices 0.1066 / 0.5718   ratio 7.16
+ w=10 nnn: one slice 0.590 / inf   all 5 slices 0.0856 / 0.3536   ratio 6.89
+ w=10 four: one slice 0.654 / inf   all 5 slices 0.1267 / 0.8429   ratio 5.16

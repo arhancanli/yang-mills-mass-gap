@@ -1,0 +1,11 @@
+Lemma W, 2D Ising: ratio = p(s;2a) / [2 p(s;a) + p(2s;2s)]
+   K = 0.25: running max ratio 0.9980; p(2;4) = 4.832e-01, p(4;8) = 1.042e-01
+   K = 0.35: running max ratio 0.9980; p(2;4) = 7.904e-01, p(4;8) = 4.859e-01
+   K = 0.40: running max ratio 0.9980; p(2;4) = 8.666e-01, p(4;8) = 7.345e-01
+   K = 0.44: running max ratio 0.9980; p(2;4) = 8.820e-01, p(4;8) = 8.133e-01
+   K = 0.50: running max ratio 0.9980; p(2;4) = 8.571e-01, p(4;8) = 7.708e-01
+   K = 0.60: running max ratio 0.9980; p(2;4) = 7.860e-01, p(4;8) = 7.069e-01
+   270 cases, largest ratio 0.9980; chain 3^i: holds
+   p(n;w) nonincreasing in real n: True
+Theorem G: largest |log(x_k'/x_k)| / (2a) = 0.970  (must be <= 1)
+RESULT OK

@@ -94,3 +94,25 @@ No novelty is claimed. Fixed boundary fields and the free-energy response are th
 ## 8. Files
 
 None of its own. The checks it cites are in one_plane/ (see ONE_PLANE.md). Nothing committed, nothing published, nothing running.
+
+## Revision 1 (23 Dec 2026, after referee1/REPORT.md). NOT REFEREED. The text above is unchanged.
+
+1. **(S4) is false as printed.** The referee's proof (referee1/REPORT.md 6.1) is right; I checked each step and
+   recomputed its numbers independently (stiffness_s4/cell4d.py: 6.296, 11.721, ..., 44.342 and 0.667, ..., 3.423,
+   equal to the referee's). Cause: X was fixed while the sup ran over walls, so gauge-rotated walls rotate X link
+   by link. Points 6.2 (a) to (c) and 6.3 are also right.
+2. **Corrected statement (S4c), GUESSED** (stiffness_s4/REPORT.md section 2): X covariant (parallel transport of the
+   constant shape), walls restricted to a class W_kappa, one doubling per step with a floor on b h. On flat walls
+   covariance gives exactly the flat value (PROVED there, Lemma A), so the flat-wall example does not apply. It
+   needs seven inputs, N1 to N7: tree independence, closure of the wall class, consistency across cells, a
+   variance gain that beats the contact terms, the start value, decay, and torus traces.
+3. **Why it does not close (MODEL, with a PROVED and a CHECKED part):** a constant field strength forces the twist
+   potential to grow across the cell (Stokes, PROVED). On walls whose small holonomies do not commute, every
+   covariant twist then pays a contact term of order b (frustration) |X|^2 per wall link, and the frustration does
+   not fall with size (CHECKED: about 0.9 phi^2 per link; 0 for flat or abelian walls). The walls of the Wilson
+   measure are rough at every scale (<1 - tr U_p/2> = 3/(4b), from BOXNUMBER Theorem 3). So the cell values carry
+   about c L/b relative contact terms, and the drop delta log 2 would have to be read off the variance to relative
+   precision 1/L. I therefore think no version of this kind (sharp integrated walls, continuous twist, bound on cell
+   values) can work. O(4) escapes because its twist is a global symmetry; pure SU(2) has none except the centre.
+4. Answer 4, Answer 5 and section 4 of this file are superseded by points 1 to 3. The replacements of referee1
+   sections 5 and 7 for (P1) to (P4) are not rechecked here; only section 6 was.

@@ -1,0 +1,12 @@
+(local path) RuntimeWarning: overflow encountered in multiply
+  new_factor = NUM_JAC_FACTOR_INCREASE * factor[ind]
+(local path) RuntimeWarning: overflow encountered in multiply
+  factor[max_diff < NUM_JAC_DIFF_SMALL * scale] *= NUM_JAC_FACTOR_INCREASE
+1D, asymmetric quartic: residual of L phi eq 9.4e-15; E' direct/identity 0.249842/0.249842 0.276085/0.276085 0.348911/0.348911 0.406884/0.406884 0.456839/0.456839 | max diff 2.7e-08, wrong sign diff 0.91, factor 2 diff 0.46 | max|E'|/E 0.2420 <= 2sup|S| 1.2380
+2D, coupled, not Gaussian: residual of L phi eq 9.3e-15; E' direct/identity -0.086451/-0.086451 0.069201/0.069201 -0.073834/-0.073834 -0.133924/-0.133924 0.010799/0.010799 | max diff 1.7e-09, wrong sign diff 0.27, factor 2 diff 0.13 | max|E'|/E 0.1047 <= 2sup|S| 4.2333
+Theorem L 2 variables: residual of L phi eq 2.4e-15; E' direct/identity -0.376486/-0.376486 -0.261853/-0.261853 -0.752059/-0.752059 -0.629804/-0.629804 -1.079655/-1.079655 | max diff 4.5e-08, wrong sign diff 2.16, factor 2 diff 1.08 | max|E'|/E 0.3096 <= 2sup|S| 0.4375 <= Theorem L 6.5631 (kappa 0.700 tau 0.653 h 1.952 g 1.600)
+Theorem L 2 variables, b: residual of L phi eq 3.6e-15; E' direct/identity -0.440316/-0.440316 -0.312117/-0.312117 -0.839711/-0.839711 -0.700943/-0.700943 -0.601827/-0.601827 | max diff 7.2e-10, wrong sign diff 1.68, factor 2 diff 0.84 | max|E'|/E 0.4596 <= 2sup|S| 0.6607 <= Theorem L 3.7780 (kappa 0.601 tau 0.166 h 1.571 g 1.400)
+Theorem L 3 variables: residual of L phi eq 1.1e-15; E' direct/identity -0.441020/-0.441020 -0.316538/-0.316538 -0.262316/-0.262316 -0.858993/-0.858993 -0.741946/-0.741946 | max diff 3.4e-07, wrong sign diff 1.72, factor 2 diff 0.86 | max|E'|/E 0.4390 <= 2sup|S| 5.7799 <= Theorem L 9.0149 (kappa 0.500 tau 0.307 h 1.760 g 1.492)
+time 7 s
+1D quartic: E_1=1.032585; int W' r'^2 dx over [-25,25] = 0.14587, boundary formula E(r(X)^2-r(-X)^2)+[r'^2/2] = 0.14587 (r(X)=1, r(-X)=-0.9267): not 0, so the identity fails for A + c/nu, c != 0
+time 26 s

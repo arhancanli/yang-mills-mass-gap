@@ -1,0 +1,6 @@
+oscillator, mass term  E' direct/identity: -0.2500/-0.2500 -0.5000/-0.5000 -0.7500/-0.7494 -1.0000/-0.9931 | max|E'|/E 0.250, 2 sup|S| 0.250 | step 0.25: min E'k/Ek 0.935 >= 1/Lip^2 0.935
+oscillator, cos(2x)/2  E' direct/identity: -0.3679/-0.3679 -0.3679/-0.3679 -0.2453/-0.2452 -0.1226/-0.1214 | max|E'|/E 0.368, 2 sup|S| 0.485 | step 0.25: min E'k/Ek 0.909 >= 1/Lip^2 0.879
+quartic, cos(2x)/2     E' direct/identity: -0.3290/-0.3290 -0.3579/-0.3579 -0.3577/-0.3577 -0.3328/-0.3328 | max|E'|/E 0.303, 2 sup|S| 0.427 | step 0.25: min E'k/Ek 0.925 >= 1/Lip^2 0.894
+double well mu=2, tilt 0.02 x, v=-0.08 x E' direct/identity: -0.0350/-0.0350 -0.0169/-0.0169 -0.0183/-0.0183 -0.0180/-0.0180 | max|E'|/E 0.149, 2 sup|S| 5.347 | step 0.25: min E'k/Ek 0.981 >= 1/Lip^2 0.289
+double well mu=3, tilt 0.02 x, v=-0.08 x E' direct/identity: -0.2403/-0.2403 -0.1132/-0.1129 -0.1261/-0.1251 -0.1197/-0.1209 | max|E'|/E 3.613, 2 sup|S| 233.344 | step 0.25: min E'k/Ek 0.311 >= 1/Lip^2 0.000
+double well mu=4, tilt 0.02 x, v=-0.08 x E' direct/identity: -0.3033/-0.3025 -0.0556/-0.0545 -0.2474/-0.2385 -0.1465/-0.1405 | max|E'|/E 4.000, 2 sup|S| 340.321 | step 0.25: min E'k/Ek 0.010 >= 1/Lip^2 0.000

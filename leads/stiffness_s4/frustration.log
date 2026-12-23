@@ -1,0 +1,9 @@
+     case   n   phi  E/(links phi^2)
+   random   8  0.10           0.7940
+   random  16  0.10           0.9281
+   random  32  0.10           0.9258
+   random   8  0.30           0.6671
+   random  16  0.30           0.7671
+   random  32  0.30           0.8584
+     flat  16     -         3.55e-10  (per link, not /phi^2)
+  abelian  16  0.30         3.13e-13

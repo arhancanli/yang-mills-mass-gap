@@ -1,0 +1,22 @@
+algebra checks: sum x_i^2=1: 2.2e-16, hermitian 1.1e-16, Leibniz X_a(x0 x1) 0.0e+00, [X1,X2]=X3 4.0e-15, Casimir 3.6e-15
+class potential, class perturbation (all functions, degenerate levels): norm 1.00000000; E_k [0.4639 0.4639 0.4639 0.8104 1.1403 1.1403 1.1403 1.1403]
+   diag direct   [-0.196841 -0.196841 -0.196841 -0.1296   -0.303368 -0.303368 -0.303368
+ -0.303368]
+   diag identity [-0.196841 -0.196841 -0.196841 -0.1296   -0.303368 -0.303368 -0.303368
+ -0.303368]
+   max diff on degenerate blocks incl. off-diagonal 8.0e-11 (block entries off-diagonal up to 0.000); planted sign 0.607, planted Ricci term 1.140; max|E'|/E 0.654 (crude), 2sup|S| 1.426
+class potential, general perturbation: norm 1.00000000; E_k [0.4639 0.4639 0.4639 0.8104 1.1403 1.1403 1.1403 1.1403]
+   diag direct   [-0.051739  0.232007 -0.034999  0.013487  0.148903  0.037164  0.070557
+ -0.002923]
+   diag identity [-0.051739  0.232007 -0.034999  0.013487  0.148903  0.037164  0.070557
+ -0.002923]
+   max diff on degenerate blocks incl. off-diagonal 2.9e-11 (block entries off-diagonal up to 0.092); planted sign 0.464, planted Ricci term 1.140; max|E'|/E 0.550 (crude), 2sup|S| 9.266
+general potential, general perturbation: norm 1.00000000; E_k [0.4568 0.6621 0.686  0.838  1.2729 1.2751 1.2796 1.3497]
+   diag direct   [0.167714 0.14662  0.124832 0.155115 0.209656 0.236702 0.169268 0.198631]
+   diag identity [0.167714 0.14662  0.124832 0.155115 0.209656 0.236702 0.169268 0.198631]
+   max diff on degenerate blocks incl. off-diagonal 9.6e-10 (block entries off-diagonal up to 0.000); planted sign 0.473, planted Ricci term 1.350; max|E'|/E 0.518 (crude), 2sup|S| 9.691
+class potential, v = x_1: the supremum of S is wasteful: norm 1.00000000; E_k [0.4639 0.4639 0.4639]
+   diag direct   [0. 0. 0.]
+   diag identity [-0. -0. -0.]
+   max diff on degenerate blocks incl. off-diagonal 6.5e-15 (block entries off-diagonal up to 0.000); planted sign 0.000, planted Ricci term 0.464; max|E'|/E 0.000 (crude), 2sup|S| 8.845
+time 4 s

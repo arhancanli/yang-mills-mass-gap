@@ -1,0 +1,8 @@
+./response/thmC.py:26: RuntimeWarning: divide by zero encountered in log
+  r=np.max(np.cumsum(np.log(x[:K]))+np.cumsum(E[:K]))
+1 any 298 max log(prod x'/prod x) -9.60e-03 max log(t'/t) -2.20e-02 median -0.764
+1 conv 109 max log(prod x'/prod x) -8.35e-02 max log(t'/t) -2.02e-01 median -1.026
+1 flat 150 max log(prod x'/prod x) -6.99e-07 max log(t'/t) -1.78e-06 median -0.010
+2 any 40 max log(prod x'/prod x) -9.43e-02 max log(t'/t) -1.76e-01 median -0.622
+2 flat 20 max log(prod x'/prod x) -5.60e-03 max log(t'/t) -3.61e-02 median -0.289
+PLANTED delta*0.9: 150 violations 147 max 1.194
