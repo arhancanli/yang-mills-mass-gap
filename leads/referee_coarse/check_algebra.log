@@ -1,0 +1,7 @@
+min (P - Dc)                 = 7.323e-02 (must be >= 0)
+min (Dc_fine - Dc)           = -4.302e-16 (must be >= 0)
+max |F - (-2 log E[1/r])|    = 9.298e-16 (must be ~0)
+min (F + log p0), G-inv cells= 3.803e-02 (must be >= 0)
+non-invariant cells violating F >= -log p0: 300 of 300
+signed kernels violating F >= -log p0     : 246 of 300
+RESULT OK
