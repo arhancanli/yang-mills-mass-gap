@@ -1,0 +1,7 @@
+GATE: 50 per cent free, start
+gradient check -0.04253270621035199 -0.042532705923774464
+b=1.0 k=0.5 N=2 G=12: canonical C 8.526, optimised sup C 7.695 (by temperature [8.215, 7.855, 7.745, 7.706, 7.695])
+b=1.0 k=0.5 N=2 G=24: canonical C 8.526, optimised sup C 7.951 (by temperature [8.499, 8.135, 8.013, 7.965, 7.951])
+b=2.0 k=0.5 N=2 G=24: canonical C 12.769, optimised sup C 8.221 (by temperature [8.948, 8.423, 8.282, 8.236, 8.221])
+time 4
+./gate.sh python3 -I chain_opt.py 2,1,.5,24   2.14s user 0.26s system 35% cpu 6.842 total

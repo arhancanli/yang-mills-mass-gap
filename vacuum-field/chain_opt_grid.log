@@ -1,0 +1,9 @@
+GATE: 55 per cent free, start
+gradient check -0.04253270621035199 -0.042532705923774464
+b=1.0 k=0.5 N=2 G=12: canonical C 8.526, optimised sup C 7.695 (by temperature [8.215, 7.855, 7.745, 7.706, 7.695])
+b=1.0 k=0.5 N=2 G=10: canonical C 8.525, optimised sup C 7.683 (by temperature [8.135, 7.812, 7.724, 7.692, 7.683])
+b=1.0 k=0.5 N=2 G=16: canonical C 8.526, optimised sup C 7.813 (by temperature [8.36, 7.982, 7.868, 7.825, 7.813])
+b=2.0 k=0.5 N=2 G=10: canonical C 12.754, optimised sup C 8.445 (by temperature [9.007, 8.643, 8.511, 8.46, 8.445])
+b=2.0 k=0.5 N=2 G=16: canonical C 12.769, optimised sup C 8.030 (by temperature [8.529, 8.258, 8.119, 8.05, 8.03])
+b=3.0 k=0.5 N=2 G=18: canonical C 14.550, optimised sup C 7.735 (by temperature [8.728, 8.049, 7.831, 7.757, 7.735])
+time 4

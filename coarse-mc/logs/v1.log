@@ -1,0 +1,3 @@
+ds 1 n 2 L 2 b 4.0000 types 0 R 1 RV 1 plant 0 blk 1 nz 100 nmeas 8000 : meanP_z 0.33588 +- 0.00172  -2logE 0.33590  acc 1.000  sdz 0.0000 noise 0.0193
+ds 1 n 2 L 2 b 4.0000 types 2 R 1 RV 1 plant 0 blk 1 nz 200 nmeas 4000 : meanP_z 0.17154 +- 0.00403  -2logE 0.17095  acc 0.732  sdz 0.0486 noise 0.0299
+ds 1 n 2 L 2 b 4.0000 types 2 R 10 RV 1 plant 0 blk 1 nz 200 nmeas 4000 : meanP_z 0.03422 +- 0.00263  -2logE 0.03422  acc 0.420  sdz 0.0044 noise 0.0369

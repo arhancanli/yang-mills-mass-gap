@@ -1,0 +1,10 @@
+GATE: 58 per cent free, start
+b= 2.0 k=0.50 G=30: C* = 8.2953 (canonical A: 12.7694), true C: first -0.0443, max of 11 levels +0.0139 | dual mass within 0.5 of its peak 0.24 at (0.00,1.00)pi | -dlog nu/db at (pi,0) 4.329, (pi,pi)/2 3.944, max/2 3.944 optimal
+   form, A canonical: C(tau) at tau = 0, 1/b^2, 10/b^2, 1/E1: 2.314 0.055 -0.039 -0.032 | exact first level -0.0443
+   form, A optimal  : C(tau) at tau = 0, 1/b^2, 10/b^2, 1/E1: 2.499 0.517 0.009 0.076 | exact first level -0.0442
+b= 3.0 k=0.50 G=36: C* = 7.5390 (canonical A: 14.5498), true C: first -0.0302, max of 11 levels -0.0302 | dual mass within 0.5 of its peak 0.25 at (0.00,1.00)pi | -dlog nu/db at (pi,0) 4.507, (pi,pi)/2 3.956, max/2 3.956 optimal
+   form, A canonical: C(tau) at tau = 0, 1/b^2, 10/b^2, 1/E1: 0.747 -0.030 -0.030 -0.030 | exact first level -0.0302
+   form, A optimal  : C(tau) at tau = 0, 1/b^2, 10/b^2, 1/E1: 1.800 0.459 0.009 0.031 | exact first level -0.0302
+b= 4.0 k=0.50 G=42: C* = 7.1469 (canonical A: 15.5151), true C: first -0.0161, max of 11 levels -0.0161 | dual mass within 0.5 of its peak 1.00 at (1.00,1.00)pi | -dlog nu/db at (pi,0) 4.592, (pi,pi)/2 3.948, max/2 3.950 optimal
+   form, A canonical: C(tau) at tau = 0, 1/b^2, 10/b^2, 1/E1: 0.194 -0.016 -0.016 -0.016 | exact first level -0.0161
+   form, A optimal  : C(tau) at tau = 0, 1/b^2, 10/b^2, 1/E1: 1.645 0.393 0.017 0.023 | exact first level -0.0161

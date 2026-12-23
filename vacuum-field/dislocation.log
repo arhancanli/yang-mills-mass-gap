@@ -1,0 +1,17 @@
+link flip L=2 K=16: phi energy form 6.3153, length 6.1043, straight 7.9807, V(end) 8.000, it 300
+link flip L=3 K=16: phi energy form 6.5432, length 6.4149, straight 7.9807, V(end) 8.000, it 400
+   ridge weights: flipped link 0.806, largest others [0.174 0.174 0.174 0.174 0.174 0.174], non-abelian part 1.0e-03
+   reference phi 6.5431
+   end free on the ridge, ball 0.2, distance used 0.359: phi 5.8358 (penalty 3.0e+00), V(end) 7.787
+   end free on the ridge, ball 0.4, distance used 0.473: phi 5.5193 (penalty 2.2e+00), V(end) 7.674
+   end free on the ridge, ball 0.8, distance used 0.819: phi 4.7162 (penalty 1.3e+00), V(end) 7.210
+link flip L=3 K=32: phi energy form 6.6132, length 6.3983, straight 7.9952, V(end) 8.000, it 500
+link flip L=4 K=16: phi energy form 6.5518, length 6.4272, straight 7.9807, V(end) 8.000, it 250
+U_p=-1 L=2 K=16 start one link (1+cos=2.3e-04): phi energy form 2.7747, length 2.6353, straight 7.9807, V(end) 4.265, it 300
+U_p=-1 L=2 K=16 start spread (1+cos=3.1e-04): phi energy form 2.9708, length 2.8942, straight 3.1197, V(end) 5.502, it 300
+U_p=-1 L=3 K=16 start one link (1+cos=2.6e-04): phi energy form 2.8146, length 2.7429, straight 7.9807, V(end) 4.854, it 400
+U_p=-1 L=3 K=16 start spread (1+cos=2.4e-04): phi energy form 2.8068, length 2.7368, straight 2.9109, V(end) 4.853, it 284
+U_p=-1 L=3 K=32 start one link (1+cos=3.1e-04): phi energy form 2.9719, length 2.7467, straight 7.9952, V(end) 4.847, it 500
+U_p=-1 L=3 K=32 start spread (1+cos=2.4e-04): phi energy form 2.7806, length 2.7374, straight 2.9119, V(end) 4.854, it 500
+U_p=-1 L=4 K=16 start one link (1+cos=1.7e-04): phi energy form 2.8669, length 2.7614, straight 7.9807, V(end) 4.779, it 300
+U_p=-1 L=4 K=16 start spread (1+cos=2.4e-04): phi energy form 2.7813, length 2.7122, straight 2.9109, V(end) 4.740, it 300

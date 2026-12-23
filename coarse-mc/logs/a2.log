@@ -1,0 +1,8 @@
+n 4 L 2 b 2.3000 types 3 R 4 RV 1 plant 0 blk 2 nz 12 nmeas 4000
+   meanP_z 13.37648 +- 0.30707  -2logE 13.14497  acc 0.505  sdz 1.0082 noise 0.3392
+n 4 L 2 b 2.3000 types 3 R 16 RV 1 plant 0 blk 2 nz 12 nmeas 4000
+   meanP_z 12.47397 +- 0.47942  -2logE 11.91138  acc 0.253  sdz 1.5537 noise 0.5866
+n 4 L 2 b 2.3000 types 7 R 4 RV 5 plant 0 blk 2 nz 12 nmeas 4000
+   meanP_z 10.90895 +- 0.39495  -2logE 10.66669  acc 0.327  sdz 1.2083 noise 0.6417
+n 4 L 2 b 2.3000 types 3 R 4 RV 1 plant 0 blk 1 nz 8 nmeas 4000
+   meanP_z 11.86479 +- 0.57303  -2logE 11.74591  acc 0.125  sdz 1.2279 noise 1.0578

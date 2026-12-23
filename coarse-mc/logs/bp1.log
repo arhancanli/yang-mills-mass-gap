@@ -1,0 +1,11 @@
+node b 1.9739 dS 33.7584
+node b 1.8651 dS 15.9629
+node b 1.6794 dS 2.9604
+node b 1.4334 dS 0.1183
+node b 1.1489 dS -0.0717
+node b 0.8511 dS -0.3037
+node b 0.5666 dS 0.0545
+node b 0.3206 dS 0.2342
+node b 0.1349 dS 0.1208
+node b 0.0261 dS 0.0311
+RESULT bpath ds 3 n 4 L 2 b 2.0000 nmeas 14000 nodes 10: P 5.29199 +- 0.18501

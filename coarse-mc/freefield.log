@@ -1,0 +1,25 @@
+one mode: artanh(1/cosh x) = 0.559193436489, log coth(x/2) = 0.559193436489
+one massive scalar, P = 0.06
+ L  2  mass*L 7.397  coarse share by block side: 1: 1.000  2: 0.142
+ L  3  mass*L 7.899  coarse share by block side: 1: 1.000  2: 0.199  3: 0.070
+ L  4  mass*L 7.602  coarse share by block side: 1: 1.000  2: 0.332  4: 0.076
+ L  6  mass*L 6.564  coarse share by block side: 1: 1.000  2: 0.736  3: 0.514  4: 0.352  6: 0.165
+ L  8  mass*L 6.143  coarse share by block side: 1: 1.000  2: 0.918  4: 0.634  8: 0.228
+ L 12  mass*L 5.911  coarse share by block side: 1: 1.000  2: 0.984  3: 0.945  4: 0.880  6: 0.702  8: 0.526  12: 0.270
+ L 16  mass*L 5.840  coarse share by block side: 1: 1.000  2: 0.994  4: 0.952  8: 0.722  16: 0.284
+240 scalars, P = 0.06 in total
+ L  2  mass*L 13.129  coarse share by block side: 1: 1.000  2: 0.126
+ L  3  mass*L 14.211  coarse share by block side: 1: 1.000  2: 0.135  3: 0.041
+ L  4  mass*L 14.687  coarse share by block side: 1: 1.000  2: 0.163  4: 0.023
+ L  6  mass*L 14.276  coarse share by block side: 1: 1.000  2: 0.344  3: 0.154  4: 0.080  6: 0.029
+ L  8  mass*L 13.354  coarse share by block side: 1: 1.000  2: 0.674  4: 0.277  8: 0.062
+ L 12  mass*L 12.647  coarse share by block side: 1: 1.000  2: 0.940  3: 0.826  4: 0.686  6: 0.435  8: 0.271  12: 0.114
+ L 16  mass*L 12.448  coarse share by block side: 1: 1.000  2: 0.980  4: 0.860  8: 0.486  16: 0.134
+massless, zero mode left out (weak coupling, 6 copies)
+ L  2  6P 16.757  coarse share by block side: 1: 1.000  2: 0.229
+ L  3  6P 13.085  coarse share by block side: 1: 1.000  2: 0.478  3: 0.202
+ L  4  6P 9.798  coarse share by block side: 1: 1.000  2: 0.692  4: 0.233
+ L  6  6P 7.219  coarse share by block side: 1: 1.000  2: 0.917  3: 0.787  4: 0.632  6: 0.284
+ L  8  6P 6.523  coarse share by block side: 1: 1.000  2: 0.973  4: 0.822  8: 0.304
+ L 12  6P 6.117  coarse share by block side: 1: 1.000  2: 0.994  3: 0.978  4: 0.949  6: 0.842  8: 0.690  12: 0.315
+ L 16  6P 5.988  coarse share by block side: 1: 1.000  2: 0.998  4: 0.980  8: 0.848  16: 0.319

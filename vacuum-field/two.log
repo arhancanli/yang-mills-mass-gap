@@ -1,0 +1,13 @@
+./vacuum-field/two.py:22: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  con=cp.SOC(t-(S11+S22)/2,cp.vstack([(S11-S22)/2,S12])); pr=cp.Problem(cp.Minimize(t),[con]); pr.solve(solver=cp.CLARABEL)
+b= 0.5 k=0.00 G=36: C* = 4.2844 (canonical A: 4.2844), true C: first +1.9491, max of 11 levels +1.9836 | dual mass within 0.5 of its peak 0.11 at (1.00,1.00)pi | -dlog nu/db at (pi,0) 0.305, (pi,pi)/2 1.142, max/2 1.142 optimal_inaccurate
+b= 1.0 k=0.00 G=36: C* = 6.2968 (canonical A: 6.2968), true C: first +0.6932, max of 11 levels +0.8907 | dual mass within 0.5 of its peak 0.13 at (1.00,0.00)pi | -dlog nu/db at (pi,0) 1.799, (pi,pi)/2 2.648, max/2 2.648 optimal
+b= 2.0 k=0.00 G=36: C* = 7.9969 (canonical A: 7.9969), true C: first -0.0104, max of 11 levels +0.1761 | dual mass within 0.5 of its peak 0.21 at (0.00,1.00)pi | -dlog nu/db at (pi,0) 3.449, (pi,pi)/2 3.748, max/2 3.748 optimal_inaccurate
+b= 2.0 k=0.50 G=36: C* = 8.5448 (canonical A: 12.7694), true C: first -0.0443, max of 11 levels +0.0139 | dual mass within 0.5 of its peak 0.21 at (0.00,1.00)pi | -dlog nu/db at (pi,0) 4.329, (pi,pi)/2 3.944, max/2 3.944 optimal
+b= 2.0 k=2.00 G=36: C* = 10.7276 (canonical A: 16.3303), true C: first -0.0578, max of 11 levels -0.0289 | dual mass within 0.5 of its peak 0.18 at (1.00,0.00)pi | -dlog nu/db at (pi,0) 6.046, (pi,pi)/2 3.852, max/2 4.202 optimal
+b= 3.0 k=0.50 G=36: C* = 7.5390 (canonical A: 14.5498), true C: first -0.0302, max of 11 levels -0.0302 | dual mass within 0.5 of its peak 0.25 at (0.00,1.00)pi | -dlog nu/db at (pi,0) 4.507, (pi,pi)/2 3.956, max/2 3.956 optimal
+b= 4.0 k=0.00 G=36: C* = 8.0083 (canonical A: 8.0083), true C: first -0.0195, max of 11 levels -0.0195 | dual mass within 0.5 of its peak 0.29 at (1.00,0.00)pi | -dlog nu/db at (pi,0) 3.747, (pi,pi)/2 3.879, max/2 3.879 optimal
+b= 4.0 k=0.50 G=36: C* = 6.9085 (canonical A: 15.5150), true C: first -0.0161, max of 11 levels -0.0161 | dual mass within 0.5 of its peak 0.96 at (1.00,1.00)pi | -dlog nu/db at (pi,0) 4.592, (pi,pi)/2 3.948, max/2 3.949 optimal
+b= 4.0 k=2.00 G=36: C* = 10.9459 (canonical A: 29.2522), true C: first -0.0130, max of 11 levels -0.0130 | dual mass within 0.5 of its peak 0.28 at (1.00,0.00)pi | -dlog nu/db at (pi,0) 6.805, (pi,pi)/2 3.869, max/2 4.293 optimal
+b= 4.0 k=0.50 G=48: C* = 7.3512 (canonical A: 15.5151), true C: first -0.0161, max of 11 levels -0.0161 | dual mass within 0.5 of its peak 0.28 at (1.00,0.00)pi | -dlog nu/db at (pi,0) 4.592, (pi,pi)/2 3.948, max/2 3.951 optimal
+time 59

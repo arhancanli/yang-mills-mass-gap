@@ -1,0 +1,6 @@
+link flip L=3 K=16: phi energy form 6.5432, length 6.4149, straight 7.9807, V(end) 8.000, it 400
+   ridge weights: flipped link 0.806, largest others [0.174 0.174 0.174 0.174 0.174 0.174], non-abelian part 1.0e-03
+   reference phi 6.5431
+   end free on the ridge, ball 0.15, distance used 0.171: phi 6.2566 (penalty 3.6e-01, so slope correction +0.031, reference 6.5431), V(end) 7.973
+   end free on the ridge, ball 0.3, distance used 0.306: phi 5.9536 (penalty 1.5e-01, so slope correction +0.020, reference 6.5431), V(end) 7.914
+   end free on the ridge, ball 0.5, distance used 0.502: phi 5.5157 (penalty 8.7e-02, so slope correction +0.015, reference 6.5431), V(end) 7.769
