@@ -111,3 +111,12 @@ Contraction principle, eigenvalues under Lipschitz maps: E. Milman, [arXiv:1508.
 - **Resources.** One batch (first runs of two_form.py, chain.py, dislocation_ridge.py, 09:0x) was started at 30 per cent free memory, below the 35 required: my error, no visible damage. Three earlier runs (second onevar.py, agmon.py, first two.py) were started without a fresh reading (45 before, 57 after). Later runs go through gate.sh.
 - A first version of two_form.py had two bugs (odd levels dropped, factor 2 pi); numbers above are from the corrected run, checked against the exact first level.
 Files: onevar, two, two_form, chain, chain_opt, agmon, dislocation, dislocation_ridge, cut (.py, .log), gate.sh.
+
+## Revision 1 (23 Dec 2026, coordinator, after ../leads/referee_vacuum/REPORT.md, written independently of this text)
+
+1. **The pointwise certificate cannot give the constant of form 2, for a reason about levels and not only about rare fields.** One field A bounds ALL levels at once. A flux string around the box has energy (string tension) x (length); at fixed lattice length this falls at -d log E/db = 2 C_0 = 5.38, because the string tension scales like the square of the gap. That is above the allowed 4.0376. PROVED: the certificate is at least the largest rate of any level. MODEL: confinement and the scaling of the string tension, so that such a level exists at weak coupling and large volume.
+2. Restricting S to horizontal directions removes states with static charges, not the flux strings.
+3. In one dimension the certificate can be arbitrarily bad while no level moves at all (symmetric double well, odd perturbation: 61 to 3.5 x 10^11).
+4. For one SU(2) plaquette the certificate is nearly sharp (within 1.12 to 1.38 for b = 2 to 36).
+5. The weakest form that is not killed is the bound on S restricted to the low, gauge-invariant states without flux. It is no longer pointwise and is close to the gap flow itself.
+This line is closed: it does not lead to the open statement.

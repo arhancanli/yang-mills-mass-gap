@@ -1,0 +1,24 @@
+== single well, rotor U = beta(1 - cos x), v = 1 - cos x (s = beta) ==
+beta =    1: E1-E0 = 8.784e-01, nu_min/nu_max = 2.9e-03 | c*_+ = 3.7484e+00, max_k(-dE_k/ds)/(2E_k) = 0.0000e+00 | c*_- = 7.3336e-01, max_k(dE_k/ds)/(2E_k) = 3.9586e-01 | L1(nu) of A'_+ = 4.162e-03 | Lemma T err/(2E sup|S|) 2.9e-07 | 2g at x=0, pi: -2.996e-01, 3.748e+00
+beta =    4: E1-E0 = 1.866e+00, nu_min/nu_max = 9.3e-07 | c*_+ = 1.9395e+00, max_k(-dE_k/ds)/(2E_k) = 0.0000e+00 | c*_- = 2.6940e-01, max_k(dE_k/ds)/(2E_k) = 9.2937e-02 | L1(nu) of A'_+ = 5.086e-07 | Lemma T err/(2E sup|S|) 3.5e-06 | 2g at x=0, pi: -6.592e-02, 1.940e+00
+beta =   16: E1-E0 = 3.871e+00, nu_min/nu_max = 1.0e-13 | c*_+ = 9.8457e-01, max_k(-dE_k/ds)/(2E_k) = 0.0000e+00 | c*_- = 1.0538e-01, max_k(dE_k/ds)/(2E_k) = 2.4277e-02 | L1(nu) of A'_+ = 2.065e-14 | Lemma T err/(2E sup|S|) 2.2e-05 | 2g at x=0, pi: -1.602e-02, 9.846e-01
+beta =   64: E1-E0 = 7.873e+00, nu_min/nu_max = 1.3e-27 | c*_+ = 4.9610e-01, max_k(-dE_k/ds)/(2E_k) = 0.0000e+00 | c*_- = 4.6800e-02, max_k(dE_k/ds)/(2E_k) = 4.4330e-03 | L1(nu) of A'_+ = 9.262e-29 | Lemma T err/(2E sup|S|) 1.8e-05 | 2g at x=0, pi: -3.954e-03, 4.961e-01
+== symmetric double well U = (beta/2)(1 - cos 2x), v = cos x (odd under x -> x + pi) ==
+beta =    2: E1-E0 = 1.724e-01, nu_min/nu_max = 1.5e-01 | c*_+ = 6.0719e+01, max_k(-dE_k/ds)/(2E_k) = 4.4637e-14 | c*_- = 6.0719e+01, max_k(dE_k/ds)/(2E_k) = 6.8977e-14 | L1(nu) of A'_+ = 1.194e+01 | Lemma T err/(2E sup|S|) 8.0e-13 | 2g at x=0, pi: 1.083e+01, -1.083e+01
+      flux Phi = 2.371e+00; P1 lower bound 2.712e+01; all |flows| = 1.1e-12
+beta =    4: E1-E0 = 6.164e-02, nu_min/nu_max = 3.1e-02 | c*_+ = 9.7849e+02, max_k(-dE_k/ds)/(2E_k) = 4.9175e-18 | c*_- = 9.7849e+02, max_k(dE_k/ds)/(2E_k) = 4.9511e-15 | L1(nu) of A'_+ = 5.743e+01 | Lemma T err/(2E sup|S|) 2.1e-14 | 2g at x=0, pi: 2.994e+01, -2.994e+01
+      flux Phi = 7.202e+00; P1 lower bound 6.530e+02; all |flows| = 6.1e-16
+beta =    8: E1-E0 = 1.067e-02, nu_min/nu_max = 2.9e-03 | c*_+ = 7.4697e+04, max_k(-dE_k/ds)/(2E_k) = 8.8342e-18 | c*_- = 7.4697e+04, max_k(dE_k/ds)/(2E_k) = 2.8608e-14 | L1(nu) of A'_+ = 5.502e+02 | Lemma T err/(2E sup|S|) 4.3e-14 | 2g at x=0, pi: 1.751e+02, -1.751e+02
+      flux Phi = 4.355e+01; P1 lower bound 5.652e+04; all |flows| = 9.2e-16
+beta =   16: E1-E0 = 6.805e-04, nu_min/nu_max = 1.0e-04 | c*_+ = 4.1400e+07, max_k(-dE_k/ds)/(2E_k) = 2.0078e-12 | c*_- = 4.1400e+07, max_k(dE_k/ds)/(2E_k) = 2.0716e-12 | L1(nu) of A'_+ = 1.352e+04 | Lemma T err/(2E sup|S|) 2.9e-13 | 2g at x=0, pi: 2.799e+03, -2.799e+03
+      flux Phi = 6.996e+02; P1 lower bound 2.901e+07; all |flows| = 3.9e-11
+beta =   32: E1-E0 = 1.084e-05, nu_min/nu_max = 9.3e-07 | c*_+ = 3.5369e+11, max_k(-dE_k/ds)/(2E_k) = 1.1978e-11 | c*_- = 3.5369e+11, max_k(dE_k/ds)/(2E_k) = 1.0858e-10 | L1(nu) of A'_+ = 1.282e+06 | Lemma T err/(2E sup|S|) 3.6e-11 | 2g at x=0, pi: 1.784e+05, -1.784e+05
+      flux Phi = 4.460e+04; P1 lower bound 1.954e+11; all |flows| = 3.4e-10
+== pocket: U = beta[(1 - cos x) + 0.5 (1 - cos 2x)]: local minimum at pi, bottom 2 beta, barrier 2.25 beta; v = 1 - cos x ==
+beta =    4: E1-E0 = 3.047e+00, nu_min/nu_max = 3.7e-08 | c*_+ = 1.7786e+00, max_k(-dE_k/ds)/(2E_k) = 0.0000e+00 | c*_- = 3.0301e-01, max_k(dE_k/ds)/(2E_k) = 1.1755e-01 | L1(nu) of A'_+ = 2.411e-08 | Lemma T err/(2E sup|S|) 4.9e-06 | 2g at x=0, pi: -2.606e-02, 1.779e+00
+      local minima of U at x = [0.0, 3.142]; of nu: [3.142] (the pocket of U leaves no pocket in nu)
+beta =    8: E1-E0 = 4.497e+00, nu_min/nu_max = 7.9e-12 | c*_+ = 1.2239e+00, max_k(-dE_k/ds)/(2E_k) = 0.0000e+00 | c*_- = 1.7093e-01, max_k(dE_k/ds)/(2E_k) = 4.5106e-02 | L1(nu) of A'_+ = 3.073e-12 | Lemma T err/(2E sup|S|) 8.0e-06 | 2g at x=0, pi: -1.210e-02, 1.224e+00
+      local minima of U at x = [0.0, 3.142]; of nu: [3.142] (the pocket of U leaves no pocket in nu)
+beta =   16: E1-E0 = 6.535e+00, nu_min/nu_max = 5.3e-17 | c*_+ = 8.4880e-01, max_k(-dE_k/ds)/(2E_k) = 0.0000e+00 | c*_- = 1.0099e-01, max_k(dE_k/ds)/(2E_k) = 2.9942e-02 | L1(nu) of A'_+ = 1.201e-17 | Lemma T err/(2E sup|S|) 2.9e-05 | 2g at x=0, pi: -5.769e-03, 8.488e-01
+      local minima of U at x = [0.0, 3.142]; of nu: [3.142] (the pocket of U leaves no pocket in nu)
+RESULT OK
