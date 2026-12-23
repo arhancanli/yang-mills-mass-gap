@@ -83,6 +83,7 @@ plant() {
     readme_block_missing) edit README.md '/BoxTest058/d' ;;
     planted_accepted) edit test/Planted.lean 's/planted_size : 1 = 3/planted_size : 3 = 3/' ;;
     planted_accepted_last_file) edit test/PlantedGap58.lean 's/planted_units : 1 = 3/planted_units : 3 = 3/' ;;
+    planted_application) edit test/Planted.lean 's/planted_size : 1 = 3 := rfl/planted_size : 1 = 3 := id (α := 1 = 3) Stub.other/' ;;
     planted_lost) edit test/PlantedLimit.lean '/planted_kappa/d' ;;
     planted_error_in_control) edit test/PlantedSlab.lean 's/Stub.control : 1 = 1/Stub.control : 1 = 2/' ;;
     planted_misspelt) edit test/Planted.lean 's/planted_rate : 1 = 3 := rfl/planted_rate : 1 = 1 := rfll/' ;;
@@ -94,10 +95,10 @@ CASES="clean recursive_function no_print_line no_print_line_no_proof wrong_proof
   sorry_on_print_line sorry_by_tactic sorry_silent sorry_file_not_imported axiom_unused axiom_used axiom_by_program
   native_decide theorem_missing theorem_is_axiom forged_output kernel_off root_not_empty second_library
   second_root_not_empty readme_changed readme_field_missing readme_theorem_changed readme_block_missing
-  planted_accepted planted_accepted_last_file planted_lost planted_error_in_control planted_misspelt planted_bad_syntax"
+  planted_accepted planted_accepted_last_file planted_application planted_lost planted_error_in_control planted_misspelt planted_bad_syntax"
 bad=0; n=0
 for c in ${*:-$CASES}; do
-  want=1; case $c in clean|recursive_function|no_print_line) want=0 ;; esac
+  want=1; case $c in clean|recursive_function|no_print_line|planted_application) want=0 ;; esac
   for words in on off; do
     rm -rf $W/run; cp -R $S $W/run; cd $W/run || exit 1
     plant $c

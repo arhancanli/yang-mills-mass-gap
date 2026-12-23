@@ -1,0 +1,62 @@
+A. base line
+b=1e+02 T=20 T/sqrt b=2.000, sqrt(log(368T^2)/3)=1.992; P0=1.8514e-02 Q=1.3815e-04; b Q/P0=0.7462; (3/16)T^2/b=0.7500
+PASS documented T, P0, Q at b=1e+02
+b=1e+04 T=237 T/sqrt b=2.370, sqrt(log(368T^2)/3)=2.370; P0=2.1580e-02 Q=2.2726e-06; b Q/P0=1.0531; (3/16)T^2/b=1.0532
+PASS documented T, P0, Q at b=1e+04
+b=1e+06 T=2690 T/sqrt b=2.690, sqrt(log(368T^2)/3)=2.690; P0=2.1617e-02 Q=2.9329e-08; b Q/P0=1.3568; (3/16)T^2/b=1.3568
+PASS documented T, P0, Q at b=1e+06
+b=1e+09 T=98144 T/sqrt b=3.104, sqrt(log(368T^2)/3)=3.104; P0=2.1733e-02 Q=3.9251e-11; b Q/P0=1.8060; (3/16)T^2/b=1.8060
+b=1e+12 T=3465290 T/sqrt b=3.465, sqrt(log(368T^2)/3)=3.465; P0=2.1739e-02 Q=4.8946e-14; b Q/P0=2.2515; (3/16)T^2/b=2.2515
+PASS PLANTED 'b Q/P(0) is bounded along the base' rejected (it grows like (1/16) log b)
+B. sign of Q: rho_n increasing, r_n decreasing
+PASS rho_n = 2 (log I_n)' - 2/b increases, r_n decreases, Q > 0 (b = 0.5..1e4)
+PASS rho_n equals ((n-1) r_(n-1) + (n+1) r_(n+1))/(n r_n)
+C. even sets of at most 4 mixed plaquettes in one column (torus L1 x L2, plaquettes = edges)
+  T=2 box side 2 x 4: sets of size 1..4 = [0, 4, 0, 18], unit squares = 8
+  T=2 box side 4 x 4: sets of size 1..4 = [0, 0, 0, 24], unit squares = 16
+  T=3 box side 3 x 6: sets of size 1..4 = [0, 0, 6, 18], unit squares = 18
+  T=3 box side 6 x 6: sets of size 1..4 = [0, 0, 0, 36], unit squares = 36
+  T=4 box side 4 x 8: sets of size 1..4 = [0, 0, 0, 40], unit squares = 32
+  T=4 box side 8 x 8: sets of size 1..4 = [0, 0, 0, 64], unit squares = 64
+  T=5 box side 5 x 10: sets of size 1..4 = [0, 0, 0, 50], unit squares = 50
+  T=5 box side 10 x 10: sets of size 1..4 = [0, 0, 0, 100], unit squares = 100
+  T=6 box side 6 x 12: sets of size 1..4 = [0, 0, 0, 72], unit squares = 72
+  T=6 box side 12 x 12: sets of size 1..4 = [0, 0, 0, 144], unit squares = 144
+PASS T >= 3: only unit squares and straight windings of length 3 or 4 close
+PASS PLANTED 'the same list holds at T = 2' rejected
+D. order eps^T in M(eps) against the gauge theory: straight strip = 4 (1/4)^T per position
+  T=3: P_M has the term 8T^2 * 2 * 2T * 4^(1-T) eps^T = 54 eps^T; Theorem 2 (i),(iii): the gauge theory has 0 from strips
+  T=4: P_M has the term 8T^2 * 2 * 2T * 4^(1-T) eps^T = 32 eps^T; Theorem 2 (i),(iii): the gauge theory has 0 from strips
+  T=5: P_M has the term 8T^2 * 2 * 2T * 4^(1-T) eps^T = 15.62 eps^T; Theorem 2 (i),(iii): the gauge theory has 0 from strips
+E. column estimate
+  b=1e+02 T=25: one particle x=15.63 eps_c=1.239 (document 1.239) | even states only x=6.91 eps_c=1.684, 1/(m^2 b)=0.131 | eps_c-(1/2pi)log b = 0.506
+  b=1e+02 T=40: one particle x=16.60 eps_c=1.484 (document 1.484) | even states only x=7.42 eps_c=1.851, 1/(m^2 b)=0.291 | eps_c-(1/2pi)log b = 0.751
+  b=1e+04 T=296: one particle x=20.71 eps_c=2.205 (document 2.205) | even states only x=9.55 eps_c=2.464, 1/(m^2 b)=0.096 | eps_c-(1/2pi)log b = 0.739
+  b=1e+04 T=474: one particle x=21.68 eps_c=2.348 (document 2.348) | even states only x=10.04 eps_c=2.607, 1/(m^2 b)=0.223 | eps_c-(1/2pi)log b = 0.882
+  b=1e+06 T=3362: one particle x=25.68 eps_c=2.951 (document 2.951) | even states only x=12.09 eps_c=3.204, 1/(m^2 b)=0.077 | eps_c-(1/2pi)log b = 0.752
+  b=1e+06 T=5380: one particle x=26.64 eps_c=3.097 (document 3.097) | even states only x=12.58 eps_c=3.348, 1/(m^2 b)=0.183 | eps_c-(1/2pi)log b = 0.898
+  x - 2 log T at the six points: 9.19 9.22 9.33 9.35 9.44 9.46
+PASS PLANTED (as printed) 'x = 2 log T + 6' rejected at all six points
+PASS documented eps_c reproduced within 0.01 from its own recipe
+PASS PLANTED 'dropping the odd states moves eps_c by at most 0.05' rejected
+  eps_c-(1/2pi)log b for b=1e2..1e80: 0.700 0.734 0.752 0.769 0.780 0.795 0.810 0.819
+  the same + (1/pi) log log b (should settle if the document's formula were right): 1.186 1.440 1.588 1.734 1.836 2.014 2.249 2.479
+PASS no log log b term: eps_c - (1/2pi) log b settles
+PASS PLANTED formula with -(1/pi) log log b rejected
+F. persistence with different directions: per doubled side (1+t)^2/(1+t^2) <= (1+u)^4 (1+u^2)^(2a), a=0 equal directions, a=1 unequal
+  P <= 1/46 gives t <= 0.01099; after one doubling: equal 0.01006, unequal directions 0.01046
+  fixed point for unequal directions: t = 0.01140, P = 0.02254 = 1/44.37
+PASS asking P <= 1/46 in both kinds of direction still iterates
+G. Monte Carlo of the document: excess of the loop rate over the flat-layer rate, in units of the true mass m, against 1/(m^2 b)
+  1/(m^2 b)=0.007  eps=1.0 b=160  excess/m = 0.011(0.012)
+  1/(m^2 b)=0.025  eps=1.4 b=160  excess/m = 0.026(0.013)
+  1/(m^2 b)=0.028  eps=1.0 b= 40  excess/m = 0.063(0.010)
+  1/(m^2 b)=0.101  eps=1.4 b= 40  excess/m = 0.189(0.015)
+  1/(m^2 b)=0.112  eps=1.0 b= 10  excess/m = 0.172(0.013)
+  1/(m^2 b)=0.138  eps=1.8 b=160  excess/m = 0.177(0.008)
+  1/(m^2 b)=0.404  eps=1.4 b= 10  excess/m = 0.462(0.023)
+  1/(m^2 b)=0.552  eps=1.8 b= 40  excess/m = 0.600(0.015)
+  1/(m^2 b)=2.208  eps=1.8 b= 10  excess/m = 1.439(0.044)
+PASS the nine points are increasing in 1/(m^2 b) within 2 sd (one curve)
+PASS PLANTED 'excess/m depends on b only' rejected
+SUMMARY 16 of 16

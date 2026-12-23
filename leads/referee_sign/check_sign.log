@@ -1,0 +1,24 @@
+sanity u_n(2), n=1..5, quadrature vs power series of I_{n+1}/I_1: max diff 5.6e-17
+(1) open plaquette: gap = -log(l1/l0); P = 2h(n)-h(2n); dP/db by central difference, relative step 1e-3
+  b=0.5  gap=8.38996  dP/db: +3.50e-03 +1.59e-06 +1.64e-13 +8.75e-28 +1.24e-56
+  b=1    gap=5.82662  dP/db: +2.03e-02 +1.20e-04 +2.09e-09 +3.15e-19 +3.60e-39
+  b=2    gap=3.82073  dP/db: +4.45e-02 +1.99e-03 +1.91e-06 +8.82e-13 +9.37e-26
+  b=3    gap=3.27992  dP/db: +1.52e-02 +1.06e-03 +3.00e-06 +1.20e-11 +9.68e-23
+  b=4    gap=3.24120  dP/db: -2.41e-03 -2.67e-04 -8.26e-07 -3.87e-12 -4.24e-23
+  b=8    gap=3.39902  dP/db: -1.39e-03 -8.48e-05 -1.88e-07 -4.69e-13 -1.46e-24
+  b=16   gap=3.46771  dP/db: -2.60e-04 -1.53e-05 -2.96e-08 -5.60e-14 -1.00e-25
+  b=32   gap=3.49774  dP/db: -5.75e-05 -3.31e-06 -6.05e-09 -1.01e-14 -1.43e-26
+  claim 'positive for b<=2, negative for b=4..32 at n=1..16': True / True
+  large b: b=32 3.49774, b=64 3.51188, b=128 3.51875, b=256 3.52214  target 2 arccosh 3 = 3.52549
+  linear extrapolation in 1/b: 3.52553 (diff 3.1e-05)
+  PLANTED (b): 'gap tends to 4' -> extrapolation differs from 4 by 0.474: caught
+  PLANTED (a): 2 links -> extrapolated gap 2.6339, oscillator with mass b/2 gives 2 arccosh 2 = 2.6339; differs from the 4-link value: caught
+(2) Proposition 4, free boson in 1+1, mass m=1, circle L=4000 (sum over modes)
+  B=1.0 y=+0.0  (1/L)logTr=0.219466  B p(sqrt)=0.219466  planted sqrt p(sqrt)=0.219466
+  B=1.0 y=+0.5  (1/L)logTr=0.327946  B p(sqrt)=0.327946  planted sqrt p(sqrt)=0.284010
+  B=2.0 y=+1.2  (1/L)logTr=0.102812  B p(sqrt)=0.102812  planted sqrt p(sqrt)=0.082250
+  B=3.0 y=+2.5  (1/L)logTr=0.136571  B p(sqrt)=0.136571  planted sqrt p(sqrt)=0.075492
+  B=1.5 y=-1.0  (1/L)logTr=0.238203  B p(sqrt)=0.238203  planted sqrt p(sqrt)=0.177546
+  (Cov) relative error 6.7e-16; planted prefactor relative error 0.81: caught
+  monotone under (B,y)->(B+s,y+s): True;  l^2 p(l) at l=[0.2, 0.5, 1.0, 2.0, 4.0, 8.0]: [0.43653, 0.33624, 0.21947, 0.09333, 0.01599, 0.0004]  non-increasing: True
+RESULT OK

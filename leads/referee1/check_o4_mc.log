@@ -1,0 +1,15 @@
+eps=1.0 sweeps=201 replicas=48 | point-to-point rate at r=3: 1.1062(0.0095), document 1.0908(0.0053) | zero-momentum mass 0.9452(0.0257) | mass from K0 form 0.9708 | even states 2.402(0.199) = 2.54 masses | box-level mass (O4.md 4.2) 0.890
+  PASS document's flat-layer rate reproduced (4 sd)
+  PASS PLANTED 'the point-to-point rate is the mass' rejected (> 5 sd)
+  PASS PLANTED 'the lowest even state has one mass' rejected (> 5 sd)
+  excess at b=160 over the true mass: 1.1 per cent; xi^2/b = 0.007
+eps=1.4 sweeps=236 replicas=48 | point-to-point rate at r=5: 0.5906(0.0056), document 0.5927(0.0042) | zero-momentum mass 0.4976(0.0099) | mass from K0 form 0.5057 | even states 1.820(0.060) = 3.66 masses | box-level mass (O4.md 4.2) 0.490
+  PASS document's flat-layer rate reproduced (4 sd)
+  PASS PLANTED 'the point-to-point rate is the mass' rejected (> 5 sd)
+  PASS PLANTED 'the lowest even state has one mass' rejected (> 5 sd)
+  excess at b=160 over the true mass: 2.6 per cent; xi^2/b = 0.025
+eps=1.8 sweeps=213 replicas=48 | point-to-point rate at r=7: 0.2737(0.0030), document 0.2735(0.0016) | zero-momentum mass 0.2128(0.0060) | mass from K0 form 0.2138 | even states 0.755(0.194) = 3.55 masses | box-level mass (O4.md 4.2) 0.211
+  PASS document's flat-layer rate reproduced (4 sd)
+  PASS PLANTED 'the point-to-point rate is the mass' rejected (> 5 sd)
+  FAIL PLANTED 'the lowest even state has one mass' rejected (> 5 sd)
+  excess at b=160 over the true mass: 17.7 per cent; xi^2/b = 0.138

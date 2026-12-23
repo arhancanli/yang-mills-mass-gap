@@ -1,0 +1,5 @@
+action fine 1261.9847797469 block 1261.9847797469 diff 9.09e-13  min Re u 0.416  plaquette 0.58920
+action fine 1205.9195872188 block 1205.9195872188 diff 1.36e-12  min Re u 0.362  plaquette 0.60745
+action fine 1202.6457396377 block 1202.6457396377 diff 9.09e-13  min Re u 0.344  plaquette 0.60851
+sampler: pin at exact start 0.60388, along chain 0.60246, drift -0.00142 +- 0.00348, acceptance 0.24
+PLANTED sampler without a0^2: pin at exact start 0.59534, along chain 0.48394, drift -0.11140 +- 0.00489, acceptance 0.27

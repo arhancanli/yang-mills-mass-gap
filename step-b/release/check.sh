@@ -120,7 +120,7 @@ ok "kernel   leanchecker on $((COUNT - 2)) compiled files"
 PLANTED='Planted:planted_rate,planted_size Planted058:planted_070,planted_one,planted_table
   PlantedLimit:planted_kappa,planted_rate PlantedSlab:planted_order,planted_time
   PlantedGap58:planted_rate_058,planted_units'
-KINDS='linarith failed|Type mismatch|unsolved goals|Not a definitional equality|Tactic `decide` failed'
+KINDS='linarith failed|Type mismatch|Application type mismatch|unsolved goals|Not a definitional equality|Tactic `decide` failed'
 np=0
 for e in $PLANTED; do
   f=${e%%:*}; want=${e#*:}; P=test/$f.lean

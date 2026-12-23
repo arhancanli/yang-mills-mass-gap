@@ -1,5 +1,35 @@
 # Changes to PAPER.md (22 and 23 December 2026)
 
+## Version 8 (from version 7 to version 8)
+
+Version 7 is kept as PAPER_v7.md (sha256 a364335d67b6). Version 8 has not been read as a whole by a referee. No new mathematics in the paper itself: every new number is taken from the file named. APPENDIX.md and SUMMARY.md are changed with it.
+
+*Out of date in version 7:*
+- **Section 8, small box 2 x 4^3; section 10; Appendix F; SUMMARY:** b <= 0.91 in place of 0.77, because the longer range is now proved and refereed in parts (seeds/v2/SEEDS2.md to 0.85, seeds/v3/interval/INTERVAL.md from 0.85 to 0.91). P <= 0.0444; gap 0.0123 per step (before 0.0111), and 0.517 for b <= 0.8 (before 0.266 for b <= 0.75). Bounds below 1/46 now up to b = 0.8 (before 0.72). The sentence "A further range, b <= 0.85, is being refereed" is removed.
+- *A step made here:* the gap 0.0123 is stated in SEEDS2 for b <= 0.85, from P <= 0.0444. The bound 0.04424 on [0.85, 0.91] is smaller, so the same corollary gives it up to 0.91.
+- **Section 8, work of others:** the comparison with 0.672487 and 0.81379 is reworded, because 0.91 is larger as a number but a different statement (finite periodic boxes, not infinite volume).
+- **Section 8, last paragraph:** "within four doublings" in place of "within three steps", because the interval now ends at 0.91 (0.547/0.1717 = 3.2).
+- **6.2, item 1; Theorem 3.0; table; section 10:** the threshold 0.058 is proved in our Lean files on the lattice (step-a/threshold-058). Version 7 said that no completed check was on record.
+- **6.2, item 3; 6.1; table; section 10; SUMMARY:** one Lean package leads from the test with 0.058 to a gap 0.07/R_0 and a unique vacuum (step-b/release). The formula for time slabs is proved there and no longer a hypothesis (step-b/slab). The list of assumptions now has one internal referee (step-b/referee1). Not yet done, and said so: a referee for the new statements, and one complete check from an empty folder.
+- **Main Theorem, "Constants in the continuum", Appendix H, step 8:** which number is proved where: 0.035/R_0 on paper, 0.07/R_0 only in Lean. The Main Theorem keeps 0.035.
+- **7.1:** the reason for keeping 1/46 in "passes" is that it is enough at every size; the old reason (only 1/46 was in Lean) is gone. The Lean version of form 3 with 0.058 is named.
+- **Status, first lines of the appendix:** which version was read by whom.
+- **SUMMARY, question 3:** b between 0.91 and about 1.3, before 0.8 and about 1.3.
+
+*Corrected:*
+- **Theorem 3.0, smaller boxes; Appendix H, step 7:** version 7 said "two programs" for the bound with 0.01 at 17 <= L <= 255. By prior-art/overlap/referee1 (E8) two programs confirm the threshold and one the constant. In Lean the constant 0.01 holds from L = 20 on, and L = 17 to 19 have 0.001. The text now says this.
+- **Section 8:** "in simulations" for the end of the test on 2 x 4^3 is now "by simulations and estimates, not by proof", as in SEEDS.
+
+*Clearer for a first reader:*
+- Status, prior art: P(L) is written out where the test is first named; "our box" is replaced; Zenodo numbers are left to Appendix F.
+- Status, third item: "for one schedule and one bbar", two words not yet defined there, is put in plain words.
+- Section 1, reading guide: how short file names are resolved, and where the Lean results are.
+- Section 2: "schedule" is defined; "the component documents" is replaced.
+- 7.2, 7.3, section 8: "ladder" is explained; "rung by rung" and "steps of the ladder" are replaced.
+- 7.3: the theta term is named as a topological term.
+
+*Shortened, because said elsewhere:* section 1 (earlier work on the mechanism, version 5 of the preprint), section 3 (*What is earlier*), step 1 (a remark on one file), step 5 and 7.2 (pointers to Sussman and Alpoege, which stay in Status and section 10), 6.2 (q-level test, now only in Appendix E), section 9 (curvature, numbers in Appendix E), SUMMARY question 3 (tensor renormalisation, in Appendix F).
+
 ## From version 6 to version 7
 
 Version 6 is kept as PAPER_v6.md (sha256 8e52165c4454). "Rn" is the replacement n of referee4/REPORT.md, the report on version 6 as a whole. Version 7 applies that report and has not been read again. No new mathematics.

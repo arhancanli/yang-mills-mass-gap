@@ -1,0 +1,22 @@
+A. constants
+  c1=0.3715 (2/3)c1=0.2477 per doubling 0.1717; c1 log2=0.2575; 1/pi=0.3183; (10/11)c1=0.3377; b/delta at (2/3)c1: 4.0376; (2/3)/pi=0.2122
+PASS 0.3715, 0.2477, 0.1717, 0.2575, 0.318, 0.338, 4.04 as printed
+B. (P1): mixed action with U_1=U_2=1 against the sum of bonds, 3 x 4 x 3 x 2 lattice
+PASS identity holds
+PASS PLANTED: identity without U_1=U_2=1 rejected
+C. (P2) on the 2 x 2 torus in two dimensions, b=1.5, twist Omega on the direction-1 links crossing one slice
+  Z=2.9794(0.0029) Z_twisted=2.9825(0.0028); plaquette on the slice: untwisted 0.3511(0.0002), twisted theory with the plain plaquette 0.0719(0.0003), with the twisted plaquette 0.3530(0.0007)
+PASS Z unchanged by the twist
+PASS observable built from the twisted links unchanged
+PASS PLANTED (the text as printed) 'all gauge-invariant expectations equal' rejected
+D. classical cell response q(X) = min over interior links of sum over plaquettes |dA|^2, one colour; walls: all links in the 8 faces
+  L=2 | interior plaquettes: N_L=4.00, sign-changing gauge 0.67, random gauge 0.70, bound of (P3) 1.00 | all plaquettes: N_L=36.00, 6.30, 3.52, 6.33
+  L=3 | interior plaquettes: N_L=36.00, sign-changing gauge 0.88, random gauge 1.22, bound of (P3) 1.83 | all plaquettes: N_L=144.00, 11.72, 6.56, 12.21
+  L=4 | interior plaquettes: N_L=144.00, sign-changing gauge 1.38, random gauge 1.74, bound of (P3) 2.67 | all plaquettes: N_L=400.00, 17.78, 9.37, 18.24
+  L=5 | interior plaquettes: N_L=400.00, sign-changing gauge 1.88, random gauge 2.18, bound of (P3) 3.50 | all plaquettes: N_L=900.00, 24.17, 13.03, 25.00
+  L=6 | interior plaquettes: N_L=900.00, sign-changing gauge 2.40, random gauge 2.63, bound of (P3) 4.33 | all plaquettes: N_L=1764.00, 30.77, 16.28, 31.76
+  L=8 | interior plaquettes: N_L=3136.00, sign-changing gauge 3.42, random gauge 3.61, bound of (P3) 6.00 | all plaquettes: N_L=5184.00, 44.34, 23.59, 45.90
+PASS constant shape: N_L = number of (1,2) plaquettes counted, all-plaquette case (L^2 (L+1)^2)
+PASS PLANTED (warning (a) turned round) 'the ratio H_c(W;X)/(b N_L) stays bounded over flat walls W' rejected: it grows with L
+PASS PLANTED '(P3) gives h <= C for all L' rejected: the bound grows with L
+SUMMARY 9 of 9

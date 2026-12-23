@@ -1,0 +1,20 @@
+effective mass m_eff(r*) = log W(r*)/W(r*+1) of 1 x r loops in the four mixed planes, lattice 48x48x2x2
+eps   r*   corner (B=inf, flat layers)   B=10            B=40            B=160          1D formula  (B=160 - corner)*160/(B=10 - corner)*10
+1.0   3    1.0908(0.0053)               1.2532(0.0113)  1.1502(0.0080)  1.1015(0.0099)   1.4263      1.05
+1.4   5    0.5927(0.0042)               0.8227(0.0105)  0.6869(0.0060)  0.6056(0.0047)   1.1254      0.90
+1.8   7    0.2735(0.0016)               0.5797(0.0093)  0.4012(0.0027)  0.3111(0.0008)   0.9179      1.96
+
+PASS eps=1.0: the full theory approaches the corner as B grows (|B=160 - corner| < |B=10 - corner|)
+PASS eps=1.0: at B=160 the decay rate agrees with the corner within 4 sd or 5%
+PASS eps=1.0: PLANTED 'transverse links are 1D chains' (m = -log I2/I1) rejected (> 5 sd and > 10%)
+PASS eps=1.4: the full theory approaches the corner as B grows (|B=160 - corner| < |B=10 - corner|)
+PASS eps=1.4: at B=160 the decay rate agrees with the corner within 4 sd or 5%
+PASS eps=1.4: PLANTED 'transverse links are 1D chains' (m = -log I2/I1) rejected (> 5 sd and > 10%)
+PASS eps=1.8: the full theory approaches the corner as B grows (|B=160 - corner| < |B=10 - corner|)
+FAIL eps=1.8: at B=160 the decay rate agrees with the corner within 4 sd or 5%
+PASS eps=1.8: PLANTED 'transverse links are 1D chains' (m = -log I2/I1) rejected (> 5 sd and > 10%)
+PASS eps=1.0: PLANTED 'coupling doubled' (m = -log I2/I1 at 2 eps = 0.837) rejected
+FAIL eps=1.4: PLANTED 'coupling doubled' (m = -log I2/I1 at 2 eps = 0.607) rejected
+PASS eps=1.8: PLANTED 'coupling doubled' (m = -log I2/I1 at 2 eps = 0.468) rejected
+
+SUMMARY: 10 of 12 checks passed

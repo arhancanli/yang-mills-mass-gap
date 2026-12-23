@@ -1,0 +1,10 @@
+ok   R1 Hoelder bound, complex shifts with positive real lengths  0 of 3000 fail
+ok   R1 planted: shifts larger than the gap (negative real length) caught  424 of 1282 trials with a negative length violate the bound
+ok   R2 Cauchy bound |D2 g| <= 8 sup|g|/(d/8-2)^2  ratios 2.12e-04 4.77e-04 6.49e-04 7.45e-04 7.95e-04 8.18e-04
+ok   R2 decay exponent of the example close to 2  fitted exponent -2.002
+ok   R2 planted: (1+d)^-3 with the constant fitted at d = 32 is violated  D2 d^3 grows: 1.39e+01 2.78e+01 5.56e+01 1.11e+02 2.22e+02 4.42e+02
+ok   R3 window bound sum prod f(d_Y) <= (4 L sum f)^k, k = 2, L = 9  575.2 <= 45472.1
+ok   R3 planted: 'partner is nearest' (LOGTIME wording) is false  1380 of 13122 centres have a nearer centre in another window
+ok   R4 ratio phi / exp(-(3-alpha)s/c) stays below exp((3-alpha)/c)  largest ratio 25.2
+ok   R4 planted: '(1+o(1))' is false (ratio far above 1 at large P)
+RESULT OK

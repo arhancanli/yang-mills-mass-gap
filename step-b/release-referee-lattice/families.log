@@ -1,0 +1,18 @@
+two-level family: P=0.058 gives q^L = 0.029884, L*gap on (2L)^3 = 3.5104 (theorem: 0.07 or 0.01); larger boxes: gap grows with the volume
+   ratio true/proved for 0.07/L: 50.1
+scalar check, det against spectrum: (3, 4, 5, 6) 1.2007509548427606 1.200750954842847
+scalar check, det against spectrum: (6, 5, 4, 3) 0.05893111093371317 0.058931110933667284
+free scalar L=1 P=0.03000: L*gap = 5.9964 on every box, proved 0.0300; max of tail/exp(-rate*s/L) = 0.0204
+free scalar L=2 P=0.04445: L*gap = 7.7352 on every box, proved 0.0100; max of tail/exp(-rate*s/L) = 0.0227
+free scalar L=3 P=0.04900: L*gap = 8.1690 on every box, proved 0.0075; max of tail/exp(-rate*s/L) = 0.0250
+free scalar L=4 P=0.05200: L*gap = 7.8197 on every box, proved 0.0100; max of tail/exp(-rate*s/L) = 0.0266
+free scalar L=20 P=0.05800: L*gap = 5.8519 on every box, proved 0.0100; max of tail/exp(-rate*s/L) = 0.0297
+free scalar L=40 P=0.05800: L*gap = 5.8107 on every box, proved 0.0100; max of tail/exp(-rate*s/L) = 0.0297
+massless scalar without zero mode L=4: P=1.6329; two photon polarisations: 3.2659 (> 0.058 required)
+massless scalar without zero mode L=8: P=1.0871; two photon polarisations: 2.1743 (> 0.058 required)
+massless scalar without zero mode L=16: P=0.9980; two photon polarisations: 1.9960 (> 0.058 required)
+massless scalar without zero mode L=24: P=0.9832; two photon polarisations: 1.9664 (> 0.058 required)
+straight-loop gas L=20: P=0.058 gives L*gap = 14.607
+straight-loop gas L=1000: P=0.058 gives L*gap = 26.343
+straight-loop gas L=1000000: P=0.058 gives L*gap = 47.066
+P(L)<=0.058 is proved for beta <= 0.058/(192 L^4) = 3.021e-28 at L=10^6

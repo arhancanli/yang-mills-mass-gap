@@ -1,0 +1,5 @@
+'RefCont.gap_of_frequent_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefCont.old_from_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefCont.any_group_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefCont.constants_vacuum_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

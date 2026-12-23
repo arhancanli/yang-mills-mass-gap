@@ -1,0 +1,20 @@
+phi^-1(0.058) = 0.02988416249  z_L = 3.510426622  lean uses r1=0.0298867: phi(r1)-0.058 = 4.776e-6
+E1 min margin 0.0  best delta of this stage 0.03356052  used 0.03356
+E2 min margin -4.59e-41  best delta of this stage 0.04034127  used 0.040341
+E3 min margin 0.0  best delta of this stage 0.04560185  used 0.045601
+E5 min margin 0.0  best delta of this stage 0.05233712  used 0.052337
+E8 min margin 0.0  best delta of this stage 0.0588447  used 0.058844
+E14 min margin 0.0  best delta of this stage 0.06557341  used 0.065573
+E25 min margin 3.12e-9  best delta of this stage 0.07043731  used 0.07
+seven stages all conditions hold: True
+closed form used ONCE at s=L, L->oo: rate*L = 0.033744319
+  used once at finite L = 20 : rate*L = -0.1400898
+  used once at finite L = 64 : rate*L = -0.020578842
+  used once at finite L = 256 : rate*L = 0.020163529
+  used once at finite L = 1000000 : rate*L = 0.033740842
+  stages with ratio 2.0 : final rate*L = 0.069975403
+  stages with ratio 1.5 : final rate*L = 0.077749933
+  stages with ratio 1.1 : final rate*L = 0.08901307
+  stages with ratio 1.01 : final rate*L = 0.092829512
+  stages with ratio 1.001 : final rate*L = 0.0932515
+fixed point of the recursion as L->oo: z* = 3.4856188  threshold P* = 0.059411788

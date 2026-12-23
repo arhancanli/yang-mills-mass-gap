@@ -42,8 +42,9 @@ readme_theorem_changed     word test on   exit 1  as-expected   RESULT FAIL: REA
 readme_block_missing       word test on   exit 1  as-expected   RESULT FAIL: README.md does not show BoxTest058
 planted_accepted           word test on   exit 1  as-expected   RESULT FAIL: test/Planted.lean: errors in planted_rate, should be in planted_rate,planted_size
 planted_accepted_last_file word test on   exit 1  as-expected   RESULT FAIL: test/PlantedGap58.lean: errors in planted_rate_058, should be in planted_rate_058,planted_units
+planted_application        word test on   exit 0  as-expected   RESULT OK: 7 files; all declarations use propext, Classical.choice, Quot.sound only
 planted_lost               word test on   exit 1  as-expected   RESULT FAIL: test/PlantedLimit.lean has the planted variants planted_rate and should have planted_kappa,planted_rate
 planted_error_in_control   word test on   exit 1  as-expected   RESULT FAIL: test/PlantedSlab.lean: errors in other,planted_order,planted_time, should be in planted_order,planted_time
 planted_misspelt           word test on   exit 1  as-expected   RESULT FAIL: planted variants, wrong kind of error: test/Planted.lean:3:32: error(lean.unknownIdentifier): Unknown ident
 planted_bad_syntax         word test on   exit 1  as-expected   RESULT FAIL: planted variants, wrong kind of error: test/Planted.lean:5:0: error: unexpected end of input
-RESULT OK: 48 runs, all as expected
+RESULT OK: 49 runs, all as expected
