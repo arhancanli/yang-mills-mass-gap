@@ -19,7 +19,7 @@ def weights(b):
     """u_n, first and second derivative, as balls"""
     q, c = cert2.U(b); L = lambda n: arb(n+1)/b+q[n+1]/q[n]; d2 = lambda n: 1+arb((n+1)**2)/b**2-L(n)/b-L(n)**2                # L = I'/I, d2 = (log I)'' for I = I_{n+1}(b)
     u = [q[n] for n in range(12)]; l = [L(n)-L(0) if n else arb(0) for n in range(12)]; du = [u[n]*l[n] for n in range(12)]; dd = [u[n]*(l[n]*l[n]+d2(n)-d2(0)) if n else arb(0) for n in range(12)]
-    assert all(float(x.rad()) <= 1e-25 for x in u+du+dd); return u, du, dd
+    assert all(float(x.rad()) <= 1e-25*abs(float(x.mid())) for x in u+du+dd); return u, du, dd
 def wfile(b, NM, f):
     u, du, dd = weights(b); u2 = cert2.U(2*b)[0]; np.array([[float(((n+1)*x[n]).mid()) for n in range(NM+1)] for x in (u, du, dd, u2)]).tofile(f)
 def call(args, maj=0, wf=None):
@@ -73,7 +73,7 @@ class Slice:
         assert (L.dKK/L.KK).max()+1 <= s.C1                                                # used for the rounding of the derivative (INTERVAL.md, 2.5)
         kk = L.KK[:, None]; hx = np.sum(kk*L.Xm[0]**2, axis=0)*UP; hy = np.sum(kk*L.Xm[1]**2, axis=0)*UP; L.rnd, L.rnd1 = L.gW*hx, L.gW*(hx+hy)
         # tails: N(a,I') = int V^2 |a phi_I'|^2 from the table at 2b
-        L.tau, L.tau0, L.g = [], [], []; E1 = L.e+2; u = s.u; m = s.pre*(1+s.ncut2)*UP; rho = {0: 1., 2: 16., 4: 260.}
+        L.tau, L.tau0, L.g = [], [], []; E1 = L.e+2; u = s.u; m = s.pre*(1+s.ncut2)*(1+s.ncut)*UP; rho = {0: 1., 2: 16., 4: 260.}
         def quad(i1, i2, d, v, vm, shape, T, Tm, gT):
             Q = sp.csr_matrix((v, (i1, d)), shape=shape); Qm = sp.csr_matrix((vm, (i1, d)), shape=shape); g = gam(2*nfus(4)+2*rowmax(Q)+10)+gT*1.001
             r = [np.concatenate([np.asarray(M[i:i+500].multiply(M[i:i+500] @ t).sum(1)).ravel() for i in range(0, shape[0], 500)]) for M, t in ((Q, T), (Qm, Tm))]; return np.maximum(r[0]+g*r[1]*UP, 0)      # upper bound of v^T T v for each row
@@ -99,7 +99,7 @@ class Slice:
         def f(K, d, dd, V, V1, V2, sg):
             k = K @ (V*V*sg); return float(k @ K), float(2*(k @ d)+2*(K @ (V*V1*sg) @ K)), float(2*(k @ dd)+2*(d @ (V*V*sg) @ d)+8*(d @ (V*V1*sg) @ K)+2*(K @ ((V1*V1+V*V2)*sg) @ K))
         a, a1, a2 = f(K, d, dd, c.V[tw], c.V[2+tw], c.V[4+tw], sg); e = [g*x*UP for x in f(K, d, ddm, c.M[0], c.M[1], c.M[2], 1.)]; V = c.V[tw]
-        NN = s.pre*(1+s.ncut2)*UP*(np.diag(c.V[6+tw])+c.gV*np.diag(c.M[3])); E1 = c.EM+2; ex = np.maximum((V*V).sum(0)*DN-2.1*c.gV*(c.M[0]**2).sum(0)*UP, 0); t = 2*s.u**E1*float(K @ np.maximum(NN-ex, 0)); t0 = 2*s.u**E1*float(K @ NN); r = s.u**E1*s.s6*c.g[tw][0]; t, t0 = (t+r)*UP, (t0+r)*UP
+        NN = s.pre*(1+s.ncut2)*(1+s.ncut)*UP*(np.diag(c.V[6+tw])+c.gV*np.diag(c.M[3])); E1 = c.EM+2; ex = np.maximum((V*V).sum(0)*DN-2.1*c.gV*(c.M[0]**2).sum(0)*UP, 0); t = 2*s.u**E1*float(K @ np.maximum(NN-ex, 0)); t0 = 2*s.u**E1*float(K @ NN); r = s.u**E1*s.s6*c.g[tw][0]; t, t0 = (t+r)*UP, (t0+r)*UP
         s.zr = max(getattr(s, 'zr', 0), e[0]); return a, (t+1e-10+a*s.ncut+e[0])*UP, a1, (s.C1*t0+1e-9+e[1])*UP, a2, (s.C2*t0+1e-8+e[2])*UP
     def column(s, L, Emax):
         u24 = 24*s.un[1]; ep = sum(L.J); Kp = float(np.prod(s.un[list(L.J)])); q2 = L.dp**.5

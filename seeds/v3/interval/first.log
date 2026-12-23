@@ -1,67 +1,67 @@
-  c: 2093 states, 3285 pairs, roundings N_V 24665, gamma_V 2.8e-12, gamma_W 6.3e-12, largest rounding part of tau 6.4e-12, 74 s
-  px: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.2e-13, 82 s
-  py: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.2e-13, 92 s
-  pd: 1592 states, 5608 pairs, roundings N_V 10023, gamma_V 1.1e-12, gamma_W 3.3e-12, largest rounding part of tau 1.6e-13, 127 s
-  p2: 1047 states, 3089 pairs, roundings N_V 12303, gamma_V 1.4e-12, gamma_W 3.5e-12, largest rounding part of tau 1.6e-13, 138 s
-b 0.85: Z_3 1.013808765 +- 1.5e-08, rounding part 6.1e-12 column ['0.00801', '8.48e-05', '2.43e-05', '4.1e-07'], errors squared ['3.11e-10', '3.21e-10', '1.23e-09', '1.21e-09'], rounding part ['3.37e-25', '2.09e-27', '1.49e-27', '7.56e-29'] 139 s
-  c: 2093 states, 3285 pairs, roundings N_V 24665, gamma_V 2.8e-12, gamma_W 6.3e-12, largest rounding part of tau 6.4e-12, 90 s
-  px: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.3e-13, 98 s
-  py: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.3e-13, 107 s
-  pd: 1592 states, 5608 pairs, roundings N_V 10023, gamma_V 1.1e-12, gamma_W 3.3e-12, largest rounding part of tau 1.7e-13, 145 s
-  p2: 1047 states, 3089 pairs, roundings N_V 12303, gamma_V 1.4e-12, gamma_W 3.5e-12, largest rounding part of tau 1.6e-13, 162 s
-b 0.865: Z_3 1.014873332 +- 1.9e-08, rounding part 6.1e-12 column ['0.00887', '0.000101', '2.98e-05', '5.41e-07'], errors squared ['5.26e-10', '5.18e-10', '2.04e-09', '2.07e-09'], rounding part ['3.74e-25', '2.51e-27', '1.85e-27', '1.02e-28'] 162 s
-  c: 2093 states, 3285 pairs, roundings N_V 24665, gamma_V 2.8e-12, gamma_W 6.3e-12, largest rounding part of tau 6.4e-12, 80 s
-  px: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.4e-13, 89 s
-  py: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.4e-13, 96 s
-  pd: 1592 states, 5608 pairs, roundings N_V 10023, gamma_V 1.1e-12, gamma_W 3.3e-12, largest rounding part of tau 1.7e-13, 135 s
-  p2: 1047 states, 3089 pairs, roundings N_V 12303, gamma_V 1.4e-12, gamma_W 3.5e-12, largest rounding part of tau 1.7e-13, 151 s
-b 0.88: Z_3 1.016001869 +- 2.4e-08, rounding part 6.1e-12 column ['0.00982', '0.00012', '3.65e-05', '7.1e-07'], errors squared ['8.85e-10', '8.32e-10', '3.36e-09', '3.51e-09'], rounding part ['4.15e-25', '2.99e-27', '2.29e-27', '1.36e-28'] 151 s
-  c: 2093 states, 3285 pairs, roundings N_V 24665, gamma_V 2.8e-12, gamma_W 6.3e-12, largest rounding part of tau 6.4e-12, 120 s
-  px: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.4e-13, 131 s
-  py: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.4e-13, 140 s
-  pd: 1592 states, 5608 pairs, roundings N_V 10023, gamma_V 1.1e-12, gamma_W 3.3e-12, largest rounding part of tau 1.8e-13, 198 s
-  p2: 1047 states, 3089 pairs, roundings N_V 12303, gamma_V 1.4e-12, gamma_W 3.5e-12, largest rounding part of tau 1.7e-13, 215 s
-b 0.89: Z_3 1.016791197 +- 2.8e-08, rounding part 6.1e-12 column ['0.0105', '0.000134', '4.17e-05', '8.49e-07'], errors squared ['1.25e-09', '1.14e-09', '4.67e-09', '4.98e-09'], rounding part ['4.44e-25', '3.36e-27', '2.64e-27', '1.64e-28'] 215 s
-  c: 2093 states, 3285 pairs, roundings N_V 24665, gamma_V 2.8e-12, gamma_W 6.3e-12, largest rounding part of tau 6.5e-12, 128 s
-  px: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.5e-13, 138 s
-  py: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.5e-13, 147 s
-  pd: 1592 states, 5608 pairs, roundings N_V 10023, gamma_V 1.1e-12, gamma_W 3.3e-12, largest rounding part of tau 1.8e-13, 202 s
-  p2: 1047 states, 3089 pairs, roundings N_V 12303, gamma_V 1.4e-12, gamma_W 3.5e-12, largest rounding part of tau 1.8e-13, 216 s
-b 0.9: Z_3 1.017611130 +- 3.3e-08, rounding part 6.2e-12 column ['0.0112', '0.00015', '4.76e-05', '1.01e-06'], errors squared ['1.75e-09', '1.55e-09', '6.47e-09', '7.04e-09'], rounding part ['4.74e-25', '3.78e-27', '3.04e-27', '1.98e-28'] 216 s
-  c: 2093 states, 3285 pairs, roundings N_V 24665, gamma_V 2.8e-12, gamma_W 6.3e-12, largest rounding part of tau 6.5e-12, 91 s
-  px: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.5e-13, 100 s
-  py: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.5e-13, 110 s
-  pd: 1592 states, 5608 pairs, roundings N_V 10023, gamma_V 1.1e-12, gamma_W 3.3e-12, largest rounding part of tau 1.8e-13, 169 s
-  p2: 1047 states, 3089 pairs, roundings N_V 12303, gamma_V 1.4e-12, gamma_W 3.5e-12, largest rounding part of tau 1.8e-13, 184 s
-b 0.905: Z_3 1.018032855 +- 3.6e-08, rounding part 6.2e-12 column ['0.0116', '0.000158', '5.08e-05', '1.11e-06'], errors squared ['2.07e-09', '1.81e-09', '7.61e-09', '8.37e-09'], rounding part ['4.9e-25', '4e-27', '3.25e-27', '2.18e-28'] 184 s
-  c: 2093 states, 3285 pairs, roundings N_V 24665, gamma_V 2.8e-12, gamma_W 6.3e-12, largest rounding part of tau 6.5e-12, 86 s
-  px: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.6e-13, 95 s
-  py: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.6e-13, 104 s
-  pd: 1592 states, 5608 pairs, roundings N_V 10023, gamma_V 1.1e-12, gamma_W 3.3e-12, largest rounding part of tau 1.8e-13, 157 s
-  p2: 1047 states, 3089 pairs, roundings N_V 12303, gamma_V 1.4e-12, gamma_W 3.5e-12, largest rounding part of tau 1.8e-13, 172 s
-b 0.91: Z_3 1.018462573 +- 3.8e-08, rounding part 6.2e-12 column ['0.012', '0.000167', '5.42e-05', '1.21e-06'], errors squared ['2.45e-09', '2.12e-09', '8.94e-09', '9.93e-09'], rounding part ['5.07e-25', '4.24e-27', '3.49e-27', '2.39e-28'] 172 s
-  c: 2093 states, 3285 pairs, roundings N_V 24665, gamma_V 2.8e-12, gamma_W 6.3e-12, largest rounding part of tau 6.5e-12, 64 s
-  px: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.6e-13, 69 s
-  py: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.6e-13, 74 s
-  pd: 1592 states, 5608 pairs, roundings N_V 10023, gamma_V 1.1e-12, gamma_W 3.3e-12, largest rounding part of tau 1.9e-13, 115 s
-  p2: 1047 states, 3089 pairs, roundings N_V 12303, gamma_V 1.4e-12, gamma_W 3.5e-12, largest rounding part of tau 1.8e-13, 126 s
-b 0.92: Z_3 1.019346453 +- 4.5e-08, rounding part 6.2e-12 column ['0.0128', '0.000187', '6.16e-05', '1.44e-06'], errors squared ['3.43e-09', '2.88e-09', '1.23e-08', '1.4e-08'], rounding part ['5.41e-25', '4.74e-27', '4e-27', '2.87e-28'] 126 s
-  c: 617 states, 3285 pairs, roundings N_V 14619, gamma_V 1.6e-12, gamma_W 4.1e-12, largest rounding part of tau 5.6e-12, 7 s
-b 1.7: Z_3 1.315696080 +- 3.4e-02, rounding part 4.6e-12 7 s
-  c: 617 states, 3285 pairs, roundings N_V 14619, gamma_V 1.6e-12, gamma_W 4.1e-12, largest rounding part of tau 5.8e-12, 11 s
-b 1.73: Z_3 1.344381970 +- 4.8e-02, rounding part 4.7e-12 11 s
-  c: 617 states, 3285 pairs, roundings N_V 14619, gamma_V 1.6e-12, gamma_W 4.1e-12, largest rounding part of tau 5.9e-12, 11 s
-b 1.76: Z_3 1.375344600 +- 6.9e-02, rounding part 4.8e-12 11 s
-  c: 617 states, 3285 pairs, roundings N_V 14619, gamma_V 1.6e-12, gamma_W 4.1e-12, largest rounding part of tau 6.3e-12, 12 s
-b 1.78: Z_3 1.397332466 +- 8.8e-02, rounding part 4.9e-12 12 s
-  c: 617 states, 3285 pairs, roundings N_V 14619, gamma_V 1.6e-12, gamma_W 4.1e-12, largest rounding part of tau 6.7e-12, 12 s
-b 1.8: Z_3 1.420457445 +- 1.1e-01, rounding part 5.0e-12 12 s
-  c: 617 states, 3285 pairs, roundings N_V 14619, gamma_V 1.6e-12, gamma_W 4.1e-12, largest rounding part of tau 7.0e-12, 10 s
-b 1.81: Z_3 1.432463233 +- 1.3e-01, rounding part 5.0e-12 10 s
-  c: 617 states, 3285 pairs, roundings N_V 14619, gamma_V 1.6e-12, gamma_W 4.1e-12, largest rounding part of tau 7.2e-12, 14 s
-b 1.82: Z_3 1.444773873 +- 1.4e-01, rounding part 5.1e-12 14 s
-  c: 617 states, 3285 pairs, roundings N_V 14619, gamma_V 1.6e-12, gamma_W 4.1e-12, largest rounding part of tau 7.7e-12, 9 s
-b 1.84: Z_3 1.470338628 +- 1.8e-01, rounding part 5.2e-12 9 s
+  c: 2093 states, 3285 pairs, roundings N_V 24665, gamma_V 2.8e-12, gamma_W 6.3e-12, largest rounding part of tau 6.4e-12, 62 s
+  px: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.2e-13, 68 s
+  py: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.2e-13, 75 s
+  pd: 1592 states, 5608 pairs, roundings N_V 10023, gamma_V 1.1e-12, gamma_W 3.3e-12, largest rounding part of tau 1.6e-13, 116 s
+  p2: 1047 states, 3089 pairs, roundings N_V 12303, gamma_V 1.4e-12, gamma_W 3.5e-12, largest rounding part of tau 1.6e-13, 129 s
+b 0.85: Z_3 1.013808765 +- 1.5e-08, rounding part 6.1e-12 column ['0.00801', '8.48e-05', '2.43e-05', '4.1e-07'], errors squared ['3.11e-10', '3.21e-10', '1.23e-09', '1.21e-09'], rounding part ['3.37e-25', '2.09e-27', '1.49e-27', '7.56e-29'] 129 s
+  c: 2093 states, 3285 pairs, roundings N_V 24665, gamma_V 2.8e-12, gamma_W 6.3e-12, largest rounding part of tau 6.4e-12, 67 s
+  px: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.3e-13, 73 s
+  py: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.3e-13, 78 s
+  pd: 1592 states, 5608 pairs, roundings N_V 10023, gamma_V 1.1e-12, gamma_W 3.3e-12, largest rounding part of tau 1.7e-13, 109 s
+  p2: 1047 states, 3089 pairs, roundings N_V 12303, gamma_V 1.4e-12, gamma_W 3.5e-12, largest rounding part of tau 1.6e-13, 122 s
+b 0.865: Z_3 1.014873332 +- 1.9e-08, rounding part 6.1e-12 column ['0.00887', '0.000101', '2.98e-05', '5.41e-07'], errors squared ['5.26e-10', '5.18e-10', '2.04e-09', '2.07e-09'], rounding part ['3.74e-25', '2.51e-27', '1.85e-27', '1.02e-28'] 122 s
+  c: 2093 states, 3285 pairs, roundings N_V 24665, gamma_V 2.8e-12, gamma_W 6.3e-12, largest rounding part of tau 6.4e-12, 62 s
+  px: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.4e-13, 67 s
+  py: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.4e-13, 71 s
+  pd: 1592 states, 5608 pairs, roundings N_V 10023, gamma_V 1.1e-12, gamma_W 3.3e-12, largest rounding part of tau 1.7e-13, 104 s
+  p2: 1047 states, 3089 pairs, roundings N_V 12303, gamma_V 1.4e-12, gamma_W 3.5e-12, largest rounding part of tau 1.7e-13, 116 s
+b 0.88: Z_3 1.016001869 +- 2.4e-08, rounding part 6.1e-12 column ['0.00982', '0.00012', '3.65e-05', '7.1e-07'], errors squared ['8.85e-10', '8.32e-10', '3.36e-09', '3.51e-09'], rounding part ['4.15e-25', '2.99e-27', '2.29e-27', '1.36e-28'] 116 s
+  c: 2093 states, 3285 pairs, roundings N_V 24665, gamma_V 2.8e-12, gamma_W 6.3e-12, largest rounding part of tau 6.4e-12, 66 s
+  px: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.4e-13, 76 s
+  py: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.4e-13, 85 s
+  pd: 1592 states, 5608 pairs, roundings N_V 10023, gamma_V 1.1e-12, gamma_W 3.3e-12, largest rounding part of tau 1.8e-13, 125 s
+  p2: 1047 states, 3089 pairs, roundings N_V 12303, gamma_V 1.4e-12, gamma_W 3.5e-12, largest rounding part of tau 1.7e-13, 140 s
+b 0.89: Z_3 1.016791197 +- 2.8e-08, rounding part 6.1e-12 column ['0.0105', '0.000134', '4.17e-05', '8.49e-07'], errors squared ['1.25e-09', '1.14e-09', '4.67e-09', '4.98e-09'], rounding part ['4.44e-25', '3.36e-27', '2.64e-27', '1.64e-28'] 140 s
+  c: 2093 states, 3285 pairs, roundings N_V 24665, gamma_V 2.8e-12, gamma_W 6.3e-12, largest rounding part of tau 6.5e-12, 72 s
+  px: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.5e-13, 78 s
+  py: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.5e-13, 86 s
+  pd: 1592 states, 5608 pairs, roundings N_V 10023, gamma_V 1.1e-12, gamma_W 3.3e-12, largest rounding part of tau 1.8e-13, 122 s
+  p2: 1047 states, 3089 pairs, roundings N_V 12303, gamma_V 1.4e-12, gamma_W 3.5e-12, largest rounding part of tau 1.8e-13, 134 s
+b 0.9: Z_3 1.017611130 +- 3.3e-08, rounding part 6.2e-12 column ['0.0112', '0.00015', '4.76e-05', '1.01e-06'], errors squared ['1.75e-09', '1.55e-09', '6.47e-09', '7.04e-09'], rounding part ['4.74e-25', '3.78e-27', '3.04e-27', '1.98e-28'] 134 s
+  c: 2093 states, 3285 pairs, roundings N_V 24665, gamma_V 2.8e-12, gamma_W 6.3e-12, largest rounding part of tau 6.5e-12, 68 s
+  px: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.5e-13, 76 s
+  py: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.5e-13, 82 s
+  pd: 1592 states, 5608 pairs, roundings N_V 10023, gamma_V 1.1e-12, gamma_W 3.3e-12, largest rounding part of tau 1.8e-13, 122 s
+  p2: 1047 states, 3089 pairs, roundings N_V 12303, gamma_V 1.4e-12, gamma_W 3.5e-12, largest rounding part of tau 1.8e-13, 134 s
+b 0.905: Z_3 1.018032855 +- 3.6e-08, rounding part 6.2e-12 column ['0.0116', '0.000158', '5.08e-05', '1.11e-06'], errors squared ['2.07e-09', '1.81e-09', '7.61e-09', '8.37e-09'], rounding part ['4.9e-25', '4e-27', '3.25e-27', '2.18e-28'] 134 s
+  c: 2093 states, 3285 pairs, roundings N_V 24665, gamma_V 2.8e-12, gamma_W 6.3e-12, largest rounding part of tau 6.5e-12, 82 s
+  px: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.6e-13, 89 s
+  py: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.6e-13, 97 s
+  pd: 1592 states, 5608 pairs, roundings N_V 10023, gamma_V 1.1e-12, gamma_W 3.3e-12, largest rounding part of tau 1.8e-13, 134 s
+  p2: 1047 states, 3089 pairs, roundings N_V 12303, gamma_V 1.4e-12, gamma_W 3.5e-12, largest rounding part of tau 1.8e-13, 146 s
+b 0.91: Z_3 1.018462573 +- 3.8e-08, rounding part 6.2e-12 column ['0.012', '0.000167', '5.42e-05', '1.21e-06'], errors squared ['2.45e-09', '2.12e-09', '8.94e-09', '9.93e-09'], rounding part ['5.07e-25', '4.24e-27', '3.49e-27', '2.39e-28'] 146 s
+  c: 2093 states, 3285 pairs, roundings N_V 24665, gamma_V 2.8e-12, gamma_W 6.3e-12, largest rounding part of tau 6.5e-12, 78 s
+  px: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.6e-13, 86 s
+  py: 776 states, 2268 pairs, roundings N_V 7761, gamma_V 8.7e-13, gamma_W 2.4e-12, largest rounding part of tau 5.6e-13, 93 s
+  pd: 1592 states, 5608 pairs, roundings N_V 10023, gamma_V 1.1e-12, gamma_W 3.3e-12, largest rounding part of tau 1.9e-13, 128 s
+  p2: 1047 states, 3089 pairs, roundings N_V 12303, gamma_V 1.4e-12, gamma_W 3.5e-12, largest rounding part of tau 1.8e-13, 141 s
+b 0.92: Z_3 1.019346453 +- 4.5e-08, rounding part 6.2e-12 column ['0.0128', '0.000187', '6.16e-05', '1.44e-06'], errors squared ['3.43e-09', '2.88e-09', '1.23e-08', '1.4e-08'], rounding part ['5.41e-25', '4.74e-27', '4e-27', '2.87e-28'] 141 s
+  c: 617 states, 3285 pairs, roundings N_V 14619, gamma_V 1.6e-12, gamma_W 4.1e-12, largest rounding part of tau 5.6e-12, 8 s
+b 1.7: Z_3 1.315696080 +- 3.4e-02, rounding part 4.6e-12 8 s
+  c: 617 states, 3285 pairs, roundings N_V 14619, gamma_V 1.6e-12, gamma_W 4.1e-12, largest rounding part of tau 5.8e-12, 7 s
+b 1.73: Z_3 1.344381970 +- 4.8e-02, rounding part 4.7e-12 7 s
+  c: 617 states, 3285 pairs, roundings N_V 14619, gamma_V 1.6e-12, gamma_W 4.1e-12, largest rounding part of tau 5.9e-12, 7 s
+b 1.76: Z_3 1.375344600 +- 6.9e-02, rounding part 4.8e-12 7 s
+  c: 617 states, 3285 pairs, roundings N_V 14619, gamma_V 1.6e-12, gamma_W 4.1e-12, largest rounding part of tau 6.3e-12, 7 s
+b 1.78: Z_3 1.397332466 +- 8.8e-02, rounding part 4.9e-12 7 s
+  c: 617 states, 3285 pairs, roundings N_V 14619, gamma_V 1.6e-12, gamma_W 4.1e-12, largest rounding part of tau 6.7e-12, 8 s
+b 1.8: Z_3 1.420457445 +- 1.1e-01, rounding part 5.0e-12 8 s
+  c: 617 states, 3285 pairs, roundings N_V 14619, gamma_V 1.6e-12, gamma_W 4.1e-12, largest rounding part of tau 7.0e-12, 11 s
+b 1.81: Z_3 1.432463233 +- 1.3e-01, rounding part 5.0e-12 11 s
+  c: 617 states, 3285 pairs, roundings N_V 14619, gamma_V 1.6e-12, gamma_W 4.1e-12, largest rounding part of tau 7.2e-12, 9 s
+b 1.82: Z_3 1.444773873 +- 1.4e-01, rounding part 5.1e-12 9 s
+  c: 617 states, 3285 pairs, roundings N_V 14619, gamma_V 1.6e-12, gamma_W 4.1e-12, largest rounding part of tau 7.7e-12, 8 s
+b 1.84: Z_3 1.470338628 +- 1.8e-01, rounding part 5.2e-12 8 s
 b 0.85: R1 = 0.000875307, 0.000816688, R2 = 0.00110694, largest rounding part of a trace 1.6e-11
 b 0.865: R1 = 0.00099888, 0.000927597, R2 = 0.00099312, largest rounding part of a trace 1.6e-11
 b 0.88: R1 = 0.00113656, 0.00105026, R2 = 0.00070385, largest rounding part of a trace 1.6e-11

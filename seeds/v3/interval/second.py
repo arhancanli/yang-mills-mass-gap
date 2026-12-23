@@ -42,7 +42,7 @@ class Run:
     """weights, closed table and constants at one coupling"""
     def __init__(s, bs, so, NM, EC, plant=0):
         b = mp.mpf(bs); s.lib = Lib(so, plant); gate(s.lib.L); s.EC = EC; r = [ratios(b, n) for n in range(16)]; r2 = [ratios(2*b, n)[0] for n in range(40)]; s.un, s.du, s.dd = (np.array([float(x[k]) for x in r]) for k in range(3)); s.u = u = s.un[1]; W = np.array([[[float((n+1)*(r[n][k] if k < 3 else r2[n])) for n in range(NM+1)] for k in range(4)]])
-        c0 = lambda x: 2*mp.besseli(1, x)/x; face = lambda x: sum((n+1)**2*mp.besseli(n+1, x)/mp.besseli(1, x) for n in range(NM+1, NM+30))*c0(x)*mp.exp(x); s.ncut = float((1-face(b))**-8-1)*AL; nc2 = float((1-face(2*b))**-4-1)*AL; s.pre = float((c0(2*b)/c0(b)**2)**4)*(1+nc2)*AL          # the cut weight W' satisfies W <= W'/(1-x)^n
+        c0 = lambda x: 2*mp.besseli(1, x)/x; face = lambda x: sum((n+1)**2*mp.besseli(n+1, x)/mp.besseli(1, x) for n in range(NM+1, NM+30))*c0(x)*mp.exp(x); s.ncut = float((1-face(b))**-8-1)*AL; nc2 = float((1-face(2*b))**-4-1)*AL; s.pre = float((c0(2*b)/c0(b)**2)**4)*(1+nc2)*(1+s.ncut)*AL          # the cut weight W' satisfies W <= W'/(1-x)^n
         s6 = lambda x: float(C2.top(sum((C2.tabsum(C2.TAB.t2, x, E, 1) for E in (6, 8, 10, 12)), C2.I(0))+C2.rest(x, 2, 14, 1)).b); s.S6 = s6(mp.iv.mpf(bs)); q = s6(mp.iv.mpf(bs)*mp.iv.mpf('1.2'))/(s.S6*(1-1e-6)); ef = max(10., 6+6.2*q, 8+2.7*q); fb = float(b); s.c1 = ef/fb+8*(1+u); s.c2 = s.c1**2+ef*(1/fb**2+1)+2
         s.D = s.lib.mk((0, 0, 0, 0), 2*EC); s.X = np.zeros((s.D.n, 8)); s.lib.L.xvec(s.D.h, NM, 1, ptr(W), ptr(s.X)); s.C = s.lib.mk((0, 0, 0, 0), EC); s.VC = s.lib.fuse(s.C, s.C, s.D, s.X, sym=True); s.Kc = s.K(s.C)
     def K(s, S): return np.prod(s.un[S.l], axis=1)

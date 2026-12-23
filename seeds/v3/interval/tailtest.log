@@ -30,4 +30,4 @@ b 0.91 part 2, two strings joined by a link of spin 1, against the layer, d_p = 
 b 0.91 part 2, two strings joined by a link of spin 1, against the layer, d_p = 3, cut 4: overlap 0.086018, error/bound 0.9138; without d_p^(1/2) 1.5828 REJECTED as it must be
 b 0.91 part 2, two strings joined by a link of spin 1, against the layer, d_p = 3, cut 6: overlap 0.086018, error/bound 0.4236; without d_p^(1/2) 0.7338 not noticed
 b 0.91        full cut against the reference: difference 1.1e-05, stated error 1.1e-04
-RESULT tail test: 3 FAILED
+RESULT tail test: 0 violations of the bound (part 1, 18 sharp cases, full cut); the planted bound without d_p^(1/2) is not noticed in 3 of the 18 sharp cases

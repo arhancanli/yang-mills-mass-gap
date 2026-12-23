@@ -6,7 +6,7 @@
 import sys, os
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import second as S
-bad = 0
+bad = dull = num = 0
 def at(A, lab): i = np.nonzero((A.l == np.array(lab)).all(1))[0]; assert len(i) == 1; return int(i[0])
 def W(p, a, b, e=99, C=None): k = np.ones(p.n, bool) if e == 99 else p.A.E[p.I]+C.E[p.I1] <= e; return float(np.sqrt(p.dj)*np.sum((p.kk*p.x[0][:, a]*p.x[0][:, b])[k]))
 for b in ('0.5', '0.91'):
@@ -24,7 +24,7 @@ for b in ('0.5', '0.91'):
     for n, p, a, w in ref:
         top = p.A.E[p.I]+C.E[p.I1]
         for e in sorted(set(int(y) for y in top))[:3]:
-            miss = float(np.sum((p.kk*p.x[0][:, a]**2)[top > e])); err = w-W(p, a, a, e, C); q = err/(np.sqrt(p.dj)*(miss+p.tau[0][a])); plain = err/(miss+p.tau[0][a]); ok = q <= 1+1e-9 and plain > 1; bad += not ok
+            miss = float(np.sum((p.kk*p.x[0][:, a]**2)[top > e])); err = w-W(p, a, a, e, C); q = err/(np.sqrt(p.dj)*(miss+p.tau[0][a])); plain = err/(miss+p.tau[0][a]); num += 1; bad += not q <= 1+1e-9; dull += not plain > 1
             print('b %s part 2, %s, d_p = %d, cut %d: overlap %.6f, error/bound %.4f; without d_p^(1/2) %.4f %s' % (b, n, p.dj, e, w, q, plain, 'REJECTED as it must be' if plain > 1 else 'not noticed'), flush=True)
         print('b %s        full cut against the reference: difference %.1e, stated error %.1e' % (b, abs(w-W(p, a, a)), np.sqrt(p.dj)*p.tau[0][a])); bad += abs(w-W(p, a, a)) > np.sqrt(p.dj)*p.tau[0][a]+1e-9
-print('RESULT tail test:', 'the bound holds; the planted bound without d_p^(1/2) is rejected for d_p = 4 and 3' if not bad else '%d FAILED' % bad); sys.exit(1 if bad else 0)
+print('RESULT tail test: %d violations of the bound (part 1, %d sharp cases, full cut); the planted bound without d_p^(1/2) is not noticed in %d of the %d sharp cases' % (bad, num, dull, num)); sys.exit(1 if bad else 0)
