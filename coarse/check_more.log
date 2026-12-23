@@ -1,0 +1,18 @@
+== F1 cutoff at fixed l/L, critical Ising, N=2L (N=16 in ex_RJ.log): fine part
+ N=4 l/L=1.00 M=2: P=0.8820 fine=0.0823 B=0.0948 U*L=0.531  bound from (FG) with kappa=2.83: 0.4157
+ N=8 l/L=0.50 M=2: P=0.8135 fine=0.0096 B=0.0101 U*L=0.446  bound from (FG) with kappa=2.83: 0.1640
+ N=8 l/L=1.00 M=4: P=0.8135 fine=0.0582 B=0.0618 U*L=0.446  bound from (FG) with kappa=2.83: 0.3427
+ N=10 l/L=1.00 M=5: P=0.8019 fine=0.0517 B=0.0546 U*L=0.421  bound from (FG) with kappa=2.83: 0.3221
+ N=12 l/L=0.50 M=3: P=0.7962 fine=0.0068 B=0.0072 U*L=0.408  bound from (FG) with kappa=2.83: 0.1496
+ N=12 l/L=1.00 M=6: P=0.7962 fine=0.0487 B=0.0513 U*L=0.408  bound from (FG) with kappa=2.83: 0.3113
+== F2 MUST FAIL: spatial antiferromagnet (order alternates from site to site, block sums of even blocks cannot see it), N=12, L=6
+ K=0.200 M=2: P=0.0036 Dc=0.0006 fine=0.0031 ; M=3: P=0.0036 Dc=0.0006 fine=0.0030 ; M=4: P=0.0036 Dc=0.0002 fine=0.0034 ; M=6: P=0.0036 Dc=0.0001 fine=0.0035
+ K=0.441 M=2: P=0.7962 Dc=0.1031 fine=0.6931 ; M=3: P=0.7962 Dc=0.5965 fine=0.1996 ; M=4: P=0.7962 Dc=0.0599 fine=0.7362 ; M=6: P=0.7962 Dc=0.0337 fine=0.7624
+ K=0.800 M=2: P=0.6932 Dc=0.0004 fine=0.6928 ; M=3: P=0.6932 Dc=0.6929 fine=0.0002 ; M=4: P=0.6932 Dc=0.0002 fine=0.6930 ; M=6: P=0.6932 Dc=0.0000 fine=0.6932
+== F3 Theorem D on random kernels k>=0 with entries >=0: (1+t)^.5 <= exp(H*/2)(1+(2S)^.5); planted: without S
+ violations 0 of 2000; planted (S term divided by 10) caught 623; largest share of the S term used 0.34
+== F4 free gluons (3 colours x photons of check_gauss, N=96, zero modes left out): fine part and the linear bound of Theorem B/FG
+ l/L=0.5000: 3P=5.847 3Dc=5.0869 fine=0.76009 ; (l/kappa)U with kappa=pi: 1.965, kappa=1: 6.172
+ l/L=0.2500: 3P=5.847 3Dc=5.7600 fine=0.08701 ; (l/kappa)U with kappa=pi: 0.982, kappa=1: 3.086
+ l/L=0.1250: 3P=5.847 3Dc=5.8371 fine=0.00987 ; (l/kappa)U with kappa=pi: 0.491, kappa=1: 1.543
+ l/L=0.0625: 3P=5.847 3Dc=5.8457 fine=0.00127 ; (l/kappa)U with kappa=pi: 0.246, kappa=1: 0.772

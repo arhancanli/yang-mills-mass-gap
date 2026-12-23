@@ -1,0 +1,44 @@
+== D1 rotor phi (coarse) with an oscillator q (fine): H = B(p-theta/2pi)^2 + w a+a + g w cos(m phi)(a+a+), B=1, w=4
+theta=1pi m=2 g=0: gap=0.0000 L=0.5: P=1.5380 Dc=1.2656 fine=0.2723 B=0.2908 ; L=1.0: P=0.9699 Dc=0.9332 fine=0.0366 B=0.0370 ; L=2.0: P=0.7298 Dc=0.7291 fine=0.0007 B=0.0007 ; L=4.0: P=0.6938 Dc=0.6938 fine=0.0000 B=0.0000
+theta=1pi m=2 g=0.3: gap=0.0000 L=0.5: P=1.5603 Dc=1.2770 fine=0.2833 B=0.3080 ; L=1.0: P=0.9959 Dc=0.9484 fine=0.0475 B=0.0503 ; L=2.0: P=0.7388 Dc=0.7345 fine=0.0043 B=0.0059 ; L=4.0: P=0.6942 Dc=0.6925 fine=0.0017 B=0.0033
+theta=1pi m=2 g=1.0: gap=0.0000 L=0.5: P=1.7177 Dc=1.3631 fine=0.3546 B=0.4248 ; L=1.0: P=1.2965 Dc=1.1726 fine=0.1239 B=0.1576 ; L=2.0: P=1.0081 Dc=0.9501 fine=0.0581 B=0.0781 ; L=4.0: P=0.7635 Dc=0.7376 fine=0.0260 B=0.0421
+theta=0pi m=2 g=0: gap=1.0000 L=0.5: P=1.5378 Dc=1.2654 fine=0.2723 B=0.2908 ; L=1.0: P=0.9415 Dc=0.9049 fine=0.0366 B=0.0370 ; L=2.0: P=0.4448 Dc=0.4442 fine=0.0007 B=0.0007 ; L=4.0: P=0.0713 Dc=0.0713 fine=0.0000 B=0.0000
+theta=0pi m=2 g=0.3: gap=0.9689 L=0.5: P=1.5601 Dc=1.2768 fine=0.2833 B=0.3079 ; L=1.0: P=0.9700 Dc=0.9225 fine=0.0475 B=0.0494 ; L=2.0: P=0.4692 Dc=0.4651 fine=0.0042 B=0.0043 ; L=4.0: P=0.0804 Dc=0.0799 fine=0.0005 B=0.0005
+theta=0pi m=2 g=1.0: gap=0.5612 L=0.5: P=1.7176 Dc=1.3630 fine=0.3546 B=0.4273 ; L=1.0: P=1.2904 Dc=1.1665 fine=0.1240 B=0.1573 ; L=2.0: P=0.9209 Dc=0.8626 fine=0.0583 B=0.0709 ; L=4.0: P=0.3784 Dc=0.3570 fine=0.0215 B=0.0231
+theta=1pi m=1 g=0: gap=0.0000 L=0.5: P=1.5380 Dc=1.2656 fine=0.2723 B=0.2908 ; L=1.0: P=0.9699 Dc=0.9332 fine=0.0366 B=0.0370 ; L=2.0: P=0.7298 Dc=0.7291 fine=0.0007 B=0.0007 ; L=4.0: P=0.6938 Dc=0.6938 fine=0.0000 B=0.0000
+theta=1pi m=1 g=0.3: gap=0.0000 L=0.5: P=1.5444 Dc=1.2681 fine=0.2763 B=0.2981 ; L=1.0: P=0.9796 Dc=0.9375 fine=0.0421 B=0.0452 ; L=2.0: P=0.7338 Dc=0.7296 fine=0.0041 B=0.0067 ; L=4.0: P=0.6940 Dc=0.6914 fine=0.0026 B=0.0052
+theta=1pi m=1 g=1.0: gap=0.0000 L=0.5: P=1.4175 Dc=1.1198 fine=0.2978 B=0.3452 ; L=1.0: P=0.8487 Dc=0.7917 fine=0.0570 B=0.0689 ; L=2.0: P=0.7012 Dc=0.6914 fine=0.0098 B=0.0175 ; L=4.0: P=0.6932 Dc=0.6852 fine=0.0080 B=0.0154
+== D2 two sites, H=-Lap/2+(x1-x2)^2+v(x1)+v(x2), coarse u=(x1+x2)/sqrt2, fine f: sup Var/<r,Hr> against 1/w_f = 0.5 (proved for convex v)
+lambda=0 mu=0.1 convex: gap=0.3162 sup=0.4939 OK  L=2 P=1.2184 Dc=1.1835 fine=0.03486 ; L=4 P=0.5809 Dc=0.5803 fine=0.00061
+lambda=0.1 mu=0.1 convex: gap=0.7652 sup=0.4667 OK  L=2 P=0.4330 Dc=0.4069 fine=0.02612 ; L=4 P=0.0919 Dc=0.0916 fine=0.00038
+lambda=1 mu=0 convex: gap=1.6338 sup=0.3876 OK  L=2 P=0.0860 Dc=0.0748 fine=0.01126 ; L=4 P=0.0030 Dc=0.0029 fine=0.00007
+lambda=10 mu=0 convex: gap=3.6582 sup=0.2401 OK  L=2 P=0.0018 Dc=0.0013 fine=0.00048 ; L=4 P=0.0000 Dc=0.0000 fine=0.00000
+lambda=1 mu=-2 double well: gap=1.1169 sup=0.4372 OK  L=2 P=0.2194 Dc=0.2001 fine=0.01937 ; L=4 P=0.0229 Dc=0.0227 fine=0.00023
+lambda=1 mu=-4 double well: gap=0.5273 sup=0.4771 OK  L=2 P=0.5424 Dc=0.5177 fine=0.02464 ; L=4 P=0.2158 Dc=0.2152 fine=0.00059
+lambda=1 mu=-8 double well: gap=0.0045 sup=0.2917 OK  L=2 P=0.7004 Dc=0.6984 fine=0.00207 ; L=4 P=0.6931 Dc=0.6931 fine=0.00001
+lambda=1 mu=-12 double well: gap=0.0000 sup=0.2096 OK  L=2 P=0.6936 Dc=0.6935 fine=0.00015 ; L=4 P=0.6931 Dc=0.6931 fine=0.00000
+== A6 chain over scales, photons (per colour, zero mode left out): Dc at l = 2L, L, L/2, L/4, L/8 (N=2L sites)
+N=16 P=2.1743 l=2L: Dc=0 ; l=2L/2: Dc=0.6658 fine=1.5084 ; l=2L/4: Dc=1.8210 fine=0.3533 ; l=2L/8: Dc=2.1238 fine=0.0505
+N=32 P=1.9960 l=2L: Dc=0 ; l=2L/2: Dc=0.6425 fine=1.3535 ; l=2L/4: Dc=1.7233 fine=0.2727 ; l=2L/8: Dc=1.9627 fine=0.0332 ; l=2L/16: Dc=1.9921 fine=0.0039
+N=48 P=1.9664 l=2L: Dc=0 ; l=2L/2: Dc=0.6383 fine=1.3281 ; l=2L/4: Dc=1.7060 fine=0.2604 ; l=2L/8: Dc=1.9358 fine=0.0306 ; l=2L/16: Dc=1.9627 fine=0.0036
+== E accuracy. 2D Ising ring N=12, L=6: K with P = 0.058; blocks of 3 and 2
+K0=0.28747 P=0.05800
+  bulk term 'K (all bonds)': dP/d(eps per site, sup norm)=0.804 ; sup-norm theorem allows 2|B2|=288 ; tolerance for a change 0.029: 0.0361 against 0.000101
+  bulk term 'second neighbours in the slice': dP/d(eps per site, sup norm)=0.591 ; sup-norm theorem allows 2|B2|=288 ; tolerance for a change 0.029: 0.0490 against 0.000101
+  bulk term 'four spins in a row': dP/d(eps per site, sup norm)=0.374 ; sup-norm theorem allows 2|B2|=288 ; tolerance for a change 0.029: 0.0776 against 0.000101
+  M=3: 256 coarse states, Dc=0.05351 fine=0.00449 H*=0.000289 ; Theorem D: (1+t)^.5=1.000150 <= 1.003709
+    eta=0.01: one-slice error, sum over block pairs, rms 0.036: dDc=+0.00004 dH*=+0.000001 | random cross error rms 0.01: dDc=+0.00080 dH*=+0.000025 | worst cross sign: dDc=+0.01990 dH*=+0.000003
+    eta=0.1: one-slice error, sum over block pairs, rms 0.292: dDc=+0.00482 dH*=+0.000074 | random cross error rms 0.1: dDc=-0.00071 dH*=+0.002492 | worst cross sign: dDc=+0.19894 dH*=+0.000081
+    eta=0.5: one-slice error, sum over block pairs, rms 1.367: dDc=-0.00068 dH*=+0.000055 | random cross error rms 0.5: dDc=-0.00924 dH*=+0.060942 | worst cross sign: dDc=+0.99180 dH*=+0.002166
+    eta=1.0: one-slice error, sum over block pairs, rms 1.889: dDc=-0.01273 dH*=-0.000122 | random cross error rms 1.0: dDc=-0.14193 dH*=+0.248528 | worst cross sign: dDc=+1.96984 dH*=+0.014206
+  M=2: 729 coarse states, Dc=0.05647 fine=0.00153 H*=0.000297 ; Theorem D: (1+t)^.5=1.000150 <= 1.002016
+    eta=0.01: one-slice error, sum over block pairs, rms 0.036: dDc=+0.00053 dH*=+0.000007 | random cross error rms 0.01: dDc=-0.00056 dH*=+0.000025 | worst cross sign: dDc=+0.01996 dH*=+0.000002
+    eta=0.1: one-slice error, sum over block pairs, rms 0.299: dDc=+0.00213 dH*=+0.000033 | random cross error rms 0.1: dDc=+0.00586 dH*=+0.002513 | worst cross sign: dDc=+0.19953 dH*=+0.000039
+    eta=0.5: one-slice error, sum over block pairs, rms 1.585: dDc=-0.02612 dH*=-0.000216 | random cross error rms 0.5: dDc=-0.06518 dH*=+0.062363 | worst cross sign: dDc=+0.99639 dH*=+0.000980
+    eta=1.0: one-slice error, sum over block pairs, rms 4.039: dDc=+0.04656 dH*=+0.001369 | random cross error rms 1.0: dDc=+0.11326 dH*=+0.250168 | worst cross sign: dDc=+1.98664 dH*=+0.006392
+== E2 free fields: 4D action error. w^2 -> p^2 + eta p^4 (l = 1 block unit), scalar without zero mode, box of side T: change of P against eta
+  T=2: P=2.7928 dP/deta=-18.6300 ; sup-type count 2|B2|=512
+  T=4: P=1.6329 dP/deta=-7.7415 ; sup-type count 2|B2|=8192
+  T=8: P=1.0871 dP/deta=-0.9901 ; sup-type count 2|B2|=131072
+  T=16: P=0.9980 dP/deta=-0.1999 ; sup-type count 2|B2|=2097152
+time 12s

@@ -1,0 +1,12 @@
+critical N=8 K=0.4407 l=4 L=4 (l/L=1.00): P=0.81354 Dc=0.75532 fine=0.05822 [Kaufman P=0.81354] 0s
+critical N=8 K=0.4407 l=2 L=4 (l/L=0.50): P=0.81354 Dc=0.80397 fine=0.00957 [Kaufman P=0.81354] 0s
+critical N=12 K=0.4407 l=6 L=6 (l/L=1.00): P=0.79615 Dc=0.74747 fine=0.04868 [Kaufman P=0.79615] 0s
+critical N=12 K=0.4407 l=3 L=6 (l/L=0.50): P=0.79615 Dc=0.78933 fine=0.00682 [Kaufman P=0.79615] 0s
+ANTIFERRO N=12 K=0.4407 l=2 L=6 (l/L=0.33): P=0.79615 Dc=0.10306 fine=0.69309 0s
+ANTIFERRO N=12 K=0.8000 l=2 L=6 (l/L=0.33): P=0.69315 Dc=0.00039 fine=0.69276 0s
+ordered N=12 K=0.5500 l=6 L=6 (l/L=1.00): P=0.70240 Dc=0.69913 fine=0.00327 [Kaufman P=0.70240] 0s
+critical N=16 K=0.4407 l=2 L=8 (l/L=0.25): P=0.79096 Dc=0.79029 fine=0.00067 [Kaufman P=0.79096] 21s
+critical N=16 K=0.4407 l=4 L=8 (l/L=0.50): P=0.79096 Dc=0.78466 fine=0.00631 [Kaufman P=0.79096] 43s
+$PY -I ref_ising.py a  23.98s user 2.64s system 40% cpu 1:05.28 total
+critical N=16 K=0.4407 l=8 L=8 (l/L=1.00): P=0.79096 Dc=0.74470 fine=0.04627 [Kaufman P=0.79096] 77s
+$PY -I ref_ising.py b  28.81s user 3.64s system 42% cpu 1:16.93 total

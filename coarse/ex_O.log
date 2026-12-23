@@ -1,0 +1,6 @@
+O(3), 12 vertices of the icosahedron: chain of 4 sites, block picture = nearest element to the block sum, 200 levels
+ beta=0.50 gap=1.481 M=2 L=2(l/L=1.00) P=0.6466 Dc=0.3105 fine=0.3361 B=0.3424 ; L=4(l/L=0.50) P=0.0239 Dc=0.0140 fine=0.0099 B=0.0099 ; L=8(l/L=0.25) P=0.0000 Dc=0.0000 fine=0.0000 B=0.0000 | d_1=0.262 min l*E_n/delta_n=4.28 [tail e^-EL 1e-05, t=3s]
+ beta=1.00 gap=0.599 M=2 L=2(l/L=1.00) P=2.0323 Dc=1.2987 fine=0.7336 B=0.7775 ; L=4(l/L=0.50) P=0.5231 Dc=0.4188 fine=0.1043 B=0.1078 ; L=8(l/L=0.25) P=0.0492 Dc=0.0412 fine=0.0080 B=0.0080 | d_1=0.162 min l*E_n/delta_n=3.70 [tail e^-EL 4e-04, t=5s]
+ beta=1.50 gap=0.254 M=2 L=2(l/L=1.00) P=2.8638 Dc=2.1016 fine=0.7622 B=0.8315 ; L=4(l/L=0.50) P=1.5029 Dc=1.3222 fine=0.1806 B=0.1946 ; L=8(l/L=0.25) P=0.6428 Dc=0.5857 fine=0.0571 B=0.0589 | d_1=0.091 min l*E_n/delta_n=3.73 [tail e^-EL 2e-03, t=8s]
+ beta=2.00 gap=0.102 M=2 L=2(l/L=1.00) P=3.0101 Dc=2.5169 fine=0.4932 B=0.5540 ; L=4(l/L=0.50) P=2.3271 Dc=2.2061 fine=0.1210 B=0.1515 ; L=8(l/L=0.25) P=1.8326 Dc=1.7500 fine=0.0827 B=0.0972 | d_1=0.042 min l*E_n/delta_n=4.10 [tail e^-EL 3e-03, t=11s]
+ beta=3.00 gap=0.006 M=2 L=2(l/L=1.00) P=2.5545 Dc=2.4934 fine=0.0612 B=0.0699 ; L=4(l/L=0.50) P=2.4847 Dc=2.4752 fine=0.0095 B=0.0144 ; L=8(l/L=0.25) P=2.4833 Dc=2.4740 fine=0.0094 B=0.0141 | d_1=0.004 min l*E_n/delta_n=3.05 [tail e^-EL 1e-03, t=13s]

@@ -1,0 +1,52 @@
+=== A1 scalar, block averages, slice (2L)^3 : l/L, M=l/a, P(p!=0), Dc, fine, proved bound, fine/(l/L)^3
+1/2 M= 2 P=1.63293 Dc=1.12933 fine=0.503597 bound=1.03905 coef=4.0288
+1/2 M= 3 P=1.20322 Dc=0.94704 fine=0.256179 bound=0.47154 coef=2.0494
+1/2 M= 4 P=1.08713 Dc=0.89378 fine=0.193347 bound=0.33208 coef=1.5468
+1/2 M= 6 P=1.01948 Dc=0.85845 fine=0.161029 bound=0.27008 coef=1.2882
+1/2 M= 8 P=0.99799 Dc=0.84656 fine=0.151430 bound=0.25352 coef=1.2114
+1/2 M=12 P=0.98318 Dc=0.83821 fine=0.144971 bound=0.24279 coef=1.1598
+1/4 M= 2 P=1.08713 Dc=1.05788 fine=0.029247 bound=0.05110 coef=1.8718
+1/4 M= 3 P=1.01948 Dc=0.99745 fine=0.022026 bound=0.04141 coef=1.4097
+1/4 M= 4 P=0.99799 Dc=0.97816 fine=0.019831 bound=0.03909 coef=1.2692
+1/4 M= 6 P=0.98318 Dc=0.96489 fine=0.018290 bound=0.03762 coef=1.1706
+1/4 M= 8 P=0.97810 Dc=0.96034 fine=0.017754 bound=0.03713 coef=1.1362
+1/4 M=12 P=0.97450 Dc=0.95712 fine=0.017371 bound=0.03679 coef=1.1118
+1/8 M= 2 P=0.99799 Dc=0.99561 fine=0.002382 bound=0.00457 coef=1.2194
+1/8 M= 3 P=0.98318 Dc=0.98097 fine=0.002211 bound=0.00478 coef=1.1319
+1/8 M= 4 P=0.97810 Dc=0.97600 fine=0.002101 bound=0.00484 coef=1.0759
+1/8 M= 6 P=0.97450 Dc=0.97249 fine=0.002007 bound=0.00487 coef=1.0275
+1/8 M= 8 P=0.97324 Dc=0.97127 fine=0.001971 bound=0.00488 coef=1.0090
+=== A2 photons (2 polarisations), gauge covariant averages of A over cube x segment
+1/2 M= 2 P=3.26586 Dc=2.29786 fine=0.967999 share=0.29640 coef=7.7440
+1/2 M= 3 P=2.40644 Dc=1.93015 fine=0.476286 share=0.19792 coef=3.8103
+1/2 M= 4 P=2.17425 Dc=1.82099 fine=0.353265 share=0.16248 coef=2.8261
+1/2 M= 6 P=2.03896 Dc=1.74800 fine=0.290953 share=0.14270 coef=2.3276
+1/2 M= 8 P=1.99598 Dc=1.72333 fine=0.272655 share=0.13660 coef=2.1812
+1/2 M=12 P=1.96637 Dc=1.70596 fine=0.260411 share=0.13243 coef=2.0833
+1/4 M= 2 P=2.17425 Dc=2.12379 fine=0.050464 share=0.02321 coef=3.2297
+1/4 M= 3 P=2.03896 Dc=2.00183 fine=0.037125 share=0.01821 coef=2.3760
+1/4 M= 4 P=1.99598 Dc=1.96273 fine=0.033250 share=0.01666 coef=2.1280
+1/4 M= 6 P=1.96637 Dc=1.93579 fine=0.030577 share=0.01555 coef=1.9569
+1/4 M= 8 P=1.95620 Dc=1.92654 fine=0.029656 share=0.01516 coef=1.8980
+1/4 M=12 P=1.94899 Dc=1.91999 fine=0.029002 share=0.01488 coef=1.8561
+1/8 M= 2 P=1.99598 Dc=1.99206 fine=0.003918 share=0.00196 coef=2.0061
+1/8 M= 3 P=1.96637 Dc=1.96274 fine=0.003628 share=0.00185 coef=1.8576
+1/8 M= 4 P=1.95620 Dc=1.95275 fine=0.003446 share=0.00176 coef=1.7645
+1/8 M= 6 P=1.94899 Dc=1.94570 fine=0.003290 share=0.00169 coef=1.6846
+1/8 M= 8 P=1.94648 Dc=1.94325 fine=0.003231 share=0.00166 coef=1.6542
+=== A3 larger slices at fixed L: l/L=1/4, M=4, L=16, slice 2L,4L,(8L): fine per (2L)^3
+1 scalar 0.019831  photon 0.033250
+2 scalar 0.019936  photon 0.032892
+4 scalar 0.019937  photon 0.032870
+=== A4 PLANTED BAD MAPS: point values (scalar), straight single lines (photon): fine part, l/L=1/4 (q!=0 only)
+M= 2 scalar point: P=1.0871 fine=0.53177 (0.49)   photon line: P=2.1742 fine=0.72483 (0.33)
+M= 4 scalar point: P=0.9980 fine=0.81427 (0.82)   photon line: P=1.9960 fine=1.17378 (0.59)
+M= 8 scalar point: P=0.9781 fine=0.92807 (0.95)   photon line: P=1.9562 fine=1.50727 (0.77)
+M=12 scalar point: P=0.9745 fine=0.95189 (0.98)   photon line: P=1.9490 fine=1.63949 (0.84)
+=== A5 kappa = l * lowest eigenvalue of |p| compressed to the fine space (continuous time), minimum over q
+4 2 scalar kappa=2.8284 (proved >= 2.8284)  photon kappa=2.8284
+4 3 scalar kappa=3.0000 (proved >= 3.0000)  photon kappa=3.0000
+4 4 scalar kappa=3.0615 (proved >= 3.0615)  photon kappa=3.0615
+8 2 scalar kappa=2.8284 (proved >= 2.8284)  photon kappa=2.8284
+8 3 scalar kappa=3.0000 (proved >= 3.0000)  photon kappa=3.0000
+python3 -I check_gauss.py  0.63s user 0.06s system 45% cpu 1.532 total

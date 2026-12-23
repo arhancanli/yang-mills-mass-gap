@@ -1,0 +1,32 @@
+== 1 free fields: l/L, M, P, Dc, fine, fine/(l/L)^3
+scalar 1/2 M= 4 P=1.08713 Dc=0.89378 fine=0.193347 coef=1.5468
+scalar 1/2 M=12 P=0.98318 Dc=0.83821 fine=0.144971 coef=1.1598
+scalar 1/4 M= 4 P=0.99799 Dc=0.97816 fine=0.019831 coef=1.2692
+scalar 1/4 M= 8 P=0.97810 Dc=0.96034 fine=0.017754 coef=1.1362
+scalar 1/4 M=12 P=0.97450 Dc=0.95712 fine=0.017371 coef=1.1118
+scalar 1/8 M= 4 P=0.97810 Dc=0.97600 fine=0.002101 coef=1.0759
+scalar 1/8 M= 8 P=0.97324 Dc=0.97127 fine=0.001971 coef=1.0090
+photon 1/2 M= 4 P=2.17425 Dc=1.82099 fine=0.353265 coef=2.8261
+photon 1/2 M=12 P=1.96637 Dc=1.70596 fine=0.260411 coef=2.0833
+photon 1/4 M= 4 P=1.99598 Dc=1.96273 fine=0.033250 coef=2.1280
+photon 1/4 M= 8 P=1.95620 Dc=1.92654 fine=0.029656 coef=1.8980
+photon 1/4 M=12 P=1.94899 Dc=1.91999 fine=0.029002 coef=1.8561
+photon 1/8 M= 4 P=1.95620 Dc=1.95275 fine=0.003446 coef=1.7645
+photon 1/8 M= 8 P=1.94648 Dc=1.94325 fine=0.003231 coef=1.6542
+photon slice 4L, 1/4 M=4: fine per (2L)^3 = 0.032892
+photon, straight single lines 1/4 M=4: fine=1.17378 share=0.59
+photon, straight single lines 1/4 M=12: fine=1.63949 share=0.84
+== 2 proof of C(b): largest eigenvalue of (1-B)^T(1-B) against -Delta on transverse fields, times lambda_M  (<=1 proves kappa=kappa_M)
+M=2 lambda_M*max = 1.000000   (author's constant M^2 would allow 8.000); transverse image of B: 2.2e-16
+M=3 lambda_M*max = 1.000000   (author's constant M^2 would allow 9.000); transverse image of B: 7.7e-17
+M=4 lambda_M*max = 1.000000   (author's constant M^2 would allow 9.373); transverse image of B: 4.2e-17
+== 3 (FG) in DISCRETE isotropic time, free massless scalar d=3: best kappa, and the bound kappa_M/(1+0.236 kappa_M/M)
+sup(1/w-1/sinh w) = 0.2353
+M=2 kappa_discrete(min over 8 q)=2.6339 bound=2.1222 kappa_M=2.8284
+M=3 kappa_discrete(min over 8 q)=2.8873 bound=2.4285 kappa_M=3.0000
+M=4 kappa_discrete(min over 8 q)=2.9913 bound=2.5942 kappa_M=3.0615
+M=6 kappa_discrete(min over 8 q)=3.0722 bound=2.7686 kappa_M=3.1058
+== 4 free gluons L*U = 12.301; log(1+t(L/2;2L)) = 36.90; (l/kappa)U at 1/4, kappa=pi: 0.979
+  P-Dc<=e=0.029: m>=272 with U itself, m>=1632 with the bound 2/L log(1+t); block links 3(2m)^3 = 4.8e+08, 1.0e+11
+  P-Dc<=e=0.01: m>=785 with U itself, m>=4710 with the bound 2/L log(1+t); block links 3(2m)^3 = 1.2e+10, 2.5e+12
+$PY -I ref_free.py  1.38s user 0.18s system 41% cpu 3.769 total

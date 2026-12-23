@@ -1,0 +1,5 @@
+R random kernels (half of them with signs): 400 violations {'A': 0, 'B': 0, 'chain': 0} | planted wrong statements caught (B/2, Dc<=P/2, fine=0): {'w1': np.int64(301), 'w2': np.int64(30), 'w3': np.int64(304)}
+J Ising ring N=16=2L, 120 levels, blocks 2,4,8 nested (chain rule)
+ K=0.3500 gapL=3.118 P=0.1402 M=8(l/L=1.00): Dc=0.1091 fine=0.0311 B=0.0313 d1=0.000 d2=0.462 ; M=4(l/L=0.50): Dc=0.1341 fine=0.0061 B=0.0061 d1=0.000 d2=0.065 ; M=2(l/L=0.25): Dc=0.1395 fine=0.0007 B=0.0007 d1=0.000 d2=0.007 [tail 2e-09, 10s]
+ K=0.4407 gapL=0.393 P=0.7910 M=8(l/L=1.00): Dc=0.7447 fine=0.0463 B=0.0486 d1=0.000 d2=0.030 ; M=4(l/L=0.50): Dc=0.7847 fine=0.0063 B=0.0067 d1=0.000 d2=0.009 ; M=2(l/L=0.25): Dc=0.7903 fine=0.0007 B=0.0007 d1=0.000 d2=0.001 [tail 3e-08, 18s]
+ K=0.5000 gapL=0.022 P=0.7147 M=8(l/L=1.00): Dc=0.7075 fine=0.0072 B=0.0079 d1=0.000 d2=0.069 ; M=4(l/L=0.50): Dc=0.7136 fine=0.0011 B=0.0013 d1=0.000 d2=0.021 ; M=2(l/L=0.25): Dc=0.7146 fine=0.0001 B=0.0001 d1=0.000 d2=0.003 [tail 1e-08, 24s]

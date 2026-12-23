@@ -1,0 +1,37 @@
+A. slab variables on random transfer matrices: P<=Dc+F, Tr M(u)^2<=|M(u)|_2^2, 0<=Dc<=2log(1+t(L-2h))-log(1+t(2L))
+   400 cases, violations 0; planted 'F>=0 for slabs' fails in 69, 'Dc<=P for slabs' fails in 69
+   [0.0 s]
+B. free scalar 3+1, ONE slice pinned (block averages of side l, J-fold smoothing). F^slice
+   J=1 R0/l=2,4,8,16,32: 2.562e-01 2.203e-02 2.211e-03 2.598e-04 3.196e-05  local exponents 3.54 3.32 3.09 3.02  expected 3
+   J=2 R0/l=2,4,8,16,32: 1.648e-01 3.003e-03 4.006e-05 1.004e-06 2.982e-08  local exponents 5.78 6.23 5.32 5.07  expected 5
+   J=3 R0/l=2,4,8,16,32: 1.527e-01 1.283e-03 1.911e-06 8.215e-09 5.673e-11  local exponents 6.89 9.39 7.86 7.18  expected 7
+   cutoff: J=1, R0/l=4, l/a=2,3,5,9: 2.9247e-02 2.2026e-02 1.8831e-02 1.7609e-02
+   cutoff: J=2, R0/l=4, l/a=2,3,5,9: 7.6450e-03 3.0032e-03 1.8207e-03 1.5047e-03
+   J=1, l/a=3, sharp slices at times [0, 1] pinned, R0/l=4,8,16,32: 1.01e-02 6.37e-04 6.19e-05 7.58e-06  exponents 3.99 3.36 3.03
+   J=1, l/a=3, sharp slices at times [0, 3] pinned, R0/l=4,8,16,32: 3.95e-03 7.32e-05 3.95e-06 2.56e-07  exponents 5.75 4.21 3.95
+   J=1, l/a=3, sharp slices at times [0, 3, 6] pinned, R0/l=4,8,16,32: 1.75e-03 4.36e-06 5.77e-08 -9.99e-08  exponents 8.65 6.24 -0.79
+   leading coefficient for J=1, continuum: 2 zeta(3)/(2 pi)^3 sum (pi|n|)^3/sinh(pi|n|) = 0.937; found (R0/l)^3 F = 1.047 (l/a=3), 0.976 (l/a=7, R0/l=16)
+   box number of the unpinned field (zero mode left out) R0/l=8: 0.983
+   [9.2 s]
+C. free scalar 3+1, SLAB of n layers of 4D block averages (J=1) pinned: 2logZ_L(u)-logZ_2L(u,u); sign may alternate
+   R0/l=8, l/a=3, n=(1, 2, 3, 4, 5, 6): -2.17e-01 7.84e-02 -3.11e-02 1.34e-02 -6.39e-03 3.45e-03
+   R0/l=8, l/a=5, n=(1, 2, 3, 4): -2.37e-01 9.65e-02 -4.38e-02 2.17e-02
+   R0/l=16, l/a=2, n=(1, 2, 3, 4, 6, 8): -8.37e-02 1.80e-02 -4.04e-03 9.22e-04 5.10e-05 2.77e-06
+   [33.5 s]
+D. cubic coupling, order lambda^2, in D=ds+1: 18 sum A^2 B in units lambda^2 R0^(6-D) [expected (l/R0)^3] and 18 sum A B^2 in units lambda^2 l^(6-D) [expected (l/R0)^1]
+   1+1, l/a=4, R0/l=(4, 8, 16): one slice, A^2B 2.68e-05 2.99e-06 3.63e-07 exponents 3.16 3.04;  AB^2 9.06e-05 4.65e-05 2.36e-05 exponents 0.96 0.98
+   1+1, l/a=8, R0/l=(4, 8, 16): one slice, A^2B 2.49e-05 2.83e-06 3.45e-07 exponents 3.14 3.03;  AB^2 1.03e-04 5.28e-05 2.68e-05 exponents 0.96 0.98
+   2+1, l/a=2, R0/l=(4, 8): one slice, A^2B 1.60e-04 1.61e-05 exponents 3.31;  AB^2 1.39e-04 6.09e-05 exponents 1.19
+   2+1, l/a=3, R0/l=(4, 6): one slice, A^2B 1.43e-04 3.79e-05 exponents 3.28;  AB^2 1.51e-04 9.43e-05 exponents 1.16
+   1+1, l/a=4, R0/l=8, slab of n=1,2,3,4 block layers: A^2B -1.9e-03 3.1e-04 -5.2e-05 8.2e-06;  AB^2 3.9e-01 1.7e-02 5.5e-04 9.0e-05
+   [36.6 s]
+E. gas on a ring: short labels, flags; Xi(glued) = Xi(V')Xi(V'') if no flag cluster crosses the slab
+   with a flag-free membrane: 77 cases, largest defect 8.9e-16;  planted, no membrane: 7 cases, largest defect 7.1e-03
+   [46.0 s]
+F. one slice: delta_n <= q(s) e^(s E_n), q(s) = |Q T^s Q| in the vacuum law; P-Dc <= -2 log(1 - q t(L-s)/(1+t(L)))
+   773 pairs with bound > 1e-8: median (P-Dc)/bound 0.60, max 0.9998; 27 pairs below 1e-8 (rounding), largest excess 2.2e-16
+   400 cases, s=1,2: violations 0; planted 'delta_n <= q(s)' fails in 800 of 800
+   [46.1 s]
+G. centre twist: block link = projected average of transports root->x->x+M e->root over the block, SU(2), 2D slice 9x9, M=3
+   winding line of block links changes sign (defect 0.0e+00), block plaquette does not change (defect 0.0e+00): block links see the flux sectors, contractible loops do not
+   [46.4 s]

@@ -1,0 +1,22 @@
+== 1 two coarse states, k = [[1,.02],[.02,.1]]: one-slice error a = (0, c)
+ c=0.000: H*(rho')=0.0099  bound of Theorem E=0.0099
+ c=1.000: H*(rho')=0.0703  bound of Theorem E=0.0704
+ c=2.303: H*(rho')=0.5745  bound of Theorem E=0.6795
+ c=4.605: H*(rho')=0.0099  bound of Theorem E=3.7946
+== 2 Ising ring N=12, L=6, K=0.28747: P=0.05800, blocks of 3, Dc=0.05351, H*=0.000289
+   one-slice error a(u) = c x (sum over neighbouring blocks u_b u_b'), one sign; rms of a(u)+a(v) in the exact product law | uniform over pictures
+   c=0.00: rms 0.00 | 0.00, per block 0: H*=0.0003  Dc=0.0535
+   c=0.05: rms 0.67 | 0.71, per block 0.05: H*=0.0007  Dc=0.0704
+   c=0.10: rms 1.34 | 1.41, per block 0.1: H*=0.0020  Dc=0.0972
+   c=0.20: rms 2.69 | 2.83, per block 0.2: H*=0.0054  Dc=0.1389
+   c=0.40: rms 5.37 | 5.66, per block 0.4: H*=0.0068  Dc=0.1520
+   c=0.80: rms 10.74 | 11.31, per block 0.8: H*=0.0069  Dc=0.1529
+== 3 old demand: P(K) and change per site eps (nearest neighbours: 2 bonds per site, eps = 2 dK)
+   dP/dK=1.588, per eps 0.794; 0.029/that = 0.0365; 0.029/(2 x 144) = 0.000101; ratio 363
+   K0+0.009: P=0.0739 (eps=0.018)
+   K0+0.014: P=0.0844 (eps=0.028)
+   K0+0.018: P=0.0936 (eps=0.036)
+   TWO_ENDS Theorem 3 form (Theorem 2 + second order) for a short term, P up to 0.087: factor 0.211, eps <= 7.59e-04; ratio to 0.036: 48, to 0.078: 102
+== 4 random: Theorem A (two channels in a chain), B, E
+   violations (Dc1>=0, chain, Dc2<=P, B, E): [np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)] largest (P-Dc)/bound B: 1.0
+$PY -I ref_err.py  19.06s user 2.01s system 40% cpu 51.651 total
