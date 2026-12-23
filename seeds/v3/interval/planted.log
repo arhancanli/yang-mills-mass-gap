@@ -1,0 +1,21 @@
+wrong sign of the 6j symbol {1/2 1/2 1; 1/2 1/2 1}, first program:
+   REJECTED: table not symmetric within the proved error, piece 0, excess 9.17e-01
+the same sign, second program:
+   REJECTED: recoupling matrix not orthogonal in the second program, 8.7e-01
+one state (vertical spin 1) dropped, first program, read by the final program A:
+   states with E = 4, 6, 8, 10: 54 368 6423 74552 (right: 54 368 6423 74712)
+   REJECTED: data refused: assertion of cert3.py, line 18
+one state dropped, second program, read by the final program B:
+   states with E = 4, 6, 8, 10: 54 368 6423 74488 (right: 54 368 6423 74712)
+   REJECTED: data refused: number of states
+one cell left out, A:
+   REJECTED: cells: gap at b = 0.880000
+one cell left out, B:
+   REJECTED: cells: gap at b = 0.880000
+b up to 0.92 with the same threshold, A:
+   REJECTED: cell [18201, 18202]/20000: P <= 0.0446115 is not below 0.0445
+b up to 0.92, B:
+   REJECTED: cell [9101, 9102]/10000: P <= [0.0446939, 0.0446939] is not below 0.0445
+factor d_p missing in the squared tail bound of the first program, seen by the comparison with the second:
+   RESULT compare b = 0.9 with planted error: REJECTED, 8 disagree
+RESULT planted: all 9 wrong inputs rejected

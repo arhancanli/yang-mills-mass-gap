@@ -1,0 +1,200 @@
+b = 0.85: first program against second program
+  Z_3, 8 twists                                                   8 numbers, largest difference 3.3e-15, outside 0
+  first derivative                                                8 numbers, largest difference 7.2e-16, outside 0
+  second derivative                                               8 numbers, largest difference 2.7e-15, outside 0
+  column E = 4, three sums, 8 twists                             24 numbers, largest difference 1.2e-09, outside 0
+  column E = 6, three sums, 8 twists                             24 numbers, largest difference 1.9e-11, outside 0
+  column E = 8, three sums, 8 twists                             24 numbers, largest difference 5.4e-12, outside 0
+  column E = 10, three sums, 8 twists                            24 numbers, largest difference 1.2e-13, outside 0
+  column, other vertical axis (tests the truncation)             32 numbers, largest difference/stated error 0.022
+  stated squared tail bounds (value), second/first by pattern: c 1.000 px 0.950 py 0.950 pd 0.983 p2 0.979
+  stated squared tail bounds (derivative), second/first by pattern: c 1.000 px 0.954 py 0.954 pd 0.984 p2 0.980
+  blocks, 7 sectors, 8 twists                                   208 numbers, largest difference 7.6e-12, outside 0
+    numbers of pairs differ in 0 blocks; stated errors second/first 0.875 to 1.000
+  blocks, other vertical axis                                   208 numbers, largest difference/stated error 0.012
+  single strings, 4 x 4 matrices (sorted sizes)                 128 numbers, largest difference 2.6e-15, outside 0
+  diagonal elements, sums over classes                           64 numbers, largest difference 9.9e-14, outside 0
+  old double precision sums against first program: Z_3 0.0e+00; diagonal 1.4e-14; column 1.0e-09, blocks 1.0e-09 (relative, 1e-9 is the rounding up)
+RESULT compare b = 0.85: the second program confirms every enclosure
+b = 0.865: first program against second program
+  Z_3, 8 twists                                                   8 numbers, largest difference 2.9e-15, outside 0
+  first derivative                                                8 numbers, largest difference 5.7e-16, outside 0
+  second derivative                                               8 numbers, largest difference 2.7e-15, outside 0
+  column E = 4, three sums, 8 twists                             24 numbers, largest difference 1.4e-09, outside 0
+  column E = 6, three sums, 8 twists                             24 numbers, largest difference 2.3e-11, outside 0
+  column E = 8, three sums, 8 twists                             24 numbers, largest difference 6.7e-12, outside 0
+  column E = 10, three sums, 8 twists                            24 numbers, largest difference 1.7e-13, outside 0
+  column, other vertical axis (tests the truncation)             32 numbers, largest difference/stated error 0.022
+  stated squared tail bounds (value), second/first by pattern: c 1.000 px 0.948 py 0.948 pd 0.983 p2 0.979
+  stated squared tail bounds (derivative), second/first by pattern: c 1.000 px 0.952 py 0.952 pd 0.984 p2 0.980
+  blocks, 7 sectors, 8 twists                                   208 numbers, largest difference 8.2e-12, outside 0
+    numbers of pairs differ in 0 blocks; stated errors second/first 0.877 to 1.000
+  blocks, other vertical axis                                   208 numbers, largest difference/stated error 0.011
+  single strings, 4 x 4 matrices (sorted sizes)                 128 numbers, largest difference 5.6e-15, outside 0
+  diagonal elements, sums over classes                           64 numbers, largest difference 1.6e-13, outside 0
+  old double precision sums against first program: Z_3 0.0e+00; diagonal 1.1e-14; column 1.0e-09, blocks 1.0e-09 (relative, 1e-9 is the rounding up)
+RESULT compare b = 0.865: the second program confirms every enclosure
+b = 0.88: first program against second program
+  Z_3, 8 twists                                                   8 numbers, largest difference 1.1e-15, outside 0
+  first derivative                                                8 numbers, largest difference 8.0e-16, outside 0
+  second derivative                                               8 numbers, largest difference 2.9e-15, outside 0
+  column E = 4, three sums, 8 twists                             24 numbers, largest difference 1.6e-09, outside 0
+  column E = 6, three sums, 8 twists                             24 numbers, largest difference 2.8e-11, outside 0
+  column E = 8, three sums, 8 twists                             24 numbers, largest difference 8.3e-12, outside 0
+  column E = 10, three sums, 8 twists                            24 numbers, largest difference 2.2e-13, outside 0
+  column, other vertical axis (tests the truncation)             32 numbers, largest difference/stated error 0.022
+  stated squared tail bounds (value), second/first by pattern: c 1.000 px 0.946 py 0.946 pd 0.982 p2 0.979
+  stated squared tail bounds (derivative), second/first by pattern: c 1.000 px 0.951 py 0.951 pd 0.983 p2 0.980
+  blocks, 7 sectors, 8 twists                                   208 numbers, largest difference 8.8e-12, outside 0
+    numbers of pairs differ in 0 blocks; stated errors second/first 0.880 to 1.000
+  blocks, other vertical axis                                   208 numbers, largest difference/stated error 0.011
+  single strings, 4 x 4 matrices (sorted sizes)                 128 numbers, largest difference 2.2e-15, outside 0
+  diagonal elements, sums over classes                           64 numbers, largest difference 1.2e-13, outside 0
+  old double precision sums against first program: Z_3 0.0e+00; diagonal 1.6e-14; column 1.0e-09, blocks 1.0e-09 (relative, 1e-9 is the rounding up)
+RESULT compare b = 0.88: the second program confirms every enclosure
+b = 0.89: first program against second program
+  Z_3, 8 twists                                                   8 numbers, largest difference 1.0e-15, outside 0
+  first derivative                                                8 numbers, largest difference 8.0e-16, outside 0
+  second derivative                                               8 numbers, largest difference 3.3e-15, outside 0
+  column E = 4, three sums, 8 twists                             24 numbers, largest difference 1.7e-09, outside 0
+  column E = 6, three sums, 8 twists                             24 numbers, largest difference 3.1e-11, outside 0
+  column E = 8, three sums, 8 twists                             24 numbers, largest difference 9.6e-12, outside 0
+  column E = 10, three sums, 8 twists                            24 numbers, largest difference 2.6e-13, outside 0
+  column, other vertical axis (tests the truncation)             32 numbers, largest difference/stated error 0.021
+  stated squared tail bounds (value), second/first by pattern: c 1.000 px 0.945 py 0.945 pd 0.982 p2 0.980
+  stated squared tail bounds (derivative), second/first by pattern: c 1.000 px 0.950 py 0.950 pd 0.983 p2 0.980
+  blocks, 7 sectors, 8 twists                                   208 numbers, largest difference 9.2e-12, outside 0
+    numbers of pairs differ in 0 blocks; stated errors second/first 0.881 to 1.000
+  blocks, other vertical axis                                   208 numbers, largest difference/stated error 0.011
+  single strings, 4 x 4 matrices (sorted sizes)                 128 numbers, largest difference 2.4e-15, outside 0
+  diagonal elements, sums over classes                           64 numbers, largest difference 9.9e-14, outside 0
+  old double precision sums against first program: Z_3 0.0e+00; diagonal 1.1e-14; column 1.0e-09, blocks 1.0e-09 (relative, 1e-9 is the rounding up)
+RESULT compare b = 0.89: the second program confirms every enclosure
+b = 0.9: first program against second program
+  Z_3, 8 twists                                                   8 numbers, largest difference 4.2e-15, outside 0
+  first derivative                                                8 numbers, largest difference 7.6e-16, outside 0
+  second derivative                                               8 numbers, largest difference 3.8e-15, outside 0
+  column E = 4, three sums, 8 twists                             24 numbers, largest difference 1.8e-09, outside 0
+  column E = 6, three sums, 8 twists                             24 numbers, largest difference 3.5e-11, outside 0
+  column E = 8, three sums, 8 twists                             24 numbers, largest difference 1.1e-11, outside 0
+  column E = 10, three sums, 8 twists                            24 numbers, largest difference 3.2e-13, outside 0
+  column, other vertical axis (tests the truncation)             32 numbers, largest difference/stated error 0.021
+  stated squared tail bounds (value), second/first by pattern: c 1.000 px 0.945 py 0.945 pd 0.982 p2 0.980
+  stated squared tail bounds (derivative), second/first by pattern: c 1.000 px 0.949 py 0.949 pd 0.983 p2 0.980
+  blocks, 7 sectors, 8 twists                                   208 numbers, largest difference 9.6e-12, outside 0
+    numbers of pairs differ in 0 blocks; stated errors second/first 0.883 to 1.000
+  blocks, other vertical axis                                   208 numbers, largest difference/stated error 0.011
+  single strings, 4 x 4 matrices (sorted sizes)                 128 numbers, largest difference 5.1e-15, outside 0
+  diagonal elements, sums over classes                           64 numbers, largest difference 1.8e-13, outside 0
+  old double precision sums against first program: Z_3 4.4e-16; diagonal 1.2e-14; column 1.0e-09, blocks 1.0e-09 (relative, 1e-9 is the rounding up)
+RESULT compare b = 0.9: the second program confirms every enclosure
+b = 0.905: first program against second program
+  Z_3, 8 twists                                                   8 numbers, largest difference 4.4e-15, outside 0
+  first derivative                                                8 numbers, largest difference 7.1e-16, outside 0
+  second derivative                                               8 numbers, largest difference 3.3e-15, outside 0
+  column E = 4, three sums, 8 twists                             24 numbers, largest difference 1.9e-09, outside 0
+  column E = 6, three sums, 8 twists                             24 numbers, largest difference 3.7e-11, outside 0
+  column E = 8, three sums, 8 twists                             24 numbers, largest difference 1.2e-11, outside 0
+  column E = 10, three sums, 8 twists                            24 numbers, largest difference 3.5e-13, outside 0
+  column, other vertical axis (tests the truncation)             32 numbers, largest difference/stated error 0.021
+  stated squared tail bounds (value), second/first by pattern: c 1.000 px 0.944 py 0.944 pd 0.982 p2 0.980
+  stated squared tail bounds (derivative), second/first by pattern: c 1.000 px 0.948 py 0.948 pd 0.983 p2 0.980
+  blocks, 7 sectors, 8 twists                                   208 numbers, largest difference 9.8e-12, outside 0
+    numbers of pairs differ in 0 blocks; stated errors second/first 0.883 to 1.000
+  blocks, other vertical axis                                   208 numbers, largest difference/stated error 0.011
+  single strings, 4 x 4 matrices (sorted sizes)                 128 numbers, largest difference 4.7e-15, outside 0
+  diagonal elements, sums over classes                           64 numbers, largest difference 1.3e-13, outside 0
+  old double precision sums against first program: Z_3 0.0e+00; diagonal 1.2e-14; column 1.0e-09, blocks 1.0e-09 (relative, 1e-9 is the rounding up)
+RESULT compare b = 0.905: the second program confirms every enclosure
+b = 0.91: first program against second program
+  Z_3, 8 twists                                                   8 numbers, largest difference 6.2e-15, outside 0
+  first derivative                                                8 numbers, largest difference 7.4e-16, outside 0
+  second derivative                                               8 numbers, largest difference 3.1e-15, outside 0
+  column E = 4, three sums, 8 twists                             24 numbers, largest difference 2.0e-09, outside 0
+  column E = 6, three sums, 8 twists                             24 numbers, largest difference 4.0e-11, outside 0
+  column E = 8, three sums, 8 twists                             24 numbers, largest difference 1.3e-11, outside 0
+  column E = 10, three sums, 8 twists                            24 numbers, largest difference 3.8e-13, outside 0
+  column, other vertical axis (tests the truncation)             32 numbers, largest difference/stated error 0.021
+  stated squared tail bounds (value), second/first by pattern: c 1.000 px 0.944 py 0.944 pd 0.982 p2 0.980
+  stated squared tail bounds (derivative), second/first by pattern: c 1.000 px 0.948 py 0.948 pd 0.983 p2 0.980
+  blocks, 7 sectors, 8 twists                                   208 numbers, largest difference 1.0e-11, outside 0
+    numbers of pairs differ in 0 blocks; stated errors second/first 0.884 to 1.000
+  blocks, other vertical axis                                   208 numbers, largest difference/stated error 0.011
+  single strings, 4 x 4 matrices (sorted sizes)                 128 numbers, largest difference 8.0e-15, outside 0
+  diagonal elements, sums over classes                           64 numbers, largest difference 1.8e-13, outside 0
+  old double precision sums against first program: Z_3 0.0e+00; diagonal 1.4e-14; column 1.0e-09, blocks 1.0e-09 (relative, 1e-9 is the rounding up)
+RESULT compare b = 0.91: the second program confirms every enclosure
+b = 0.92: first program against second program
+  Z_3, 8 twists                                                   8 numbers, largest difference 4.3e-15, outside 0
+  first derivative                                                8 numbers, largest difference 9.4e-16, outside 0
+  second derivative                                               8 numbers, largest difference 2.9e-15, outside 0
+  column E = 4, three sums, 8 twists                             24 numbers, largest difference 2.2e-09, outside 0
+  column E = 6, three sums, 8 twists                             24 numbers, largest difference 4.5e-11, outside 0
+  column E = 8, three sums, 8 twists                             24 numbers, largest difference 1.5e-11, outside 0
+  column E = 10, three sums, 8 twists                            24 numbers, largest difference 4.5e-13, outside 0
+  column, other vertical axis (tests the truncation)             32 numbers, largest difference/stated error 0.020
+  stated squared tail bounds (value), second/first by pattern: c 1.000 px 0.943 py 0.943 pd 0.982 p2 0.980
+  stated squared tail bounds (derivative), second/first by pattern: c 1.000 px 0.947 py 0.947 pd 0.983 p2 0.980
+  blocks, 7 sectors, 8 twists                                   208 numbers, largest difference 1.0e-11, outside 0
+    numbers of pairs differ in 0 blocks; stated errors second/first 0.886 to 1.000
+  blocks, other vertical axis                                   208 numbers, largest difference/stated error 0.010
+  single strings, 4 x 4 matrices (sorted sizes)                 128 numbers, largest difference 4.7e-15, outside 0
+  diagonal elements, sums over classes                           64 numbers, largest difference 1.4e-13, outside 0
+  old double precision sums against first program: Z_3 0.0e+00; diagonal 1.4e-14; column 1.0e-09, blocks 1.0e-09 (relative, 1e-9 is the rounding up)
+RESULT compare b = 0.92: the second program confirms every enclosure
+b = 1.7: first program against second program
+  Z_3, 8 twists                                                   8 numbers, largest difference 2.7e-15, outside 0
+  first derivative                                                8 numbers, largest difference 9.8e-15, outside 0
+  second derivative                                               8 numbers, largest difference 2.6e-14, outside 0
+  diagonal elements, sums over classes                           64 numbers, largest difference 2.3e-13, outside 0
+  old double precision sums against first program: Z_3 4.4e-16; diagonal 1.3e-14
+RESULT compare b = 1.7: the second program confirms every enclosure
+b = 1.73: first program against second program
+  Z_3, 8 twists                                                   8 numbers, largest difference 4.7e-15, outside 0
+  first derivative                                                8 numbers, largest difference 1.1e-14, outside 0
+  second derivative                                               8 numbers, largest difference 2.7e-14, outside 0
+  diagonal elements, sums over classes                           64 numbers, largest difference 2.3e-13, outside 0
+  old double precision sums against first program: Z_3 2.2e-16; diagonal 1.3e-14
+RESULT compare b = 1.73: the second program confirms every enclosure
+b = 1.76: first program against second program
+  Z_3, 8 twists                                                   8 numbers, largest difference 2.2e-15, outside 0
+  first derivative                                                8 numbers, largest difference 1.0e-14, outside 0
+  second derivative                                               8 numbers, largest difference 3.0e-14, outside 0
+  diagonal elements, sums over classes                           64 numbers, largest difference 2.4e-13, outside 0
+  old double precision sums against first program: Z_3 4.4e-16; diagonal 1.2e-14
+RESULT compare b = 1.76: the second program confirms every enclosure
+b = 1.78: first program against second program
+  Z_3, 8 twists                                                   8 numbers, largest difference 6.2e-15, outside 0
+  first derivative                                                8 numbers, largest difference 1.3e-14, outside 0
+  second derivative                                               8 numbers, largest difference 3.0e-14, outside 0
+  diagonal elements, sums over classes                           64 numbers, largest difference 3.3e-13, outside 0
+  old double precision sums against first program: Z_3 2.2e-16; diagonal 1.4e-14
+RESULT compare b = 1.78: the second program confirms every enclosure
+b = 1.8: first program against second program
+  Z_3, 8 twists                                                   8 numbers, largest difference 4.2e-15, outside 0
+  first derivative                                                8 numbers, largest difference 1.3e-14, outside 0
+  second derivative                                               8 numbers, largest difference 3.2e-14, outside 0
+  diagonal elements, sums over classes                           64 numbers, largest difference 3.1e-13, outside 0
+  old double precision sums against first program: Z_3 2.2e-16; diagonal 1.2e-14
+RESULT compare b = 1.8: the second program confirms every enclosure
+b = 1.81: first program against second program
+  Z_3, 8 twists                                                   8 numbers, largest difference 7.3e-15, outside 0
+  first derivative                                                8 numbers, largest difference 1.4e-14, outside 0
+  second derivative                                               8 numbers, largest difference 3.7e-14, outside 0
+  diagonal elements, sums over classes                           64 numbers, largest difference 3.1e-13, outside 0
+  old double precision sums against first program: Z_3 0.0e+00; diagonal 1.4e-14
+RESULT compare b = 1.81: the second program confirms every enclosure
+b = 1.82: first program against second program
+  Z_3, 8 twists                                                   8 numbers, largest difference 2.9e-15, outside 0
+  first derivative                                                8 numbers, largest difference 1.2e-14, outside 0
+  second derivative                                               8 numbers, largest difference 3.5e-14, outside 0
+  diagonal elements, sums over classes                           64 numbers, largest difference 3.4e-13, outside 0
+  old double precision sums against first program: Z_3 2.2e-16; diagonal 1.5e-14
+RESULT compare b = 1.82: the second program confirms every enclosure
+b = 1.84: first program against second program
+  Z_3, 8 twists                                                   8 numbers, largest difference 4.4e-15, outside 0
+  first derivative                                                8 numbers, largest difference 1.3e-14, outside 0
+  second derivative                                               8 numbers, largest difference 3.6e-14, outside 0
+  diagonal elements, sums over classes                           64 numbers, largest difference 3.5e-13, outside 0
+  old double precision sums against first program: Z_3 2.2e-16; diagonal 1.5e-14
+RESULT compare b = 1.84: the second program confirms every enclosure

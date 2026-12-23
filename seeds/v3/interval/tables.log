@@ -1,0 +1,6 @@
+b 0.91, outer spins 0000, E <= 10: 8 tables 2093 x 2093; proved radius at most 5.6e-12; old table: largest difference 2.3e-15, largest difference/radius 0.034, outside 0; second program: 1230 x 1230 label blocks, largest difference of the norms 1.8e-14
+b 0.91, outer spins 1100, E <= 7: 8 tables 776 x 776; proved radius at most 3.9e-12; old table: largest difference 2.2e-15, largest difference/radius 0.11, outside 0; second program: 356 x 356 label blocks, largest difference of the norms 1.4e-14
+b 0.91, outer spins 1010, E <= 7: 8 tables 776 x 776; proved radius at most 3.2e-12; old table: largest difference 2.1e-15, largest difference/radius 0.11, outside 0; second program: 356 x 356 label blocks, largest difference of the norms 1.2e-14
+b 0.91, outer spins 1001, E <= 8: 8 tables 1592 x 1592; proved radius at most 4.3e-12; old table: largest difference 2.1e-15, largest difference/radius 0.082, outside 0; second program: 616 x 616 label blocks, largest difference of the norms 1.2e-14
+b 0.91, outer spins 2000, E <= 8: 8 tables 1047 x 1047; proved radius at most 3.9e-12; old table: largest difference 2.1e-15, largest difference/radius 0.1, outside 0; second program: 511 x 511 label blocks, largest difference of the norms 1.4e-14
+RESULT tables b = 0.91: old tables inside the enclosures, second program agrees

@@ -1,0 +1,33 @@
+b 0.5 part 1, outer spins 1100, d_p = 4: largest error/bound 0.124
+b 0.5 part 1, outer spins 1010, d_p = 4: largest error/bound 0.124
+b 0.5 part 1, outer spins 1001, d_p = 4: largest error/bound 0.109
+b 0.5 part 1, outer spins 2000, d_p = 3: largest error/bound 0.126
+b 0.5 part 2, vertical plaquette, against the plaquette of a layer, d_p = 4, cut 1: overlap 0.248853, error/bound 0.9993; without d_p^(1/2) 1.9986 REJECTED as it must be
+b 0.5 part 2, vertical plaquette, against the plaquette of a layer, d_p = 4, cut 3: overlap 0.248853, error/bound 0.9963; without d_p^(1/2) 1.9925 REJECTED as it must be
+b 0.5 part 2, vertical plaquette, against the plaquette of a layer, d_p = 4, cut 5: overlap 0.248853, error/bound 0.8136; without d_p^(1/2) 1.6272 REJECTED as it must be
+b 0.5        full cut against the reference: difference 3.0e-07, stated error 1.2e-06
+b 0.5 part 2, bent hexagon, against outer spins 1100 with paths of 1 and 3 links, d_p = 4, cut 2: overlap 0.031391, error/bound 0.9994; without d_p^(1/2) 1.9988 REJECTED as it must be
+b 0.5 part 2, bent hexagon, against outer spins 1100 with paths of 1 and 3 links, d_p = 4, cut 4: overlap 0.031391, error/bound 0.9951; without d_p^(1/2) 1.9902 REJECTED as it must be
+b 0.5 part 2, bent hexagon, against outer spins 1100 with paths of 1 and 3 links, d_p = 4, cut 6: overlap 0.031391, error/bound 0.7476; without d_p^(1/2) 1.4953 REJECTED as it must be
+b 0.5        full cut against the reference: difference 1.6e-08, stated error 1.6e-07
+b 0.5 part 2, two strings joined by a link of spin 1, against the layer, d_p = 3, cut 2: overlap 0.026570, error/bound 0.9980; without d_p^(1/2) 1.7286 REJECTED as it must be
+b 0.5 part 2, two strings joined by a link of spin 1, against the layer, d_p = 3, cut 4: overlap 0.026570, error/bound 0.9961; without d_p^(1/2) 1.7253 REJECTED as it must be
+b 0.5 part 2, two strings joined by a link of spin 1, against the layer, d_p = 3, cut 6: overlap 0.026570, error/bound 0.8335; without d_p^(1/2) 1.4437 REJECTED as it must be
+b 0.5        full cut against the reference: difference 2.8e-08, stated error 1.3e-07
+b 0.91 part 1, outer spins 1100, d_p = 4: largest error/bound 0.080
+b 0.91 part 1, outer spins 1010, d_p = 4: largest error/bound 0.080
+b 0.91 part 1, outer spins 1001, d_p = 4: largest error/bound 0.072
+b 0.91 part 1, outer spins 2000, d_p = 3: largest error/bound 0.080
+b 0.91 part 2, vertical plaquette, against the plaquette of a layer, d_p = 4, cut 1: overlap 0.455422, error/bound 0.9701; without d_p^(1/2) 1.9403 REJECTED as it must be
+b 0.91 part 2, vertical plaquette, against the plaquette of a layer, d_p = 4, cut 3: overlap 0.455422, error/bound 0.9329; without d_p^(1/2) 1.8659 REJECTED as it must be
+b 0.91 part 2, vertical plaquette, against the plaquette of a layer, d_p = 4, cut 5: overlap 0.455422, error/bound 0.4655; without d_p^(1/2) 0.9310 not noticed
+b 0.91        full cut against the reference: difference 6.6e-05, stated error 4.8e-04
+b 0.91 part 2, bent hexagon, against outer spins 1100 with paths of 1 and 3 links, d_p = 4, cut 2: overlap 0.106721, error/bound 0.9644; without d_p^(1/2) 1.9288 REJECTED as it must be
+b 0.91 part 2, bent hexagon, against outer spins 1100 with paths of 1 and 3 links, d_p = 4, cut 4: overlap 0.106721, error/bound 0.8965; without d_p^(1/2) 1.7930 REJECTED as it must be
+b 0.91 part 2, bent hexagon, against outer spins 1100 with paths of 1 and 3 links, d_p = 4, cut 6: overlap 0.106721, error/bound 0.2879; without d_p^(1/2) 0.5758 not noticed
+b 0.91        full cut against the reference: difference 7.2e-06, stated error 1.6e-04
+b 0.91 part 2, two strings joined by a link of spin 1, against the layer, d_p = 3, cut 2: overlap 0.086018, error/bound 0.9483; without d_p^(1/2) 1.6425 REJECTED as it must be
+b 0.91 part 2, two strings joined by a link of spin 1, against the layer, d_p = 3, cut 4: overlap 0.086018, error/bound 0.9138; without d_p^(1/2) 1.5828 REJECTED as it must be
+b 0.91 part 2, two strings joined by a link of spin 1, against the layer, d_p = 3, cut 6: overlap 0.086018, error/bound 0.4236; without d_p^(1/2) 0.7338 not noticed
+b 0.91        full cut against the reference: difference 1.1e-05, stated error 1.1e-04
+RESULT tail test: 3 FAILED

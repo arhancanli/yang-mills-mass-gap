@@ -44,6 +44,6 @@ def runB(d, thr, nodes, gap, own):
 if __name__ == '__main__':
     kind, d, thr = sys.argv[1:4]; nodes = [a for a in sys.argv[4:] if a != 'gap']; gap = 'gap' in sys.argv; n0 = old_range()
     try: cells, h, w = runA(d, thr, nodes, gap) if kind == 'A' else runB(d, thr, nodes, gap, kind == 'B')
-    except AssertionError as e: reject('data refused: %s' % (e or 'state counts or conditions of cert3.py'))
+    except AssertionError as e: reject('data refused: %s' % (str(e) or 'assertion of cert3.py, line %d' % e.__traceback__.tb_next.tb_next.tb_next.tb_lineno if e.__traceback__.tb_next and e.__traceback__.tb_next.tb_next and e.__traceback__.tb_next.tb_next.tb_next else 'assertion'))
     for k, v in w.items(): print('  [%s, %s] P <= %.7f' % (*k, v))
     print('RESULT %s: %d cells [i/%d, (i+1)/%d] cover [0.85, %s] without a gap, P(2;b) <= %.6f < %s; with the %d refereed cells of (0, 0.85]: every b in (0, %s]' % (kind, len(cells), h, h, nodes[-1], max(w.values())+5e-7, thr, n0, nodes[-1]))

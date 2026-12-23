@@ -1,0 +1,99 @@
+  closed networks to E = 20: 281442, table 2093 x 2093, 14 s
+  outer spins 0000: 2093 states, 3285 pairs, missing part of int V^2 a^2 for E_a <= 2: 7.0e-02, 50 s
+  outer spins 1100: 776 states, 2268 pairs, missing part of int V^2 a^2 for E_a <= 2: 8.6e-02, 51 s
+  outer spins 1010: 776 states, 2268 pairs, missing part of int V^2 a^2 for E_a <= 2: 8.6e-02, 52 s
+  outer spins 1001: 1592 states, 5608 pairs, missing part of int V^2 a^2 for E_a <= 2: 7.8e-02, 58 s
+  outer spins 2000: 1047 states, 3089 pairs, missing part of int V^2 a^2 for E_a <= 2: 6.9e-02, 59 s
+b 0.85: Z_3 1.013808765083, column 0.00800521 (54 states) 8.47691e-05 (368 states) 2.42614e-05 (6423 states) 4.09969e-07 (74712 states), recoupling numbers 21618, 59 s
+  closed networks to E = 20: 281442, table 2093 x 2093, 12 s
+  outer spins 0000: 2093 states, 3285 pairs, missing part of int V^2 a^2 for E_a <= 2: 7.4e-02, 37 s
+  outer spins 1100: 776 states, 2268 pairs, missing part of int V^2 a^2 for E_a <= 2: 9.1e-02, 38 s
+  outer spins 1010: 776 states, 2268 pairs, missing part of int V^2 a^2 for E_a <= 2: 9.1e-02, 39 s
+  outer spins 1001: 1592 states, 5608 pairs, missing part of int V^2 a^2 for E_a <= 2: 8.2e-02, 42 s
+  outer spins 2000: 1047 states, 3089 pairs, missing part of int V^2 a^2 for E_a <= 2: 7.3e-02, 44 s
+b 0.865: Z_3 1.014873331676, column 0.00887285 (54 states) 0.000100909 (368 states) 2.98116e-05 (6423 states) 5.4074e-07 (74712 states), recoupling numbers 21618, 44 s
+  closed networks to E = 20: 281442, table 2093 x 2093, 12 s
+  outer spins 0000: 2093 states, 3285 pairs, missing part of int V^2 a^2 for E_a <= 2: 7.8e-02, 47 s
+  outer spins 1100: 776 states, 2268 pairs, missing part of int V^2 a^2 for E_a <= 2: 9.6e-02, 48 s
+  outer spins 1010: 776 states, 2268 pairs, missing part of int V^2 a^2 for E_a <= 2: 9.6e-02, 49 s
+  outer spins 1001: 1592 states, 5608 pairs, missing part of int V^2 a^2 for E_a <= 2: 8.7e-02, 56 s
+  outer spins 2000: 1047 states, 3089 pairs, missing part of int V^2 a^2 for E_a <= 2: 7.7e-02, 58 s
+b 0.88: Z_3 1.016001869457, column 0.00981756 (54 states) 0.000119774 (368 states) 3.65027e-05 (6423 states) 7.09862e-07 (74712 states), recoupling numbers 21618, 59 s
+  closed networks to E = 20: 281442, table 2093 x 2093, 15 s
+  outer spins 0000: 2093 states, 3285 pairs, missing part of int V^2 a^2 for E_a <= 2: 8.1e-02, 58 s
+  outer spins 1100: 776 states, 2268 pairs, missing part of int V^2 a^2 for E_a <= 2: 1.0e-01, 59 s
+  outer spins 1010: 776 states, 2268 pairs, missing part of int V^2 a^2 for E_a <= 2: 1.0e-01, 61 s
+  outer spins 1001: 1592 states, 5608 pairs, missing part of int V^2 a^2 for E_a <= 2: 9.0e-02, 67 s
+  outer spins 2000: 1047 states, 3089 pairs, missing part of int V^2 a^2 for E_a <= 2: 8.0e-02, 69 s
+b 0.89: Z_3 1.016791197221, column 0.0104929 (54 states) 0.000134061 (368 states) 4.16994e-05 (6423 states) 8.4891e-07 (74712 states), recoupling numbers 21618, 69 s
+  closed networks to E = 20: 281442, table 2093 x 2093, 16 s
+  outer spins 0000: 2093 states, 3285 pairs, missing part of int V^2 a^2 for E_a <= 2: 8.4e-02, 61 s
+  outer spins 1100: 776 states, 2268 pairs, missing part of int V^2 a^2 for E_a <= 2: 1.0e-01, 64 s
+  outer spins 1010: 776 states, 2268 pairs, missing part of int V^2 a^2 for E_a <= 2: 1.0e-01, 67 s
+  outer spins 1001: 1592 states, 5608 pairs, missing part of int V^2 a^2 for E_a <= 2: 9.3e-02, 75 s
+  outer spins 2000: 1047 states, 3089 pairs, missing part of int V^2 a^2 for E_a <= 2: 8.3e-02, 79 s
+b 0.9: Z_3 1.017611130042, column 0.0112066 (54 states) 0.000149871 (368 states) 4.75659e-05 (6423 states) 1.01319e-06 (74712 states), recoupling numbers 21618, 79 s
+  closed networks to E = 20: 281442, table 2093 x 2093, 13 s
+  outer spins 0000: 2093 states, 3285 pairs, missing part of int V^2 a^2 for E_a <= 2: 8.5e-02, 60 s
+  outer spins 1100: 776 states, 2268 pairs, missing part of int V^2 a^2 for E_a <= 2: 1.0e-01, 62 s
+  outer spins 1010: 776 states, 2268 pairs, missing part of int V^2 a^2 for E_a <= 2: 1.0e-01, 64 s
+  outer spins 1001: 1592 states, 5608 pairs, missing part of int V^2 a^2 for E_a <= 2: 9.5e-02, 71 s
+  outer spins 2000: 1047 states, 3089 pairs, missing part of int V^2 a^2 for E_a <= 2: 8.4e-02, 74 s
+b 0.905: Z_3 1.018032855480, column 0.0115784 (54 states) 0.000158392 (368 states) 5.07743e-05 (6423 states) 1.10609e-06 (74712 states), recoupling numbers 21618, 74 s
+  closed networks to E = 20: 281442, table 2093 x 2093, 15 s
+  outer spins 0000: 2093 states, 3285 pairs, missing part of int V^2 a^2 for E_a <= 2: 8.7e-02, 59 s
+  outer spins 1100: 776 states, 2268 pairs, missing part of int V^2 a^2 for E_a <= 2: 1.1e-01, 60 s
+  outer spins 1010: 776 states, 2268 pairs, missing part of int V^2 a^2 for E_a <= 2: 1.1e-01, 61 s
+  outer spins 1001: 1592 states, 5608 pairs, missing part of int V^2 a^2 for E_a <= 2: 9.6e-02, 66 s
+  outer spins 2000: 1047 states, 3089 pairs, missing part of int V^2 a^2 for E_a <= 2: 8.6e-02, 68 s
+b 0.91: Z_3 1.018462573319, column 0.0119605 (54 states) 0.000167348 (368 states) 5.418e-05 (6423 states) 1.20693e-06 (74712 states), recoupling numbers 21618, 69 s
+  closed networks to E = 20: 281442, table 2093 x 2093, 15 s
+  outer spins 0000: 2093 states, 3285 pairs, missing part of int V^2 a^2 for E_a <= 2: 9.0e-02, 46 s
+  outer spins 1100: 776 states, 2268 pairs, missing part of int V^2 a^2 for E_a <= 2: 1.1e-01, 47 s
+  outer spins 1010: 776 states, 2268 pairs, missing part of int V^2 a^2 for E_a <= 2: 1.1e-01, 49 s
+  outer spins 1001: 1592 states, 5608 pairs, missing part of int V^2 a^2 for E_a <= 2: 1.0e-01, 55 s
+  outer spins 2000: 1047 states, 3089 pairs, missing part of int V^2 a^2 for E_a <= 2: 8.9e-02, 57 s
+b 0.92: Z_3 1.019346453210, column 0.0127564 (54 states) 0.000186647 (368 states) 6.16275e-05 (6423 states) 1.43502e-06 (74712 states), recoupling numbers 21618, 58 s
+  closed networks to E = 16: 49754, table 617 x 617, 1 s
+  outer spins 0000: 617 states, 3285 pairs, missing part of int V^2 a^2 for E_a <= 2: 4.2e-01, 2 s
+b 1.7: Z_3 1.315696079833, doubled coupling, recoupling numbers 14567, 2 s
+  closed networks to E = 16: 49754, table 617 x 617, 1 s
+  outer spins 0000: 617 states, 3285 pairs, missing part of int V^2 a^2 for E_a <= 2: 4.3e-01, 1 s
+b 1.73: Z_3 1.344381969569, doubled coupling, recoupling numbers 14567, 1 s
+  closed networks to E = 16: 49754, table 617 x 617, 1 s
+  outer spins 0000: 617 states, 3285 pairs, missing part of int V^2 a^2 for E_a <= 2: 4.5e-01, 1 s
+b 1.76: Z_3 1.375344599735, doubled coupling, recoupling numbers 14567, 1 s
+  closed networks to E = 16: 49754, table 617 x 617, 2 s
+  outer spins 0000: 617 states, 3285 pairs, missing part of int V^2 a^2 for E_a <= 2: 4.6e-01, 3 s
+b 1.78: Z_3 1.397332466407, doubled coupling, recoupling numbers 14567, 3 s
+  closed networks to E = 16: 49754, table 617 x 617, 2 s
+  outer spins 0000: 617 states, 3285 pairs, missing part of int V^2 a^2 for E_a <= 2: 4.7e-01, 2 s
+b 1.8: Z_3 1.420457444683, doubled coupling, recoupling numbers 14567, 2 s
+  closed networks to E = 16: 49754, table 617 x 617, 1 s
+  outer spins 0000: 617 states, 3285 pairs, missing part of int V^2 a^2 for E_a <= 2: 4.7e-01, 2 s
+b 1.81: Z_3 1.432463233465, doubled coupling, recoupling numbers 14567, 2 s
+  closed networks to E = 16: 49754, table 617 x 617, 1 s
+  outer spins 0000: 617 states, 3285 pairs, missing part of int V^2 a^2 for E_a <= 2: 4.8e-01, 2 s
+b 1.82: Z_3 1.444773872711, doubled coupling, recoupling numbers 14567, 2 s
+  closed networks to E = 16: 49754, table 617 x 617, 1 s
+  outer spins 0000: 617 states, 3285 pairs, missing part of int V^2 a^2 for E_a <= 2: 4.8e-01, 1 s
+b 1.84: Z_3 1.470338628443, doubled coupling, recoupling numbers 14567, 1 s
+b 0.85: second tables, R1 = 0.0008753073, 0.0008166881159, R2 = 0.001106940748; differ from iboxes.py by at most 3.9e-12
+b 0.85: second tables, Z(4,4,2) = 1.010052699463, <= 1.012571149; differ from iboxes.py by 0.0e+00, 3.0e-11
+b 0.865: second tables, R1 = 0.0009988799776, 0.0009275970302, R2 = 0.0009931201015; differ from iboxes.py by at most 6.3e-12
+b 0.865: second tables, Z(4,4,2) = 1.011108573954, <= 1.014648005; differ from iboxes.py by 2.0e-15, 3.6e-11
+b 0.88: second tables, R1 = 0.001136564897, 0.001050264009, R2 = 0.0007038498745; differ from iboxes.py by at most 9.4e-12
+b 0.88: second tables, Z(4,4,2) = 1.012252703395, <= 1.017213995; differ from iboxes.py by 2.2e-16, 4.5e-11
+b 0.89: second tables, R1 = 0.001236702098, 0.001138911022, R2 = 0.0004037671085; differ from iboxes.py by at most 1.1e-11
+b 0.89: second tables, Z(4,4,2) = 1.013067199840, <= 1.019272486; differ from iboxes.py by 0.0e+00, 5.2e-11
+b 0.9: second tables, R1 = 0.001343851681, 0.001233260686, R2 = 9.23167904e-05; differ from iboxes.py by at most 7.6e-12
+b 0.9: second tables, Z(4,4,2) = 1.013925056545, <= 1.021678003; differ from iboxes.py by 4.4e-16, 6.2e-11
+b 0.905: second tables, R1 = 0.001400138587, 0.001282620999, R2 = 6.613038863e-06; differ from iboxes.py by at most 2.1e-12
+b 0.905: second tables, Z(4,4,2) = 1.014370785961, <= 1.023033489; differ from iboxes.py by 0.0e+00, 6.7e-11
+b 0.91: second tables, R1 = 0.001458273565, 0.001333458927, R2 = 0; differ from iboxes.py by at most 4.3e-13
+b 0.91: second tables, Z(4,4,2) = 1.014828010489, <= 1.024504862; differ from iboxes.py by 2.2e-16, 7.3e-11
+b 0.92: second tables, R1 = 0.001580192079, 0.001439613018, R2 = 0; differ from iboxes.py by at most 5.1e-13
+b 0.92: second tables, Z(4,4,2) = 1.015777846016, <= 1.027844668; differ from iboxes.py by 2.2e-16, 8.8e-11
+b 0.86: second tables, Z(4,4,2) = 1.010747075365, <= 1.013907864; differ from iboxes.py by 2.2e-16, 3.4e-11
+b 0.94: second tables, Z(4,4,2) = 1.017825541115, <= 1.036542145; differ from iboxes.py by 1.8e-15, 1.3e-10
+b 0.97: second tables, Z(4,4,2) = 1.021296123662, <= 1.057285282; differ from iboxes.py by 2.2e-16, 2.3e-10
