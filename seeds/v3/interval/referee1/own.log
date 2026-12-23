@@ -1,0 +1,65 @@
+b = 0.91, outer spins 0000, E <= 6, face labels to 9: 123 label sets, 147 states, rows 147, 28268 middle states, 74866 and 81414 entries of the halves, 3 s
+  table, no twist: 21609 entries (5537 not zero), largest |own - table| 8.37e-15, largest radius 7.01e-13, largest difference/radius 0.013 (where the radius is above 1e-14), outside 0
+  table, twist: 21609 entries (5537 not zero), largest |own - table| 5.09e-15, largest radius 7.01e-13, largest difference/radius 0.008 (where the radius is above 1e-14), outside 0
+  table: majorant of the author / own sum without signs: 1 +1.000e-09 to 1 +1.000e-09 (5537 entries)
+  planted enclosure: entry (14, 14) = 1.103216 moved by 3 radii (2.1e-12)
+  planted enclosure, no twist: 21609 entries (5537 not zero), largest |own - table| 2.11e-12, largest radius 7.01e-13, largest difference/radius 3.007 (where the radius is above 1e-14), outside 1
+  planted enclosure, twist: 21609 entries (5537 not zero), largest |own - table| 5.09e-15, largest radius 7.01e-13, largest difference/radius 0.008 (where the radius is above 1e-14), outside 0
+  planted enclosure: majorant of the author / own sum without signs: 1 +1.000e-09 to 1 +1.000e-09 (5537 entries)
+  -> SEEN as it must be
+  planted program (wrong sign in the recoupling matrix):
+  planted program, no twist: 21609 entries (5537 not zero), largest |own - table| 8.72e-01, largest radius 7.01e-13, largest difference/radius 3147317857338.781 (where the radius is above 1e-14), outside 1268
+  planted program, twist: 21609 entries (5537 not zero), largest |own - table| 8.66e-01, largest radius 7.01e-13, largest difference/radius 2992323632530.516 (where the radius is above 1e-14), outside 1116
+  planted program: majorant of the author / own sum without signs: 1 +1.000e-09 to 1 +1.000e-09 (5537 entries)
+  -> SEEN as it must be
+RESULT own t, b = 0.91, outer spins 0000, E <= 6: all inside, planted errors seen, 7 s
+b = 0.91, outer spins 1100, E <= 6, face labels to 9: 94 label sets, 152 states, rows 152, 22193 middle states, 45571 and 75912 entries of the halves, 3 s
+  table, no twist: 23104 entries (5776 not zero), largest |own - table| 5.31e-15, largest radius 1.63e-12, largest difference/radius 0.010 (where the radius is above 1e-14), outside 0
+  table, twist: 23104 entries (5776 not zero), largest |own - table| 4.37e-15, largest radius 1.63e-12, largest difference/radius 0.009 (where the radius is above 1e-14), outside 0
+  table: majorant of the author / own sum without signs: 1 +1.000e-09 to 1 +7.490e+00 (5776 entries)
+  planted enclosure: entry (96, 96) = 1.007472 moved by 3 radii (4.9e-12)
+  planted enclosure, no twist: 23104 entries (5776 not zero), largest |own - table| 4.90e-12, largest radius 1.63e-12, largest difference/radius 3.002 (where the radius is above 1e-14), outside 1
+  planted enclosure, twist: 23104 entries (5776 not zero), largest |own - table| 4.37e-15, largest radius 1.63e-12, largest difference/radius 0.009 (where the radius is above 1e-14), outside 0
+  planted enclosure: majorant of the author / own sum without signs: 1 +1.000e-09 to 1 +7.490e+00 (5776 entries)
+  -> SEEN as it must be
+RESULT own t, b = 0.91, outer spins 1100, E <= 6: all inside, planted errors seen, 4 s
+b = 0.91, outer spins 2000, E <= 6, face labels to 9: 137 label sets, 207 states, rows 207, 42918 middle states, 113634 and 162160 entries of the halves, 5 s
+  table, no twist: 42849 entries (10785 not zero), largest |own - table| 6.45e-15, largest radius 1.21e-12, largest difference/radius 0.009 (where the radius is above 1e-14), outside 0
+  table, twist: 42849 entries (10785 not zero), largest |own - table| 4.48e-15, largest radius 1.21e-12, largest difference/radius 0.007 (where the radius is above 1e-14), outside 0
+  table: majorant of the author / own sum without signs: 1 +1.000e-09 to 1 +6.363e+01 (10665 entries)
+  planted enclosure: entry (62, 62) = 1.000859 moved by 3 radii (3.6e-12)
+  planted enclosure, no twist: 42849 entries (10785 not zero), largest |own - table| 3.62e-12, largest radius 1.21e-12, largest difference/radius 3.001 (where the radius is above 1e-14), outside 1
+  planted enclosure, twist: 42849 entries (10785 not zero), largest |own - table| 4.48e-15, largest radius 1.21e-12, largest difference/radius 0.007 (where the radius is above 1e-14), outside 0
+  planted enclosure: majorant of the author / own sum without signs: 1 +1.000e-09 to 1 +6.363e+01 (10665 entries)
+  -> SEEN as it must be
+RESULT own t, b = 0.91, outer spins 2000, E <= 6: all inside, planted errors seen, 7 s
+b = 1.82, outer spins 0000, E <= 8, face labels to 11: 422 label sets, 617 states, rows 83, 82186 middle states, 119650 and 809978 entries of the halves, 12 s
+  table, no twist: 51211 entries (13245 not zero), largest |own - table| 7.50e-15, largest radius 3.29e-12, largest difference/radius 0.003 (where the radius is above 1e-14), outside 0
+  table, twist: 51211 entries (13245 not zero), largest |own - table| 6.29e-15, largest radius 3.29e-12, largest difference/radius 0.003 (where the radius is above 1e-14), outside 0
+  table: majorant of the author / own sum without signs: 1 +1.000e-09 to 1 +1.000e-09 (13245 entries)
+  planted enclosure: entry (0, 0) = 1.026512 moved by 3 radii (5.0e-12)
+  planted enclosure, no twist: 51211 entries (13245 not zero), largest |own - table| 5.05e-12, largest radius 3.29e-12, largest difference/radius 3.000 (where the radius is above 1e-14), outside 1
+  planted enclosure, twist: 51211 entries (13245 not zero), largest |own - table| 6.29e-15, largest radius 3.29e-12, largest difference/radius 0.003 (where the radius is above 1e-14), outside 0
+  planted enclosure: majorant of the author / own sum without signs: 1 +1.000e-09 to 1 +1.000e-09 (13245 entries)
+  -> SEEN as it must be
+  planted program (wrong sign in the recoupling matrix):
+  planted program, no twist: 51211 entries (13245 not zero), largest |own - table| 1.66e+00, largest radius 3.29e-12, largest difference/radius 1209615887703.982 (where the radius is above 1e-14), outside 4073
+  planted program, twist: 51211 entries (13245 not zero), largest |own - table| 1.47e+00, largest radius 3.29e-12, largest difference/radius 1208152416386.664 (where the radius is above 1e-14), outside 3856
+  planted program: majorant of the author / own sum without signs: 1 +1.000e-09 to 1 +1.000e-09 (13245 entries)
+  -> SEEN as it must be
+  Z_3, all pairs with E <= 8, twist 000: own 1.444773872710661364, stored 1.4447738727106647, difference 3.3e-15, proved rounding radius 5.1e-12: inside
+  Z_3, all pairs with E <= 8, twist 100: own 1.222974137457452148, stored 1.2229741374574528, difference 6.1e-16, proved rounding radius 5.1e-12: inside
+  Z_3, all pairs with E <= 8, twist 011: own 1.077099797926847763, stored 1.0770997979268497, difference 2.0e-15, proved rounding radius 5.1e-12: inside
+  Z_3, all pairs with E <= 8, twist 111: own 0.9754316611211983912, stored 0.9754316611211964, difference 2.0e-15, proved rounding radius 5.1e-12: inside
+  planted enclosure of Z_3, moved by 2 radii: SEEN as it must be
+RESULT own z, b = 1.82, outer spins 0000, E <= 8: all inside, planted errors seen, 24 s
+b = 0.91, outer spins 0000, E <= 8, face labels to 9: 422 label sets, 617 states, rows 35, 3398 middle states, 5408 and 113817 entries of the halves, 2 s
+  overlap W_ss, s = plaquette of a layer (E = 4), all pairs with E_I + E_I' <= 8: own 1.122028470954260219; stored, 8 equivalent states: 1.1220284709542621 to 1.1220284709542634; largest difference 3.2e-15, rounding radius below 5e-11, stated error with truncation 7.0e-04: inside
+RESULT own w, b = 0.91, outer spins 0000, E <= 8: inside, 3 s
+b = 0.91, outer spins 0000, E <= 10, face labels to 9: 1230 label sets, 2093 states, rows 196, 260493 middle states, 517662 and 7074665 entries of the halves, 78 s
+  Z_3, all pairs with E <= 10, twist 000: own 1.018462573318767433, stored 1.0184625733187676, difference 1.2e-16, proved rounding radius 6.2e-12: inside
+  Z_3, all pairs with E <= 10, twist 100: own 1.008493770562093979, stored 1.0084937705620953, difference 1.3e-15, proved rounding radius 6.2e-12: inside
+  Z_3, all pairs with E <= 10, twist 011: own 0.9988374829964611977, stored 0.9988374829964612, difference 4.8e-17, proved rounding radius 6.2e-12: inside
+  Z_3, all pairs with E <= 10, twist 111: own 0.9894760475212316993, stored 0.9894760475212331, difference 1.4e-15, proved rounding radius 6.2e-12: inside
+  planted enclosure of Z_3, moved by 2 radii: SEEN as it must be
+RESULT own y, b = 0.91, outer spins 0000, E <= 10: inside, 96 s
