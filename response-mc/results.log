@@ -1,0 +1,295 @@
+=== exact 2D check
+2D exact, T=2 L=4 b=4: P=0.068239
+ identity: plaquette 0.05920550, finite difference of P 0.05920550; wrong sign gives -0.05920550
+ identity: adjoint   0.05521942, finite difference of P 0.05521942
+ box.c, 4 layers: plaquette              0.2365 +- 0.0009   exact 0.2368   pull -0.4   with a planted wrong sign: pull -527
+ box.c, 4 layers: adjoint                0.2207 +- 0.0008   exact 0.2209   pull -0.2   with a planted wrong sign: pull -533
+ box.c, 4 layers: pair side by side      0.3386 +- 0.0015   exact 0.3386   pull 0.0   with a planted wrong sign: pull -465
+ box.c, 4 layers: pair stacked in time   0.3379 +- 0.0014   exact 0.3386   pull -0.5   with a planted wrong sign: pull -479
+ box.c: 2Var1-Var2 plaquette 0.078 +- 0.004   exact P'' 0.082
+=== seed test
+a700 b700 thermalisation cycles 3652 3689 | correlation at lag -6..6: -0.05 0.02 0.04 -0.00 0.02 0.07 0.27 0.00 -0.02 0.04 -0.04 0.03 -0.01
+a701 b701 thermalisation cycles 3979 4230 | correlation at lag -6..6: -0.04 0.02 -0.02 0.01 -0.03 0.03 -0.01 -0.09 -0.00 -0.00 -0.08 -0.00 0.02
+=== single runs dP/db
+T=2: 1.1/s11 0.056(0.026)  1.2/s11 0.087(0.042)  1.2/s74 0.135(0.020)  1.3/s11 0.198(0.025)  1.3/s71 0.239(0.022)  1.4/s11 0.428(0.030)  1.4/s72 0.359(0.027)  1.5/s11 0.715(0.031)  1.6/s1 1.574(0.040)  1.6/s11 1.512(0.033)  1.7/s11 3.466(0.043)  1.7/s73 3.484(0.042)  1.75/s11 5.372(0.060)  1.8/s11 8.663(0.072)
+T=3: 1.6/s51 0.042(0.111)  1.85/s22 0.589(0.109)  1.85/s52 0.358(0.143)  1.9/s21 0.458(0.186)  1.9/s22 0.574(0.128)  1.9/s54 0.424(0.151)  1.95/s22 0.968(0.145)  1.95/s53 0.523(0.157)  2.0/s21 1.668(0.237)  2.0/s22 1.254(0.146)  2.05/s21 2.909(0.219)  2.1/s21 7.353(0.335)  2.15/s21 19.426(0.338)
+T=4: 2.1/s41 0.699(0.525)  2.15/s41 1.187(0.512)  2.2/s41 3.434(0.645)  2.22/s62 5.174(0.714)  2.24/s41 9.056(0.631)  2.27/s41 20.119(0.720)  2.27/s61 21.545(0.723)
+=== final.py
+
+T=2 runs 14   b at P=0.03, 0.06, 0.3, 1: 1.260(0.012) 1.380(0.009) 1.638(0.003) 1.796(0.001)
+ term | d log P/dk at P=0.03, 0.06, 0.3, 1 | site rms, one-link rms, half osc | at P=0.3: C per half osc, relative to plaquette | tolerance at P=0.3 value: rms, sup, one-link | same with C at P=0.03
+ plaquette, all planes  | 5.9(0.1) 5.8(0.2) 6.9(0.1) 8.4(0.1) | 1.12 1.13 6 | 1.15 1.0 | 0.107 0.572 0.1074 (+-2%) | 0.126 0.673 0.1263 (+-2%)
+ plaquette, time planes | 6.2(0.2) 5.8(0.2) 6.1(0.1) 6.9(0.1) | 0.79 0.85 3 | 2.05 1.8 | 0.085 0.322 0.0915 (+-2%) | 0.084 0.321 0.0914 (+-4%)
+ plaquette, space planes| -0.3(0.2) 0.0(0.1) 0.8(0.0) 1.5(0.0) | 0.79 0.84 3 | 0.26 0.2 | 0.676 2.575 0.7239 (+-3%) | 1.853 7.055 1.9833 (+-61%)
+ adjoint, all planes    | 2.3(0.1) 2.4(0.1) 3.2(0.1) 4.3(0.0) | 0.66 0.85 3 | 1.07 0.9 | 0.136 0.616 0.1753 (+-2%) | 0.191 0.862 0.2453 (+-3%)
+ adjoint, time planes   | 2.0(0.1) 2.1(0.1) 2.7(0.1) 3.5(0.0) | 0.47 0.61 1.5 | 1.80 1.6 | 0.114 0.365 0.1494 (+-2%) | 0.152 0.488 0.1995 (+-5%)
+ adjoint, space planes  | 0.3(0.0) 0.3(0.0) 0.5(0.0) 0.8(0.0) | 0.47 0.61 1.5 | 0.34 0.3 | 0.610 1.952 0.7912 (+-2%) | 1.227 3.927 1.5917 (+-15%)
+ 1x2 loop, all          | 34.4(1.3) 30.6(1.1) 29.3(0.5) 32.2(0.2) | 1.79 2.47 12 | 2.45 2.1 | 0.040 0.270 0.0555 (+-2%) | 0.034 0.230 0.0473 (+-4%)
+ 1x2 loop, 2 in time    | 25.9(1.1) 22.0(0.9) 18.8(0.3) 18.8(0.1) | 0.86 1.20 3 | 6.26 5.4 | 0.030 0.105 0.0421 (+-2%) | 0.022 0.076 0.0306 (+-4%)
+ 1x2 loop, space planes | -1.0(0.6) -0.3(0.3) 1.5(0.1) 3.2(0.1) | 1.26 1.76 6 | 0.25 0.2 | 0.548 2.604 0.7640 (+-4%) | 0.801 3.808 1.1173 (+-54%)
+ bent 6-link loop, all  | 44.5(0.8) 47.2(1.1) 64.4(1.3) 84.6(0.7) | 4.71 6.54 36 | 1.79 1.6 | 0.048 0.368 0.0669 (+-2%) | 0.070 0.533 0.0969 (+-2%)
+ bent loop, space only  | 0.0(1.1) 0.7(0.5) 3.5(0.2) 7.1(0.1) | 1.98 2.89 12 | 0.29 0.3 | 0.370 2.247 0.5414 (+-4%) | 35.714 216.689 52.2084 (+-3124%)
+ pair coplanar, all     | 13.5(0.4) 12.8(0.4) 14.5(0.3) 17.6(0.2) | 1.11 1.78 12 | 1.20 1.0 | 0.051 0.547 0.0811 (+-2%) | 0.054 0.586 0.0868 (+-3%)
+ pair stacked in time   | 8.8(0.4) 7.9(0.4) 7.6(0.1) 8.2(0.1) | 0.49 0.87 3 | 2.53 2.2 | 0.043 0.261 0.0760 (+-2%) | 0.037 0.224 0.0652 (+-5%)
+ pair bent, all         | 32.9(0.7) 34.8(1.0) 47.6(0.9) 62.6(0.5) | 3.72 5.86 36 | 1.32 1.1 | 0.052 0.499 0.0813 (+-2%) | 0.075 0.721 0.1175 (+-2%)
+
+T=3 runs 13   b at P=0.03, 0.06, 0.3, 1: 1.867(0.103) 1.952(0.039) 2.076(0.007) 2.147(0.002)
+ term | d log P/dk at P=0.03, 0.06, 0.3, 1 | site rms, one-link rms, half osc | at P=0.3: C per half osc, relative to plaquette | tolerance at P=0.3 value: rms, sup, one-link
+ plaquette, all planes  | 9.7(6.1) 11.9(4.5) 15.7(2.0) 18.2(0.7) | 0.99 0.86 6 | 2.62 1.0 | 0.042 0.251 0.0358 (+-12%)
+ plaquette, time planes | 7.5(4.5) 8.8(3.2) 10.7(1.3) 11.6(0.4) | 0.68 0.64 3 | 3.57 1.4 | 0.042 0.185 0.0397 (+-12%)
+ plaquette, space planes| 2.2(1.6) 3.0(1.3) 5.1(0.7) 6.6(0.3) | 0.68 0.62 3 | 1.68 0.6 | 0.089 0.392 0.0815 (+-13%)
+ adjoint, all planes    | 5.6(3.7) 7.1(2.8) 10.0(1.3) 12.0(0.5) | 0.72 0.79 3 | 3.33 1.3 | 0.047 0.198 0.0518 (+-13%)
+ adjoint, time planes   | 4.1(2.6) 5.0(1.9) 6.6(0.8) 7.7(0.3) | 0.50 0.57 1.5 | 4.43 1.7 | 0.050 0.149 0.0565 (+-13%)
+ adjoint, space planes  | 1.5(1.1) 2.0(0.9) 3.3(0.4) 4.3(0.2) | 0.50 0.55 1.5 | 2.23 0.9 | 0.099 0.295 0.1089 (+-13%)
+ 1x2 loop, all          | 33.8(21.1) 41.2(15.5) 54.0(6.7) 61.9(2.3) | 1.82 2.12 12 | 4.50 1.7 | 0.022 0.146 0.0259 (+-12%)
+ 1x2 loop, 2 in time    | 19.2(11.0) 21.8(7.3) 23.8(2.7) 23.8(0.8) | 0.82 0.98 3 | 7.95 3.0 | 0.023 0.083 0.0271 (+-11%)
+ 1x2 loop, space planes | 4.8(4.0) 7.3(3.5) 13.7(1.8) 18.8(0.8) | 1.26 1.48 6 | 2.29 0.9 | 0.060 0.288 0.0711 (+-13%)
+ bent 6-link loop, all  | 108.2(69.6) 134.3(52.5) 183.9(23.1) 216.3(8.0) | 5.50 6.77 36 | 5.11 1.9 | 0.020 0.129 0.0243 (+-13%)
+ bent loop, space only  | 12.2(9.3) 17.2(7.7) 29.1(3.8) 38.1(1.6) | 2.06 2.65 12 | 2.42 0.9 | 0.047 0.272 0.0602 (+-13%)
+ pair coplanar, all     | 21.3(13.6) 26.4(10.2) 35.8(4.5) 41.9(1.6) | 1.31 1.75 12 | 2.98 1.1 | 0.024 0.221 0.0323 (+-13%)
+ pair stacked in time   | 9.8(5.8) 11.3(4.0) 13.2(1.6) 13.9(0.5) | 0.52 0.70 3 | 4.39 1.7 | 0.026 0.150 0.0350 (+-12%)
+ pair bent, all         | 79.4(51.2) 98.9(38.9) 136.6(17.3) 161.5(6.0) | 4.86 6.62 36 | 3.80 1.4 | 0.023 0.174 0.0320 (+-13%)
+
+T=4 runs 7   b at P=0.03, 0.06, 0.3, 1: 1.547(0.862) 1.577(0.863) 2.228(0.628) 2.278(0.003)
+ term | d log P/dk at P=0.03, 0.06, 0.3, 1 | site rms, one-link rms, half osc | at P=0.3: C per half osc, relative to plaquette | tolerance at P=0.3 value: rms, sup, one-link
+ plaquette, all planes  | 23.4(6.4) 22.6(7.0) 22.7(5.4) 25.9(2.0) | 0.90 0.77 6 | 3.79 1.0 | 0.026 0.174 0.0224 (+-24%)
+ plaquette, time planes | 18.9(11.5) 17.8(10.4) 13.5(6.3) 15.1(1.3) | 0.61 0.55 3 | 4.51 1.2 | 0.030 0.146 0.0270 (+-46%)
+ plaquette, space planes| 4.5(8.3) 4.8(8.1) 9.2(4.8) 10.9(1.0) | 0.61 0.57 3 | 3.06 0.8 | 0.044 0.216 0.0409 (+-53%)
+ adjoint, all planes    | 7.6(12.0) 8.2(12.2) 16.1(9.3) 19.1(1.7) | 0.74 0.75 3 | 5.35 1.4 | 0.030 0.123 0.0308 (+-58%)
+ adjoint, time planes   | 7.9(5.0) 7.8(5.1) 9.6(2.7) 11.1(1.0) | 0.51 0.54 1.5 | 6.39 1.7 | 0.035 0.103 0.0374 (+-28%)
+ adjoint, space planes  | -0.3(11.0) 0.4(10.6) 6.5(6.9) 7.9(0.8) | 0.51 0.54 1.5 | 4.31 1.1 | 0.052 0.153 0.0553 (+-107%)
+ 1x2 loop, all          | 55.0(38.1) 55.6(41.0) 78.0(26.8) 91.2(7.8) | 1.78 2.02 12 | 6.50 1.7 | 0.015 0.101 0.0171 (+-34%)
+ 1x2 loop, 2 in time    | 33.2(19.5) 31.5(17.0) 25.9(7.6) 29.1(2.3) | 0.79 0.88 3 | 8.65 2.3 | 0.020 0.076 0.0224 (+-29%)
+ 1x2 loop, space planes | -2.7(48.5) 0.4(47.0) 28.4(31.1) 35.0(3.5) | 1.21 1.42 6 | 4.74 1.3 | 0.028 0.139 0.0330 (+-109%)
+ bent 6-link loop, all  | 242.1(80.4) 238.5(90.2) 279.2(69.1) 322.4(28.3) | 5.46 6.82 36 | 7.75 2.0 | 0.013 0.085 0.0161 (+-25%)
+ bent loop, space only  | 12.0(73.0) 15.8(72.2) 54.9(44.3) 66.2(6.4) | 1.97 2.61 12 | 4.57 1.2 | 0.024 0.144 0.0314 (+-81%)
+ pair coplanar, all     | 43.1(18.8) 42.9(20.8) 54.3(15.1) 63.0(5.5) | 1.34 1.77 12 | 4.52 1.2 | 0.016 0.146 0.0215 (+-28%)
+ pair stacked in time   | 20.4(10.0) 19.4(9.2) 16.5(4.8) 18.5(1.6) | 0.52 0.66 3 | 5.49 1.5 | 0.021 0.120 0.0263 (+-29%)
+ pair bent, all         | 157.2(79.4) 157.6(87.1) 209.7(69.5) 244.2(21.5) | 5.09 6.82 36 | 5.83 1.5 | 0.016 0.113 0.0214 (+-33%)
+
+growth of d log P/dk at fixed P: effective power of T between T=2 and 3, 3 and 4
+ P=0.3 plaquette, all planes   2.0(0.3) 1.3(0.9)
+ P=0.3 plaquette, time planes  1.4(0.3) 0.8(1.7)
+ P=0.3 plaquette, space planes 4.6(0.3) 2.1(1.9)
+ P=0.3 adjoint, all planes     2.8(0.3) 1.6(2.1)
+ P=0.3 1x2 loop, all           1.5(0.3) 1.3(1.3)
+ P=0.3 bent 6-link loop, all   2.6(0.3) 1.5(1.0)
+ P=0.3 pair coplanar, all      2.2(0.3) 1.4(1.1)
+ P=1 plaquette, all planes   1.9(0.1) 1.2(0.3)
+ P=1 plaquette, time planes  1.3(0.1) 0.9(0.3)
+ P=1 plaquette, space planes 3.7(0.1) 1.7(0.4)
+ P=1 adjoint, all planes     2.5(0.1) 1.6(0.3)
+ P=1 1x2 loop, all           1.6(0.1) 1.3(0.3)
+ P=1 bent 6-link loop, all   2.3(0.1) 1.4(0.3)
+ P=1 pair coplanar, all      2.1(0.1) 1.4(0.3)
+=== twist.py
+T=2  1 - Z_k/Z, fits with 3 coefficients, chi2 (dof 2): 2.3 4.7 9.8
+ b=1.300  weight of nonzero flux p=0.0035(0.0010)  part of P: -2 log(1-p)=0.0070 | d log p/dk: plaquette, all planes 11.0(2.0), plaquette, time planes 11.5(1.1), plaquette, space planes -0.5(1.1), adjoint, all planes 3.6(0.7), 1x2 loop, all 68.0(5.5), bent 6-link loop, all 72.6(21.3), pair coplanar, all 24.3(3.0)
+ b=1.500  weight of nonzero flux p=0.0207(0.0015)  part of P: -2 log(1-p)=0.0418 | d log p/dk: plaquette, all planes 9.2(0.6), plaquette, time planes 8.1(0.3), plaquette, space planes 1.1(0.3), adjoint, all planes 3.7(0.2), 1x2 loop, all 42.6(1.5), bent 6-link loop, all 77.7(5.9), pair coplanar, all 18.8(0.9)
+ b=1.600  weight of nonzero flux p=0.0502(0.0018)  part of P: -2 log(1-p)=0.1029 | d log p/dk: plaquette, all planes 8.3(0.2), plaquette, time planes 7.1(0.1), plaquette, space planes 1.3(0.1), adjoint, all planes 3.6(0.1), 1x2 loop, all 35.3(0.5), bent 6-link loop, all 75.2(2.2), pair coplanar, all 16.8(0.3)
+ b=1.700  weight of nonzero flux p=0.1185(0.0019)  part of P: -2 log(1-p)=0.2523 | d log p/dk: plaquette, all planes 8.6(0.1), plaquette, time planes 6.9(0.1), plaquette, space planes 1.6(0.0), adjoint, all planes 4.0(0.0), 1x2 loop, all 33.3(0.2), bent 6-link loop, all 82.5(1.0), pair coplanar, all 17.3(0.2)
+ b=1.800  weight of nonzero flux p=0.2729(0.0017)  part of P: -2 log(1-p)=0.6374 | d log p/dk: plaquette, all planes 8.2(0.1), plaquette, time planes 6.5(0.0), plaquette, space planes 1.7(0.0), adjoint, all planes 4.1(0.0), 1x2 loop, all 30.5(0.2), bent 6-link loop, all 83.1(0.9), pair coplanar, all 16.9(0.2)
+T=3  1 - Z_k/Z, fits with 3 coefficients, chi2 (dof 1): 0.1 0.0 3.2
+ b=2.000  weight of nonzero flux p=0.0114(0.0045)  part of P: -2 log(1-p)=0.0228 | d log p/dk: plaquette, all planes 27.1(5.4), plaquette, time planes 17.9(2.8), plaquette, space planes 9.1(2.8), adjoint, all planes 15.5(3.1), 1x2 loop, all 81.6(14.9), bent 6-link loop, all 312.7(63.9), pair coplanar, all 57.1(11.2)
+ b=2.050  weight of nonzero flux p=0.0385(0.0061)  part of P: -2 log(1-p)=0.0785 | d log p/dk: plaquette, all planes 22.6(2.0), plaquette, time planes 13.3(1.0), plaquette, space planes 9.3(1.0), adjoint, all planes 13.7(1.2), 1x2 loop, all 71.1(5.6), bent 6-link loop, all 261.7(23.8), pair coplanar, all 49.2(4.2)
+ b=2.100  weight of nonzero flux p=0.1140(0.0070)  part of P: -2 log(1-p)=0.2420 | d log p/dk: plaquette, all planes 20.5(1.0), plaquette, time planes 12.6(0.5), plaquette, space planes 7.9(0.5), adjoint, all planes 12.7(0.6), 1x2 loop, all 65.7(2.9), bent 6-link loop, all 240.6(11.9), pair coplanar, all 45.4(2.2)
+ b=2.150  weight of nonzero flux p=0.2954(0.0063)  part of P: -2 log(1-p)=0.7001 | d log p/dk: plaquette, all planes 17.8(0.3), plaquette, time planes 10.9(0.2), plaquette, space planes 6.9(0.1), adjoint, all planes 11.7(0.2), 1x2 loop, all 59.3(0.9), bent 6-link loop, all 212.2(3.5), pair coplanar, all 40.7(0.7)
+=== nonlin.py
+T=2 b=1.3 P0=0.0394, term adj: dP/dk(0)=0.085(0.006) dP/dk(0.15)=0.146(0.016) dP/dk(0.3)=0.190(0.018)
+    k=0.15: P direct 0.0570(0.0018) | first order in log P 0.0545, in P 0.0522
+    k=0.3: P direct 0.0824(0.0038) | first order in log P 0.0755, in P 0.0650
+T=2 b=1.6 P0=0.2356, term adj: dP/dk(-0.2)=0.361(0.020) dP/dk(0)=0.704(0.011) dP/dk(0.2)=1.589(0.026)
+    k=-0.2: P direct 0.1381(0.0025) | first order in log P 0.1296, in P 0.0948
+    k=0.2: P direct 0.4558(0.0029) | first order in log P 0.4282, in P 0.3764
+T=2 b=1.6 P0=0.2356, term aniso: dP/dk(0)=1.392(0.014) dP/dk(0.1)=2.624(0.020) dP/dk(0.2)=5.081(0.023)
+    k=0.1: P direct 0.4262(0.0017) | first order in log P 0.4255, in P 0.3748
+    k=0.2: P direct 0.8012(0.0035) | first order in log P 0.7683, in P 0.5141
+=== second program ref.c against box.c, 2 x 4^3, b=1.6
+MEAN 1.169514 1.165215 0.990018 0.988491 0.463929 0.473636 0.913862 0.457508 0.459415 0.905941 2.036107 4.044434 2.011316 1.860213 3.705764 1.845153
+ERR 0.001156 0.000994 0.000639 0.000517 0.001104 0.001438 0.002015 0.000927 0.000973 0.001641 0.004654 0.007638 0.004223 0.003749 0.006198 0.003191
+MEAN 1.16835 1.16342 0.98975 0.98779 0.46313 0.47212 0.91049 0.45634 0.45820 0.90353 2.03042 4.02869 2.00471 1.85678 3.69571 1.83976
+ERR 0.00015 0.00013 0.00006 0.00006 0.00023 0.00026 0.00038 0.00013 0.00014 0.00023 0.00084 0.00142 0.00078 0.00054 0.00090 0.00046
+SNAP 1.16840 1.16352 0.98983 0.98783 0.46281 0.47229 0.91072 0.45624 0.45836 0.90371 2.03052 4.02837 2.00509 1.85700 3.69579 1.84016
+=== plaquette 8^4 b=2.2986 (E, M sums of 3 planes)
+MEAN 1.80561 1.80554 1.36522 1.36517 1.15609 1.15611 2.31191 1.08991 1.08992 2.17968 5.05270 10.10512 5.05223 4.39708 8.79390 4.39675
+ERR 0.00010 0.00011 0.00008 0.00008 0.00018 0.00018 0.00036 0.00013 0.00013 0.00026 0.00067 0.00134 0.00070 0.00050 0.00100 0.00051
+=== analyse.py
+
+===== T=2 =====
+b             1.1      1.2      1.3      1.4      1.5      1.6      1.7     1.75      1.8
+samples   1.2e+06  3.3e+06  2.8e+06  2.8e+06  1.8e+06  2.9e+06  2.6e+06  1.6e+06  1.6e+06
+dP/db       0.056    0.124    0.219    0.393    0.715    1.538    3.476    5.373    8.664
+error       0.026    0.018    0.016    0.020    0.031    0.025    0.030    0.060    0.072
+runs     1.1/s11, 1.2/s11, 1.2/s74, 1.3/s11, 1.3/s71, 1.4/s11, 1.4/s72, 1.5/s11, 1.6/s1, 1.6/s11, 1.7/s11, 1.7/s73, 1.75/s11, 1.8/s11
+ fit with 2 coefficients: chi2 55.1/12 | b at P=0.03,0.06,0.3,1:   1.339(0.003)   1.438(0.003)   1.653(0.002)   1.800(0.001) | dlogP/db:   6.930(0.012)   7.131(0.023)   7.864(0.051)   8.513(0.070) | P''/P:  49.559(0.275)  53.458(0.451)  66.040(0.932)  77.254(1.341)
+ fit with 3 coefficients: chi2 9.5/11 | b at P=0.03,0.06,0.3,1:   1.260(0.012)   1.380(0.009)   1.638(0.003)   1.796(0.001) | dlogP/db:   5.877(0.124)   5.820(0.148)   6.914(0.110)   8.389(0.051) | P''/P:  32.616(1.744)  34.911(1.822)  55.334(1.128)  81.694(1.302)
+ used below: 3 coefficients
+ P at the grid points: fit 0.0112 0.0209 0.0378 0.0676 0.1227 0.2320 0.4679 0.6860 1.0316 | trapezoid from the first point 0.0112 0.0202 0.0374 0.0680 0.1234 0.2360 0.4867 0.7079 1.0588
+ response d log P/dk per term (coefficient k of the term in the exponent), at P = 0.03, 0.06, 0.3, 1; then sizes and tolerances 0.659/|C|
+ term                     d log P/dk                                     |    rms  1link 1/2osc | ratio to plaquette at 0.03 / 1   | per-rms C ; per-halfosc C ; per-link C | tolerance rms, sup, one-link
+ plaquette, all planes       5.9(0.1)    5.8(0.1)    6.9(0.1)    8.4(0.1) |  1.122  1.126   6.0 |  1.00(0.00)  1.00(0.00) chi2 0/0 |   5.2(0.1)  0.98(0.02)   5.2(0.1) | 0.126(0.003) 0.673(0.014) 0.1263(0.0027)
+ plaquette, time planes      6.1(0.1)    5.8(0.1)    6.1(0.1)    6.9(0.0) |  0.788  0.853   3.0 |  1.04(0.01)  0.82(0.00) chi2 23/23 |   7.8(0.1)  2.04(0.03)   7.2(0.1) | 0.085(0.001) 0.323(0.005) 0.0919(0.0014)
+ plaquette, space planes    -0.2(0.1)    0.0(0.1)    0.8(0.0)    1.5(0.0) |  0.788  0.843   3.0 | -0.04(0.01)  0.18(0.00) chi2 23/23 |   0.3(0.1)  0.08(0.02)   0.3(0.1) | 2.111(0.635) 8.037(2.419) 2.2593(0.6800)
+ adjoint, all planes         2.4(0.1)    2.4(0.1)    3.3(0.1)    4.3(0.0) |  0.664  0.854   3.0 |  0.39(0.01)  0.51(0.00) chi2 35/22 |   3.5(0.1)  0.78(0.03)   2.8(0.1) | 0.186(0.007) 0.842(0.030) 0.2396(0.0086)
+ adjoint, time planes        2.0(0.0)    2.0(0.0)    2.7(0.0)    3.5(0.0) |  0.469  0.614   1.5 |  0.34(0.01)  0.41(0.00) chi2 24/23 |   4.2(0.1)  1.31(0.03)   3.2(0.1) | 0.157(0.004) 0.502(0.011) 0.2054(0.0046)
+ adjoint, space planes       0.1(0.0)    0.2(0.0)    0.5(0.0)    0.8(0.0) |  0.469  0.608   1.5 |  0.02(0.01)  0.09(0.00) chi2 26/23 |   0.3(0.1)  0.10(0.02)   0.2(0.1) | 2.095(0.457) 6.707(1.464) 2.7186(0.5933)
+ 1x2 loop, all              38.7(2.4)   33.8(1.8)   30.5(0.7)   32.3(0.3) |  1.790  2.472  12.0 |  6.25(0.28)  3.85(0.01) chi2 45/22 |  21.6(1.3)  3.23(0.20)  15.7(1.0) | 0.030(0.002) 0.204(0.013) 0.0421(0.0026)
+ 1x2 loop, 2 in time        30.7(2.0)   25.4(1.4)   19.7(0.4)   19.0(0.2) |  0.859  1.200   3.0 |  4.92(0.24)  2.26(0.01) chi2 42/22 |  35.8(2.3) 10.24(0.66)  25.6(1.7) | 0.018(0.001) 0.064(0.004) 0.0257(0.0017)
+ 1x2 loop, space planes     -0.9(0.2)   -0.2(0.2)    1.5(0.1)    3.2(0.1) |  1.262  1.761   6.0 | -0.16(0.04)  0.38(0.01) chi2 20/23 |   0.7(0.2)  0.15(0.04)   0.5(0.1) | 0.903(0.211) 4.294(1.005) 1.2599(0.2949)
+ bent 6-link loop, all      45.0(0.8)   48.1(0.9)   65.3(0.6)   84.5(0.6) |  4.713  6.539  36.0 |  7.51(0.06) 10.09(0.01) chi2 42/23 |   9.5(0.2)  1.25(0.02)   6.9(0.1) | 0.069(0.001) 0.528(0.010) 0.0958(0.0017)
+ bent loop, space only      -1.6(0.5)   -0.1(0.4)    3.6(0.2)    7.0(0.1) |  1.978  2.891  12.0 | -0.27(0.08)  0.84(0.01) chi2 18/23 |   0.8(0.2)  0.13(0.04)   0.6(0.2) | 0.807(0.246) 4.895(1.496) 1.1794(0.3603)
+ pair coplanar, all         15.1(0.6)   14.2(0.5)   15.2(0.3)   17.7(0.2) |  1.112  1.779  12.0 |  2.42(0.05)  2.10(0.00) chi2 39/22 |  13.6(0.5)  1.26(0.05)   8.5(0.3) | 0.048(0.002) 0.523(0.019) 0.0775(0.0029)
+ pair stacked in time       10.0(0.6)    8.8(0.5)    7.9(0.2)    8.3(0.1) |  0.494  0.874   3.0 |  1.62(0.07)  0.98(0.00) chi2 38/22 |  20.3(1.3)  3.34(0.21)  11.5(0.7) | 0.032(0.002) 0.197(0.012) 0.0575(0.0036)
+ pair bent, all             33.0(0.6)   35.0(0.8)   47.7(0.8)   62.6(0.5) |  3.722  5.863  36.0 |  5.60(0.04)  7.47(0.00) chi2 25/22 |   8.9(0.2)  0.92(0.02)   5.6(0.1) | 0.074(0.001) 0.719(0.013) 0.1171(0.0022)
+ b=1.600 P=0.232, rms per site norm: largest |C| in the plane of the two plaquettes 7.6, in the span of all 16 terms 27.0, among combinations orthogonal to both plaquettes 25.9 ; all-plane plaquette 5.9
+ b=1.600 P=0.232, one-link norm: largest |C| in the plane of the two plaquettes 7.2, in the span of all 16 terms 19.6, among combinations orthogonal to both plaquettes 18.2 ; all-plane plaquette 5.9
+   adjoint, all planes      minus its plaquette part (0.36 E, 0.35 M): d log P/dk = 0.66(0.01), one-link size 0.754, C per one-link size 0.87(0.01)
+   adjoint, time planes     minus its plaquette part (0.35 E, -0.00 M): d log P/dk = 0.48(0.01), one-link size 0.537, C per one-link size 0.90(0.01)
+   adjoint, space planes    minus its plaquette part (0.01 E, 0.35 M): d log P/dk = 0.18(0.01), one-link size 0.531, C per one-link size 0.33(0.01)
+   1x2 loop, all            minus its plaquette part (0.90 E, 0.93 M): d log P/dk = 23.25(0.20), one-link size 2.246, C per one-link size 10.35(0.09)
+   1x2 loop, 2 in time      minus its plaquette part (0.42 E, 0.01 M): d log P/dk = 16.57(0.09), one-link size 1.145, C per one-link size 14.48(0.08)
+   1x2 loop, space planes   minus its plaquette part (-0.01 E, 0.95 M): d log P/dk = 0.82(0.12), one-link size 1.569, C per one-link size 0.53(0.08)
+   bent 6-link loop, all    minus its plaquette part (3.99 E, 3.97 M): d log P/dk = 33.92(0.75), one-link size 4.764, C per one-link size 7.12(0.16)
+   bent loop, space only    minus its plaquette part (0.00 E, 2.00 M): d log P/dk = 1.56(0.24), one-link size 2.351, C per one-link size 0.66(0.10)
+   pair coplanar, all       minus its plaquette part (1.15 E, 1.17 M): d log P/dk = 6.38(0.06), one-link size 1.209, C per one-link size 5.28(0.05)
+   pair stacked in time     minus its plaquette part (0.55 E, 0.01 M): d log P/dk = 4.27(0.03), one-link size 0.739, C per one-link size 5.78(0.04)
+   pair bent, all           minus its plaquette part (4.82 E, 4.81 M): d log P/dk = 12.75(0.23), one-link size 2.239, C per one-link size 5.69(0.10)
+ b=1.800 P=1.032, rms per site norm: largest |C| in the plane of the two plaquettes 9.0, in the span of all 16 terms 30.4, among combinations orthogonal to both plaquettes 29.0 ; all-plane plaquette 7.5
+ b=1.800 P=1.032, one-link norm: largest |C| in the plane of the two plaquettes 8.6, in the span of all 16 terms 22.4, among combinations orthogonal to both plaquettes 20.7 ; all-plane plaquette 7.5
+   adjoint, all planes      minus its plaquette part (0.36 E, 0.35 M): d log P/dk = 1.29(0.01), one-link size 0.754, C per one-link size 1.71(0.01)
+   adjoint, time planes     minus its plaquette part (0.35 E, -0.00 M): d log P/dk = 1.08(0.01), one-link size 0.537, C per one-link size 2.02(0.01)
+   adjoint, space planes    minus its plaquette part (0.01 E, 0.35 M): d log P/dk = 0.21(0.00), one-link size 0.531, C per one-link size 0.39(0.01)
+   1x2 loop, all            minus its plaquette part (0.90 E, 0.93 M): d log P/dk = 24.64(0.14), one-link size 2.246, C per one-link size 10.97(0.06)
+   1x2 loop, 2 in time      minus its plaquette part (0.42 E, 0.01 M): d log P/dk = 15.91(0.07), one-link size 1.145, C per one-link size 13.89(0.06)
+   1x2 loop, space planes   minus its plaquette part (-0.01 E, 0.95 M): d log P/dk = 1.86(0.06), one-link size 1.569, C per one-link size 1.18(0.04)
+   bent 6-link loop, all    minus its plaquette part (3.99 E, 3.97 M): d log P/dk = 51.34(0.49), one-link size 4.764, C per one-link size 10.78(0.10)
+   bent loop, space only    minus its plaquette part (0.00 E, 2.00 M): d log P/dk = 4.16(0.12), one-link size 2.351, C per one-link size 1.77(0.05)
+   pair coplanar, all       minus its plaquette part (1.15 E, 1.17 M): d log P/dk = 8.01(0.05), one-link size 1.209, C per one-link size 6.62(0.04)
+   pair stacked in time     minus its plaquette part (0.55 E, 0.01 M): d log P/dk = 4.41(0.02), one-link size 0.739, C per one-link size 5.98(0.03)
+   pair bent, all           minus its plaquette part (4.82 E, 4.81 M): d log P/dk = 22.37(0.19), one-link size 2.239, C per one-link size 9.99(0.09)
+ variances: A^2 = (2 Var_1 - Var_2)/P
+  b=1.100 P=0.0112 (dlogP/db)^2=42 | plaquette: 180.1(91.0), Var_1/V=1.42, A^2/C^2=7.3(3.7); plaquette, time planes: 103.9(42.9), Var_1/V=0.69, A^2/C^2=3.3(1.4); adjoint: 1.2(27.8), Var_1/V=0.43, A^2/C^2=0.3(7.0); 1x2 loop: 4634.2(269.5), Var_1/V=4.42, A^2/C^2=3.6(0.2); pair coplanar: 3380.4(143.0), Var_1/V=2.32, A^2/C^2=20.0(0.8);
+  b=1.200 P=0.0209 (dlogP/db)^2=36 | plaquette: -6.1(63.4), Var_1/V=1.41, A^2/C^2=-0.2(1.8); plaquette, time planes: 37.7(29.3), Var_1/V=0.67, A^2/C^2=1.0(0.8); adjoint: 9.1(17.0), Var_1/V=0.44, A^2/C^2=1.9(3.6); 1x2 loop: 2569.1(229.7), Var_1/V=4.68, A^2/C^2=2.4(0.2); pair coplanar: 1746.6(137.4), Var_1/V=2.58, A^2/C^2=9.9(0.8);
+  b=1.300 P=0.0378 (dlogP/db)^2=34 | plaquette: 9.1(22.2), Var_1/V=1.44, A^2/C^2=0.3(0.7); plaquette, time planes: 32.1(9.7), Var_1/V=0.68, A^2/C^2=0.9(0.3); adjoint: 6.4(6.9), Var_1/V=0.46, A^2/C^2=1.3(1.4); 1x2 loop: 1562.8(76.6), Var_1/V=5.03, A^2/C^2=1.6(0.1); pair coplanar: 884.3(46.1), Var_1/V=2.90, A^2/C^2=5.5(0.3);
+  b=1.400 P=0.0676 (dlogP/db)^2=34 | plaquette: 36.5(13.5), Var_1/V=1.46, A^2/C^2=1.1(0.4); plaquette, time planes: 31.0(6.9), Var_1/V=0.68, A^2/C^2=0.9(0.2); adjoint: 7.7(4.3), Var_1/V=0.49, A^2/C^2=1.3(0.8); 1x2 loop: 1190.4(47.4), Var_1/V=5.46, A^2/C^2=1.3(0.1); pair coplanar: 584.4(31.1), Var_1/V=3.29, A^2/C^2=3.6(0.2);
+  b=1.500 P=0.1227 (dlogP/db)^2=37 | plaquette: 40.8(8.1), Var_1/V=1.51, A^2/C^2=1.2(0.2); plaquette, time planes: 26.1(3.7), Var_1/V=0.68, A^2/C^2=0.8(0.1); adjoint: 8.8(2.3), Var_1/V=0.51, A^2/C^2=1.3(0.3); 1x2 loop: 972.2(27.6), Var_1/V=6.06, A^2/C^2=1.2(0.0); pair coplanar: 403.5(19.6), Var_1/V=3.76, A^2/C^2=2.5(0.1);
+  b=1.600 P=0.2320 (dlogP/db)^2=44 | plaquette: 53.0(3.0), Var_1/V=1.58, A^2/C^2=1.2(0.1); plaquette, time planes: 34.1(1.2), Var_1/V=0.70, A^2/C^2=0.9(0.0); adjoint: 11.3(0.9), Var_1/V=0.56, A^2/C^2=1.2(0.1); 1x2 loop: 879.5(12.6), Var_1/V=6.97, A^2/C^2=1.0(0.0); pair coplanar: 326.0(8.5), Var_1/V=4.39, A^2/C^2=1.7(0.0);
+  b=1.700 P=0.4679 (dlogP/db)^2=55 | plaquette: 66.4(2.2), Var_1/V=1.72, A^2/C^2=1.2(0.0); plaquette, time planes: 44.3(0.8), Var_1/V=0.75, A^2/C^2=1.1(0.0); adjoint: 16.7(0.8), Var_1/V=0.62, A^2/C^2=1.3(0.1); 1x2 loop: 947.1(11.1), Var_1/V=8.68, A^2/C^2=1.0(0.0); pair coplanar: 330.3(7.2), Var_1/V=5.36, A^2/C^2=1.4(0.0);
+  b=1.750 P=0.6860 (dlogP/db)^2=62 | plaquette: 75.8(2.0), Var_1/V=1.84, A^2/C^2=1.2(0.0); plaquette, time planes: 48.4(0.7), Var_1/V=0.80, A^2/C^2=1.1(0.0); adjoint: 19.5(0.7), Var_1/V=0.68, A^2/C^2=1.3(0.0); 1x2 loop: 1020.3(10.9), Var_1/V=10.19, A^2/C^2=1.1(0.0); pair coplanar: 352.9(6.7), Var_1/V=6.11, A^2/C^2=1.3(0.0);
+  b=1.800 P=1.0316 (dlogP/db)^2=71 | plaquette: 80.1(1.4), Var_1/V=2.02, A^2/C^2=1.1(0.0); plaquette, time planes: 50.0(0.6), Var_1/V=0.88, A^2/C^2=1.0(0.0); adjoint: 23.3(0.5), Var_1/V=0.75, A^2/C^2=1.3(0.0); 1x2 loop: 1098.4(8.6), Var_1/V=12.48, A^2/C^2=1.1(0.0); pair coplanar: 378.5(4.6), Var_1/V=7.17, A^2/C^2=1.2(0.0);
+
+===== T=3 =====
+b             1.6     1.85      1.9     1.95      2.0     2.05      2.1     2.15
+samples   6.4e+05  2.2e+06  3.0e+06  2.0e+06  1.8e+06  8.3e+05  8.2e+05  4.8e+05
+dP/db       0.042    0.503    0.502    0.751    1.372    2.909    7.355   19.433
+error       0.111    0.087    0.086    0.106    0.124    0.219    0.335    0.338
+runs     1.6/s51, 1.85/s22, 1.85/s52, 1.9/s21, 1.9/s22, 1.9/s54, 1.95/s22, 1.95/s53, 2.0/s21, 2.0/s22, 2.05/s21, 2.1/s21, 2.15/s21
+ fit with 2 coefficients: chi2 38.3/11 | b at P=0.03,0.06,0.3,1:   1.943(0.007)   1.986(0.006)   2.081(0.003)   2.148(0.002) | dlogP/db:  15.585(0.371)  16.207(0.403)  17.562(0.472)  18.499(0.519) | P''/P: 258.482(12.459) 278.468(13.979) 324.589(17.545) 358.552(20.219)
+ fit with 3 coefficients: chi2 23.6/10 | b at P=0.03,0.06,0.3,1:   1.792(0.199)   1.918(0.146)   2.070(0.005)   2.146(0.002) | dlogP/db:   3.786(0.907)   7.499(0.765)  13.934(0.551)  17.859(0.547) | P''/P:  38.059(4.717)  92.004(9.165) 244.616(14.909) 377.289(21.291)
+ used below: 3 coefficients
+ P at the grid points: fit 0.0200 0.0389 0.0528 0.0778 0.1262 0.2279 0.4627 1.0674 | trapezoid from the first point 0.0200 0.0881 0.1133 0.1446 0.1976 0.3047 0.5613 1.2310
+ response d log P/dk per term (coefficient k of the term in the exponent), at P = 0.03, 0.06, 0.3, 1; then sizes and tolerances 0.659/|C|
+ term                     d log P/dk                                     |    rms  1link 1/2osc | ratio to plaquette at 0.03 / 1   | per-rms C ; per-halfosc C ; per-link C | tolerance rms, sup, one-link
+ plaquette, all planes       3.8(0.9)    7.5(0.8)   13.9(0.6)   17.9(0.5) |  0.992  0.856   6.0 |  1.00(0.00)  1.00(0.00) chi2 0/0 |   3.8(0.9)  0.63(0.15)   4.4(1.1) | 0.173(0.041) 1.045(0.250) 0.1490(0.0357)
+ plaquette, time planes      4.7(2.0)    6.7(1.3)    9.6(0.6)   11.4(0.4) |  0.681  0.644   3.0 |  1.05(0.10)  0.64(0.00) chi2 43/20 |   6.9(2.9)  1.57(0.65)   7.3(3.0) | 0.095(0.040) 0.419(0.174) 0.0900(0.0374)
+ plaquette, space planes    -0.2(0.7)    1.3(0.3)    4.6(0.2)    6.5(0.2) |  0.681  0.624   3.0 | -0.05(0.10)  0.36(0.00) chi2 43/20 |   0.3(1.0)  0.08(0.22)   0.4(1.1) | 1.903(5.328) 8.383(23.474) 1.7436(4.8827)
+ adjoint, all planes         2.1(1.3)    4.4(1.0)    8.7(0.5)   11.7(0.4) |  0.720  0.785   3.0 |  0.62(0.03)  0.66(0.00) chi2 41/20 |   3.0(1.8)  0.71(0.42)   2.7(1.6) | 0.222(0.130) 0.923(0.543) 0.2414(0.1421)
+ adjoint, time planes        1.8(0.4)    3.3(0.3)    5.8(0.2)    7.5(0.2) |  0.501  0.570   1.5 |  0.50(0.05)  0.42(0.00) chi2 38/20 |   3.6(0.8)  1.22(0.26)   3.2(0.7) | 0.181(0.039) 0.542(0.118) 0.2058(0.0447)
+ adjoint, space planes       0.4(0.2)    1.2(0.2)    2.9(0.1)    4.2(0.1) |  0.501  0.553   1.5 |  0.11(0.02)  0.24(0.00) chi2 47/21 |   0.9(0.4)  0.29(0.12)   0.8(0.3) | 0.761(0.308) 2.278(0.922) 0.8403(0.3400)
+ 1x2 loop, all              18.6(3.7)   29.2(2.8)   46.6(1.8)   60.4(1.6) |  1.821  2.122  12.0 |  5.14(0.38)  3.40(0.01) chi2 29/20 |  10.2(2.0)  1.55(0.31)   8.8(1.7) | 0.065(0.013) 0.425(0.084) 0.0752(0.0149)
+ 1x2 loop, 2 in time        14.2(6.3)   18.1(3.6)   20.5(1.2)   23.5(0.7) |  0.822  0.980   3.0 |  3.87(0.50)  1.31(0.01) chi2 33/20 |  17.3(7.7)  4.74(2.10)  14.5(6.4) | 0.038(0.017) 0.139(0.062) 0.0454(0.0201)
+ 1x2 loop, space planes      0.8(0.4)    3.8(0.5)   11.9(0.3)   18.3(0.5) |  1.255  1.480   6.0 |  0.24(0.09)  1.03(0.01) chi2 35/21 |   0.7(0.3)  0.14(0.06)   0.6(0.2) | 0.998(0.442) 4.772(2.110) 1.1774(0.5207)
+ bent 6-link loop, all      40.5(7.6)   83.9(6.8)  162.7(5.3)  211.4(5.7) |  5.498  6.767  36.0 | 10.14(0.30) 11.90(0.01) chi2 37/20 |   7.4(1.4)  1.13(0.21)   6.0(1.1) | 0.089(0.017) 0.585(0.110) 0.1100(0.0206)
+ bent loop, space only       3.3(1.0)    9.7(1.1)   25.4(0.7)   37.2(1.0) |  2.056  2.655  12.0 |  0.86(0.20)  2.09(0.02) chi2 45/21 |   1.6(0.5)  0.27(0.08)   1.2(0.4) | 0.416(0.124) 2.427(0.724) 0.5369(0.1601)
+ pair coplanar, all          8.7(2.1)   16.7(1.7)   30.9(1.2)   40.9(1.2) |  1.305  1.755  12.0 |  2.57(0.09)  2.30(0.00) chi2 35/20 |   6.6(1.6)  0.72(0.17)   4.9(1.2) | 0.099(0.024) 0.914(0.217) 0.1336(0.0317)
+ pair stacked in time        5.8(3.5)    8.4(2.0)   11.4(0.7)   13.7(0.4) |  0.524  0.700   3.0 |  1.60(0.21)  0.76(0.00) chi2 30/20 |  11.0(6.7)  1.93(1.18)   8.3(5.0) | 0.060(0.036) 0.342(0.209) 0.0798(0.0488)
+ pair bent, all             25.8(5.6)   57.3(4.8)  116.6(3.6)  154.9(4.0) |  4.860  6.624  36.0 |  7.82(0.03)  8.88(0.00) chi2 44/21 |   5.3(1.1)  0.72(0.15)   3.9(0.8) | 0.124(0.027) 0.921(0.199) 0.1694(0.0366)
+ b=2.050 P=0.228, rms per site norm: largest |C| in the plane of the two plaquettes 13.8, in the span of all 16 terms 34.2, among combinations orthogonal to both plaquettes 31.3 ; all-plane plaquette 12.9
+ b=2.050 P=0.228, one-link norm: largest |C| in the plane of the two plaquettes 15.6, in the span of all 16 terms 29.8, among combinations orthogonal to both plaquettes 25.4 ; all-plane plaquette 14.9
+   adjoint, all planes      minus its plaquette part (0.61 E, 0.62 M): d log P/dk = 0.23(0.06), one-link size 0.582, C per one-link size 0.39(0.10)
+   adjoint, time planes     minus its plaquette part (0.60 E, 0.01 M): d log P/dk = 0.06(0.04), one-link size 0.420, C per one-link size 0.15(0.08)
+   adjoint, space planes    minus its plaquette part (0.01 E, 0.61 M): d log P/dk = 0.16(0.04), one-link size 0.400, C per one-link size 0.41(0.09)
+   1x2 loop, all            minus its plaquette part (1.42 E, 1.43 M): d log P/dk = 25.60(1.38), one-link size 1.735, C per one-link size 14.75(0.79)
+   1x2 loop, 2 in time      minus its plaquette part (0.70 E, 0.01 M): d log P/dk = 13.51(0.44), one-link size 0.868, C per one-link size 15.56(0.51)
+   1x2 loop, space planes   minus its plaquette part (0.02 E, 1.44 M): d log P/dk = 4.80(0.74), one-link size 1.179, C per one-link size 4.07(0.63)
+   bent 6-link loop, all    minus its plaquette part (6.58 E, 6.60 M): d log P/dk = 64.26(5.12), one-link size 3.741, C per one-link size 17.18(1.37)
+   bent loop, space only    minus its plaquette part (0.07 E, 3.23 M): d log P/dk = 9.91(1.39), one-link size 1.731, C per one-link size 5.72(0.80)
+   pair coplanar, all       minus its plaquette part (1.86 E, 1.87 M): d log P/dk = 5.18(0.26), one-link size 0.733, C per one-link size 7.06(0.35)
+   pair stacked in time     minus its plaquette part (0.93 E, 0.00 M): d log P/dk = 2.69(0.11), one-link size 0.367, C per one-link size 7.33(0.29)
+   pair bent, all           minus its plaquette part (7.55 E, 7.53 M): d log P/dk = 13.44(0.90), one-link size 1.503, C per one-link size 8.94(0.60)
+ b=2.150 P=1.067, rms per site norm: largest |C| in the plane of the two plaquettes 19.1, in the span of all 16 terms 47.4, among combinations orthogonal to both plaquettes 43.3 ; all-plane plaquette 18.4
+ b=2.150 P=1.067, one-link norm: largest |C| in the plane of the two plaquettes 21.8, in the span of all 16 terms 41.9, among combinations orthogonal to both plaquettes 35.8 ; all-plane plaquette 21.3
+   adjoint, all planes      minus its plaquette part (0.61 E, 0.62 M): d log P/dk = 0.85(0.02), one-link size 0.582, C per one-link size 1.47(0.03)
+   adjoint, time planes     minus its plaquette part (0.60 E, 0.01 M): d log P/dk = 0.65(0.01), one-link size 0.420, C per one-link size 1.55(0.03)
+   adjoint, space planes    minus its plaquette part (0.01 E, 0.61 M): d log P/dk = 0.20(0.01), one-link size 0.400, C per one-link size 0.51(0.02)
+   1x2 loop, all            minus its plaquette part (1.42 E, 1.43 M): d log P/dk = 36.06(0.53), one-link size 1.735, C per one-link size 20.78(0.31)
+   1x2 loop, 2 in time      minus its plaquette part (0.70 E, 0.01 M): d log P/dk = 15.61(0.18), one-link size 0.868, C per one-link size 17.97(0.21)
+   1x2 loop, space planes   minus its plaquette part (0.02 E, 1.44 M): d log P/dk = 9.19(0.24), one-link size 1.179, C per one-link size 7.79(0.21)
+   bent 6-link loop, all    minus its plaquette part (6.58 E, 6.60 M): d log P/dk = 96.87(1.77), one-link size 3.741, C per one-link size 25.89(0.47)
+   bent loop, space only    minus its plaquette part (0.07 E, 3.23 M): d log P/dk = 16.21(0.44), one-link size 1.731, C per one-link size 9.37(0.26)
+   pair coplanar, all       minus its plaquette part (1.86 E, 1.87 M): d log P/dk = 8.12(0.13), one-link size 0.733, C per one-link size 11.07(0.17)
+   pair stacked in time     minus its plaquette part (0.93 E, 0.00 M): d log P/dk = 3.12(0.04), one-link size 0.367, C per one-link size 8.50(0.12)
+   pair bent, all           minus its plaquette part (7.55 E, 7.53 M): d log P/dk = 24.63(0.43), one-link size 1.503, C per one-link size 16.39(0.28)
+ variances: A^2 = (2 Var_1 - Var_2)/P
+  b=1.900 P=0.0528 (dlogP/db)^2=47 | plaquette: -142.3(196.9), Var_1/V=1.81, A^2/C^2=-1.6(2.2); plaquette, time planes: -48.5(59.1), Var_1/V=0.69, A^2/C^2=-0.9(1.0); adjoint: 54.7(69.4), Var_1/V=0.75, A^2/C^2=1.8(2.3); 1x2 loop: 934.4(989.6), Var_1/V=9.51, A^2/C^2=0.7(0.8); pair coplanar: -114.6(742.4), Var_1/V=6.73, A^2/C^2=-0.2(1.6);
+  b=2.000 P=0.1262 (dlogP/db)^2=115 | plaquette: 225.2(92.9), Var_1/V=1.95, A^2/C^2=1.9(0.8); plaquette, time planes: 94.3(32.5), Var_1/V=0.71, A^2/C^2=1.4(0.5); adjoint: 82.6(37.1), Var_1/V=0.88, A^2/C^2=1.9(0.9); 1x2 loop: 2180.5(559.3), Var_1/V=11.64, A^2/C^2=1.5(0.4); pair coplanar: 1080.1(386.0), Var_1/V=8.18, A^2/C^2=1.8(0.6);
+  b=2.050 P=0.2279 (dlogP/db)^2=168 | plaquette: 245.9(49.4), Var_1/V=2.04, A^2/C^2=1.5(0.3); plaquette, time planes: 79.8(16.1), Var_1/V=0.73, A^2/C^2=1.0(0.2); adjoint: 103.1(20.3), Var_1/V=0.96, A^2/C^2=1.6(0.3); 1x2 loop: 2683.9(281.0), Var_1/V=13.14, A^2/C^2=1.4(0.1); pair coplanar: 1279.2(221.2), Var_1/V=9.09, A^2/C^2=1.5(0.3);
+  b=2.100 P=0.4627 (dlogP/db)^2=237 | plaquette: 312.6(34.0), Var_1/V=2.16, A^2/C^2=1.2(0.1); plaquette, time planes: 112.9(9.9), Var_1/V=0.75, A^2/C^2=1.0(0.1); adjoint: 132.9(15.4), Var_1/V=1.07, A^2/C^2=1.3(0.2); 1x2 loop: 3545.7(244.7), Var_1/V=15.18, A^2/C^2=1.2(0.1); pair coplanar: 1660.0(160.1), Var_1/V=10.23, A^2/C^2=1.3(0.1);
+  b=2.150 P=1.0674 (dlogP/db)^2=326 | plaquette: 317.0(14.4), Var_1/V=2.36, A^2/C^2=1.0(0.0); plaquette, time planes: 125.4(4.7), Var_1/V=0.82, A^2/C^2=0.9(0.0); adjoint: 153.1(7.2), Var_1/V=1.23, A^2/C^2=1.1(0.0); 1x2 loop: 3876.9(114.2), Var_1/V=18.43, A^2/C^2=1.0(0.0); pair coplanar: 1774.9(73.1), Var_1/V=11.91, A^2/C^2=1.0(0.0);
+
+===== T=4 =====
+b             2.1     2.15      2.2     2.22     2.24     2.27
+samples   4.2e+05  5.1e+05  5.0e+05  3.1e+05  4.8e+05  8.5e+05
+dP/db       0.699    1.187    3.435    5.174    9.056   20.923
+error       0.525    0.512    0.645    0.714    0.631    0.508
+runs     2.1/s41, 2.15/s41, 2.2/s41, 2.22/s62, 2.24/s41, 2.27/s41, 2.27/s61
+ fit with 2 coefficients: chi2 4.1/5 | b at P=0.03,0.06,0.3,1:   2.141(0.010)   2.170(0.008)   2.234(0.004)   2.280(0.002) | dlogP/db:  24.006(1.297)  24.562(1.352)  25.789(1.473)  26.652(1.557) | P''/P: 602.550(66.910) 629.967(71.286) 692.714(81.408) 738.702(88.915)
+ fit with 3 coefficients: chi2 2.8/4 | b at P=0.03,0.06,0.3,1:   0.953(0.590)   0.984(0.613)   2.223(0.394)   2.277(0.321) | dlogP/db:  22.810(5.255)  20.725(4.522)  19.632(2.436)  25.191(1.455) | P''/P: 456.382(169.344) 364.327(127.619) 491.912(83.255) 756.110(86.648)
+ used below: 2 coefficients
+ P at the grid points: fit 0.0114 0.0372 0.1275 0.2117 0.3541 0.7769 | trapezoid from the first point 0.0114 0.0585 0.1741 0.2602 0.4025 0.8522
+ response d log P/dk per term (coefficient k of the term in the exponent), at P = 0.03, 0.06, 0.3, 1; then sizes and tolerances 0.659/|C|
+ term                     d log P/dk                                     |    rms  1link 1/2osc | ratio to plaquette at 0.03 / 1   | per-rms C ; per-halfosc C ; per-link C | tolerance rms, sup, one-link
+ plaquette, all planes      24.0(1.3)   24.6(1.4)   25.8(1.5)   26.7(1.6) |  0.904  0.770   6.0 |  1.00(0.00)  1.00(0.00) chi2 0/0 |  26.6(1.4)  4.00(0.22)  31.2(1.7) | 0.025(0.001) 0.165(0.009) 0.0212(0.0011)
+ plaquette, time planes     14.7(1.2)   14.8(1.1)   15.1(0.9)   15.3(0.8) |  0.614  0.554   3.0 |  0.62(0.02)  0.58(0.00) chi2 16/10 |  23.9(1.9)  4.89(0.39)  26.4(2.1) | 0.028(0.002) 0.135(0.011) 0.0249(0.0020)
+ plaquette, space planes     9.1(0.5)    9.5(0.5)   10.4(0.5)   11.0(0.7) |  0.614  0.569   3.0 |  0.38(0.02)  0.42(0.00) chi2 16/10 |  14.8(0.8)  3.02(0.17)  15.9(0.9) | 0.045(0.003) 0.218(0.012) 0.0414(0.0023)
+ adjoint, all planes        15.8(1.1)   16.6(1.1)   18.4(1.2)   19.7(1.3) |  0.739  0.751   3.0 |  0.66(0.01)  0.74(0.00) chi2 13/10 |  21.4(1.5)  5.28(0.36)  21.1(1.4) | 0.031(0.002) 0.125(0.008) 0.0313(0.0021)
+ adjoint, time planes        9.8(0.9)   10.1(0.8)   10.8(0.7)   11.4(0.6) |  0.509  0.544   1.5 |  0.41(0.02)  0.43(0.00) chi2 14/10 |  19.2(1.7)  6.51(0.59)  18.0(1.6) | 0.034(0.003) 0.101(0.009) 0.0367(0.0033)
+ adjoint, space planes       5.9(0.4)    6.3(0.4)    7.4(0.4)    8.1(0.5) |  0.509  0.541   1.5 |  0.25(0.02)  0.31(0.00) chi2 13/10 |  11.6(0.8)  3.93(0.28)  10.9(0.8) | 0.057(0.004) 0.168(0.012) 0.0606(0.0043)
+ 1x2 loop, all              90.9(11.0)   88.1(8.4)   88.2(5.7)   94.5(5.8) |  1.780  2.022  12.0 |  3.79(0.29)  3.55(0.02) chi2 6/9 |  51.0(6.2)  7.57(0.92)  44.9(5.4) | 0.013(0.002) 0.087(0.011) 0.0147(0.0018)
+ 1x2 loop, 2 in time        38.6(7.9)   33.8(5.4)   28.6(2.3)   30.4(1.9) |  0.785  0.882   3.0 |  1.63(0.25)  1.16(0.02) chi2 6/9 |  49.2(10.1) 12.87(2.64)  43.8(9.0) | 0.013(0.003) 0.051(0.010) 0.0151(0.0031)
+ 1x2 loop, space planes     25.8(2.7)   27.8(2.2)   32.4(1.8)   35.9(2.4) |  1.208  1.421   6.0 |  1.08(0.12)  1.35(0.01) chi2 11/10 |  21.4(2.2)  4.31(0.45)  18.2(1.9) | 0.031(0.003) 0.153(0.016) 0.0363(0.0038)
+ bent 6-link loop, all     289.0(15.6)  297.7(16.6)  317.4(18.7)  331.6(20.4) |  5.458  6.822  36.0 | 12.04(0.08) 12.44(0.01) chi2 11/10 |  52.9(2.9)  8.03(0.43)  42.4(2.3) | 0.012(0.001) 0.082(0.004) 0.0156(0.0008)
+ bent loop, space only      52.3(3.9)   55.3(3.4)   62.3(3.1)   67.5(4.1) |  1.967  2.611  12.0 |  2.20(0.18)  2.56(0.02) chi2 11/10 |  26.6(2.0)  4.36(0.33)  20.0(1.5) | 0.025(0.002) 0.151(0.011) 0.0329(0.0025)
+ pair coplanar, all         58.1(3.9)   58.7(3.7)   61.3(3.7)   64.6(3.9) |  1.341  1.771  12.0 |  2.44(0.05)  2.44(0.00) chi2 9/9 |  43.3(2.9)  4.84(0.32)  32.8(2.2) | 0.015(0.001) 0.136(0.009) 0.0201(0.0013)
+ pair stacked in time       21.6(3.5)   19.9(2.5)   18.3(1.3)   19.1(1.2) |  0.518  0.658   3.0 |  0.91(0.10)  0.73(0.01) chi2 6/9 |  41.7(6.7)  7.20(1.16)  32.8(5.3) | 0.016(0.003) 0.092(0.015) 0.0201(0.0032)
+ pair bent, all            213.1(12.9)  220.7(13.6)  238.0(15.1)  250.6(16.2) |  5.090  6.822  36.0 |  8.90(0.04)  9.43(0.01) chi2 14/10 |  41.9(2.5)  5.92(0.36)  31.2(1.9) | 0.016(0.001) 0.111(0.007) 0.0211(0.0013)
+ b=2.240 P=0.354, rms per site norm: largest |C| in the plane of the two plaquettes 28.9, in the span of all 16 terms 65.0, among combinations orthogonal to both plaquettes 58.3 ; all-plane plaquette 28.3
+ b=2.240 P=0.354, one-link norm: largest |C| in the plane of the two plaquettes 33.9, in the span of all 16 terms 56.7, among combinations orthogonal to both plaquettes 45.5 ; all-plane plaquette 33.2
+   adjoint, all planes      minus its plaquette part (0.77 E, 0.73 M): d log P/dk = -0.91(0.11), one-link size 0.481, C per one-link size -1.90(0.22)
+   adjoint, time planes     minus its plaquette part (0.76 E, -0.01 M): d log P/dk = -0.54(0.06), one-link size 0.342, C per one-link size -1.58(0.18)
+   adjoint, space planes    minus its plaquette part (0.01 E, 0.74 M): d log P/dk = -0.37(0.06), one-link size 0.340, C per one-link size -1.09(0.18)
+   1x2 loop, all            minus its plaquette part (1.69 E, 1.77 M): d log P/dk = 44.23(2.72), one-link size 1.522, C per one-link size 29.06(1.79)
+   1x2 loop, 2 in time      minus its plaquette part (0.79 E, 0.03 M): d log P/dk = 16.77(0.82), one-link size 0.767, C per one-link size 21.88(1.07)
+   1x2 loop, space planes   minus its plaquette part (0.04 E, 1.67 M): d log P/dk = 13.97(1.43), one-link size 1.058, C per one-link size 13.20(1.35)
+   bent 6-link loop, all    minus its plaquette part (7.65 E, 7.73 M): d log P/dk = 119.65(8.62), one-link size 3.384, C per one-link size 35.36(2.55)
+   bent loop, space only    minus its plaquette part (0.11 E, 3.75 M): d log P/dk = 22.02(2.26), one-link size 1.505, C per one-link size 14.63(1.50)
+   pair coplanar, all       minus its plaquette part (2.16 E, 2.19 M): d log P/dk = 5.74(0.35), one-link size 0.568, C per one-link size 10.10(0.61)
+   pair stacked in time     minus its plaquette part (1.08 E, 0.01 M): d log P/dk = 2.03(0.15), one-link size 0.278, C per one-link size 7.28(0.54)
+   pair bent, all           minus its plaquette part (8.71 E, 8.71 M): d log P/dk = 14.91(1.04), one-link size 1.226, C per one-link size 12.17(0.85)
+ b=2.270 P=0.777, rms per site norm: largest |C| in the plane of the two plaquettes 30.3, in the span of all 16 terms 68.7, among combinations orthogonal to both plaquettes 61.7 ; all-plane plaquette 29.8
+ b=2.270 P=0.777, one-link norm: largest |C| in the plane of the two plaquettes 35.5, in the span of all 16 terms 60.0, among combinations orthogonal to both plaquettes 48.3 ; all-plane plaquette 35.0
+   adjoint, all planes      minus its plaquette part (0.77 E, 0.73 M): d log P/dk = -0.59(0.03), one-link size 0.481, C per one-link size -1.23(0.06)
+   adjoint, time planes     minus its plaquette part (0.76 E, -0.01 M): d log P/dk = -0.33(0.02), one-link size 0.342, C per one-link size -0.97(0.05)
+   adjoint, space planes    minus its plaquette part (0.01 E, 0.74 M): d log P/dk = -0.26(0.02), one-link size 0.340, C per one-link size -0.76(0.05)
+   1x2 loop, all            minus its plaquette part (1.69 E, 1.77 M): d log P/dk = 48.15(1.04), one-link size 1.522, C per one-link size 31.63(0.69)
+   1x2 loop, 2 in time      minus its plaquette part (0.79 E, 0.03 M): d log P/dk = 17.65(0.32), one-link size 0.767, C per one-link size 23.02(0.42)
+   1x2 loop, space planes   minus its plaquette part (0.04 E, 1.67 M): d log P/dk = 16.61(0.52), one-link size 1.058, C per one-link size 15.70(0.49)
+   bent 6-link loop, all    minus its plaquette part (7.65 E, 7.73 M): d log P/dk = 127.47(3.23), one-link size 3.384, C per one-link size 37.67(0.96)
+   bent loop, space only    minus its plaquette part (0.11 E, 3.75 M): d log P/dk = 24.42(0.82), one-link size 1.505, C per one-link size 16.23(0.55)
+   pair coplanar, all       minus its plaquette part (2.16 E, 2.19 M): d log P/dk = 6.76(0.15), one-link size 0.568, C per one-link size 11.90(0.26)
+   pair stacked in time     minus its plaquette part (1.08 E, 0.01 M): d log P/dk = 2.31(0.06), one-link size 0.278, C per one-link size 8.31(0.21)
+   pair bent, all           minus its plaquette part (8.71 E, 8.71 M): d log P/dk = 18.32(0.47), one-link size 1.226, C per one-link size 14.95(0.38)
+ variances: A^2 = (2 Var_1 - Var_2)/P
+  b=2.200 P=0.1275 (dlogP/db)^2=632 | plaquette: 750.0(457.8), Var_1/V=2.10, A^2/C^2=1.0(0.6); plaquette, time planes: 213.2(131.1), Var_1/V=0.71, A^2/C^2=0.8(0.5); adjoint: 345.3(227.2), Var_1/V=1.19, A^2/C^2=1.0(0.7); 1x2 loop: 9482.4(3616.4), Var_1/V=16.48, A^2/C^2=1.1(0.4); pair coplanar: 4194.6(2376.1), Var_1/V=11.08, A^2/C^2=1.0(0.6);
+  b=2.240 P=0.3541 (dlogP/db)^2=671 | plaquette: 677.7(149.2), Var_1/V=2.08, A^2/C^2=1.0(0.2); plaquette, time planes: 218.3(39.1), Var_1/V=0.69, A^2/C^2=0.9(0.2); adjoint: 346.2(79.3), Var_1/V=1.25, A^2/C^2=1.0(0.2); 1x2 loop: 9056.3(1260.4), Var_1/V=17.39, A^2/C^2=1.2(0.2); pair coplanar: 4058.6(813.0), Var_1/V=11.51, A^2/C^2=1.1(0.2);
+  b=2.270 P=0.7769 (dlogP/db)^2=701 | plaquette: 585.1(65.9), Var_1/V=2.06, A^2/C^2=0.8(0.1); plaquette, time planes: 196.8(19.8), Var_1/V=0.69, A^2/C^2=0.8(0.1); adjoint: 327.3(38.0), Var_1/V=1.30, A^2/C^2=0.8(0.1); 1x2 loop: 7291.8(602.5), Var_1/V=18.03, A^2/C^2=0.8(0.1); pair coplanar: 3529.6(371.3), Var_1/V=11.75, A^2/C^2=0.8(0.1);

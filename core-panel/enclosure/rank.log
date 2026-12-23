@@ -1,0 +1,4 @@
+r=1 modes=6 largest q=0.021 entropy=0.62 captured=1.0001  N(eps)  1e-01:7.0e+00 1e-02:7.0e+00 1e-03:2.8e+01 1e-04:8.4e+01 1e-06:2.1e+02
+r=2 modes=48 largest q=0.039 entropy=2.81 captured=1.0003  N(eps)  1e-01:7.0e+01 1e-02:3.1e+03 1e-03:6.7e+04 1e-04:6.9e+05 1e-06:3.2e+07
+r=3 modes=162 largest q=0.055 entropy=6.69 captured=0.9997  N(eps)  1e-01:2.4e+04 1e-02:9.4e+06 1e-03:8.8e+08 1e-04:4.1e+10 1e-06:1.5e+13
+nice -n 15 python3 -I rank.py  0.42s user 0.02s system 62% cpu 0.699 total

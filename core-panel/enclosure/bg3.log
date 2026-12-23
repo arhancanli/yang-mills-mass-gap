@@ -1,0 +1,9 @@
+N=8 b=4 kap=32 fr=1 hot=0 plaq=0.7648 w2=0.5843 Smax(k=15)=0.18966 Stot=0.21403(0.00095) ratio=Stot/w2=0.3663 white=0.06250
+N=24 b=4 kap=32 fr=1 hot=2 plaq=0.7648 w2=0.5844 Smax(k=15)=0.18720 Stot=0.18750(0.00017) ratio=Stot/w2=0.3208 white=0.00077
+N=8 b=3.5 kap=28 fr=1 hot=0 plaq=0.7329 w2=0.6073 Smax(k=15)=0.15592 Stot=0.18339(0.00138) ratio=Stot/w2=0.3020 white=0.06250
+N=24 b=3.5 kap=28 fr=1 hot=2 plaq=0.7330 w2=0.6075 Smax(k=15)=0.15077 Stot=0.15111(0.00023) ratio=Stot/w2=0.2487 white=0.00077
+N=8 b=3 kap=24 fr=1 hot=0 plaq=0.6869 w2=0.6350 Smax(k=15)=0.08405 Stot=0.12053(0.00297) ratio=Stot/w2=0.1898 white=0.06250
+N=16 b=3 kap=24 fr=1 hot=2 plaq=0.6868 w2=0.6351 Smax(k=15)=0.08437 Stot=0.08650(0.00099) ratio=Stot/w2=0.1362 white=0.00391
+N=8 b=2.8 kap=22.4 fr=1 hot=0 plaq=0.6578 w2=0.6403 Smax(k=15)=0.00841 Stot=0.04887(0.00129) ratio=Stot/w2=0.0763 white=0.06250
+N=12 b=2.8 kap=22.4 fr=1 hot=0 plaq=0.6556 w2=0.6362 Smax(k=15)=0.00108 Stot=0.00872(0.00008) ratio=Stot/w2=0.0137 white=0.01235
+N=12 b=2.6 kap=20.8 fr=1 hot=0 plaq=0.6224 w2=0.6494 Smax(k=15)=0.00080 Stot=0.00830(0.00007) ratio=Stot/w2=0.0128 white=0.01235

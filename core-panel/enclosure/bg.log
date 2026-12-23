@@ -1,0 +1,27 @@
+Wed Dec 23 10:10:58 +04 2026
+N=8 b=2.3 kap=18.4 fr=1 hot=1 plaq=0.5522 w2=0.6727 Smax(k=15)=0.00323 Stot=0.04175(0.00025) ratio=Stot/w2=0.0621 white=0.06250
+N=12 b=2.3 kap=18.4 fr=1 hot=1 plaq=0.5520 w2=0.6734 Smax(k=15)=0.00061 Stot=0.00840(0.00005) ratio=Stot/w2=0.0125 white=0.01235
+N=16 b=2.3 kap=18.4 fr=1 hot=1 plaq=0.5519 w2=0.6731 Smax(k=15)=0.00021 Stot=0.00266(0.00002) ratio=Stot/w2=0.0039 white=0.00391
+N=12 b=2.3 kap=18.4 fr=1 hot=0 plaq=0.5519 w2=0.6724 Smax(k=15)=0.00063 Stot=0.00836(0.00005) ratio=Stot/w2=0.0124 white=0.01235
+N=12 b=2.3 kap=18.4 fr=0 hot=0 plaq=0.6426 w2=0.5307 Smax(k=0)=0.00046 Stot=0.00663(0.00003) ratio=Stot/w2=0.0125 white=0.01235
+N=8 b=3 kap=24 fr=1 hot=1 plaq=0.6840 w2=0.6295 Smax(k=15)=0.02987 Stot=0.07076(0.00409) ratio=Stot/w2=0.1124 white=0.06250
+N=12 b=3 kap=24 fr=1 hot=1 plaq=0.6812 w2=0.6239 Smax(k=15)=0.00291 Stot=0.01087(0.00019) ratio=Stot/w2=0.0174 white=0.01235
+N=16 b=3 kap=24 fr=1 hot=1 plaq=0.6806 w2=0.6230 Smax(k=15)=0.00041 Stot=0.00285(0.00005) ratio=Stot/w2=0.0046 white=0.00391
+N=12 b=3 kap=24 fr=1 hot=0 plaq=0.6816 w2=0.6246 Smax(k=15)=0.00343 Stot=0.01209(0.00036) ratio=Stot/w2=0.0194 white=0.01235
+N=12 b=3 kap=24 fr=0 hot=0 plaq=0.7399 w2=0.4044 Smax(k=0)=0.00036 Stot=0.00503(0.00003) ratio=Stot/w2=0.0124 white=0.01235
+N=8 b=4 kap=32 fr=1 hot=1 plaq=0.7648 w2=0.5846 Smax(k=15)=0.19229 Stot=0.21690(0.00093) ratio=Stot/w2=0.3710 white=0.06250
+N=12 b=4 kap=32 fr=1 hot=1 plaq=0.7644 w2=0.5835 Smax(k=15)=0.17370 Stot=0.18139(0.00678) ratio=Stot/w2=0.3109 white=0.01235
+N=16 b=4 kap=32 fr=1 hot=1 plaq=0.7613 w2=0.5786 Smax(k=15)=0.05393 Stot=0.06547(0.01319) ratio=Stot/w2=0.1132 white=0.00391
+N=12 b=4 kap=32 fr=1 hot=0 plaq=0.7635 w2=0.5823 Smax(k=15)=0.13583 Stot=0.15301(0.00868) ratio=Stot/w2=0.2628 white=0.01235
+N=12 b=4 kap=32 fr=0 hot=0 plaq=0.8105 w2=0.3023 Smax(k=0)=0.00028 Stot=0.00377(0.00002) ratio=Stot/w2=0.0125 white=0.01235
+N=8 b=6 kap=48 fr=1 hot=1 plaq=0.8342 w2=0.5272 Smax(k=15)=0.26741 Stot=0.28333(0.00103) ratio=Stot/w2=0.5374 white=0.06250
+N=12 b=6 kap=48 fr=1 hot=1 plaq=0.8320 w2=0.5262 Smax(k=15)=0.09942 Stot=0.19500(0.01632) ratio=Stot/w2=0.3706 white=0.01235
+N=16 b=6 kap=48 fr=1 hot=1 plaq=0.8309 w2=0.5228 Smax(k=15)=0.07110 Stot=0.08606(0.01592) ratio=Stot/w2=0.1646 white=0.00391
+N=12 b=6 kap=48 fr=1 hot=0 plaq=0.8330 w2=0.5264 Smax(k=15)=0.08911 Stot=0.25589(0.00064) ratio=Stot/w2=0.4861 white=0.01235
+N=12 b=6 kap=48 fr=0 hot=0 plaq=0.8765 w2=0.2014 Smax(k=0)=0.00019 Stot=0.00252(0.00002) ratio=Stot/w2=0.0125 white=0.01235
+N=8 b=10 kap=80 fr=1 hot=1 plaq=0.8864 w2=0.4800 Smax(k=15)=0.32433 Stot=0.33373(0.00045) ratio=Stot/w2=0.6953 white=0.06250
+N=12 b=10 kap=80 fr=1 hot=1 plaq=0.8862 w2=0.4797 Smax(k=15)=0.30948 Stot=0.31324(0.00830) ratio=Stot/w2=0.6530 white=0.01235
+N=16 b=10 kap=80 fr=1 hot=1 plaq=0.8846 w2=0.4779 Smax(k=15)=0.17162 Stot=0.19066(0.02403) ratio=Stot/w2=0.3989 white=0.00391
+N=12 b=10 kap=80 fr=1 hot=0 plaq=0.8853 w2=0.4798 Smax(k=15)=0.10610 Stot=0.31720(0.00112) ratio=Stot/w2=0.6612 white=0.01235
+N=12 b=10 kap=80 fr=0 hot=0 plaq=0.9270 w2=0.1208 Smax(k=0)=0.00012 Stot=0.00152(0.00001) ratio=Stot/w2=0.0126 white=0.01235
+Wed Dec 23 10:15:09 +04 2026

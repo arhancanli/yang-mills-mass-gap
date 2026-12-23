@@ -1,0 +1,41 @@
+== A: S-transform of c(b) is proportional to c(K^2/(pi^2 b)); self-dual at b=K/pi
+3 max rel err 3.3e-16  u=c_2/(d_2 c_1) at self-dual 0.414214
+4 max rel err 2.2e-16  u=c_2/(d_2 c_1) at self-dual 0.435381
+5 max rel err 2.2e-16  u=c_2/(d_2 c_1) at self-dual 0.481648
+7 max rel err 6.7e-16  u=c_2/(d_2 c_1) at self-dual 0.566140
+12 max rel err 5.0e-16  u=c_2/(d_2 c_1) at self-dual 0.699052
+33 max rel err 1.5e-15  u=c_2/(d_2 c_1) at self-dual 0.870871
+== B: K=3 (labels 0,1/2; closed sheets, phase i^(self-intersection)) on tori, exact
+(1, 1, 1, 1) plaq 6 dim 6 duality err 4.0e-15 max|Z(B)|/Z, Pf odd, self-dual: 1.0e-16  Z(t=1)/2^(P/2)=1.0000  plain Z_2: Z(1)/2^d*... =8
+(1, 1, 1, 2) plaq 12 dim 9 duality err 4.0e-15 max|Z(B)|/Z, Pf odd, self-dual: 1.9e-16  Z(t=1)/2^(P/2)=1.0000  plain Z_2: Z(1)/2^d*... =8
+(1, 1, 2, 2) plaq 24 dim 15 duality err 3.8e-15 max|Z(B)|/Z, Pf odd, self-dual: 3.5e-16  Z(t=1)/2^(P/2)=1.0000  plain Z_2: Z(1)/2^d*... =8
+(1, 1, 1, 3) plaq 18 dim 12 duality err 2.7e-14 max|Z(B)|/Z, Pf odd, self-dual: 1.1e-16  Z(t=1)/2^(P/2)=1.0000  plain Z_2: Z(1)/2^d*... =8
+== C: S2xS2 : Z = sum c_a c_b S_ab/S_11 ; Wilson-type heat kernel. ratio to K=infinity against |1+i pi b/K|^-3
+K=41 pi b/K=0.1 ratio 0.98519  formula 0.98519
+K=41 pi b/K=0.5 ratio 0.71554  formula 0.71554
+K=41 pi b/K=1.0 ratio 0.35355  formula 0.35355
+K=41 pi b/K=2.0 ratio 0.08944  formula 0.08944
+K=401 pi b/K=0.1 ratio 0.98519  formula 0.98519
+K=401 pi b/K=0.5 ratio 0.71554  formula 0.71554
+K=401 pi b/K=1.0 ratio 0.35355  formula 0.35355
+K=401 pi b/K=2.0 ratio 0.08944  formula 0.08944
+  twisted (both sheets) at self-dual, relative to untwisted:  S2xS2 , T2xS2 , genus2 x S2
+  K=4 k=2 -8.64e-02 +5.71e-02 +1.47e-01
+  K=5 k=3 +1.09e-16 +1.23e-16 +1.57e-16
+  K=6 k=4 +5.76e-03 +3.68e-03 +1.02e-02
+  K=7 k=5 +3.09e-18 -1.28e-17 -2.03e-17
+  K=8 k=6 -3.37e-04 +1.52e-04 +5.76e-04
+  K=9 k=7 -8.07e-18 -2.44e-17 -3.72e-17
+== D: plaquette operator in the spin-network basis
+formula check A=1,1,1,1: asym 0.0e+00  norm 1.8802  |chi_1-(chi^2-1)| on low states 3.3e-16
+corners 2 external legs (doubled spins) tested 6 no sign choice for 0 smallest []
+corners 3 external legs (doubled spins) tested 12 no sign choice for 5 smallest [(2, 1, 1), (2, 2, 2), (3, 1, 2), (3, 2, 1)]
+corners 4 external legs (doubled spins) tested 38 no sign choice for 27 smallest [(1, 1, 1, 1), (2, 0, 1, 1), (2, 1, 0, 1), (2, 1, 1, 0)]
+negative 4-loop: (10, (1, 2, 1, 2), [(0, 1, 1, 2), (1, 0, 2, 1), (2, 1, 1, 0), (1, 2, 2, 1)], 0.004629629629629629)
+== E: binary icosahedral group 2I
+order 120  spins j<=8 with an invariant vector: [6.0]  |chi_j|^2 mean=1 for j up to 2.5
+vacua on T^3 at b=infinity, group 2I: commuting 4-tuples/|G| = 636.0  so P -> 6.455
+== F: free photon box number, oscillators only: 1.9433
+time 2 s
+Prop 3 loop: sign -1 square of product 1/46656 = 1/216^2: True
+weights positive: min c_n over K<=40, b grid: True

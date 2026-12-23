@@ -1,0 +1,8 @@
+K= 0 b_K=4.6435 range log F_K =   9.29  a_2..a_4 = [0.397  0.187  0.0748] | zero-free y around [0,1]: 0.0664 | around [0.1,1]: 0.0664 | pi/range = 0.3383
+K= 2 b_K=4.5482 range log F_K =  16.29  a_2..a_4 = [0.3864 0.1682 0.0577] | zero-free y around [0,1]: 0.0615 | around [0.1,1]: 0.0801 | pi/range = 0.1929
+K= 4 b_K=5.0531 range log F_K =  16.34  a_2..a_4 = [0.3863 0.1681 0.0577] | zero-free y around [0,1]: 0.0615 | around [0.1,1]: 0.0801 | pi/range = 0.1923
+K= 6 b_K=5.5597 range log F_K =  16.34  a_2..a_4 = [0.3863 0.1681 0.0577] | zero-free y around [0,1]: 0.0615 | around [0.1,1]: 0.0801 | pi/range = 0.1923
+K= 8 b_K=6.0657 range log F_K =  16.34  a_2..a_4 = [0.3863 0.1681 0.0577] | zero-free y around [0,1]: 0.0615 | around [0.1,1]: 0.0801 | pi/range = 0.1923
+K=10 b_K=6.5712 range log F_K =  16.34  a_2..a_4 = [0.3863 0.1681 0.0577] | zero-free y around [0,1]: 0.0615 | around [0.1,1]: 0.0801 | pi/range = 0.1923
+K=12 b_K=7.0762 range log F_K =  16.34  a_2..a_4 = [0.3863 0.1681 0.0577] | zero-free y around [0,1]: 0.0615 | around [0.1,1]: 0.0801 | pi/range = 0.1923
+RESULT done

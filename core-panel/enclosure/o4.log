@@ -1,0 +1,7 @@
+MC beta=1 T=1 P=3.1357(0.0008)
+MC beta=1 T=2 P=1.7810(0.0018)
+nice -n 15 ./o4 1.0 1 1.0 2 1.0 4 1.5 2 1.5 4 2.0 4  106.18s user 1.95s system 43% cpu 4:07.77 total
+MC beta=1 T=4 P=0.3665(0.0080)
+MC beta=1.5 T=2 P=3.0496(0.0029)
+MC beta=1.5 T=4 P=1.7229(0.0141)
+nice -n 15 ./o4 1.0 4 1.5 2 1.5 4  56.80s user 0.43s system 62% cpu 1:31.38 total

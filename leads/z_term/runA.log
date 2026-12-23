@@ -1,0 +1,4 @@
+check: zeros of Z_16 in [1.06,1.08] x [0.33,0.36] = 1 (expect 1)
+d=4 r_h=0.70 K=0 b_K=4.643522 range(log F)=9.29 | zero-free y at m=log2 M: 1:0.1547* 2:0.0984 3:0.0813 4:0.0668* 5:0.0629* 6:0.0609 7:0.0598* [25s]
+d=4 r_h=0.70 K=6 b_K=5.559699 range(log F)=16.34 | zero-free y at m=log2 M: 1:0.0875 2:0.0652* 3:0.0617 4:0.0613* 5:0.0613* 6:0.0613* 7:0.0613* [52s]
+RESULT done 52s  (* = bisection ended on a contour where the winding could not be resolved: overflow, so y is a lower bound)

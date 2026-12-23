@@ -1,0 +1,35 @@
+== A. count of degrees of freedom, a-anomaly in units of one real scalar (vector 62, Weyl 11/2)
+  SUSY check b0=0.10: K = 90.337 (expect 90 as b0->0)
+  SUSY check b0=0.01: K = 90.033 (expect 90 as b0->0)
+  SUSY check b0=0.01: K = 90.050 (expect 90 as b0->0)
+  SU(2): a(g) = 186 - 12.538 g^2 (leading order)
+   alpha=0.1 g2=1.26 b=3.18: lost 15.8, left 170.2
+   alpha=0.2 g2=2.51 b=1.59: lost 31.5, left 154.5
+   alpha=0.3 g2=3.77 b=1.06: lost 47.3, left 138.7
+   to exclude 2 photons need g2>4.94 alpha>0.39 b<0.809
+   to exclude 1 photon  need g2>9.89 alpha>0.79 b<0.404
+   to exclude 1 scalar  need g2>14.75 alpha>1.17 b<0.271
+  thermal count: 3D critical O(N), N=oo: p = 4/5 N (free units), Goldstone phase N-1: ratio IR/UV -> 1.25 > 1
+== B. SU(2) with ONE Weyl fermion of isospin j: loops, fixed point, lowest fields
+  j=0.5 2T= 1 b0=  7.000 b1=   41.25  no centre  chiral Z_1
+  j=1.0 2T= 4 b0=  6.000 b1=   24.00  centre Z2  chiral Z_4
+  j=1.5 2T=10 b0=  4.000 b1=  -25.50 alpha*=1.9712 (2 loops) 1.0474 (3 loops), b=4/g2=0.16, C_F alpha*=7.39 a_UV=208.0 loss=84.71  no centre  chiral Z_10
+  j=2.0 2T=20 b0=  0.667 b1= -141.33 alpha*=0.0593 (2 loops) 0.0581 (3 loops), b=4/g2=5.37, C_F alpha*=0.36 a_UV=213.5 loss=0.42  centre Z2  chiral Z_20
+  j=2.5 2T=35 b0= -4.333 b1= -377.58  not asymptotically free
+  check three-loop coefficient, QCD nf=3: 643.833 vs 643.833
+== C. torus number P=2logZ(T;2T)-logZ(2T;2T) of 2D theories against log(number of vacua) after the flow
+  minimal model m= 3: P=0.7850 log(m-1)=0.6931 margin 0.0919
+  minimal model m= 4: P=1.2203 log(m-1)=1.0986 margin 0.1217
+  minimal model m= 5: P=1.5229 log(m-1)=1.3863 margin 0.1366
+  minimal model m= 6: P=1.7549 log(m-1)=1.6094 margin 0.1455
+  minimal model m=10: P=2.3586 log(m-1)=2.1972 margin 0.1614
+  minimal model m=20: P=3.1161 log(m-1)=2.9444 margin 0.1717
+  minimal model m=40: P=3.8399 log(m-1)=3.6636 margin 0.1764
+  compact boson, period L: P=log L+0.5273; cos of dimension 2: margin 0.1808
+  two bosons, two minima per triangular cell: P_UV>=log(vacua) only for dimension <= 1.658
+== D. exponent of the first gapped length if the infrared theory has a relevant scalar of dimension D and lattice errors are O(a^2)
+  D=0.0: log X/b = C0*(1+2/(4-D)) = 4.0376, C0=3 pi^2/11=2.6917
+  D=1.0: log X/b = C0*(1+2/(4-D)) = 4.4862, C0=3 pi^2/11=2.6917
+  D=1.5: log X/b = C0*(1+2/(4-D)) = 4.8451, C0=3 pi^2/11=2.6917
+  D=2.0: log X/b = C0*(1+2/(4-D)) = 5.3834, C0=3 pi^2/11=2.6917
+  D=3.0: log X/b = C0*(1+2/(4-D)) = 8.0751, C0=3 pi^2/11=2.6917

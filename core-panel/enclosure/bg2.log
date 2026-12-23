@@ -1,0 +1,9 @@
+N=16 b=3.5 kap=28 fr=1 hot=1 plaq=0.7328 w2=0.6071 Smax(k=15)=0.14650 Stot=0.14968(0.00274) ratio=Stot/w2=0.2465 white=0.00391
+N=16 b=4 kap=32 fr=1 hot=0 plaq=0.7648 w2=0.5843 Smax(k=15)=0.18781 Stot=0.18931(0.00036) ratio=Stot/w2=0.3240 white=0.00391
+N=16 b=6 kap=48 fr=1 hot=0 plaq=0.8341 w2=0.5270 Smax(k=15)=0.26518 Stot=0.26617(0.00020) ratio=Stot/w2=0.5051 white=0.00391
+( nice -n 15 ./bg 16 3.5 28 1 900 500 1 11; nice -n 15 ./bg 16 4 32 1 900 500)  26.28s user 0.20s system 21% cpu 2:05.67 total
+N=8 b=3.5 kap=28 fr=1 hot=1 plaq=0.7331 w2=0.6078 Smax(k=15)=0.15185 Stot=0.18047(0.00051) ratio=Stot/w2=0.2969 white=0.06250
+N=12 b=3.5 kap=28 fr=1 hot=1 plaq=0.7330 w2=0.6077 Smax(k=15)=0.15207 Stot=0.15768(0.00051) ratio=Stot/w2=0.2595 white=0.01235
+N=24 b=4 kap=32 fr=1 hot=0 plaq=0.7609 w2=0.5777 Smax(k=15)=0.00968 Stot=0.01483(0.00168) ratio=Stot/w2=0.0257 white=0.00077
+N=12 b=4 kap=8 fr=1 hot=1 plaq=0.7924 w2=1.9033 Smax(k=15)=0.66660 Stot=0.68505(0.00206) ratio=Stot/w2=0.3599 white=0.01235
+N=12 b=6 kap=12 fr=1 hot=1 plaq=0.8621 w2=1.8215 Smax(k=15)=0.79214 Stot=0.97605(0.01249) ratio=Stot/w2=0.5359 white=0.01235
