@@ -1,0 +1,12 @@
+  z = 3.51043 3.54577 3.58820 3.68400 3.84865 4.21823 4.97134  last c = 3.13640  m = 0.0733978
+  z = 3.51043 3.54577 3.58819 3.68397 3.84860 4.21813 4.97115  last c = 3.13642  m = 0.0733890
+  z = 3.51043  last c = 3.47508  m = 0.0353481
+  700 sizes with ratio 1.01: m = 0.0955356
+OK   limit, seven sizes, m > 0.07
+OK   L = 10^6, seven sizes, m > 0.07
+OK   one size, m > 0.035
+OK   many sizes, m > 0.09
+OK   planted: 0.074 with seven sizes is not reached
+OK   planted: threshold 0.0595 fails
+OK   C increases at 2000 grid points of (0,1/4] (check, not a proof; the proof is in step 6)
+RESULT OK

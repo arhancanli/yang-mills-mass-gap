@@ -28,7 +28,7 @@ Everything about the continuum is relative to the construction in OpenAI, "Conti
 
 ## Reading order
 
-1. `paper/SUMMARY.md`: one page, with the open inequality and three questions. `paper/PAPER.md`: the whole conditional theorem in one place, with one set of hypotheses (version 8, with an appendix and the referee reports on versions 1, 2, 4 and 6; version 8 is being read by a fifth internal referee).
+1. `paper/SUMMARY.md`: one page, with the open inequality and three questions. `paper/PAPER.md`: the whole conditional theorem in one place, with one set of hypotheses (version 9, with an appendix and the referee reports on versions 1, 2, 4, 6 and 8; version 9 applies the last report).
 2. `EXPERT_SUMMARY.md`, `REDUCTION.md`: older short forms, superseded by the paper.
 3. `core/CORE.md`, `weak-target/TARGET.md`: what a proof of the open statement must do.
 4. In each folder: the main document, then its "Revision" section at the end, then `referee1/REPORT.md`. Revisions replace earlier text.

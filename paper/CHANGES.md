@@ -1,5 +1,38 @@
 # Changes to PAPER.md (22 and 23 December 2026)
 
+## Version 9 (from version 8 to version 9)
+
+Version 8 is kept as PAPER_v8.md (sha256 c03b340ced91). It was read as a whole by referee5 (internal AI), who found no error in the Main Theorem, its constants or the complete proofs. Version 9 applies that report and has not been read again. "Fn" is finding n of referee5/REPORT.md, "Tn" its place n for a first reader (section 4 there).
+
+**To add when the final package is checked:** the Lean theorem with the test at infinitely many periods R_j in place of every large one; the result of the one complete run of the final text from an empty folder. (Places: PAPER 6.2, L3; SUMMARY, "Machine-checked".)
+
+*From referee5:*
+- **F1, Theorem 3.0:** the constant 0.01 at L = 17, 18, 19 has three programs. The item of version 8 that said "one program" is withdrawn; it undid a correction of referee4.
+- **F2, L1:** the theorem with 0.030 covers every shape, so the restriction for 1/46 is removed.
+- **F3, L3:** 40 of the 42 files passed the second check by the kernel; the other two only import them.
+- **F4, L2:** that the hypothesis is false for d > 0.2575 is relative to the text, and on paper.
+- **F5, section 8:** what the rounding bound assumes and what the two programs share.
+- **F6, 7.1:** why "passes" keeps 1/46: a box that passes still passes after doubling.
+- **F7, SUMMARY:** no referee has read the corrected versions of the small-box files.
+- **F8, section 8, end:** the interval from 0.3626 to 0.91 is compared with the length of the chain of 7.2, and only ranges of the box test are named.
+- **F9, Theorem 3.0 and section 8:** SYLforge's table of thresholds is credited.
+- **F10, F11, F12:** L3 begins with "This implication is proved in Lean"; three referees with own programs in the table 6.2; 0.02105 in place of 0.0210.
+- **F13, Appendix B:** which inverse belongs to which depth.
+- **F14:** the two meanings of b are stated in section 1; the auxiliary number of Appendix H is now h.
+- **F15, Appendix H, step 8:** a paper proof of the rate 0.07/R_0, marked as not yet refereed. The seven sizes are checked by a program of our own in ball arithmetic (check_rate9.py, check_rate9.log). The Main Theorem keeps 0.035.
+- **F17, F18, F19:** "rounded up" at 0.1717; the gap on every shape after the induction in 7.2; R_0/a_N is even in Remark 3.3, and R_0 in (a') need not be an admitted period.
+- **T1 to T10:** the texts are in Status, sections 2, 3, 4, 6.2 and 7.2. The test in the form at the end of 6.1 now has the name (a'). The paragraphs of 6.2 are called L1, L2, L3. T1 stands inside the first status item, not before it, so that "The mass gap is not proved here" stays the first sentence. T3 replaces a sentence that said the same. T8 is run together with the sentence that follows.
+
+*New facts of 23 December:*
+- **6.2, 6.1, section 10, SUMMARY:** the Lean statements have been read (step-b/release-referee-lattice, step-b/release-referee-continuum): no error, no hidden, false or empty hypothesis. The files for 0.058 have a complete run (step-a/threshold-058/check-from-scratch.log, 21 files, nothing reused).
+- **Credit, T. Grover** (Status, SUMMARY, Appendix F): his paper is about quantum lattice systems, not gauge theories.
+- **Credit, SYLforge** (Status, 6.1, section 10, SUMMARY, Appendix F): "Exterior powers and gaps above a finite band", Section 10, has the whole implication on paper, with the order of limits and the quantifiers of our Lean theorem.
+- **Section 8, Appendix F:** ranges claimed by others: H. T. Rajabu, 0.8123 on large periodic boxes and 0.46 on boxes with spatial sides from 5 on (before 0.45, second-hand); 109/300 in the repository of the preprint.
+- **7.1, Appendix F:** the global formulation in the repository of Bhattacharjee et al., and the exact formula of R. Gounder and S. Schmidt.
+- **Status, Appendix F:** the replay of the October release by Y. Liu; the Lean definition of the gap by H. Jiang.
+
+*Shortened to make room:* Status (credits in one place, identifiers in Appendix F); section 1; the paragraph "What is earlier" of section 3; the end of 6.1, now that (a') has a name; the table on weak coupling in section 8 (its rows are in Appendix G, with the sizes added in G.5); section 9 (curvature, one-link and O(4) results only in Appendix E; details of the energy shifts and of the second program for the two-ended plan); section 10 (the column of referees, which are in 6.2 and in the sections; earlier work that the text names at the place); Appendix E, F and G (single sentences); one sentence on the localisation length in step 2.
+
 ## Version 8 (from version 7 to version 8)
 
 Version 7 is kept as PAPER_v7.md (sha256 a364335d67b6). Version 8 has not been read as a whole by a referee. No new mathematics in the paper itself: every new number is taken from the file named. APPENDIX.md and SUMMARY.md are changed with it.
@@ -17,7 +50,7 @@ Version 7 is kept as PAPER_v7.md (sha256 a364335d67b6). Version 8 has not been r
 - **SUMMARY, question 3:** b between 0.91 and about 1.3, before 0.8 and about 1.3.
 
 *Corrected:*
-- **Theorem 3.0, smaller boxes; Appendix H, step 7:** version 7 said "two programs" for the bound with 0.01 at 17 <= L <= 255. By prior-art/overlap/referee1 (E8) two programs confirm the threshold and one the constant. In Lean the constant 0.01 holds from L = 20 on, and L = 17 to 19 have 0.001. The text now says this.
+- *(Withdrawn in version 9, F1: three programs have the constant.)* **Theorem 3.0, smaller boxes; Appendix H, step 7:** version 7 said "two programs" for the bound with 0.01 at 17 <= L <= 255. By prior-art/overlap/referee1 (E8) two programs confirm the threshold and one the constant. In Lean the constant 0.01 holds from L = 20 on, and L = 17 to 19 have 0.001. The text now says this.
 - **Section 8:** "in simulations" for the end of the test on 2 x 4^3 is now "by simulations and estimates, not by proof", as in SEEDS.
 
 *Clearer for a first reader:*
