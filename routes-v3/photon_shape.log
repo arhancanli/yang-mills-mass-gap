@@ -1,0 +1,5 @@
+photon oscillators: 5.2606 0.0522 difference 5.2084
+scalar m=1: 2.976e+00 2.918e-01 difference 2.684e+00
+scalar m=4: 4.528e-01 1.315e-03 difference 4.515e-01
+scalar m=8: 1.923e-02 1.028e-06 difference 1.923e-02
+scalar m=16: 1.639e-05 3.055e-13 difference 1.639e-05

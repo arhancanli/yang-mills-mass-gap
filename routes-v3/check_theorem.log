@@ -1,0 +1,8 @@
+e_(q+1) <= Q 2^-(N-1)/q!: violations 0 of 20000; planted bound 1000 times smaller caught 162
+signed sum: Newton identity ok, error bound violated 0 of 300
+exchange identity K=0.441 h=0.0000: log Z(4x4)-log Z(2x8)=-0.5891281725, -(p(2;8)-p(4;4))/2=-0.5891281725, p(2;8)=1.74443 p(4;4)=0.56617
+exchange identity K=0.800 h=0.0000: log Z(4x4)-log Z(2x8)=-0.0502431342, -(p(2;8)-p(4;4))/2=-0.0502431342, p(2;8)=0.79358 p(4;4)=0.69309
+exchange identity K=0.800 h=0.0662: log Z(4x4)-log Z(2x8)=-0.0356804341, -(p(2;8)-p(4;4))/2=-0.0356804341, p(2;8)=0.28566 p(4;4)=0.21430
+Q=1 N0=1139 M=6
+Q=2 N0=24373 M=13
+Q=3 N0=614901 M=29

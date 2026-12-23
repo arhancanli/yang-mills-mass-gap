@@ -1,0 +1,28 @@
+== 2D Ising: P of the box 4 x 8; v for 8x8 against 4 (section) x 16 (time); v' for 9x9 against 3 x 27; pattern of one weak field h
+K=0.250 h=0.0000  P=0.1042  v=-1.03e-01  v'=-5.33e-01
+K=0.441 h=0.0000  P=0.8135  v=-4.91e-01  v'=-1.91e+00
+K=0.600 h=0.0000  P=0.7069  v=-3.66e-02  v'=-4.92e-01
+K=0.600 h=0.0050  P=0.6832  v=-3.53e-02  v'=-4.71e-01
+K=0.600 h=0.0200  P=0.4379  v=-2.31e-02  v'=-2.96e-01
+K=0.600 h=0.0662  P=0.0366  v=-5.24e-03  v'=-7.86e-02
+K=0.600 h=0.2000  P=0.0005  v=-4.92e-04  v'=-1.19e-02
+K=0.800 h=0.0000  P=0.6935  v=-7.32e-04  v'=-3.58e-02
+K=0.800 h=0.0050  P=0.6688  v=-7.05e-04  v'=-3.39e-02
+K=0.800 h=0.0200  P=0.4179  v=-4.63e-04  v'=-1.97e-02
+K=0.800 h=0.0662  P=0.0291  v=-1.18e-04  v'=-5.23e-03
+K=0.800 h=0.2000  P=0.0000  v=-1.51e-05  v'=-9.34e-04
+K=1.200 h=0.0000  P=0.6931  v=-6.56e-07  v'=-2.14e-04
+K=1.200 h=0.0050  P=0.6683  v=-6.33e-07  v'=-2.03e-04
+K=1.200 h=0.0200  P=0.4162  v=-4.23e-07  v'=-1.19e-04
+K=1.200 h=0.0662  P=0.0285  v=-1.20e-07  v'=-3.32e-05
+K=1.200 h=0.2000  P=0.0000  v=-1.98e-08  v'=-6.73e-06
+== response to h at K=1.2, P tuned near 0.03: d logP/dh against dv/dh (V_T = 32)
+P=0.0298 dlogP/dh=-63.0 v=-1.22e-07 dv/dh=2.47e-06
+== 4D free scalar, volume 16: cube 2^4 against thin 16 x 1^3 (length unit = short side); v = V*sum over windings m^2 K_2(m l)/(4 pi^2 l^2)
+m=1 v=6.729e+00 | m=2 v=3.481e+00 | m=4 v=7.867e-01 | m=8 v=2.970e-02 | m=16 v=2.462e-05 | m=32 v=7.402e-12 | 
+massless, windings of length <= 14 only (per field component): 10.49
+== sizes in the theorem: Q, q=2Q+1, B, log10 tau_q, k, log10 eps
+K(1),K(2),K(3) = 2 10 51 (paper: 2, 10, 51)
+Q=1 q=3 B=53 log10tau=-343 k=3 log10eps=-344
+Q=2 q=5 B=1269 log10tau=-7338 k=4 log10eps=-7340
+Q=3 q=7 B=32311 log10tau=-185106 k=5 log10eps=-185107
