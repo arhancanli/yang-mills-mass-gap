@@ -110,7 +110,11 @@ def mainTheorems : Array Name := #[
   `QV.Growth.start_one_false,
   `QV.LatticeGauge.gap_of_large_box_058,
   `QV.LatticeGauge.tail_of_large_box_058,
-  -- the final theorems: Gap58.lean (threshold 0.058) and SlabGap.lean (threshold 1/46)
+  -- the final theorems: Frequent.lean and Gap58.lean (threshold 0.058), SlabGap.lean (1/46)
+  `QV.Continuum.Wilson.mass_gap_of_frequent_test_058,
+  `QV.Continuum.Wilson.mass_gap_SU_frequent_058,
+  `QV.Continuum.Wilson.mass_gap_SU2_frequent_058,
+  `QV.Continuum.Wilson.decay_of_frequent_test_058,
   `QV.Continuum.Wilson.mass_gap_of_test_058,
   `QV.Continuum.Wilson.mass_gap_SU_058,
   `QV.Continuum.Wilson.mass_gap_SU2_058,
@@ -122,7 +126,8 @@ def mainTheorems : Array Name := #[
   `QV.Continuum.Wilson.mass_gap_of_test,
   `QV.Continuum.Wilson.mass_gap_SU,
   `QV.Continuum.Wilson.mass_gap_SU2,
-  -- the continuum limit: Torus.lean, Limit.lean, Hilbert.lean, Join.lean, Model.lean
+  -- the continuum limit: Torus.lean, Limit.lean, Hilbert.lean, Join.lean; examples: Model.lean,
+  -- Trivial.lean, AnyGroup.lean
   `QV.Continuum.Levels.lemmaA,
   `QV.Continuum.Levels.lemmaB,
   `QV.Continuum.TimeOrdered.decay_of_torus_bounds,
@@ -139,7 +144,9 @@ def mainTheorems : Array Name := #[
   `QV.Continuum.Model.model_excited,
   `QV.Continuum.Model.two_phases,
   `QV.Continuum.Trivial.hypotheses_consistent,
-  `QV.Continuum.RefereeTest.any_group,
+  `QV.Continuum.AnyGroup.any_group,
+  `QV.Continuum.AnyGroup.any_group_058,
+  `QV.Continuum.AnyGroup.constants_vacuum_only,
   -- the slab formula: SlabWilson.lean and what it uses
   `QV.Continuum.Slab.slabPicture_wilson,
   `QV.Continuum.Slab.slabFormula_wilson,

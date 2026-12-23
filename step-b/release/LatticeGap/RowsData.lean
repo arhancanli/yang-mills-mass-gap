@@ -1,6 +1,6 @@
 import LatticeGap.Rows
 
-/-! Written by `gen_rows.py`; every row is checked in `OneBox.lean` by the function `chk`. -/
+/-! Written by `scripts/gen_rows.py`; every row is checked in `OneBox.lean` by the function `chk`. -/
 
 namespace QV.Growth
 

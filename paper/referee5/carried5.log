@@ -1,0 +1,39 @@
+R1 sentences 14 verbatim 14
+R2 sentences 8 verbatim 8
+R3 sentences 1 verbatim 1
+R4 sentences 10 verbatim 10
+R5 sentences 6 verbatim 6
+R6 sentences 4 verbatim 4
+R7 sentences 20 verbatim 15
+   MISSING 0.45 | The form used here, a purity test read off from two partition functions, goes back to OpenAI's manuscript on the Haldane gap (September 2026;
+   MISSING 0.20 | Cohen, Zenodo 24614275 | Lean, over the October release of the construction:
+   MISSING 0.90 | Our "one phase" step (section 4, step 4) uses the same mechanism | Second-hand |
+   MISSING 0.93 | Peev and Dogra, github.com/MathePhysics/4D_Wilson_Loop_RG (21 Dec):
+   MISSING 0.82 | a third programme in four dimensions, with a lattice gap for b <= 0.35 (README).
+R8 sentences 42 verbatim 41
+   MISSING 0.97 | For 17 <= L <= 255 the recursion of step 5 is run first (finite computation).
+R9 sentences 1 verbatim 1
+R10 sentences 2 verbatim 0
+   MISSING 0.19 | paper proof with ball arithmetic and a second program;
+   MISSING 0.33 | one internal referee, who supplied two missing arguments, used a third program and compared the bounds with simulations)
+R11 sentences 4 verbatim 2
+   MISSING 0.95 | 2 x 4^3 for b between 0.8 and about 1.3, or 3 x 6^3 up to about 1.9? (Beyond these values simulations and estimates say that the test on these boxes is itself false.) In 
+   MISSING 0.30 | Tensor renormalisation has been proposed for this kind of computation (Meurice, arXiv:2612.06189), without error bounds so far.
+R12 sentences 5 verbatim 4
+   MISSING 0.61 | The word keeps the older threshold 1/46 because our checked Lean files have it.
+R13 sentences 2 verbatim 2
+R15 sentences 3 verbatim 0
+   MISSING 0.95 | A fourth read the threshold 0.058 and our account of earlier work (prior-art/overlap/referee1).
+   MISSING 0.20 | A fifth read version 6 as a whole, with the summary and the appendix (referee4).
+   MISSING 0.35 | The present version applies that report and has not been read again.
+R14 sentences 10 verbatim 0
+   MISSING 0.26 | compiled by us, statements read by one internal referee, proofs not read).
+   MISSING 0.37 | P(L) <= 0.058 at one L >= 20 gives x_i <= e^(-0.01/L) x_1 for all i >= 2 on every box with transverse sides at least 2L (from L = 17 on with 0.001 in place of 0.01), and 
+   MISSING 0.44 | The theorem is SYLforge's, and da Silva Junior had a Lean proof before us.
+   MISSING 0.34 | In our run most of the older files were taken over from earlier compilations;
+   MISSING 0.41 | for five of them that compilation recorded no checksum.
+   MISSING 0.33 | An abstract form of part of step 4 is checked (step-b;
+   MISSING 0.30 | compiled by us, no referee has read the proofs):
+   MISSING 0.05 | if a list of facts about the construction (convergence, continuity, exact lattice symmetries, finite range) and the transfer-operator formula for slabs are given as hypot
+   MISSING 0.33 | The facts are assumptions there and were not derived in Lean from the released code.
+   MISSING 0.19 | One phase, decay in all directions and the joint spectrum are not covered.

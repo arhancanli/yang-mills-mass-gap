@@ -1,5 +1,6 @@
 import ContinuumGap.AnyGroup
 import ContinuumGap.Box
+import ContinuumGap.Frequent
 import ContinuumGap.Gap58
 import ContinuumGap.Hilbert
 import ContinuumGap.Join

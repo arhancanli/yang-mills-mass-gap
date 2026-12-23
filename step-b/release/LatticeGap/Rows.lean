@@ -102,7 +102,9 @@ lemma stepOK_real {s : ℕ} (hs : 1 ≤ s) {r ρ r' : ℝ} (h1 : 0 < r) (h2 : r 
 
 /-! ## 2. Tables -/
 
-/-- A row `(r0, p0, r1, p1, r2, p2, r3, R)` for one `s`, in units of `10^-8`. -/
+/-- A row `(r0, p0, r1, p1, r2, p2, r3, R)` for one `s`, in units of `10^-8`.  Three longer sides take
+`r0` to `r1`, `r2`, `r3`.  `p_i` is a lower bound for `r_i^(2/s)`, `R` an upper bound for
+`r3^((s+1)/s)`. -/
 abbrev Row := ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ
 
 /-- The rational number behind an entry. -/

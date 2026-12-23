@@ -9,8 +9,8 @@ import LatticeGap.Purity
 
 * `inv_succ`   from `s` to `s+1`: three sides are lengthened one after another (`StepOK`), then one
                more unit of time;
-* `closed`     if `r ≤ exp(-(m s + 3C(1+1/s)))` holds at one `s`, it holds at every later `s`; the
-               constants only have to satisfy the two inequalities in `Data`;
+* `closed`     if `r ≤ exp(-(m s + 3C(1+1/s)))` holds at one `s = s0`, it holds at every later `s`;
+               the constants have to satisfy the conditions in `Data` and `ζ ≤ m s0 + 3C`;
 * `concl_of_inv`  a gap `exp(-m)` on **every** transverse box with sides at least `2L`.
 -/
 
@@ -205,7 +205,8 @@ theorem closed {ζ b C m : ℝ} (D : Data ζ b C) (hm : 0 ≤ m) (hL : 1 ≤ L) 
       linarith
 
 /-- The conclusion: a gap `exp(-m)` on every transverse box with sides at least `2L`, and a bound on
-the sum over all higher weights at the times `n ≥ s0` with `2n` at least the largest side. -/
+the sum over all higher weights of `(x i / x 0) ^ n` at the times `n ≥ s0` with `2n` at least the
+largest side. -/
 def Concl (F : BoxFamily) (L s0 : ℕ) (m : ℝ) : Prop :=
   (∀ w : Fin 3 → ℕ, (∀ j, 2 * L ≤ w j) → F.x w 1 ≤ exp (-m) * F.x w 0) ∧
   ∀ (w : Fin 3 → ℕ) (n : ℕ), (∀ j, 2 * L ≤ w j) → s0 ≤ n → (∀ j, w j ≤ 2 * n) →

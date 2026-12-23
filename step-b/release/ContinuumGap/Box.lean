@@ -168,11 +168,11 @@ def expect (ρ : G →* Matrix.unitaryGroup (Fin N) ℂ) (dU : Measure G) (β : 
 /-- The box with all four sides equal to `M`. -/
 abbrev cube (M : ℕ) : Fin 4 → ℕ := Matrix.vecCons M fun _ => M
 
-/-- **The slab formula (3.1) on the box with sides `M, M, M, M`**, in a basis of eigenvectors.
+/-- **The slab formula on the box with sides `M, M, M, M`**, in a basis of eigenvectors.
 `l i` are the eigenvalues of the transfer operator `T` (with multiplicity, including zero), and
 `X k F j i = ⟨φ j, X_F φ i⟩` are the matrix elements of the operator `X_F` that belongs to a
-function `F` of the slab between the times `0` and `k ≥ 1`.
-Proved in `SlabWilson.lean`. -/
+function `F` of the slab between the times `0` and `k ≥ 1`.  The statement only says that such
+numbers and matrices exist; the operators are in the proof, in `SlabWilson.lean`. -/
 structure SlabPicture (ρ : G →* Matrix.unitaryGroup (Fin N) ℂ) (dU : Measure G) (β : ℝ)
     (M : ℕ) where
   /-- an index set for an orthonormal basis of eigenvectors of `T` -/

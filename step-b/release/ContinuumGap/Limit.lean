@@ -67,7 +67,7 @@ structure OSState (S : W →ₗ[ℂ] ℂ) : Prop where
 /-- `S (F^θ F) - |S F|²`, the squared distance of the vector of `F` from the vacuum line. -/
 noncomputable def var (S : W →ₗ[ℂ] ℂ) (F : W) : ℝ := (S (T.prod F F)).re - ‖S F‖ ^ 2
 
-/-- Exponential decay in time with rate `m` and with the best constants, inequality (5.2):
+/-- Exponential decay in time with rate `m` and with the best constants:
 `|S (F^θ τ_t H) - conj (S F) S H| ≤ exp (-m t) √(var F) √(var H)`. -/
 def Decay (S : W →ₗ[ℂ] ℂ) (m : ℝ) : Prop :=
   ∀ F ∈ T.pos, ∀ H ∈ T.pos, ∀ t : ℝ, 0 ≤ t →

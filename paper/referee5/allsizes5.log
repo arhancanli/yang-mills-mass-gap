@@ -1,0 +1,6 @@
+P 0.058 rate 0.01 /L: sizes 17 to 256, not closed: []
+P 0.03 rate 0.01 /L: sizes 1 to 256, not closed: []
+P 0.03 rate 0.03 /L: sizes 1 to 256, not closed: []
+P 0.02174 rate 0.03 /L: sizes 1 to 256, not closed: []
+P 0.058 at L=16: None
+python3 -I allsizes5.py  0.25s user 0.02s system 84% cpu 0.318 total

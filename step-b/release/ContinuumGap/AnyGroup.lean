@@ -1,21 +1,25 @@
-import ContinuumGap.Join
+import ContinuumGap.Gap58
 
 /-!
-# Referee test: a `Construction` with constants only exists for every group and every coupling
+# A `Construction` with constants only exists for every group and every nonnegative coupling
 
 `constC`: for every compact group, every representation, every probability measure and every table
 of nonnegative couplings, the constant functions alone form a `Construction`.
 `zero_test`: at coupling zero the one-box test holds at every size.
+`any_group`, `any_group_058`: so the hypotheses of the theorems with the thresholds `1/46` and `0.058`
+hold together for every group.
+`constants_vacuum_only`: in this example the Hilbert space is the line of the vacuum.
 
 Consequences.  (1) The fields of `Construction` together with the test do not contradict each other
 for any group, so for example not for `SU(2)`.  (2) An element of `Construction` need not contain
-any field: that `W` contains the gauge fields is said in words only.
+any field: that `W` contains the gauge fields is said in words only.  (3) In the example the gap says
+nothing, because there is no vector orthogonal to the vacuum except zero.
 -/
 
-namespace QV.Continuum.RefereeTest
+namespace QV.Continuum.AnyGroup
 
 open Filter Topology MeasureTheory QV.LatticeGauge QV.Continuum
-open scoped ComplexConjugate
+open scoped ComplexConjugate InnerProductSpace
 
 noncomputable section
 
@@ -84,6 +88,35 @@ theorem any_group [dU.IsMulLeftInvariant] (hρ : Continuous ρ) (hslab : SlabFor
   (constC (dU := dU) hρ (fun _ _ => 0) (fun _ _ => le_rfl)).decay_of_test hρ hslab le_rfl
     (Eventually.of_forall fun _ => (Eventually.of_forall fun _ => zero_test _).frequently)
 
+/-- **The hypotheses of the final theorem hold together for every group**: the constants form a
+`Construction`, and at coupling zero every box passes the test with the threshold `0.058`. -/
+theorem any_group_058 [dU.IsMulLeftInvariant] (hρ : Continuous ρ) :
+    T₀.Decay (constC (dU := dU) hρ (fun _ _ => 0) (fun _ _ => le_rfl)).S (0.07 / (1 : ℕ)) :=
+  Wilson.decay_of_test_058 (constC (dU := dU) hρ (fun _ _ => 0) (fun _ _ => le_rfl)) hρ le_rfl
+    (Eventually.of_forall fun _ => (Eventually.of_forall fun _ => (zero_test _).to_058).frequently)
+
+/-- **With constants only there is nothing besides the vacuum**: every vector of the reconstructed
+Hilbert space is a multiple of `Ω`. -/
+theorem constants_vacuum_only {S : ℂ →ₗ[ℂ] ℂ} (hS : TimeOrdered.OSContr T₀ S)
+    (v : TimeOrdered.Hil hS) : v = ⟪TimeOrdered.Ω hS, v⟫_ℂ • TimeOrdered.Ω hS := by
+  have hc : Continuous fun v : TimeOrdered.Hil hS =>
+      ⟪TimeOrdered.Ω hS, v⟫_ℂ • TimeOrdered.Ω hS := by fun_prop
+  refine (TimeOrdered.vec_dense hS).induction_on v (isClosed_eq continuous_id hc) fun F => ?_
+  have h1 : (F : ℂ) = (F : ℂ) • T₀.one := by
+    change (F : ℂ) = (F : ℂ) * 1; rw [mul_one]
+  have h2 : TimeOrdered.vec hS F = (F : ℂ) • TimeOrdered.Ω hS := by
+    have h3 := TimeOrdered.vec_sub_smul hS F (F : ℂ)
+    have h4 : F - (F : ℂ) • (⟨T₀.one, T₀.one_mem⟩ : T₀.pos) = 0 :=
+      Subtype.ext (sub_eq_zero.mpr h1)
+    rw [h4] at h3
+    have h5 : TimeOrdered.vec hS (0 : T₀.pos) = 0 := by
+      rw [TimeOrdered.vec, map_zero]; rfl
+    rw [h5] at h3
+    exact sub_eq_zero.mp h3
+  have h6 : ⟪TimeOrdered.Ω hS, TimeOrdered.Ω hS⟫_ℂ = 1 := by
+    rw [inner_self_eq_norm_sq_to_K, TimeOrdered.norm_Ω]; simp
+  rw [h2, inner_smul_right, h6, mul_one]
+
 end
 
-end QV.Continuum.RefereeTest
+end QV.Continuum.AnyGroup

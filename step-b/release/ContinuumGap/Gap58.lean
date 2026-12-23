@@ -16,7 +16,8 @@ import ContinuumGap.SlabGap
   theorems.  They need the structure `Construction` (facts about the construction of the continuum
   theory, **assumed**) and the test, which is an **open hypothesis** at the couplings that matter.
 
-The version with the threshold `1/46` and the rate `0.0109/R₀` is in `SlabGap.lean`.
+`Frequent.lean` has the same theorems with the test at infinitely many periods only.  The version
+with the threshold `1/46` and the rate `0.0109/R₀` is in `SlabGap.lean`.
 -/
 
 namespace QV.Continuum

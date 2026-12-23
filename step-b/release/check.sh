@@ -2,7 +2,7 @@
 # check.sh : fetch Mathlib, build the release and check it.  Usage: ./check.sh [--no-cache]
 #
 #   words    no source file contains sorry, axiom, native_decide or metaprogramming words
-#   readme   the Lean code shown in README.md (the assumptions, the test, the final theorem) is the
+#   readme   the Lean code shown in README.md (the assumptions, the test, the final theorems) is the
 #            code of the source files, letter for letter
 #   cache    lake exe cache get: compiled Mathlib (--no-cache skips this step; use it when the
 #            compiled Mathlib is already in .lake/packages)
@@ -71,7 +71,8 @@ shown ContinuumGap/Join.lean Construction "namespace Construction"
 shown ContinuumGap/Limit.lean TimeOrdered "namespace TimeOrdered"
 shown ContinuumGap/Gap58.lean BoxTest058
 shown ContinuumGap/Gap58.lean mass_gap_of_test_058
-ok "readme   the assumptions, the test and the final theorem are shown as in the source files"
+shown ContinuumGap/Frequent.lean mass_gap_of_frequent_test_058
+ok "readme   the assumptions, the test and the final theorems are shown as in the source files"
 
 if [ $CACHE -eq 1 ]; then
   # a single failed download makes the command fail; the next try fetches only what is missing
@@ -119,7 +120,7 @@ ok "kernel   leanchecker on $((COUNT - 2)) compiled files"
 # counts: any other error (a misspelt name, a syntax error) would mean that the rejection says nothing.
 PLANTED='Planted:planted_rate,planted_size Planted058:planted_070,planted_one,planted_table
   PlantedLimit:planted_kappa,planted_rate PlantedSlab:planted_order,planted_time
-  PlantedGap58:planted_rate_058,planted_units'
+  PlantedGap58:planted_rate_058,planted_units PlantedFrequent:planted_one_period'
 KINDS='linarith failed|Type mismatch|Application type mismatch|unsolved goals|Not a definitional equality|Tactic `decide` failed'
 np=0
 for e in $PLANTED; do

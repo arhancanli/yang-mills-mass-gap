@@ -74,7 +74,7 @@ def tableB():
 T += [tableB(), table('C17', 17, 2990000, 2990000, 3, Q(1, 17000)), table('C20', 20, 2990000, 2990000, 40, Q(1, 2000)),
       table('C60', 60, 2990000, 2990000, 60, Q(1, 6000)), table('C120', 120, 2990000, 2990000, 84, Q(1, 12000)),
       table('C204', 204, 2990000, 2990000, 52, Q(1, 20400))]
-print("import LatticeGap.Rows\n\n/-! Written by `gen_rows.py`; every row is checked in `OneBox.lean` by the function `chk`. -/\n\nnamespace QV.Growth\n")
+print("import LatticeGap.Rows\n\n/-! Written by `scripts/gen_rows.py`; every row is checked in `OneBox.lean` by the function `chk`. -/\n\nnamespace QV.Growth\n")
 for name, rows, r in T:
     print(f"def tab{name} : List Row := [")
     print(",\n".join("  (" + ", ".join(map(str, a)) + ")" for a in rows) + "]\n")

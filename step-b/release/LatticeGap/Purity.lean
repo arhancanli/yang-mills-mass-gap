@@ -16,7 +16,8 @@ system with the same purity: `phi r = 2 log(1+r) - log(1+r^2)`.
                of all higher weights to the first;
 * `time_step`  one more unit of time: `r` becomes `r^((s+1)/s)`;
 * `grow`       a side `2s` becomes `2s+1` or `2s+2` at time `s`: `r` becomes any `R` with
-               `(1+1/s) phi r + r^2 (1/s + 1 - r^(2/s)) ≤ phi R`.
+               `(1+1/s) phi r + r^2 (1/s + 1 - r^(2/s)) ≤ phi R`, if `r < 1` and
+               `2 r^(2/s) ≤ s (1 - r^(2/s))`.
 
 The method is that of SYLforge, "An information test on one Wilson torus" (13 December 2026).  The
 proof of `time_step` is different: no derivative in the time and no convexity, only `cross_le`.

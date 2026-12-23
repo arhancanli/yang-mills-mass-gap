@@ -4,9 +4,10 @@ import LatticeGap.Wilson58
 /-!
 # The threshold `0.058` on a very large box, with the rate `0.07/L`
 
-`one_box_058` has the rate `0.01/L` because its constants must work from `L = 20` on.  On a large box
-the closed form of `Growth.lean` can be used several times: once the box has grown from `k L` to
-`k' L`, the number `r` is smaller, the constant `C` in `Data` may be taken smaller, and the rate grows.
+`one_box_058` has the rate `0.01/L`: it uses the closed form of `Growth.lean` once, with constants
+for `L ≥ 256`, and tables for smaller `L`.  On a large box the closed form can be used several times:
+once the box has grown from `k L` to `k' L`, the number `r` is smaller, the constant `C` in `Data`
+may be taken smaller, and the rate grows.
 Seven stages, at the sizes `L, 2L, 3L, 5L, 8L, 14L, 25L`, give `0.07/L` for every `L ≥ 10^6`.
 
 This is what the passage to the continuum needs: there `L = R₀/a` tends to infinity.
@@ -126,7 +127,7 @@ lemma inv_25 (hL : 1000000 ≤ L) (h : F.P L ≤ 0.058) : Inv F L (25 * L) (exp 
 
 /-- **`P(L) ≤ 0.058` at one `L ≥ 10^6`.**  On every transverse box with sides at least `2L` the second
 weight is at most `exp(-0.07/L)` times the first; at every time `n ≥ 25 L` with `2n` at least the
-largest side the sum over all higher weights is at most `exp(-0.07 n/L)`. -/
+largest side the sum over all higher weights of `(x i / x 0) ^ n` is at most `exp(-0.07 n/L)`. -/
 theorem large_box_058 (hL : 1000000 ≤ L) (h : F.P L ≤ 0.058) :
     (∀ w : Fin 3 → ℕ, (∀ j, 2 * L ≤ w j) → F.x w 1 ≤ exp (-(0.07 / L)) * F.x w 0) ∧
     ∀ (w : Fin 3 → ℕ) (n : ℕ), (∀ j, 2 * L ≤ w j) → 25 * L ≤ n → (∀ j, w j ≤ 2 * n) →
@@ -165,8 +166,8 @@ theorem gap_of_large_box_058 {L : ℕ} (hL : 1000000 ≤ L)
   rw [weights_unique (weights_spec hρ hβ _) hx] at h1
   exact (hx.decreasing hi).trans h1
 
-/-- **Sum over all higher weights**, `L ≥ 10^6`: for `T ≥ 25 L` and transverse sides in `[2L, 2T]` it
-is at most `exp(-0.07 T/L)`. -/
+/-- **Sum over all higher weights of `(x i / x 0) ^ T`**, `L ≥ 10^6`: for `T ≥ 25 L` and transverse
+sides in `[2L, 2T]` it is at most `exp(-0.07 T/L)`. -/
 theorem tail_of_large_box_058 {L : ℕ} (hL : 1000000 ≤ L)
     (test : 2 * Real.log (Z ρ dU β ![L, 2 * L, 2 * L, 2 * L])
       - Real.log (Z ρ dU β ![2 * L, 2 * L, 2 * L, 2 * L]) ≤ 0.058)

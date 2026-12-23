@@ -4,7 +4,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Tactic
 
 /-!
-# Two bounds for a trace state (Lemmas A and B of the paper proof), in diagonal form
+# Two bounds for a trace state (Lemmas A and B), in diagonal form
 
 One periodic box with `M` time steps.  The transfer operator, divided by its largest eigenvalue,
 is given by its eigenvalues `r i` in an orthonormal basis of eigenvectors `φ i`; the index `o` is
@@ -229,7 +229,7 @@ lemma torus_refl_symm (X Y : ι → ι → ℂ) (M w s : ℕ) :
   rw [map_mul, Complex.conj_ofReal, h1]
 
 /-- **Lemma A.**  If the box has at least `2w+1` time steps, the state of the box differs from the
-vacuum value `X o o` by at most the square root of `κ` times the variance, where
+vacuum value `X o o` by at most the square root of (`κ` times the variance), where
 `1 + κ = Tr T^M`. -/
 theorem lemmaA {M w : ℕ} (hM : 2 * w + 1 ≤ M) (hr : Summable fun i => L.r i ^ M)
     {X : ι → ι → ℂ} (hX : HS X) :

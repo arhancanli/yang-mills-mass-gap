@@ -10,7 +10,9 @@ import LatticeGap.Wilson58
 The conditional theorem of `YMLadder.lean` with `0.058` in place of `1/46`.  The starting size must be
 at least `256`, because `P(T) ≤ 0.058` implies `P(2T) ≤ 0.058` is proved here for `T ≥ 256` only.  In
 return the threshold is 2.7 times larger and the conclusion holds for transverse boxes of every
-shape.  The transport statement is a hypothesis; it is not proved for any rate `κ > 0`.
+shape.  The transport statement is a hypothesis; it is not proved for any rate `κ > 0`.  As with the
+threshold `1/46` (`YMLadder.lean`), it is false for some groups and some `κ`, and there the theorem
+says nothing.
 -/
 
 namespace QV.LatticeGauge
@@ -19,8 +21,8 @@ open MeasureTheory Set QV.Ladder
 
 noncomputable section
 
-/-- **Transport, range form, threshold `0.058`** (the open hypothesis): if the box `2^j T0` passes on
-all of `[0, b]`, then the box of twice the size passes on `(b, b + κ log 2]`. -/
+/-- **Transport, range form, threshold `0.058`** (the open hypothesis): for every `b ≥ b0`, if the box
+`2^j T0` passes on all of `[0, b]`, then the box of twice the size passes on `(b, b + κ log 2]`. -/
 def RangeTransport058 (P : ℕ → ℝ → ℝ) (κ b0 : ℝ) (T0 : ℕ) : Prop :=
   ∀ (j : ℕ) (b : ℝ), b0 ≤ b → (∀ b' ∈ Icc 0 b, P (2 ^ j * T0) b' ≤ 0.058) →
     ∀ b' ∈ Ioc b (b + κ * Real.log 2), P (2 ^ (j + 1) * T0) b' ≤ 0.058

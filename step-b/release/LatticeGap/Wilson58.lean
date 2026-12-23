@@ -73,8 +73,8 @@ theorem gap_of_one_box_058_17 {L : ℕ} (hL : 17 ≤ L)
   gap_of_concl hρ hβ (one_box_058_17 hL
     (by simpa only [Threshold.BoxFamily.P, boxT, mul_one] using test)) hw hx hi
 
-/-- **Sum over all higher weights**, `L ≥ 256`: for `T ≥ L` and transverse sides in `[2L, 2T]` it is
-at most `exp(-0.01 T/L)/30`. -/
+/-- **Sum over all higher weights of `(x i / x 0) ^ T`**, `L ≥ 256`: for `T ≥ L` and transverse sides
+in `[2L, 2T]` it is at most `exp(-0.01 T/L)/30`. -/
 theorem tail_of_one_box_058 {L : ℕ} (hL : 256 ≤ L)
     (test : 2 * Real.log (Z ρ dU β ![L, 2 * L, 2 * L, 2 * L])
       - Real.log (Z ρ dU β ![2 * L, 2 * L, 2 * L, 2 * L]) ≤ 0.058)

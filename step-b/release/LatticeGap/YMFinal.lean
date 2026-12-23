@@ -81,9 +81,10 @@ end Definitions
 /-- `x` lists the weights of the transfer matrix for the transverse sides `w`: a decreasing
 sequence of nonnegative numbers with finite sum such that the box with sides `T, w 0, w 1, w 2`
 has `Z = ∑ i, x i ^ T` for every `T ≥ 1`.  The first weight is `x 0`, the second `x 1`.
-Existence and uniqueness are proved below.  The operator is not named in Lean.  On paper
-(`README.md`, section "The operator"): the nonzero `x i` are the nonzero eigenvalues, with
-multiplicity, of the transfer operator on gauge-invariant functions. -/
+Existence and uniqueness are proved below.  The operator is not named in this file.  For cubes,
+`ContinuumGap/Box.lean` compares the `x i` with the eigenvalues of the transfer operator.  On
+paper: the nonzero `x i` are the nonzero eigenvalues, with multiplicity, of the transfer operator
+on gauge-invariant functions. -/
 structure IsTransferWeights {G : Type*} [Group G] [MeasurableSpace G] {N : ℕ}
     (ρ : G →* Matrix.unitaryGroup (Fin N) ℂ) (dU : Measure G) (β : ℝ)
     (w : Fin 3 → ℕ) (x : ℕ → ℝ) : Prop where

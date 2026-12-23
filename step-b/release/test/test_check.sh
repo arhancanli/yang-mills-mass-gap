@@ -21,20 +21,24 @@ NAMES=$(sed -n 's/^  `\(QV\.[A-Za-z0-9_.]*\),*\]*$/\1/p' scripts/CheckAxioms.lea
 { echo 'import LatticeGap.Base'
   for n in $NAMES; do echo "theorem $n : 1 + 1 = 2 := Stub.base"; done
   for n in $NAMES; do echo "#print axioms $n"; done; } > $S/LatticeGap/Main.lean
-printf 'import ContinuumGap.Join\nimport ContinuumGap.Limit\nimport ContinuumGap.Gap58\n' > $S/ContinuumGap.lean
+printf 'import ContinuumGap.%s\n' Join Limit Gap58 Frequent > $S/ContinuumGap.lean
 for p in Join:Construction Limit:TimeOrdered; do
   printf '/-- what is assumed -/\nstructure %s where\n  n : Nat\n\nnamespace %s\n\nend %s\n' \
     ${p#*:} ${p#*:} ${p#*:} > $S/ContinuumGap/${p%:*}.lean
 done
 printf 'import ContinuumGap.Join\nimport ContinuumGap.Limit\n\ndef BoxTest058 : Prop := True\n\n%s\n' \
   'theorem mass_gap_of_test_058 : True := trivial' > $S/ContinuumGap/Gap58.lean
+printf 'import ContinuumGap.Gap58\n\n%s\n' \
+  'theorem mass_gap_of_frequent_test_058 : True := trivial' > $S/ContinuumGap/Frequent.lean
 { for p in Join:Construction Limit:TimeOrdered; do
     printf '<!-- ContinuumGap/%s.lean %s -->\n```lean\n/-- what is assumed -/\nstructure %s where\n  n : Nat\n```\n' \
       ${p%:*} ${p#*:} ${p#*:}
   done
   printf '<!-- ContinuumGap/Gap58.lean BoxTest058 -->\n```lean\ndef BoxTest058 : Prop := True\n```\n'
-  printf '<!-- ContinuumGap/Gap58.lean mass_gap_of_test_058 -->\n```lean\n%s\n```\n' \
-    'theorem mass_gap_of_test_058 : True := trivial'; } > $S/README.md
+  for p in Gap58:mass_gap_of_test_058 Frequent:mass_gap_of_frequent_test_058; do
+    printf '<!-- ContinuumGap/%s.lean %s -->\n```lean\ntheorem %s : True := trivial\n```\n' \
+      ${p%:*} ${p#*:} ${p#*:}
+  done; } > $S/README.md
 sed -n "/^PLANTED='/,/'$/p" check.sh | sed "s/^PLANTED='//; s/'$//" | tr -s ' ' '\n' | grep . |
   while IFS=: read -r f names; do
     { echo 'import LatticeGap.Base'; echo 'theorem Stub.control : 1 = 1 := rfl'
@@ -80,9 +84,10 @@ plant() {
     readme_changed) edit README.md 's/  n : Nat/  n : Int/' ;;
     readme_field_missing) edit ContinuumGap/Join.lean 's/^  n : Nat$/  n : Nat@  pos : 0 < n/'; tr @ '\n' < ContinuumGap/Join.lean > j.tmp; mv j.tmp ContinuumGap/Join.lean ;;
     readme_theorem_changed) edit ContinuumGap/Gap58.lean 's/mass_gap_of_test_058 : True/mass_gap_of_test_058 : 1 = 1/; s/trivial/rfl/' ;;
+    readme_last_theorem_changed) edit ContinuumGap/Frequent.lean 's/_test_058 : True/_test_058 : 1 = 1/; s/trivial/rfl/' ;;
     readme_block_missing) edit README.md '/BoxTest058/d' ;;
     planted_accepted) edit test/Planted.lean 's/planted_size : 1 = 3/planted_size : 3 = 3/' ;;
-    planted_accepted_last_file) edit test/PlantedGap58.lean 's/planted_units : 1 = 3/planted_units : 3 = 3/' ;;
+    planted_accepted_last_file) edit test/PlantedFrequent.lean 's/planted_one_period : 1 = 3/planted_one_period : 3 = 3/' ;;
     planted_application) edit test/Planted.lean 's/planted_size : 1 = 3 := rfl/planted_size : 1 = 3 := id (α := 1 = 3) Stub.other/' ;;
     planted_lost) edit test/PlantedLimit.lean '/planted_kappa/d' ;;
     planted_error_in_control) edit test/PlantedSlab.lean 's/Stub.control : 1 = 1/Stub.control : 1 = 2/' ;;
@@ -94,7 +99,7 @@ plant() {
 CASES="clean recursive_function no_print_line no_print_line_no_proof wrong_proof_imported wrong_proof_main file_missing sorry_used sorry_unused
   sorry_on_print_line sorry_by_tactic sorry_silent sorry_file_not_imported axiom_unused axiom_used axiom_by_program
   native_decide theorem_missing theorem_is_axiom forged_output kernel_off root_not_empty second_library
-  second_root_not_empty readme_changed readme_field_missing readme_theorem_changed readme_block_missing
+  second_root_not_empty readme_changed readme_field_missing readme_theorem_changed readme_last_theorem_changed readme_block_missing
   planted_accepted planted_accepted_last_file planted_application planted_lost planted_error_in_control planted_misspelt planted_bad_syntax"
 bad=0; n=0
 for c in ${*:-$CASES}; do

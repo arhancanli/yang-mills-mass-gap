@@ -11,19 +11,19 @@ import LatticeGap.RowsData
 `F` is an abstract family of partition functions of four-dimensional periodic boxes and
 `F.P L = 2 log Z(L;2L,2L,2L) - log Z(2L;2L,2L,2L)`.  `Concl F L s0 m` says: on every transverse box
 with sides at least `2L` the second weight is at most `exp(-m)` times the first, and at every time
-`n ≥ s0` with `2n` at least the largest side the sum over all higher weights is at most
-`exp(-m n)/30`.
+`n ≥ s0` with `2n` at least the largest side the sum over all higher weights of `(x i / x 0) ^ n` is
+at most `exp(-m n)/30`.
 
-| theorem | sizes | `P(L)` at most | `m` |
-|---|---|---|---|
-| `one_box_058_large` | `L ≥ 256` | `0.058` | `0.01/L` |
-| `one_box_058` | `L ≥ 20` | `0.058` | `0.01/L` |
-| `one_box_058_17` | `L ≥ 17` | `0.058` | `0.001/L` |
-| `one_box_055` | `L ≥ 64` | `0.055` | `0.03/L` |
-| `one_box_052` | `L ≥ 4` | `0.052` | `0.01/L` |
-| `one_box_049` | `L ≥ 3` | `0.049` | `0.0075/L` |
-| `one_box_two` | `L = 2` | `0.04445` | `0.01/L` |
-| `one_box_030` | `L ≥ 1` | `0.030` | `0.03/L` |
+| theorem | sizes | `P(L)` at most | `m` | `s0` |
+|---|---|---|---|---|
+| `one_box_058_large` | `L ≥ 256` | `0.058` | `0.01/L` | `L` |
+| `one_box_058` | `L ≥ 20` | `0.058` | `0.01/L` | `L + 300` |
+| `one_box_058_17` | `L ≥ 17` | `0.058` | `0.001/L` | `L + 300` |
+| `one_box_055` | `L ≥ 64` | `0.055` | `0.03/L` | `L` |
+| `one_box_052` | `L ≥ 4` | `0.052` | `0.01/L` | `L + 300` |
+| `one_box_049` | `L ≥ 3` | `0.049` | `0.0075/L` | `L + 300` |
+| `one_box_two` | `L = 2` | `0.04445` | `0.01/L` | `64` |
+| `one_box_030` | `L ≥ 1` | `0.030` | `0.03/L` | `L + 300` |
 
 `double_058`: for `L ≥ 256` the bound `P(L) ≤ 0.058` gives `P(2L) ≤ 0.058`.
 -/

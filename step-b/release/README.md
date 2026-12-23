@@ -2,7 +2,7 @@
 
 This Lean 4 package proves one implication about four-dimensional Yang-Mills theory:
 
-> Suppose that, for each large period, the lattice box of one fixed physical size R0 passes a numerical test at infinitely many lattice spacings. Assume also the facts about the construction of the limit that are listed below. Then the continuum theory, the limit of the lattice theories, has a mass gap of at least 0.07/R0 and a unique vacuum.
+> Suppose that, for infinitely many periods, the lattice box of one fixed physical size R0 passes a numerical test at infinitely many lattice spacings. Assume also the facts about the construction of the limit that are listed below. Then the continuum theory, the limit of the lattice theories, has a mass gap of at least 0.07/R0 and a unique vacuum.
 
 **The mass gap is not proved here.** The test is an open hypothesis at the couplings that matter. The facts about the construction of the continuum theory are assumed; they are the fields of one structure, shown in full below.
 
@@ -48,9 +48,38 @@ theorem mass_gap_of_test_058 (C : Construction ρ dU T) (hρ : Continuous ρ) {R
           (𝓝 h) → 0.07 / R₀ * ‖v‖ ^ 2 ≤ (⟪v, h⟫_ℂ).re)
 ```
 
+**Infinitely many periods are enough.** `Wilson.mass_gap_of_frequent_test_058` in `ContinuumGap/Frequent.lean` has the same conclusions, but the test must pass only at infinitely many periods of the sequence, not at all large ones. This is the strongest form in this package, and the theorem above is a special case. `mass_gap_SU_frequent_058` and `mass_gap_SU2_frequent_058` are the cases of SU(N) and SU(2).
+
+<!-- ContinuumGap/Frequent.lean mass_gap_of_frequent_test_058 -->
+```lean
+/-- **The mass gap of the continuum theory, from the test at infinitely many periods.**  `R₀` is a
+fixed physical size, `C.n N = 1/a_N` the number of lattice steps in one unit of length.  Suppose
+that for infinitely many periods `C.R j` of the sequence there are infinitely many cutoffs `N` where
+the box `L = R₀/a_N`, at the coupling of that period, passes the test
+`2 log Z(L,2L,2L,2L) - log Z(2L,2L,2L,2L) ≤ 0.058`.  Then, on the Hilbert space `Hil` that is
+reconstructed from the continuum correlations, with vacuum `Ω` and semigroup `E t = exp (-t H)`:
+1. `‖E t v‖ ≤ exp (-(0.07/R₀) t) ‖v‖` for `v` orthogonal to `Ω`;
+2. a vector fixed by some `E t`, `t > 0`, is a multiple of `Ω`;
+3. the spectrum of `E t` lies in `{1} ∪ {|z| ≤ exp (-(0.07/R₀) t)}`;
+4. `(0.07/R₀) ‖v‖² ≤ ⟨v, H v⟩` for `v ⟂ Ω` in the domain of `H`. -/
+theorem mass_gap_of_frequent_test_058 (C : Construction ρ dU T) (hρ : Continuous ρ) {R₀ : ℕ}
+    (hR₀ : 1 ≤ R₀)
+    (test : ∃ᶠ j in atTop, ∃ᶠ N in atTop, BoxTest058 ρ dU (C.β N (C.R j)) (R₀ * C.n N)) :
+    ∃ hS : TimeOrdered.OSContr T C.S,
+      (∀ (t : ℝ≥0) (v : TimeOrdered.Hil hS), ⟪TimeOrdered.Ω hS, v⟫_ℂ = 0 →
+        ‖TimeOrdered.E hS t v‖ ≤ Real.exp (-(0.07 / R₀ * t)) * ‖v‖) ∧
+      (∀ (t : ℝ≥0) (v : TimeOrdered.Hil hS), 0 < t → TimeOrdered.E hS t v = v →
+        v = ⟪TimeOrdered.Ω hS, v⟫_ℂ • TimeOrdered.Ω hS) ∧
+      (∀ t : ℝ≥0, spectrum ℂ (TimeOrdered.E hS t) ⊆
+        insert 1 (Metric.closedBall 0 (Real.exp (-(0.07 / R₀ * t))))) ∧
+      (∀ v h : TimeOrdered.Hil hS, ⟪TimeOrdered.Ω hS, v⟫_ℂ = 0 →
+        Tendsto (fun t : ℝ≥0 => (((t : ℝ)⁻¹ : ℝ) : ℂ) • (v - TimeOrdered.E hS t v)) (𝓝[>] 0)
+          (𝓝 h) → 0.07 / R₀ * ‖v‖ ^ 2 ≤ (⟪v, h⟫_ℂ).re)
+```
+
 Here `G` is a compact second countable topological group, `dU` its Haar probability measure, and `ρ : G → U(K)` a continuous homomorphism. `C : Construction ρ dU T` is the assumed structure. `∀ᶠ j in atTop` means "for all large j", `∃ᶠ N in atTop` means "for infinitely many N".
 
-- **What must be tested.** One physical size R0, an integer number of units of length. For each large period R_j of the sequence, infinitely many cutoffs N are enough. The coupling is the one of the period R_j, not of the box R0.
+- **What must be tested.** One physical size R0, an integer number of units of length. At infinitely many periods R_j of the sequence, infinitely many cutoffs N are enough. The coupling is the one of the period R_j, not of the box R0.
 - **The unit of length** is that of the periods R_j and of n N = 1/a_N. In the construction it is a_0 = 1, the coarsest lattice spacing.
 - **The size of the box.** The integer L = R0/a_N tends to infinity with N, so nothing about small L is needed. The proof uses the test only where L >= 10^6 and R_j >= 25 R0.
 - **The conclusion in words.** exp(-tH) has norm at most exp(-(0.07/R0) t) on the complement of the vacuum, and only multiples of the vacuum are invariant. By the spectral theorem the spectrum of H is contained in the union of {0} and [0.07/R0, oo). Lean states this for the bounded operators E t = exp(-tH), and as a lower bound for the energy. H itself is not constructed as an object.
@@ -155,7 +184,7 @@ structure TimeOrdered (W : Type*) [AddCommGroup W] [Module ℂ W] where
 
 Remarks on these assumptions:
 
-- **The order of the choices matters.** The source shows that every unbounded set of admitted periods contains a sequence R_j along which the limit exists (Theorem 4.2(2)). So one first fixes a set of periods for which the test holds and then selects R_j inside it. Different sequences may give different limits; each limit has the gap.
+- **Which periods.** The limit is taken along one sequence R_j, and the test must pass at infinitely many R_j of this sequence. The source shows that every unbounded set of admitted periods contains a sequence along which the limit exists (Theorem 4.2(2)). So a test that passes on an unbounded set of admitted periods is enough for at least one limit. Different sequences may give different limits; the theorem holds for each limit whose sequence has infinitely many passing periods.
 - **Small N.** Where the paper does not define the fields, `fn` may be any constant, 1 for the constant function 1. The conditions speak about large N.
 - **`W`** stands for the formal finite combinations of field monomials, with labels in the reference spaces of the paper, smeared with test functions supported at distinct points, and of constants. `pos` consists of the constants and of those at times > 0. The product F^θ H has distinct points if F and H are in `pos`. Elsewhere `prod` is extended by a linear projection onto `pos`, and no rule uses these values. That this space satisfies the rules is an elementary check on paper.
 - **Not assumed:** reflection positivity, hermiticity, normalisation and time invariance of the continuum state (proved, `Wilson.osState`), and the transfer matrix formula for time slabs (proved, `Slab.slabFormula_wilson`).
@@ -165,7 +194,7 @@ Remarks on these assumptions:
 
 - **The test** at the couplings that matter, which grow without bound with the cutoff. In this package it is proved only for tiny couplings, with the threshold 1/46: at every L for couplings from 0 to 1/(8832 L^4) (`boxNumber_small`), and by doubling (`boxNumber_double`) at L = 1, 2, 4, 8, ... for couplings from 0 to 1/8832.
 - **The construction.** Every field of `Construction` is assumed, first of all that the limits exist. Lean does not know which fields or which couplings are meant: `β` may be any table that is nonnegative for large N.
-- **That there is anything besides the vacuum.** The theorem also holds if the Hilbert space is one-dimensional, and then it says nothing. That `W` contains the gauge fields is an identification made in words. For every compact group the constant functions alone satisfy all fields of `Construction` (`AnyGroup.lean`).
+- **That there is anything besides the vacuum.** The theorem also holds if the Hilbert space is one-dimensional, and then it says nothing. That `W` contains the gauge fields is an identification made in words. For every compact group the constant functions alone satisfy all fields of `Construction`, and then there is only the vacuum (`AnyGroup.lean`).
 - **Clustering in all directions** of space-time, the joint spectrum of energy and momentum, Lorentz covariance.
 - **One phase:** that different sequences of periods, or other boundary conditions, give the same theory.
 - **That the mass is finite.** The theorem is a lower bound.
@@ -185,15 +214,15 @@ Install [elan](https://github.com/leanprover/elan), then run in this folder:
 | readme | the Lean code shown in this file is the code of the source files, letter for letter |
 | cache | `lake exe cache get` downloads the compiled Mathlib for the pinned revision |
 | build | `lake build` compiles all files; an unfinished proof is an error |
-| axioms | `scripts/CheckAxioms.lean` reads the compiled files. Each of the 115 main theorems must be there, and every declaration must rest on `propext`, `Classical.choice` and `Quot.sound` only |
+| axioms | `scripts/CheckAxioms.lean` reads the compiled files. Each of the 121 main theorems must be there, and every declaration must rest on `propext`, `Classical.choice` and `Quot.sound` only |
 | kernel | `leanchecker`, which is part of Lean, sends every declaration of this package through the kernel again, file by file |
-| planted | Lean must reject each of the 11 planted variants in `test/Planted*.lean`, because the proof fails and not because of a misspelt name or a syntax error, and must accept the controls beside them |
+| planted | Lean must reject each of the 12 planted variants in `test/Planted*.lean`, because the proof fails and not because of a misspelt name or a syntax error, and must accept the controls beside them |
 
 The last line is `RESULT OK` or `RESULT FAIL`, and the exit code is 0 only for OK. The full output is in `check.log`.
 
 - **Versions.** Lean 4.33.1 and Mathlib v4.33.1. `lake-manifest.json` pins the revision of every dependency.
 - **Disk.** About 8 GB for Mathlib and its cache, and 2.7 GB for Lean itself.
-- **Time.** 2 h 48 min without the download: 107 minutes for the build, 6 for the axioms, 43 for the kernel (run 1 below), 11 for the planted variants (run 2). Two threads at low priority, on a computer busy with other work. We have not timed it on an idle one.
+- **Time.** Measured on the previous text of the package (see below): 2 h 48 min without the download: 107 minutes for the build, 6 for the axioms, 43 for the kernel (run 1 below), 11 for the planted variants (run 2). Two threads at low priority, on a computer busy with other work. We have not timed it on an idle one.
 - **Memory.** One Lean process can show up to 4.5 GB, most of it Mathlib files mapped from disk. If memory is short, set `LEAN_NUM_THREADS=2`; at most two files are then compiled at once. On macOS, `WAITMEM=20 ./check.sh` also waits before each compilation until 20 per cent of the memory is free.
 - `./check.sh --no-cache` skips the download if the compiled Mathlib is already in `.lake/packages`.
 - `test/test_check.sh` tests the check itself. It plants one defect at a time in a tiny project (a `sorry` in several disguises, a new axiom, a lost theorem, an assumption that this file does not show, a planted variant that Lean accepts, and others) and runs the same script. It needs only Lean.
@@ -204,11 +233,15 @@ The last line is `RESULT OK` or `RESULT FAIL`, and the exit code is 0 only for O
 
 On one computer (macOS, Apple silicon), 23 December 2026. The compiled Mathlib of the pinned revision was already unpacked; the cache tool found it up to date.
 
-- **Run 1, from an empty build folder: `RESULT FAIL`, at the last step** (`logs/full-check-run1.log`). The steps words, readme, cache, build, axioms and kernel passed. Then `check.sh` stopped at `PlantedLimit.lean`. Lean had rejected both planted variants there for the intended reason, but with the words "Application type mismatch", and the script accepted only "Type mismatch".
-- **Run 2, after adding these words to `check.sh`: `RESULT OK`** (`logs/full-check-run2.log`). All steps ran again. The Lean sources were the same, so `lake build` found the compiled files of run 1 up to date and compiled nothing again.
-- **The planted defects: 49 runs with the final script, all as expected** (`logs/planted-defects.log`).
+**The complete run of the present text: see `logs/full-check-final.log`.**
 
-So every step has passed, but not in one run from an empty folder with the final script. After run 2 only this section, the line on time above and the logs were changed.
+Runs 1 and 2 are runs of the previous text. Since then the following was added: `Frequent.lean`, the theorems `any_group_058` and `constants_vacuum_only` in `AnyGroup.lean`, one planted variant, and the lines of the check that belong to them. The namespace of `AnyGroup.lean` has a new name. Comments in the Lean files and this README were corrected. No other definition, statement or proof was changed.
+
+- **Run 1, from an empty build folder: `RESULT FAIL`, at the last step** (`logs/full-check-run1.log`). The steps words, readme, cache, build, axioms and kernel passed. Then `check.sh` stopped at `PlantedLimit.lean`. Lean had rejected both planted variants there for the intended reason, but with the words "Application type mismatch", and the script accepted only "Type mismatch".
+- **Run 2, after adding these words to `check.sh`: `RESULT OK`** (`logs/full-check-run2.log`). All steps ran again. The Lean sources were the same as in run 1, so `lake build` found the compiled files of run 1 up to date and compiled nothing again.
+- **The planted defects: @RUNS@ runs of the present script, all as expected** (`logs/planted-defects.log`).
+
+So for the previous text every step has passed, but not in one run from an empty folder with the final script.
 
 Not tested: a download of Mathlib for this package, a fresh clone, Linux, Windows, and any other computer.
 
@@ -237,18 +270,19 @@ With the defining representation of SU(2) the normalisation gives beta = 4/g^2. 
 1. **From one box to all larger boxes** (`Purity.lean`, `Growth.lean`, `LargeBox.lean`). The transfer matrix on a box with transverse sides w has weights x_1 >= x_2 >= ...; Z(T;w) is the sum of x_i^T. In Lean this formula defines the x_i (`IsTransferWeights`). If P(L) <= 0.058 and L >= 10^6, then on every box with transverse sides at least 2L, x_i <= exp(-0.07/L) x_1 for i >= 2. For T >= 25 L and sides between 2L and 2T, the sum over i >= 2 of (x_i/x_1)^T is at most exp(-0.07 T/L). The method is SYLforge's. Its last step is used seven times here, at the sizes L, 2L, 3L, 5L, 8L, 14L, 25L; used once, it gives 0.03/L on such large boxes. The rate 0.01/L from L = 20 on (`OneBox.lean`) has constants for L >= 256, and tables of exact steps for 20 <= L < 256.
 2. **The transfer matrix** (`Slab*.lean`). For a continuous function F of the links between the times 0 and k, 1 <= k <= M-1, the expectation is a trace: Z times the expectation of F is Tr(X_F T^(M-k)). The operator of F^θ τ_s H, moved up by k so that it lives between the times 0 and 2k+s <= M-1, is X_F* T^s X_H. This holds on every periodic cube with side M, for every beta >= 0, also for functions that are not gauge invariant.
 3. **Two bounds on one box** (`Torus.lean`). With 1 + kappa = Tr T^M for the normalised T, the state of the box differs from the vacuum value of F by at most the square root of (kappa times the expectation of F^θ F). Vacuum correlations decay with the ratio of the two largest eigenvalues.
-4. **The limit** (`Limit.lean`, `Join.lean`, `Gap58.lean`). In physical units the rate is 0.07/R0, and kappa is at most exp(-0.07 R_j/R0) at the period R_j, uniformly in the cutoff. So the error vanishes in the limit and the decay stays.
+4. **The limit** (`Limit.lean`, `Join.lean`, `Gap58.lean`). In physical units the rate is 0.07/R0, and kappa is at most exp(-0.07 R_j/R0) at the period R_j, uniformly in the cutoff. So the error vanishes in the limit and the decay stays. For the test at infinitely many periods only (`Frequent.lean`) one keeps these periods and drops the others; the limit S is the same.
 5. **The Hilbert space** (`Hilbert.lean`). Decay of all correlations with one rate gives the gap, the unique vacuum and the spectrum.
 
 **Is the statement empty?** No example with a state besides the vacuum is known to satisfy all hypotheses. (With all couplings zero they hold also for true gauge fields, by an argument on paper, but the limit is trivial.) That the test holds at the couplings of the construction is the open problem. In Lean:
-- `Trivial.lean`: for the trivial group all hypotheses hold together (with the threshold 1/46, hence with 0.058). `AnyGroup.lean`: for every compact group the constant functions form a `Construction`, and at coupling 0 the test holds at every size. Both examples contain the vacuum and nothing else.
+- `Trivial.lean`: for the trivial group all hypotheses hold together (with the threshold 1/46, hence with 0.058). `AnyGroup.lean`: for every compact group the constant functions form a `Construction`, and at coupling 0 the test holds at every size, so all hypotheses hold together (`any_group_058`). Both examples contain the vacuum and nothing else (`constants_vacuum_only`).
 - `Model.lean`: a model with one excited level satisfies every hypothesis of the limit theorem, with states different from their limit. In it the rate 2m is false (`model_sharp`). A mixture of two phases satisfies every hypothesis except kappa_j -> 0, and there the conclusion is false (`two_phases`).
 
 ## Files
 
 | File in `ContinuumGap/` | Content |
 |---|---|
-| `Gap58.lean` | the final theorems with the threshold 0.058; the general form `mass_gap_of_gapAt` |
+| `Frequent.lean` | the final theorems with the threshold 0.058 and the test at infinitely many periods; the strongest form |
+| `Gap58.lean` | the same with the test at all large periods; the general form `mass_gap_of_gapAt` |
 | `SlabGap.lean`, `Join.lean` | the final theorems with 1/46; the structure `Construction` |
 | `Torus.lean`, `Limit.lean`, `Hilbert.lean` | steps 3, 4 and 5 |
 | `Box.lean` | time slabs, time reflection, expectations; what the lattice bounds give for the transfer matrix |
@@ -264,7 +298,7 @@ With the defining representation of SU(2) the normalisation gives beta = 4/g^2. 
 | `YMThreshold.lean`, `YMWeakBox.lean`, `Shapes.lean`, `YMBox.lean`, `Consequences.lean` | the proof with 1/46, a test with several levels, box shapes, an earlier version, consequences |
 | `Ladder.lean`, `LadderBox.lean`, `YMLadder.lean`, `LadderRemarks.lean`, `Ladder58.lean` | conditional theorems on the lattice: if each doubling of the box extends the range of couplings where the test passes by at least one fixed amount, there is a gap at every coupling. The final theorems do not use them |
 
-`scripts/CheckAxioms.lean` and `test/` belong to the check, `logs/` holds the output of our runs. `Planted.lean` belongs to the ladder, `Planted058.lean` to the threshold 0.058, `PlantedLimit.lean` to the limit theorem, `PlantedSlab.lean` to the transfer matrix, `PlantedGap58.lean` to the final theorem. Its header says for each file whether the planted statements are false or only out of reach of the proof.
+`scripts/CheckAxioms.lean` and `test/` belong to the check, `logs/` holds the output of our runs. `scripts/gen_rows.py` wrote the tables in `RowsData.lean`; Lean checks every row, so the script need not be trusted. `Planted.lean` belongs to the ladder, `Planted058.lean` to the threshold 0.058, `PlantedLimit.lean` to the limit theorem, `PlantedSlab.lean` to the transfer matrix, `PlantedGap58.lean` and `PlantedFrequent.lean` to the final theorems. The header of each file says whether the planted statements are false or only out of reach of the proof.
 
 ## Credit
 
@@ -274,7 +308,7 @@ With the defining representation of SU(2) the normalisation gives beta = 4/g^2. 
 - **The way to the continuum limit** is that of Bhattacharjee et al., version 4 (8 December 2026): step 3 is their Lemmas 14 and 12, step 4 their Theorems 14 and 15.
 - **The threshold 0.058 and its proof** are due to SYLforge, "An information test on one Wilson torus", draft of 13 December 2026 (repository SYLforge/yang-mills-spectral-tests).
 - **The same implication on paper.** SYLforge, "Exterior powers and gaps above a finite band" (13 December 2026), Section 10, and Section 6 of the draft above: a box of bounded physical size that passes at arbitrarily large periods and arbitrarily fine lattices gives a gap in every phase, under a list of assumptions on the limit. Our theorem has the same order of limits and the same quantifiers.
-- **An earlier Lean proof.** J. C. da Silva Junior, "Yang-Mills mass gap: a Lean 4 reduction to one finite-volume inequality" ([Zenodo 25508176](https://zenodo.org/records/25508176), 16 to 22 December 2026, [repository](https://github.com/JoseClaudioSJr/yang-mills-mass-gap-lean)). By the statements we read, it is a Lean proof over the November construction itself, for every gauge group in it: a passing box of bounded physical size, at the couplings of infinitely many periods and at all large cutoffs, gives a gap and one phase for a suitable refinement, with the threshold 0.058 for L >= 256. That is much more than this package, where the construction is a list of assumptions. Here infinitely many cutoffs at each late period are enough, as in SYLforge's draft. We have not built that project and copied no code from it. The use of this package is that the few facts needed can be read off from one structure.
+- **An earlier Lean proof.** J. C. da Silva Junior, "Yang-Mills mass gap: a Lean 4 reduction to one finite-volume inequality" ([Zenodo 25508176](https://zenodo.org/records/25508176), 16 to 22 December 2026, [repository](https://github.com/JoseClaudioSJr/yang-mills-mass-gap-lean)). By the statements we read, it is a Lean proof over the November construction itself, for every gauge group in it: a passing box of bounded physical size, at the couplings of infinitely many periods and at all large cutoffs, gives a gap and one phase for a suitable refinement, with the threshold 0.058 for L >= 256. That is much more than this package, where the construction is a list of assumptions. The form with infinitely many periods is in that project, and `Frequent.lean` follows it. Here infinitely many cutoffs at each of these periods are enough, as in SYLforge's draft. We have not built that project and copied no code from it. The use of this package is that the few facts needed can be read off from one structure.
 - The transfer matrix of the Wilson theory and its formula for time slabs are standard.
 
 None of the works named here is peer reviewed, as far as we know.
@@ -283,5 +317,6 @@ None of the works named here is peer reviewed, as far as we know.
 
 - Lean's kernel has checked every proof.
 - One internal AI referee compared the assumptions and the statements of `Join.lean`, `Limit.lean`, `Hilbert.lean` and `Box.lean` with the paper and found no false assumption. AI referees also compared the definitions and statements of `YMFinal.lean`, `SUN.lean` and the ladder files with their description. Their corrections to the wording are included.
-- A second internal AI referee read `Slab*.lean`, `Gap58.lean`, `AnyGroup.lean` and this README, and checked the slab formula by exact sums over small finite groups. A third read the files on the threshold 0.058, with `LargeBox.lean`, and redid the recursion with his own program; it gives 0.0955/L where Lean has 0.07/L. Neither found an error in the Lean statements. Their corrections to this text are included (`../release-referee-continuum/`, `../release-referee-lattice/`); those to comments in the Lean files are not yet.
+- A second internal AI referee read `Slab*.lean`, `Gap58.lean`, `AnyGroup.lean` and this README, and checked the slab formula by exact sums over small finite groups. A third read the files on the threshold 0.058, with `LargeBox.lean`, and redid the recursion with his own program; it gives 0.0955/L where Lean has 0.07/L. Neither found an error in the Lean statements. Their corrections to this text and to the comments in the Lean files are included.
+- The theorem with infinitely many periods was proposed by the second referee. It has compiled a proof of the same form for exponential decay, from which the four conclusions follow. The final text of `Frequent.lean` and of `AnyGroup.lean`, and the corrected comments, have not been read again by a referee.
 - The files were written by AI systems. No human expert has read them yet.
