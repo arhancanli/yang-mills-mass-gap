@@ -1,0 +1,311 @@
+# compare.py
+check: Wilson T=2, P(1.9) from slopes 2.448(0.045), from regluing 2.485(0.043)
+== complete step, T = 2 (fine 4x8^3, 8^4)
+   dP/db 2.1:0.47(0.39)[2829] 2.15:7.60(2.64)[2194] 2.2:4.35(1.00)[2164] 2.24:9.83(2.26)[0] 2.25:11.17(2.67)[2202] 2.28:24.12(2.56)[0] 2.3:33.26(3.16)[1257] 2.35:56.48(2.85)[1533] 2.4:41.74(2.05)[2187] 2.5:12.54(1.53)[3651]
+ b=2.1  P_exact 0.030(0.020) [pchip 0.030]  slope 0.47(0.40)
+   list  16: P=0.161(0.117)  diff +0.131(0.119)  ln ratio +1.68  shift +0.0267(0.0210) [pchip +0.0331; outside 0.00]  samples 24432
+ b=2.3  P_exact 2.080(0.200) [pchip 2.035]  slope 33.26(3.21)
+   list   1: P=14.265(0.120)  diff +12.185(0.233)  ln ratio +1.93  shift +nan(nan) [pchip +nan; outside 1.00]  samples 77160
+   list  m1: P=10.439(0.078)  diff +8.360(0.214)  ln ratio +1.61  shift +nan(nan) [pchip +nan; outside 1.00]  samples 165437
+   list  m2: P=0.558(0.185)  diff -1.521(0.272)  ln ratio -1.32  shift -0.1141(0.0419) [pchip -0.1056; outside 0.00]  samples 31247
+   list  m4: P=0.932(0.220)  diff -1.148(0.297)  ln ratio -0.80  shift -0.0563(0.0313) [pchip -0.0520; outside 0.00]  samples 20313
+   list   2: P=13.771(0.111)  diff +11.691(0.229)  ln ratio +1.89  shift +nan(nan) [pchip +nan; outside 1.00]  samples 93320
+   list   4: P=13.703(0.133)  diff +11.623(0.240)  ln ratio +1.89  shift +nan(nan) [pchip +nan; outside 1.00]  samples 61563
+   list   8: P=2.025(0.192)  diff -0.054(0.277)  ln ratio -0.03  shift -0.0019(0.0087) [pchip -0.0005; outside 0.00]  samples 27468
+   list  16: P=3.044(0.416)  diff +0.964(0.461)  ln ratio +0.38  shift +0.0240(0.0103) [pchip +0.0248; outside 0.00]  samples 11035
+   list  43: P=4.199(0.468)  diff +2.119(0.509)  ln ratio +0.70  shift +0.0464(0.0096) [pchip +0.0467; outside 0.00]  samples 8055
+ b=2.5  P_exact 8.724(0.489) [pchip 9.603]  slope 12.54(1.48)
+   list  m1: P=15.926(0.120)  diff +7.203(0.504)  ln ratio +0.60  shift +nan(nan) [pchip +nan; outside 1.00]  samples 97233
+   list  16: P=3.584(0.389)  diff -5.139(0.625)  ln ratio -0.89  shift -0.1651(0.0088) [pchip -0.1645; outside 0.00]  samples 10156
+   list  43: P=4.707(0.537)  diff -4.017(0.726)  ln ratio -0.62  shift -0.1445(0.0105) [pchip -0.1443; outside 0.00]  samples 6087
+== complete step, T = 3 (fine 6x12^3, 12^4)
+   dP/db 2.35:-6.64(11.52)[436] 2.4:27.67(11.71)[445] 2.45:39.31(10.14)[531] 2.5:64.50(9.25)[480]
+ b=2.5  P_exact 4.282(1.136) [pchip 4.513]  slope 64.50(9.06)
+== one sub-step, time = blocked direction, T = 2 (fine 4x4^3, 8x4^3)
+   dP/db 1.9:-0.22(0.30)[17258] 2.0:0.33(0.35)[15911] 2.1:2.41(0.40)[12288] 2.2:9.14(0.49)[9726] 2.3:8.73(0.36)[12291] 2.4:4.04(0.24)[19470]
+ b=2.3  P_exact 1.666(0.083) [pchip 1.620]  slope 8.73(0.36)
+   list   4: P=1.308(0.093)  diff -0.358(0.125)  ln ratio -0.24  shift -0.0387(0.0123) [pchip -0.0353; outside 0.00]  samples 81564
+   list  16: P=3.325(0.287)  diff +1.659(0.299)  ln ratio +0.69  shift +nan(nan) [pchip +nan; outside 1.00]  samples 10664
+   list  43: P=3.173(0.318)  diff +1.507(0.328)  ln ratio +0.64  shift +nan(0.0065) [pchip +nan; outside 1.00]  samples 8801
+coefficients C2.3 n=43: error of P from the errors of the coefficients 0.148; dP/dlam=32.79(5.68)
+coefficients C2.5 n=43: error of P from the errors of the coefficients 0.068; dP/dlam=-0.29(1.97)
+# couplings matched to expectations (match.py)
+C 2.1 m1 k [1.4014] +- [0.0028] mismatch [0.00011] +- [0.00408]
+C 2.3 m1 k [2.127] +- [0.0027] mismatch [0.00162] +- [0.0063]
+C 2.5 m1 k [2.7264] +- [0.003] mismatch [0.00045] +- [0.00255]
+C 2.1 m2 k [ 1.5736 -0.1224] +- [0.0077 0.0036] mismatch [0.00025 0.00135] +- [0.00411 0.00607]
+C 2.3 m2 k [ 2.7883 -0.2614] +- [0.0358 0.0126] mismatch [0.0003  0.00098] +- [0.0063  0.01561]
+C 2.5 m2 k [ 4.0257 -0.4202] +- [0.0358 0.0101] mismatch [0.00117 0.00193] +- [0.0026  0.01036]
+C 2.3 m4 k [ 1.5224 -0.3528  0.1052  0.5144] +- [0.2437 0.0147 0.0083 0.116 ] mismatch [-0.00604 -0.01185 -0.02172 -0.01278] +- [0.0067  0.01649 0.02314 0.01387]
+# coefficients (coefs.py)
+== F b=2.1 bins 20  force^2 19.14 seen by 43 18.66;  block plaquettes M 0.55877(0.00080) E 0.41642(0.00095)  L2sp (np.float64(0.2515818173166666), np.float64(0.0013286303464284312))
+ n= 1 phi=0.3156  plaq^1:-=1.966(0.001) plaq^1:a=1.966(0.001)
+ n= 2 phi=0.2377  plaq^1:-=2.455(0.003) plaq^1:a=1.530(0.001)
+ n= 4 phi=0.1967  plaq^1:-=2.055(0.003) plaq^1:a=1.687(0.001) plaq^2:-=0.476(0.002) rect^1:L=-0.229(0.001)
+ n= 8 phi=0.1685  plaq^1:-=1.485(0.006) plaq^1:a=1.450(0.002) plaq^2:-=0.426(0.002) rect^1:L=-0.282(0.001) cop:a=0.362(0.002) twist^1:a=0.052(0.000) plaq^2:a=-0.199(0.001) perp:-=0.128(0.001)
+ n=16 phi=0.1594  plaq^1:-=1.155(0.006) plaq^1:a=1.176(0.002) plaq^2:-=0.507(0.003) rect^1:L=-0.300(0.001) cop:a=0.347(0.002) twist^1:a=0.056(0.000) plaq^2:a=-0.227(0.002) perp:-=0.091(0.001)
+ n=43 phi=0.1581  plaq^1:-=1.273(0.008) plaq^2:-=0.467(0.006) plaq^3:-=-0.113(0.007) plaq^4:-=0.034(0.007) plaq^5:-=-0.014(0.006) plaq^1:a=1.266(0.005) plaq^2:a=-0.207(0.002) plaq^3:a=0.071(0.005)
+== F b=2.3 bins 20  force^2 26.42 seen by 43 25.99;  block plaquettes M 0.65849(0.00083) E 0.50179(0.00108)  L2sp (np.float64(0.25153750994999996), np.float64(0.0018933785621859146))
+ n= 1 phi=0.3131  plaq^1:-=2.284(0.001) plaq^1:a=2.284(0.001)
+ n= 2 phi=0.1992  plaq^1:-=2.993(0.002) plaq^1:a=1.695(0.001)
+ n= 4 phi=0.1602  plaq^1:-=2.464(0.005) plaq^1:a=1.941(0.001) rect^1:L=-0.282(0.001) plaq^2:-=0.504(0.004)
+ n= 8 phi=0.1378  plaq^1:-=1.877(0.007) plaq^1:a=1.257(0.005) rect^1:L=-0.325(0.001) plaq^2:-=0.478(0.003) cop:a=0.394(0.002) plaq^2:a=-0.255(0.001) perp:a=0.095(0.001) chair^1:-=0.053(0.000)
+ n=16 phi=0.1296  plaq^1:-=1.225(0.012) plaq^1:a=1.324(0.004) rect^1:L=-0.350(0.001) plaq^2:-=0.582(0.006) cop:a=0.393(0.002) plaq^2:a=-0.220(0.001) perp:a=0.094(0.001) chair^1:-=0.037(0.000)
+ n=43 phi=0.1278  plaq^1:-=1.413(0.013) plaq^2:-=0.537(0.008) plaq^3:-=-0.142(0.009) plaq^4:-=0.047(0.011) plaq^5:-=-0.024(0.008) plaq^1:a=1.384(0.007) plaq^2:a=-0.257(0.004) plaq^3:a=0.095(0.004)
+== F b=2.5 bins 20  force^2 33.35 seen by 43 33.01;  block plaquettes M 0.72585(0.00088) E 0.57252(0.00103)  L2sp (np.float64(0.2525355528), np.float64(0.0019142018087115204))
+ n= 1 phi=0.3176  plaq^1:-=2.568(0.001) plaq^1:a=2.568(0.001)
+ n= 2 phi=0.1679  plaq^1:-=3.517(0.003) plaq^1:a=1.832(0.002)
+ n= 4 phi=0.1276  plaq^1:-=2.917(0.006) plaq^1:a=2.172(0.001) rect^1:L=-0.324(0.001) plaq^2:-=0.489(0.004)
+ n= 8 phi=0.1085  plaq^1:-=2.208(0.007) plaq^1:a=1.342(0.005) rect^1:L=-0.356(0.001) plaq^2:-=0.465(0.004) cop:a=0.429(0.002) plaq^2:a=-0.275(0.001) perp:a=0.103(0.001) chair^1:-=0.056(0.000)
+ n=16 phi=0.1026  plaq^1:-=1.426(0.016) plaq^1:a=1.429(0.006) rect^1:L=-0.389(0.001) plaq^2:-=0.648(0.011) cop:a=0.428(0.002) plaq^2:a=-0.243(0.001) perp:a=0.110(0.001) chair^1:-=0.046(0.000)
+ n=43 phi=0.1010  plaq^1:-=1.574(0.019) plaq^2:-=0.640(0.015) plaq^3:-=-0.217(0.013) plaq^4:-=0.040(0.022) plaq^5:-=-0.001(0.014) plaq^1:a=1.459(0.011) plaq^2:a=-0.316(0.004) plaq^3:a=0.126(0.006)
+== C b=2.1 bins 20  force^2 9.16 seen by 43 9.16;  block plaquettes M 0.34426(0.00066) E 0.33240(0.00082)  L2sp (np.float64(0.2510506302666667), np.float64(0.0004911628354151697))
+ n= 1 phi=0.2792  plaq^1:-=1.387(0.003) plaq^1:a=1.387(0.003)
+ n= 2 phi=0.2783  plaq^1:-=1.420(0.003) plaq^1:a=1.353(0.004)
+ n= 4 phi=0.2115  plaq^1:-=1.516(0.004) plaq^1:a=1.251(0.004) twist^1:a=0.114(0.001) rect^1:-=-0.139(0.001)
+ n= 8 phi=0.1296  plaq^1:-=0.954(0.005) plaq^1:a=1.096(0.005) twist^1:a=0.099(0.001) rect^1:-=-0.194(0.002) cop:-=0.265(0.005) twist^1:-=0.105(0.001) rect^1:S=-0.131(0.002) perp:a=0.082(0.002)
+ n=16 phi=0.0345  plaq^1:-=0.827(0.009) plaq^1:a=0.739(0.008) twist^1:a=0.094(0.001) rect^1:-=-0.205(0.002) cop:-=0.257(0.005) twist^1:-=0.087(0.002) rect^1:S=-0.184(0.003) perp:a=0.072(0.002)
+ n=43 phi=0.0000  plaq^1:-=0.831(0.010) plaq^2:-=-0.025(0.017) plaq^3:-=-0.098(0.031) plaq^4:-=0.008(0.023) plaq^5:-=0.045(0.031) plaq^1:a=0.745(0.010) plaq^2:a=0.051(0.018) plaq^3:a=-0.026(0.032)
+== C b=2.3 bins 20  force^2 23.73 seen by 43 23.73;  block plaquettes M 0.54832(0.00101) E 0.54330(0.00111)  L2sp (np.float64(0.24961019055), np.float64(0.0004682232113765427))
+ n= 1 phi=0.2533  plaq^1:-=2.261(0.004) plaq^1:a=2.261(0.004)
+ n= 2 phi=0.2532  plaq^1:-=2.283(0.004) plaq^1:a=2.238(0.004)
+ n= 4 phi=0.1936  plaq^1:-=1.766(0.017) plaq^1:a=2.247(0.005) rect^1:-=-0.358(0.002) cop:-=0.523(0.007)
+ n= 8 phi=0.1033  plaq^1:-=1.658(0.017) plaq^1:a=1.955(0.014) rect^1:-=-0.351(0.002) cop:-=0.509(0.007) twist^1:a=0.132(0.001) rect^1:S=-0.349(0.003) rect^1:L=-0.243(0.002) cop:h=0.495(0.012)
+ n=16 phi=0.0370  plaq^1:-=0.989(0.024) plaq^1:a=0.845(0.016) rect^1:-=-0.390(0.004) cop:-=0.463(0.007) twist^1:a=0.119(0.002) rect^1:S=-0.353(0.003) rect^1:L=-0.285(0.002) cop:h=0.452(0.013)
+ n=43 phi=0.0000  plaq^1:-=1.005(0.031) plaq^2:-=-0.127(0.032) plaq^3:-=-0.072(0.030) plaq^4:-=0.116(0.050) plaq^5:-=-0.060(0.048) plaq^1:a=0.904(0.025) plaq^2:a=0.046(0.033) plaq^3:a=-0.145(0.059)
+== C b=2.5 bins 20  force^2 39.46 seen by 43 39.46;  block plaquettes M 0.69096(0.00046) E 0.69046(0.00044)  L2sp (np.float64(0.2592265443333333), np.float64(0.0007896501553512185))
+ n= 1 phi=0.2372  plaq^1:-=2.996(0.002) plaq^1:a=2.996(0.002)
+ n= 2 phi=0.2372  plaq^1:-=3.001(0.004) plaq^1:a=2.991(0.003)
+ n= 4 phi=0.1505  plaq^1:-=4.083(0.009) plaq^1:a=3.464(0.005) rect^1:-=-0.466(0.003) ell^1:a=-0.103(0.001)
+ n= 8 phi=0.0818  plaq^1:-=2.264(0.030) plaq^1:a=3.728(0.010) rect^1:-=-0.490(0.003) ell^1:a=0.026(0.001) cop:-=0.628(0.011) twist^1:a=0.105(0.002) rect^1:S=-0.509(0.005) rect^1:L=-0.463(0.005)
+ n=16 phi=0.0388  plaq^1:-=1.551(0.045) plaq^1:a=1.967(0.048) rect^1:-=-0.543(0.005) ell^1:a=0.023(0.001) cop:-=0.581(0.012) twist^1:a=0.090(0.002) rect^1:S=-0.550(0.005) rect^1:L=-0.485(0.005)
+ n=43 phi=0.0000  plaq^1:-=1.431(0.075) plaq^2:-=-0.270(0.058) plaq^3:-=-0.231(0.065) plaq^4:-=0.193(0.115) plaq^5:-=-0.042(0.097) plaq^1:a=1.403(0.084) plaq^2:a=-0.186(0.061) plaq^3:a=-0.119(0.089)
+# one line per run of pbox
+SIDE coef=w2.35.txt box=12,12,12,12 td=0 s=0.000000 lam=1.00000 Y=180361.273165 err=21.085283 n=2267 neff=436 sd=440.219 acc=1.000 cpu=30.0 therm=4.7 seed=539248
+SIDE coef=w2.35.txt box=12,12,12,12 td=0 s=1.000000 lam=1.00000 Y=180376.885775 err=16.993524 n=2265 neff=629 sd=426.343 acc=1.000 cpu=30.0 therm=4.7 seed=475202
+SIDE coef=w2.45.txt box=12,12,12,12 td=0 s=0.000000 lam=1.00000 Y=195689.920887 err=17.503279 n=2235 neff=531 sd=403.226 acc=1.000 cpu=30.0 therm=4.7 seed=993745
+SIDE coef=w2.45.txt box=12,12,12,12 td=0 s=1.000000 lam=1.00000 Y=195593.614764 err=17.622801 n=2232 neff=540 sd=409.581 acc=1.000 cpu=30.0 therm=4.7 seed=357642
+SIDE coef=w2.4.txt box=12,12,12,12 td=0 s=0.000000 lam=1.00000 Y=188174.263544 err=19.461878 n=2303 neff=482 sd=427.099 acc=1.000 cpu=30.0 therm=4.5 seed=692382
+SIDE coef=w2.4.txt box=12,12,12,12 td=0 s=1.000000 lam=1.00000 Y=188107.858039 err=20.263709 n=2310 neff=445 sd=427.669 acc=1.000 cpu=30.0 therm=4.5 seed=589066
+SIDE coef=w2.5.txt box=12,12,12,12 td=0 s=0.000000 lam=1.00000 Y=202936.100794 err=18.154081 n=2260 neff=480 sd=397.735 acc=1.000 cpu=30.0 therm=4.6 seed=734461
+SIDE coef=w2.5.txt box=12,12,12,12 td=0 s=1.000000 lam=1.00000 Y=202774.846658 err=14.344434 n=2262 neff=746 sd=391.699 acc=1.000 cpu=30.0 therm=4.6 seed=160526
+SIDE coef=w2.15.txt box=8,8,8,8 td=0 s=0.000000 lam=1.00000 Y=29162.938490 err=4.254945 n=10017 neff=2194 sd=199.294 acc=1.000 cpu=25.0 therm=0.9 seed=983944
+SIDE coef=w2.15.txt box=8,8,8,8 td=0 s=1.000000 lam=1.00000 Y=29146.601614 err=3.748200 n=10018 neff=2718 sd=195.408 acc=1.000 cpu=25.0 therm=0.9 seed=427732
+SIDE coef=w2.1.txt box=8,8,8,8 td=0 s=0.000000 lam=1.00000 Y=27586.988006 err=3.623102 n=10069 neff=2829 sd=192.697 acc=1.000 cpu=25.0 therm=0.9 seed=260013
+SIDE coef=w2.1.txt box=8,8,8,8 td=0 s=1.000000 lam=1.00000 Y=27595.798155 err=3.585394 n=10065 neff=2906 sd=193.274 acc=1.000 cpu=25.0 therm=0.9 seed=764181
+SIDE coef=w2.25.txt box=8,8,8,8 td=0 s=0.000000 lam=1.00000 Y=32443.157474 err=4.406447 n=10039 neff=2202 sd=206.762 acc=1.000 cpu=25.0 therm=0.9 seed=338286
+SIDE coef=w2.25.txt box=8,8,8,8 td=0 s=1.000000 lam=1.00000 Y=32418.018925 err=4.082447 n=10024 neff=2443 sd=201.802 acc=1.000 cpu=25.0 therm=0.9 seed=620436
+SIDE coef=w2.2.txt box=8,8,8,8 td=0 s=0.000000 lam=1.00000 Y=30785.063412 err=4.369753 n=10012 neff=2164 sd=203.293 acc=1.000 cpu=25.0 therm=0.9 seed=561238
+SIDE coef=w2.2.txt box=8,8,8,8 td=0 s=1.000000 lam=1.00000 Y=30775.101066 err=4.327186 n=9994 neff=2185 sd=202.250 acc=1.000 cpu=25.0 therm=0.9 seed=173624
+SIDE coef=w2.35.txt box=8,8,8,8 td=0 s=0.000000 lam=1.00000 Y=35761.597694 err=4.997864 n=9896 neff=1533 sd=195.686 acc=1.000 cpu=25.0 therm=0.9 seed=836034
+SIDE coef=w2.35.txt box=8,8,8,8 td=0 s=1.000000 lam=1.00000 Y=35628.861870 err=4.472362 n=9881 neff=1876 sd=193.695 acc=1.000 cpu=25.0 therm=0.9 seed=318071
+SIDE coef=w2.3.txt box=8,8,8,8 td=0 s=0.000000 lam=1.00000 Y=34128.090977 err=5.764997 n=9769 neff=1257 sd=204.372 acc=1.000 cpu=25.0 therm=0.9 seed=272472
+SIDE coef=w2.3.txt box=8,8,8,8 td=0 s=1.000000 lam=1.00000 Y=34051.588965 err=4.413428 n=9733 neff=1984 sd=196.563 acc=1.000 cpu=25.0 therm=0.9 seed=76949
+SIDE coef=w2.4.txt box=8,8,8,8 td=0 s=0.000000 lam=1.00000 Y=37276.390283 err=2.772332 n=9991 neff=4307 sd=181.946 acc=1.000 cpu=25.0 therm=0.9 seed=751652
+SIDE coef=w2.4.txt box=8,8,8,8 td=0 s=1.000000 lam=1.00000 Y=37176.207403 err=4.064425 n=9971 neff=2187 sd=190.064 acc=1.000 cpu=25.0 therm=0.9 seed=356367
+SIDE coef=w2.5.txt box=8,8,8,8 td=0 s=0.000000 lam=1.00000 Y=40119.382079 err=2.849302 n=9964 neff=3651 sd=172.176 acc=1.000 cpu=25.0 therm=0.9 seed=37342
+SIDE coef=w2.5.txt box=8,8,8,8 td=0 s=1.000000 lam=1.00000 Y=40088.024666 err=2.536393 n=9966 neff=4419 sd=168.609 acc=1.000 cpu=25.0 therm=0.9 seed=587066
+SIDE coef=k_F2.3_16.txt box=4,4,4,4 td=0 s=1.000000 lam=1.00000 Y=1695.059042 err=3.878955 n=2271 neff=298 sd=67.008 acc=0.962 cpu=8.0 therm=1.0 seed=717
+SIDE coef=w1.9.txt box=8,4,4,4 td=0 s=0.000000 lam=1.00000 Y=2743.528640 err=0.439463 n=65747 neff=17258 sd=57.732 acc=1.000 cpu=20.0 therm=0.1 seed=1020
+SIDE coef=w1.9.txt box=8,4,4,4 td=0 s=1.000000 lam=1.00000 Y=2743.946842 err=0.376075 n=65169 neff=23629 sd=57.809 acc=1.000 cpu=20.0 therm=0.1 seed=1021
+SIDE coef=w2.0.txt box=8,4,4,4 td=0 s=0.000000 lam=1.00000 Y=3081.174574 err=0.501465 n=65345 neff=15911 sd=63.255 acc=1.000 cpu=20.0 therm=0.1 seed=1022
+SIDE coef=w2.0.txt box=8,4,4,4 td=0 s=1.000000 lam=1.00000 Y=3080.509714 err=0.475819 n=65268 neff=17689 sd=63.283 acc=1.000 cpu=20.0 therm=0.1 seed=1023
+GLUE coef=w2.1.txt box=8,4,4,4 td=0 s=0.046910 lam=1.00000 Y=390.033793 err=0.169584 n=35790 neff=31142 sd=29.927 acc=1.000 cpu=12.0 therm=0.1 seed=1005
+GLUE coef=w2.1.txt box=8,4,4,4 td=0 s=0.230765 lam=1.00000 Y=227.085564 err=0.168909 n=35718 neff=30317 sd=29.410 acc=1.000 cpu=12.0 therm=0.1 seed=1006
+GLUE coef=w2.1.txt box=8,4,4,4 td=0 s=0.500000 lam=1.00000 Y=0.011589 err=0.166505 n=35752 neff=29411 sd=28.555 acc=1.000 cpu=12.0 therm=0.1 seed=1007
+GLUE coef=w2.1.txt box=8,4,4,4 td=0 s=0.769235 lam=1.00000 Y=-227.089180 err=0.141717 n=35835 neff=43191 sd=29.452 acc=1.000 cpu=12.0 therm=0.1 seed=1008
+GLUE coef=w2.1.txt box=8,4,4,4 td=0 s=0.953090 lam=1.00000 Y=-388.978584 err=0.212654 n=35930 neff=19694 sd=29.843 acc=1.000 cpu=12.0 therm=0.1 seed=1009
+SIDE coef=w2.1.txt box=8,4,4,4 td=0 s=0.000000 lam=1.00000 Y=3457.127390 err=0.638849 n=65825 neff=12288 sd=70.818 acc=1.000 cpu=20.0 therm=0.1 seed=1024
+SIDE coef=w2.1.txt box=8,4,4,4 td=0 s=1.000000 lam=1.00000 Y=3452.066025 err=0.554536 n=65467 neff=15717 sd=69.521 acc=1.000 cpu=20.0 therm=0.1 seed=1025
+SIDE coef=w2.2.txt box=8,4,4,4 td=0 s=0.000000 lam=1.00000 Y=3884.395806 err=0.777629 n=65613 neff=9726 sd=76.689 acc=1.000 cpu=20.0 therm=0.1 seed=1026
+SIDE coef=w2.2.txt box=8,4,4,4 td=0 s=1.000000 lam=1.00000 Y=3864.294152 err=0.737029 n=65761 neff=10227 sd=74.536 acc=1.000 cpu=20.0 therm=0.1 seed=1027
+GLUE coef=w2.3.txt box=8,4,4,4 td=0 s=0.046910 lam=1.00000 Y=490.130390 err=0.185059 n=35998 neff=29933 sd=32.017 acc=1.000 cpu=12.0 therm=0.1 seed=1010
+GLUE coef=w2.3.txt box=8,4,4,4 td=0 s=0.230765 lam=1.00000 Y=292.807665 err=0.207463 n=35464 neff=25983 sd=33.442 acc=1.000 cpu=12.0 therm=0.1 seed=1011
+GLUE coef=w2.3.txt box=8,4,4,4 td=0 s=0.500000 lam=1.00000 Y=1.193280 err=0.194810 n=35469 neff=27926 sd=32.555 acc=1.000 cpu=12.0 therm=0.1 seed=1012
+GLUE coef=w2.3.txt box=8,4,4,4 td=0 s=0.769235 lam=1.00000 Y=-288.014252 err=0.276153 n=35489 neff=14561 sd=33.323 acc=1.000 cpu=12.0 therm=0.1 seed=1013
+GLUE coef=w2.3.txt box=8,4,4,4 td=0 s=0.953090 lam=1.00000 Y=-487.024679 err=0.167305 n=35543 neff=36881 sd=32.130 acc=1.000 cpu=12.0 therm=0.1 seed=1014
+SIDE coef=w2.3.txt box=8,4,4,4 td=0 s=0.000000 lam=1.00000 Y=4306.593846 err=0.535646 n=65612 neff=16404 sd=68.605 acc=1.000 cpu=20.0 therm=0.1 seed=1028
+SIDE coef=w2.3.txt box=8,4,4,4 td=0 s=1.000000 lam=1.00000 Y=4286.506250 err=0.644120 n=64522 neff=12291 sd=71.409 acc=1.000 cpu=20.0 therm=0.1 seed=1029
+SIDE coef=w2.4.txt box=8,4,4,4 td=0 s=0.000000 lam=1.00000 Y=4678.796859 err=0.370069 n=64350 neff=28691 sd=62.684 acc=1.000 cpu=20.0 therm=0.1 seed=1030
+SIDE coef=w2.4.txt box=8,4,4,4 td=0 s=1.000000 lam=1.00000 Y=4669.101357 err=0.452918 n=64104 neff=19470 sd=63.198 acc=1.000 cpu=20.0 therm=0.1 seed=1031
+GLUE coef=w2.5.txt box=8,4,4,4 td=0 s=0.046910 lam=1.00000 Y=574.678598 err=0.222498 n=36430 neff=23450 sd=34.072 acc=1.000 cpu=12.0 therm=0.1 seed=1015
+GLUE coef=w2.5.txt box=8,4,4,4 td=0 s=0.230765 lam=1.00000 Y=352.623270 err=0.247844 n=36190 neff=21511 sd=36.351 acc=1.000 cpu=12.0 therm=0.1 seed=1016
+GLUE coef=w2.5.txt box=8,4,4,4 td=0 s=0.500000 lam=1.00000 Y=2.319467 err=0.164869 n=36535 neff=38500 sd=32.350 acc=1.000 cpu=12.0 therm=0.1 seed=1017
+GLUE coef=w2.5.txt box=8,4,4,4 td=0 s=0.769235 lam=1.00000 Y=-348.035602 err=0.286470 n=36592 neff=16245 sd=36.512 acc=1.000 cpu=12.0 therm=0.1 seed=1018
+GLUE coef=w2.5.txt box=8,4,4,4 td=0 s=0.953090 lam=1.00000 Y=-574.248401 err=0.165778 n=36409 neff=41427 sd=33.742 acc=1.000 cpu=12.0 therm=0.1 seed=1019
+SIDE coef=w2.5.txt box=8,4,4,4 td=0 s=0.000000 lam=1.00000 Y=5028.574890 err=0.372921 n=64606 neff=25444 sd=59.486 acc=1.000 cpu=20.0 therm=0.1 seed=1032
+GLUE coef=k_C2.5_16.txt box=6,6,6,6 td=0 s=0.001167 lam=1.00000 Y=2627.653311 err=9.064477 n=50 neff=49 sd=63.451 acc=0.982 cpu=1.0 therm=5.3 seed=860287
+GLUE coef=k_C2.5_16.txt box=6,6,6,6 td=0 s=0.028907 lam=1.00000 Y=2481.066402 err=4.338579 n=378 neff=257 sd=69.486 acc=0.982 cpu=7.3 therm=5.3 seed=795276
+GLUE coef=k_C2.5_16.txt box=6,6,6,6 td=0 s=0.142137 lam=1.00000 Y=1903.525582 err=3.555037 n=1068 neff=473 sd=77.331 acc=0.980 cpu=20.4 therm=5.3 seed=700322
+GLUE coef=k_C2.5_16.txt box=6,6,6,6 td=0 s=0.363967 lam=1.00000 Y=552.512702 err=3.230317 n=1634 neff=509 sd=72.889 acc=0.979 cpu=31.5 therm=5.2 seed=327936
+GLUE coef=k_C2.1_16.txt box=4,4,4,4 td=0 s=0.001167 lam=1.00000 Y=158.829038 err=1.835422 n=162 neff=100 sd=18.364 acc=0.957 cpu=0.5 therm=0.8 seed=369443
+GLUE coef=k_C2.1_16.txt box=4,4,4,4 td=0 s=0.028907 lam=1.00000 Y=151.158768 err=0.605689 n=1794 neff=1044 sd=19.574 acc=0.957 cpu=5.5 therm=0.8 seed=951784
+GLUE coef=k_C2.1_16.txt box=4,4,4,4 td=0 s=0.142137 lam=1.00000 Y=110.940019 err=0.272103 n=4899 neff=4602 sd=18.458 acc=0.956 cpu=15.3 therm=0.8 seed=869875
+GLUE coef=k_C2.1_16.txt box=4,4,4,4 td=0 s=0.363967 lam=1.00000 Y=40.408526 err=0.201000 n=7527 neff=7598 sd=17.521 acc=0.955 cpu=23.7 therm=0.8 seed=850716
+GLUE coef=k_C2.1_16.txt box=4,4,4,4 td=0 s=0.636033 lam=1.00000 Y=-40.269158 err=0.243599 n=7559 neff=5023 sd=17.265 acc=0.956 cpu=23.7 therm=0.9 seed=832749
+GLUE coef=k_C2.1_16.txt box=4,4,4,4 td=0 s=0.857863 lam=1.00000 Y=-110.472747 err=0.260472 n=4900 neff=4765 sd=17.981 acc=0.959 cpu=15.3 therm=0.9 seed=145275
+GLUE coef=k_C2.1_16.txt box=4,4,4,4 td=0 s=0.971093 lam=1.00000 Y=-150.093989 err=0.566429 n=1775 neff=1174 sd=19.410 acc=0.961 cpu=5.5 therm=0.9 seed=830128
+GLUE coef=k_C2.1_16.txt box=4,4,4,4 td=0 s=0.998833 lam=1.00000 Y=-162.292276 err=1.774114 n=163 neff=126 sd=19.879 acc=0.963 cpu=0.5 therm=0.8 seed=709910
+GLUE coef=k_C2.3_16.txt box=4,4,4,4 td=0 s=0.001167 lam=1.00000 Y=460.178132 err=3.705648 n=151 neff=91 sd=35.301 acc=0.970 cpu=0.5 therm=0.9 seed=79723
+GLUE coef=k_C2.3_16.txt box=4,4,4,4 td=0 s=0.028907 lam=1.00000 Y=436.878219 err=2.434086 n=1664 neff=217 sd=35.873 acc=0.968 cpu=5.5 therm=0.9 seed=396821
+GLUE coef=k_C2.3_16.txt box=4,4,4,4 td=0 s=0.142137 lam=1.00000 Y=299.101831 err=1.553709 n=4642 neff=495 sd=34.564 acc=0.958 cpu=15.3 therm=0.9 seed=482634
+GLUE coef=k_C2.3_16.txt box=4,4,4,4 td=0 s=0.363967 lam=1.00000 Y=97.122091 err=0.401758 n=7105 neff=4682 sd=27.491 acc=0.945 cpu=23.7 therm=0.9 seed=620063
+GLUE coef=k_C2.3_16.txt box=4,4,4,4 td=0 s=0.636033 lam=1.00000 Y=-95.907326 err=0.399620 n=7070 neff=4456 sd=26.675 acc=0.947 cpu=23.7 therm=1.0 seed=274049
+GLUE coef=k_C2.3_16.txt box=4,4,4,4 td=0 s=0.857863 lam=1.00000 Y=-289.692477 err=1.247922 n=4560 neff=692 sd=32.835 acc=0.962 cpu=15.3 therm=0.9 seed=864650
+GLUE coef=k_C2.3_16.txt box=4,4,4,4 td=0 s=0.971093 lam=1.00000 Y=-419.768702 err=1.849299 n=1619 neff=326 sd=33.365 acc=0.972 cpu=5.5 therm=0.9 seed=511445
+GLUE coef=k_C2.3_16.txt box=4,4,4,4 td=0 s=0.998833 lam=1.00000 Y=-446.678947 err=3.691231 n=146 neff=76 sd=32.206 acc=0.974 cpu=0.5 therm=0.9 seed=221826
+GLUE coef=k_C2.3_1.txt box=4,4,4,4 td=0 s=0.001167 lam=1.00000 Y=539.908006 err=1.641233 n=586 neff=385 sd=32.189 acc=1.000 cpu=0.1 therm=0.0 seed=535007
+GLUE coef=k_C2.3_1.txt box=4,4,4,4 td=0 s=0.028907 lam=1.00000 Y=514.269563 err=0.428406 n=6792 neff=5340 sd=31.306 acc=1.000 cpu=1.2 therm=0.0 seed=30656
+GLUE coef=k_C2.3_1.txt box=4,4,4,4 td=0 s=0.142137 lam=1.00000 Y=401.106792 err=0.272315 n=19452 neff=13825 sd=32.018 acc=1.000 cpu=3.4 therm=0.0 seed=465844
+GLUE coef=k_C2.3_1.txt box=4,4,4,4 td=0 s=0.363967 lam=1.00000 Y=159.530247 err=0.223756 n=30282 neff=22745 sd=33.746 acc=1.000 cpu=5.3 therm=0.0 seed=407077
+GLUE coef=k_C2.3_1.txt box=4,4,4,4 td=0 s=0.636033 lam=1.00000 Y=-133.075183 err=0.216763 n=30263 neff=21959 sd=32.121 acc=1.000 cpu=5.3 therm=0.0 seed=118602
+GLUE coef=k_C2.3_1.txt box=4,4,4,4 td=0 s=0.857863 lam=1.00000 Y=-368.288053 err=0.365429 n=19325 neff=8026 sd=32.738 acc=1.000 cpu=3.4 therm=0.0 seed=715249
+GLUE coef=k_C2.3_1.txt box=4,4,4,4 td=0 s=0.971093 lam=1.00000 Y=-488.113443 err=0.478602 n=6786 neff=4469 sd=31.995 acc=1.000 cpu=1.2 therm=0.0 seed=546421
+GLUE coef=k_C2.3_1.txt box=4,4,4,4 td=0 s=0.998833 lam=1.00000 Y=-518.202298 err=1.546803 n=588 neff=411 sd=31.350 acc=1.000 cpu=0.1 therm=0.0 seed=757402
+GLUE coef=k_C2.3_2.txt box=4,4,4,4 td=0 s=0.001167 lam=1.00000 Y=534.601335 err=1.448752 n=587 neff=453 sd=30.830 acc=1.000 cpu=0.1 therm=0.0 seed=360986
+GLUE coef=k_C2.3_2.txt box=4,4,4,4 td=0 s=0.028907 lam=1.00000 Y=506.467309 err=0.383208 n=6859 neff=6627 sd=31.195 acc=1.000 cpu=1.2 therm=0.0 seed=743506
+GLUE coef=k_C2.3_2.txt box=4,4,4,4 td=0 s=0.142137 lam=1.00000 Y=395.800791 err=0.259964 n=19701 neff=14902 sd=31.735 acc=1.000 cpu=3.4 therm=0.0 seed=170547
+GLUE coef=k_C2.3_2.txt box=4,4,4,4 td=0 s=0.363967 lam=1.00000 Y=155.916202 err=0.249887 n=30227 neff=18111 sd=33.629 acc=1.000 cpu=5.3 therm=0.0 seed=241232
+GLUE coef=k_C2.3_2.txt box=4,4,4,4 td=0 s=0.636033 lam=1.00000 Y=-131.159417 err=0.167817 n=30225 neff=36234 sd=31.944 acc=1.000 cpu=5.3 therm=0.0 seed=33679
+GLUE coef=k_C2.3_2.txt box=4,4,4,4 td=0 s=0.857863 lam=1.00000 Y=-362.805160 err=0.295792 n=19450 neff=12057 sd=32.479 acc=1.000 cpu=3.4 therm=0.0 seed=251359
+GLUE coef=k_C2.3_2.txt box=4,4,4,4 td=0 s=0.971093 lam=1.00000 Y=-482.080400 err=0.493238 n=7060 neff=4222 sd=32.049 acc=1.000 cpu=1.2 therm=0.0 seed=74291
+GLUE coef=k_C2.3_2.txt box=4,4,4,4 td=0 s=0.998833 lam=1.00000 Y=-507.823437 err=1.140905 n=582 neff=714 sd=30.490 acc=1.000 cpu=0.1 therm=0.0 seed=680687
+SIDE coef=k_C2.3_43.txt box=4,4,4,4 td=0 s=0.000000 lam=1.00000 Y=1518.401120 err=3.098588 n=3503 neff=514 sd=70.267 acc=0.957 cpu=30.0 therm=2.3 seed=606126
+SIDE coef=k_C2.3_43.txt box=4,4,4,4 td=0 s=1.000000 lam=1.00000 Y=1485.608308 err=4.766270 n=3595 neff=295 sd=81.905 acc=0.961 cpu=30.0 therm=2.3 seed=146184
+GLUE coef=k_C2.3_43.txt box=4,4,4,4 td=0 s=0.001167 lam=1.00000 Y=474.106277 err=4.856648 n=96 neff=64 sd=38.735 acc=0.956 cpu=1.1 therm=3.3 seed=618321
+GLUE coef=k_C2.3_43.txt box=4,4,4,4 td=0 s=0.028907 lam=1.00000 Y=450.999710 err=2.281334 n=943 neff=209 sd=33.007 acc=0.955 cpu=11.0 therm=3.3 seed=760170
+GLUE coef=k_C2.3_43.txt box=4,4,4,4 td=0 s=0.142137 lam=1.00000 Y=307.329222 err=1.625347 n=2602 neff=475 sd=35.406 acc=0.940 cpu=30.7 therm=3.3 seed=300519
+GLUE coef=k_C2.3_43.txt box=4,4,4,4 td=0 s=0.363967 lam=1.00000 Y=97.822706 err=0.429033 n=4080 neff=4086 sd=27.426 acc=0.919 cpu=47.3 therm=3.2 seed=704154
+GLUE coef=k_C2.3_43.txt box=4,4,4,4 td=0 s=0.636033 lam=1.00000 Y=-95.382057 err=0.550757 n=4094 neff=2456 sd=27.297 acc=0.921 cpu=47.3 therm=3.2 seed=760175
+GLUE coef=k_C2.3_43.txt box=4,4,4,4 td=0 s=0.857863 lam=1.00000 Y=-292.658266 err=1.458089 n=2612 neff=508 sd=32.859 acc=0.942 cpu=30.7 therm=3.2 seed=280496
+GLUE coef=k_C2.3_43.txt box=4,4,4,4 td=0 s=0.971093 lam=1.00000 Y=-434.663956 err=2.676321 n=938 neff=179 sd=35.837 acc=0.957 cpu=11.0 therm=3.3 seed=228253
+GLUE coef=k_C2.3_43.txt box=4,4,4,4 td=0 s=0.998833 lam=1.00000 Y=-463.417819 err=2.998998 n=96 neff=78 sd=26.531 acc=0.959 cpu=1.1 therm=3.2 seed=406958
+GLUE coef=k_C2.3_4.txt box=4,4,4,4 td=0 s=0.001167 lam=1.00000 Y=518.429355 err=1.754810 n=565 neff=303 sd=30.521 acc=0.982 cpu=0.3 therm=0.1 seed=735870
+GLUE coef=k_C2.3_4.txt box=4,4,4,4 td=0 s=0.028907 lam=1.00000 Y=491.083335 err=0.463398 n=5631 neff=4612 sd=31.469 acc=0.982 cpu=3.0 therm=0.1 seed=516324
+GLUE coef=k_C2.3_4.txt box=4,4,4,4 td=0 s=0.142137 lam=1.00000 Y=377.274455 err=0.308111 n=16018 neff=11026 sd=32.354 acc=0.981 cpu=8.5 therm=0.1 seed=901481
+GLUE coef=k_C2.3_4.txt box=4,4,4,4 td=0 s=0.363967 lam=1.00000 Y=138.330857 err=0.301438 n=24976 neff=11453 sd=32.259 acc=0.979 cpu=13.1 therm=0.1 seed=820557
+GLUE coef=k_C2.3_4.txt box=4,4,4,4 td=0 s=0.636033 lam=1.00000 Y=-123.654258 err=0.202989 n=25483 neff=22814 sd=30.660 acc=0.979 cpu=13.1 therm=0.1 seed=877349
+GLUE coef=k_C2.3_4.txt box=4,4,4,4 td=0 s=0.857863 lam=1.00000 Y=-336.201840 err=0.343406 n=16453 neff=8179 sd=31.057 acc=0.980 cpu=8.5 therm=0.1 seed=713980
+GLUE coef=k_C2.3_4.txt box=4,4,4,4 td=0 s=0.971093 lam=1.00000 Y=-448.375875 err=0.600197 n=5724 neff=2838 sd=31.973 acc=0.981 cpu=3.0 therm=0.1 seed=594551
+GLUE coef=k_C2.3_4.txt box=4,4,4,4 td=0 s=0.998833 lam=1.00000 Y=-476.456135 err=1.712984 n=569 neff=338 sd=31.481 acc=0.982 cpu=0.3 therm=0.1 seed=303905
+GLUE coef=k_C2.3_8.txt box=4,4,4,4 td=0 s=0.001167 lam=1.00000 Y=460.827825 err=2.200525 n=266 neff=178 sd=29.322 acc=0.973 cpu=0.4 therm=0.4 seed=833659
+GLUE coef=k_C2.3_8.txt box=4,4,4,4 td=0 s=0.028907 lam=1.00000 Y=435.275502 err=1.013443 n=2421 neff=887 sd=30.181 acc=0.972 cpu=3.7 therm=0.4 seed=898118
+GLUE coef=k_C2.3_8.txt box=4,4,4,4 td=0 s=0.142137 lam=1.00000 Y=335.891702 err=0.584284 n=6642 neff=2660 sd=30.134 acc=0.971 cpu=10.2 therm=0.4 seed=205333
+GLUE coef=k_C2.3_8.txt box=4,4,4,4 td=0 s=0.363967 lam=1.00000 Y=124.290462 err=0.348174 n=10280 neff=7610 sd=30.372 acc=0.969 cpu=15.8 therm=0.4 seed=965454
+GLUE coef=k_C2.3_8.txt box=4,4,4,4 td=0 s=0.636033 lam=1.00000 Y=-122.935836 err=0.314839 n=10246 neff=9445 sd=30.597 acc=0.971 cpu=15.8 therm=0.4 seed=382591
+GLUE coef=k_C2.3_8.txt box=4,4,4,4 td=0 s=0.857863 lam=1.00000 Y=-328.182097 err=0.405758 n=6554 neff=5409 sd=29.842 acc=0.976 cpu=10.2 therm=0.4 seed=394564
+GLUE coef=k_C2.3_8.txt box=4,4,4,4 td=0 s=0.971093 lam=1.00000 Y=-429.894276 err=0.900379 n=2375 neff=1074 sd=29.507 acc=0.978 cpu=3.7 therm=0.4 seed=468541
+GLUE coef=k_C2.3_8.txt box=4,4,4,4 td=0 s=0.998833 lam=1.00000 Y=-456.045516 err=1.763998 n=256 neff=205 sd=25.265 acc=0.979 cpu=0.4 therm=0.4 seed=910277
+GLUE coef=k_C2.3_m1.txt box=4,4,4,4 td=0 s=0.001167 lam=1.00000 Y=478.259151 err=1.161697 n=1105 neff=650 sd=29.607 acc=1.000 cpu=0.2 therm=0.0 seed=594898
+GLUE coef=k_C2.3_m1.txt box=4,4,4,4 td=0 s=0.028907 lam=1.00000 Y=453.941694 err=0.351738 n=13108 neff=7320 sd=30.094 acc=1.000 cpu=2.4 therm=0.0 seed=669707
+GLUE coef=k_C2.3_m1.txt box=4,4,4,4 td=0 s=0.142137 lam=1.00000 Y=346.334339 err=0.190823 n=36919 neff=26843 sd=31.264 acc=1.000 cpu=6.8 therm=0.0 seed=710239
+GLUE coef=k_C2.3_m1.txt box=4,4,4,4 td=0 s=0.363967 lam=1.00000 Y=125.032131 err=0.157586 n=56805 neff=38064 sd=30.745 acc=1.000 cpu=10.5 therm=0.0 seed=89370
+GLUE coef=k_C2.3_m1.txt box=4,4,4,4 td=0 s=0.636033 lam=1.00000 Y=-115.493334 err=0.116523 n=57121 neff=63441 sd=29.349 acc=1.000 cpu=10.5 therm=0.0 seed=467329
+GLUE coef=k_C2.3_m1.txt box=4,4,4,4 td=0 s=0.857863 lam=1.00000 Y=-313.573783 err=0.204527 n=37155 neff=22034 sd=30.360 acc=1.000 cpu=6.8 therm=0.0 seed=332480
+GLUE coef=k_C2.3_m1.txt box=4,4,4,4 td=0 s=0.971093 lam=1.00000 Y=-418.449732 err=0.388009 n=13040 neff=6366 sd=30.957 acc=1.000 cpu=2.4 therm=0.0 seed=933901
+GLUE coef=k_C2.3_m1.txt box=4,4,4,4 td=0 s=0.998833 lam=1.00000 Y=-446.050587 err=1.142114 n=1154 neff=719 sd=30.618 acc=1.000 cpu=0.2 therm=0.0 seed=369273
+GLUE coef=k_C2.3_m2.txt box=4,4,4,4 td=0 s=0.001167 lam=1.00000 Y=507.173465 err=2.558278 n=237 neff=205 sd=36.628 acc=0.981 cpu=0.2 therm=0.2 seed=611232
+GLUE coef=k_C2.3_m2.txt box=4,4,4,4 td=0 s=0.028907 lam=1.00000 Y=471.911486 err=0.931056 n=2182 neff=1251 sd=32.936 acc=0.982 cpu=1.8 therm=0.2 seed=983731
+GLUE coef=k_C2.3_m2.txt box=4,4,4,4 td=0 s=0.142137 lam=1.00000 Y=349.696297 err=0.440331 n=6141 neff=5468 sd=32.560 acc=0.983 cpu=5.1 therm=0.2 seed=32404
+GLUE coef=k_C2.3_m2.txt box=4,4,4,4 td=0 s=0.363967 lam=1.00000 Y=127.896674 err=0.365927 n=9507 neff=7174 sd=30.994 acc=0.987 cpu=7.9 therm=0.2 seed=97528
+GLUE coef=k_C2.3_m2.txt box=4,4,4,4 td=0 s=0.636033 lam=1.00000 Y=-126.579439 err=0.292043 n=9461 neff=11021 sd=30.659 acc=0.992 cpu=7.9 therm=0.2 seed=742963
+GLUE coef=k_C2.3_m2.txt box=4,4,4,4 td=0 s=0.857863 lam=1.00000 Y=-348.894036 err=0.519438 n=6081 neff=3898 sd=32.429 acc=0.997 cpu=5.1 therm=0.2 seed=736987
+GLUE coef=k_C2.3_m2.txt box=4,4,4,4 td=0 s=0.971093 lam=1.00000 Y=-471.543721 err=0.744019 n=2153 neff=2029 sd=33.511 acc=0.999 cpu=1.8 therm=0.2 seed=346645
+GLUE coef=k_C2.3_m2.txt box=4,4,4,4 td=0 s=0.998833 lam=1.00000 Y=-498.215906 err=2.245415 n=242 neff=201 sd=31.837 acc=1.000 cpu=0.2 therm=0.2 seed=636699
+GLUE coef=k_C2.3_m4.txt box=4,4,4,4 td=0 s=0.001167 lam=1.00000 Y=444.175524 err=2.681581 n=174 neff=130 sd=30.598 acc=0.968 cpu=0.3 therm=0.5 seed=627101
+GLUE coef=k_C2.3_m4.txt box=4,4,4,4 td=0 s=0.028907 lam=1.00000 Y=415.262143 err=1.017774 n=1741 neff=831 sd=29.346 acc=0.966 cpu=3.0 therm=0.5 seed=200291
+GLUE coef=k_C2.3_m4.txt box=4,4,4,4 td=0 s=0.142137 lam=1.00000 Y=311.340903 err=0.590296 n=4914 neff=2658 sd=30.436 acc=0.964 cpu=8.5 therm=0.5 seed=355878
+GLUE coef=k_C2.3_m4.txt box=4,4,4,4 td=0 s=0.363967 lam=1.00000 Y=115.403044 err=0.316185 n=7535 neff=8367 sd=28.922 acc=0.963 cpu=13.1 therm=0.5 seed=975007
+GLUE coef=k_C2.3_m4.txt box=4,4,4,4 td=0 s=0.636033 lam=1.00000 Y=-114.066840 err=0.422333 n=7546 neff=4771 sd=29.172 acc=0.966 cpu=13.1 therm=0.5 seed=920933
+GLUE coef=k_C2.3_m4.txt box=4,4,4,4 td=0 s=0.857863 lam=1.00000 Y=-309.370707 err=0.571448 n=4907 neff=2805 sd=30.266 acc=0.972 cpu=8.5 therm=0.5 seed=763935
+GLUE coef=k_C2.3_m4.txt box=4,4,4,4 td=0 s=0.971093 lam=1.00000 Y=-412.145165 err=1.208260 n=1740 neff=610 sd=29.851 acc=0.975 cpu=3.0 therm=0.5 seed=249906
+GLUE coef=k_C2.3_m4.txt box=4,4,4,4 td=0 s=0.998833 lam=1.00000 Y=-434.885124 err=2.520087 n=180 neff=141 sd=29.924 acc=0.975 cpu=0.3 therm=0.5 seed=970094
+GLUE coef=k_C2.5_16.txt box=4,4,4,4 td=0 s=0.001167 lam=1.00000 Y=779.117032 err=3.604477 n=120 neff=78 sd=31.771 acc=0.975 cpu=0.5 therm=1.1 seed=378542
+GLUE coef=k_C2.5_16.txt box=4,4,4,4 td=0 s=0.028907 lam=1.00000 Y=737.640103 err=1.455608 n=1323 neff=662 sd=37.445 acc=0.975 cpu=5.5 therm=1.1 seed=514820
+GLUE coef=k_C2.5_16.txt box=4,4,4,4 td=0 s=0.142137 lam=1.00000 Y=565.092587 err=0.976304 n=3668 neff=1695 sd=40.190 acc=0.974 cpu=15.3 therm=1.1 seed=540172
+GLUE coef=k_C2.5_16.txt box=4,4,4,4 td=0 s=0.363967 lam=1.00000 Y=165.171538 err=0.767756 n=5671 neff=2534 sd=38.648 acc=0.975 cpu=23.7 therm=1.1 seed=857611
+GLUE coef=k_C2.5_16.txt box=4,4,4,4 td=0 s=0.636033 lam=1.00000 Y=-151.379109 err=0.664970 n=5710 neff=3127 sd=37.184 acc=0.977 cpu=23.7 therm=1.2 seed=297842
+GLUE coef=k_C2.5_16.txt box=4,4,4,4 td=0 s=0.857863 lam=1.00000 Y=-566.247259 err=1.101018 n=3685 neff=1342 sd=40.335 acc=0.979 cpu=15.3 therm=1.1 seed=317853
+GLUE coef=k_C2.5_16.txt box=4,4,4,4 td=0 s=0.971093 lam=1.00000 Y=-735.929057 err=1.506930 n=1319 neff=634 sd=37.933 acc=0.982 cpu=5.5 therm=1.1 seed=673560
+GLUE coef=k_C2.5_16.txt box=4,4,4,4 td=0 s=0.998833 lam=1.00000 Y=-770.435634 err=3.964037 n=120 neff=84 sd=36.334 acc=0.982 cpu=0.5 therm=1.1 seed=478134
+SIDE coef=k_C2.5_43.txt box=4,4,4,4 td=0 s=0.000000 lam=1.00000 Y=2233.884067 err=1.442317 n=3495 neff=1081 sd=47.432 acc=0.965 cpu=30.0 therm=2.4 seed=30648
+SIDE coef=k_C2.5_43.txt box=4,4,4,4 td=0 s=1.000000 lam=1.00000 Y=2234.169422 err=1.337863 n=3586 neff=1303 sd=48.285 acc=0.971 cpu=30.0 therm=2.3 seed=220527
+GLUE coef=k_C2.5_43.txt box=4,4,4,4 td=0 s=0.001167 lam=1.00000 Y=729.420056 err=3.792011 n=97 neff=87 sd=35.410 acc=0.967 cpu=1.1 therm=3.2 seed=31300
+GLUE coef=k_C2.5_43.txt box=4,4,4,4 td=0 s=0.028907 lam=1.00000 Y=696.756657 err=1.618003 n=984 neff=447 sd=34.211 acc=0.965 cpu=11.0 therm=3.2 seed=960374
+GLUE coef=k_C2.5_43.txt box=4,4,4,4 td=0 s=0.142137 lam=1.00000 Y=547.334648 err=0.877587 n=2746 neff=1760 sd=36.822 acc=0.960 cpu=30.7 therm=3.1 seed=439420
+GLUE coef=k_C2.5_43.txt box=4,4,4,4 td=0 s=0.363967 lam=1.00000 Y=181.754053 err=1.220504 n=4222 neff=1138 sd=41.174 acc=0.957 cpu=47.3 therm=3.1 seed=56640
+GLUE coef=k_C2.5_43.txt box=4,4,4,4 td=0 s=0.636033 lam=1.00000 Y=-166.343486 err=1.212392 n=4196 neff=1069 sd=39.637 acc=0.960 cpu=47.3 therm=3.1 seed=160308
+GLUE coef=k_C2.5_43.txt box=4,4,4,4 td=0 s=0.857863 lam=1.00000 Y=-544.741413 err=1.215835 n=2708 neff=961 sd=37.683 acc=0.965 cpu=30.7 therm=3.1 seed=553671
+GLUE coef=k_C2.5_43.txt box=4,4,4,4 td=0 s=0.971093 lam=1.00000 Y=-693.277685 err=1.483538 n=980 neff=546 sd=34.655 acc=0.970 cpu=11.0 therm=3.1 seed=733975
+GLUE coef=k_C2.5_43.txt box=4,4,4,4 td=0 s=0.998833 lam=1.00000 Y=-729.057832 err=3.491772 n=99 neff=79 sd=30.938 acc=0.971 cpu=1.1 therm=3.1 seed=516035
+GLUE coef=k_C2.5_4.txt box=4,4,4,4 td=0 s=0.001167 lam=1.00000 Y=799.531178 err=4.670002 n=97 neff=85 sd=43.058 acc=0.988 cpu=0.2 therm=0.6 seed=345258
+GLUE coef=k_C2.5_4.txt box=4,4,4,4 td=0 s=0.028907 lam=1.00000 Y=754.031963 err=1.359495 n=1160 neff=1034 sd=43.722 acc=0.987 cpu=2.4 therm=0.6 seed=780260
+GLUE coef=k_C2.5_4.txt box=4,4,4,4 td=0 s=0.142137 lam=1.00000 Y=554.031075 err=0.987853 n=3258 neff=1799 sd=41.901 acc=0.989 cpu=6.8 therm=0.6 seed=181893
+GLUE coef=k_C2.5_m1.txt box=4,4,4,4 td=0 s=0.001167 lam=1.00000 Y=737.836100 err=1.102794 n=1159 neff=1013 sd=35.092 acc=1.000 cpu=0.2 therm=0.0 seed=114459
+GLUE coef=k_C2.5_m1.txt box=4,4,4,4 td=0 s=0.028907 lam=1.00000 Y=701.492985 err=0.518334 n=10711 neff=4971 sd=36.544 acc=1.000 cpu=1.8 therm=0.0 seed=541079
+GLUE coef=k_C2.5_m1.txt box=4,4,4,4 td=0 s=0.142137 lam=1.00000 Y=547.189353 err=0.263969 n=30181 neff=20332 sd=37.640 acc=1.000 cpu=5.1 therm=0.0 seed=612232
+GLUE coef=k_C2.5_m1.txt box=4,4,4,4 td=0 s=0.363967 lam=1.00000 Y=170.516574 err=0.234692 n=45994 neff=25238 sd=37.284 acc=1.000 cpu=7.9 therm=0.0 seed=638873
+GLUE coef=k_C2.5_m1.txt box=4,4,4,4 td=0 s=0.636033 lam=1.00000 Y=-125.735281 err=0.248969 n=45958 neff=20774 sd=35.885 acc=1.000 cpu=7.9 therm=0.0 seed=408323
+GLUE coef=k_C2.5_m1.txt box=4,4,4,4 td=0 s=0.857863 lam=1.00000 Y=-529.371096 err=0.281134 n=29608 neff=18782 sd=38.529 acc=1.000 cpu=5.1 therm=0.0 seed=104688
+GLUE coef=k_C2.5_m1.txt box=4,4,4,4 td=0 s=0.971093 lam=1.00000 Y=-684.558752 err=0.496399 n=10365 neff=5408 sd=36.505 acc=1.000 cpu=1.8 therm=0.0 seed=506292
+GLUE coef=k_C2.5_m1.txt box=4,4,4,4 td=0 s=0.998833 lam=1.00000 Y=-722.802089 err=1.435906 n=1085 neff=715 sd=38.408 acc=1.000 cpu=0.2 therm=0.0 seed=633928
+GLUE coef=k_F2.3_16.txt box=4,4,4,4 td=0 s=0.001167 lam=1.00000 Y=355.795833 err=2.275547 n=115 neff=122 sd=25.139 acc=0.960 cpu=0.6 therm=1.4 seed=339481
+GLUE coef=k_F2.3_16.txt box=4,4,4,4 td=0 s=0.028907 lam=1.00000 Y=338.265906 err=1.628626 n=1183 neff=335 sd=29.787 acc=0.959 cpu=6.1 therm=1.4 seed=397005
+GLUE coef=k_F2.3_16.txt box=4,4,4,4 td=0 s=0.142137 lam=1.00000 Y=247.575411 err=0.892949 n=3301 neff=986 sd=28.036 acc=0.953 cpu=17.0 therm=1.4 seed=806253
+GLUE coef=k_F2.3_16.txt box=4,4,4,4 td=0 s=0.363967 lam=1.00000 Y=89.387616 err=0.454663 n=5121 neff=3136 sd=25.460 acc=0.946 cpu=26.3 therm=1.4 seed=556418
+GLUE coef=k_F2.3_16.txt box=4,4,4,4 td=0 s=0.636033 lam=1.00000 Y=-84.191501 err=0.393234 n=5142 neff=4237 sd=25.598 acc=0.947 cpu=26.3 therm=1.4 seed=154312
+GLUE coef=k_F2.3_16.txt box=4,4,4,4 td=0 s=0.857863 lam=1.00000 Y=-239.494468 err=0.785716 n=3303 neff=1241 sd=27.682 acc=0.955 cpu=17.0 therm=1.4 seed=724701
+GLUE coef=k_F2.3_16.txt box=4,4,4,4 td=0 s=0.971093 lam=1.00000 Y=-329.185027 err=1.263254 n=1163 neff=506 sd=28.419 acc=0.960 cpu=6.1 therm=1.4 seed=803562
+GLUE coef=k_F2.3_16.txt box=4,4,4,4 td=0 s=0.998833 lam=1.00000 Y=-350.774880 err=2.782812 n=117 neff=101 sd=27.936 acc=0.962 cpu=0.6 therm=1.4 seed=669994
+GLUE coef=k_F2.3_43.txt box=4,4,4,4 td=0 s=0.001167 lam=1.00000 Y=375.410692 err=3.267158 n=79 neff=68 sd=26.945 acc=0.963 cpu=0.9 therm=3.2 seed=554546
+GLUE coef=k_F2.3_43.txt box=4,4,4,4 td=0 s=0.028907 lam=1.00000 Y=352.795321 err=1.408117 n=849 neff=383 sd=27.568 acc=0.961 cpu=9.7 therm=3.2 seed=83656
+GLUE coef=k_F2.3_43.txt box=4,4,4,4 td=0 s=0.142137 lam=1.00000 Y=261.838933 err=0.919059 n=2375 neff=977 sd=28.721 acc=0.956 cpu=27.2 therm=3.2 seed=300573
+GLUE coef=k_F2.3_43.txt box=4,4,4,4 td=0 s=0.363967 lam=1.00000 Y=95.415778 err=0.446858 n=3637 neff=3365 sd=25.923 acc=0.948 cpu=42.1 therm=3.2 seed=963782
+GLUE coef=k_F2.3_43.txt box=4,4,4,4 td=0 s=0.636033 lam=1.00000 Y=-90.791293 err=0.508786 n=3588 neff=2629 sd=26.088 acc=0.948 cpu=42.1 therm=3.3 seed=208214
+GLUE coef=k_F2.3_43.txt box=4,4,4,4 td=0 s=0.857863 lam=1.00000 Y=-253.454420 err=0.867926 n=2301 neff=1084 sd=28.581 acc=0.957 cpu=27.2 therm=3.3 seed=572487
+GLUE coef=k_F2.3_43.txt box=4,4,4,4 td=0 s=0.971093 lam=1.00000 Y=-345.485841 err=1.995190 n=816 neff=227 sd=30.074 acc=0.963 cpu=9.7 therm=3.3 seed=88178
+GLUE coef=k_F2.3_43.txt box=4,4,4,4 td=0 s=0.998833 lam=1.00000 Y=-361.146649 err=2.849520 n=77 neff=68 sd=23.502 acc=0.964 cpu=0.9 therm=3.3 seed=287095
+GLUE coef=k_F2.3_4.txt box=4,4,4,4 td=0 s=0.001167 lam=1.00000 Y=317.881172 err=1.197433 n=612 neff=440 sd=25.131 acc=0.962 cpu=0.3 therm=0.1 seed=220042
+GLUE coef=k_F2.3_4.txt box=4,4,4,4 td=0 s=0.028907 lam=1.00000 Y=299.944755 err=0.453060 n=5993 neff=3478 sd=26.720 acc=0.962 cpu=3.0 therm=0.1 seed=903324
+GLUE coef=k_F2.3_4.txt box=4,4,4,4 td=0 s=0.142137 lam=1.00000 Y=220.722153 err=0.240809 n=16987 neff=11611 sd=25.948 acc=0.962 cpu=8.5 therm=0.1 seed=862131
+GLUE coef=k_F2.3_4.txt box=4,4,4,4 td=0 s=0.363967 lam=1.00000 Y=80.263899 err=0.133759 n=25843 neff=33125 sd=24.344 acc=0.962 cpu=13.1 therm=0.1 seed=725079
+GLUE coef=k_F2.3_4.txt box=4,4,4,4 td=0 s=0.636033 lam=1.00000 Y=-78.174326 err=0.180602 n=25834 neff=18175 sd=24.348 acc=0.963 cpu=13.1 therm=0.1 seed=737600
+GLUE coef=k_F2.3_4.txt box=4,4,4,4 td=0 s=0.857863 lam=1.00000 Y=-217.579974 err=0.243624 n=16563 neff=11216 sd=25.802 acc=0.965 cpu=8.5 therm=0.1 seed=885235
+GLUE coef=k_F2.3_4.txt box=4,4,4,4 td=0 s=0.971093 lam=1.00000 Y=-296.540026 err=0.467624 n=5818 neff=3181 sd=26.375 acc=0.966 cpu=3.0 therm=0.1 seed=545233
+GLUE coef=k_F2.3_4.txt box=4,4,4,4 td=0 s=0.998833 lam=1.00000 Y=-315.147375 err=1.430960 n=576 neff=338 sd=26.308 acc=0.966 cpu=0.3 therm=0.1 seed=573085
+GLUE coef=d1.txt box=4,4,1,1 td=0 s=0.046910 lam=1.00000 Y=12.206979 err=0.004905 n=1117190 neff=1295176 sd=5.583 acc=1.000 cpu=6.0 therm=0.0 seed=100
+GLUE coef=d1.txt box=4,4,1,1 td=0 s=0.230765 lam=1.00000 Y=6.813739 err=0.004567 n=1123677 neff=1311905 sd=5.231 acc=1.000 cpu=6.0 therm=0.0 seed=101
+GLUE coef=d1.txt box=4,4,1,1 td=0 s=0.500000 lam=1.00000 Y=0.015235 err=0.004610 n=1119037 neff=1132993 sd=4.907 acc=1.000 cpu=6.0 therm=0.0 seed=102
+GLUE coef=d1.txt box=4,4,1,1 td=0 s=0.769235 lam=1.00000 Y=-6.773360 err=0.005180 n=1123606 neff=1019571 sd=5.230 acc=1.000 cpu=6.0 therm=0.0 seed=103
+GLUE coef=d1.txt box=4,4,1,1 td=0 s=0.953090 lam=1.00000 Y=-12.151978 err=0.004289 n=1125039 neff=1695849 sd=5.585 acc=1.000 cpu=6.0 therm=0.0 seed=104
+GLUE coef=d2.txt box=4,4,1,1 td=0 s=0.046910 lam=1.00000 Y=7.017740 err=0.005309 n=639509 neff=555299 sd=3.956 acc=0.945 cpu=6.0 therm=0.0 seed=100
+GLUE coef=d2.txt box=4,4,1,1 td=0 s=0.230765 lam=1.00000 Y=4.147423 err=0.005942 n=635965 neff=441507 sd=3.948 acc=0.931 cpu=6.0 therm=0.0 seed=101
+GLUE coef=d2.txt box=4,4,1,1 td=0 s=0.500000 lam=1.00000 Y=0.006465 err=0.004147 n=638418 neff=885093 sd=3.902 acc=0.924 cpu=6.0 therm=0.0 seed=102
+GLUE coef=d2.txt box=4,4,1,1 td=0 s=0.769235 lam=1.00000 Y=-4.142752 err=0.005197 n=650225 neff=574715 sd=3.940 acc=0.931 cpu=6.0 therm=0.0 seed=103
+GLUE coef=d2.txt box=4,4,1,1 td=0 s=0.953090 lam=1.00000 Y=-6.998524 err=0.004464 n=658504 neff=781713 sd=3.947 acc=0.945 cpu=6.0 therm=0.0 seed=104
+GLUE coef=w1.75.txt box=4,4,4,4 td=0 s=0.046910 lam=1.00000 Y=261.744661 err=0.123761 n=56213 neff=39937 sd=24.733 acc=1.000 cpu=10.0 therm=0.0 seed=110
+GLUE coef=w1.75.txt box=4,4,4,4 td=0 s=0.230765 lam=1.00000 Y=152.172519 err=0.095189 n=56151 neff=63846 sd=24.052 acc=1.000 cpu=10.0 therm=0.0 seed=111
+GLUE coef=w1.75.txt box=4,4,4,4 td=0 s=0.500000 lam=1.00000 Y=0.125976 err=0.092957 n=55865 neff=64524 sd=23.613 acc=1.000 cpu=10.0 therm=0.0 seed=112
+GLUE coef=w1.75.txt box=4,4,4,4 td=0 s=0.769235 lam=1.00000 Y=-151.152028 err=0.105767 n=55997 neff=50425 sd=23.750 acc=1.000 cpu=10.0 therm=0.0 seed=113
+GLUE coef=w1.75.txt box=4,4,4,4 td=0 s=0.953090 lam=1.00000 Y=-258.843802 err=0.108693 n=56008 neff=49841 sd=24.266 acc=1.000 cpu=10.0 therm=0.0 seed=114
+SIDE coef=w1.75.txt box=4,4,4,4 td=0 s=0.000000 lam=1.00000 Y=1157.332336 err=0.176671 n=96589 neff=45592 sd=37.723 acc=1.000 cpu=15.0 therm=0.0 seed=120
+SIDE coef=w1.75.txt box=4,4,4,4 td=0 s=1.000000 lam=1.00000 Y=1147.884181 err=0.176444 n=95922 neff=41150 sd=35.792 acc=1.000 cpu=15.0 therm=0.0 seed=121
+SIDE coef=w1.85.txt box=4,4,4,4 td=0 s=0.000000 lam=1.00000 Y=1320.076772 err=0.359677 n=98048 neff=15456 sd=44.715 acc=1.000 cpu=15.0 therm=0.1 seed=1003
+SIDE coef=w1.85.txt box=4,4,4,4 td=0 s=1.000000 lam=1.00000 Y=1294.272642 err=0.189761 n=98120 neff=42096 sd=38.934 acc=1.000 cpu=15.0 therm=0.1 seed=1004
+SIDE coef=w1.8.txt box=4,4,4,4 td=0 s=0.000000 lam=1.00000 Y=1235.197160 err=0.250644 n=97090 neff=26677 sd=40.938 acc=1.000 cpu=15.0 therm=0.1 seed=1001
+SIDE coef=w1.8.txt box=4,4,4,4 td=0 s=1.000000 lam=1.00000 Y=1219.566702 err=0.166342 n=97504 neff=50424 sd=37.352 acc=1.000 cpu=15.0 therm=0.1 seed=1002
+GLUE coef=w1.9.txt box=4,4,4,4 td=0 s=0.046910 lam=1.00000 Y=321.814601 err=0.169173 n=55827 neff=27563 sd=28.086 acc=1.000 cpu=10.0 therm=0.0 seed=110
+GLUE coef=w1.9.txt box=4,4,4,4 td=0 s=0.230765 lam=1.00000 Y=183.806817 err=0.124263 n=55831 neff=46212 sd=26.713 acc=1.000 cpu=10.0 therm=0.0 seed=111
+GLUE coef=w1.9.txt box=4,4,4,4 td=0 s=0.500000 lam=1.00000 Y=0.424215 err=0.118436 n=55857 neff=47422 sd=25.791 acc=1.000 cpu=10.0 therm=0.0 seed=112
+GLUE coef=w1.9.txt box=4,4,4,4 td=0 s=0.769235 lam=1.00000 Y=-179.777729 err=0.080232 n=56903 neff=106727 sd=26.211 acc=1.000 cpu=10.0 therm=0.0 seed=113
+GLUE coef=w1.9.txt box=4,4,4,4 td=0 s=0.953090 lam=1.00000 Y=-309.163208 err=0.102796 n=57187 neff=67824 sd=26.771 acc=1.000 cpu=10.0 therm=0.0 seed=114
+SIDE coef=w1.9.txt box=4,4,4,4 td=0 s=0.000000 lam=1.00000 Y=1412.783574 err=0.332026 n=97258 neff=20723 sd=47.797 acc=1.000 cpu=15.0 therm=0.0 seed=120
+SIDE coef=w1.9.txt box=4,4,4,4 td=0 s=1.000000 lam=1.00000 Y=1371.871425 err=0.210123 n=97400 neff=37827 sd=40.867 acc=1.000 cpu=15.0 therm=0.0 seed=121
+GLUE coef=w1.9.txt box=4,4,4,4 td=0 s=0.001167 lam=1.00000 Y=358.008690 err=0.743216 n=3356 neff=1468 sd=28.476 acc=1.000 cpu=0.6 therm=0.0 seed=641980
+GLUE coef=w1.9.txt box=4,4,4,4 td=0 s=0.028907 lam=1.00000 Y=336.511451 err=0.259578 n=33293 neff=11977 sd=28.408 acc=1.000 cpu=6.1 therm=0.0 seed=800527
+GLUE coef=w1.9.txt box=4,4,4,4 td=0 s=0.142137 lam=1.00000 Y=248.190243 err=0.114069 n=92034 neff=57696 sd=27.399 acc=1.000 cpu=17.0 therm=0.0 seed=895677
+GLUE coef=w1.9.txt box=4,4,4,4 td=0 s=0.363967 lam=1.00000 Y=91.322696 err=0.081765 n=141414 neff=101004 sd=25.986 acc=1.000 cpu=26.3 therm=0.0 seed=174004
+GLUE coef=w1.9.txt box=4,4,4,4 td=0 s=0.636033 lam=1.00000 Y=-89.821092 err=0.073644 n=141242 neff=123164 sd=25.845 acc=1.000 cpu=26.3 therm=0.0 seed=492018
+GLUE coef=w1.9.txt box=4,4,4,4 td=0 s=0.857863 lam=1.00000 Y=-241.575304 err=0.094304 n=92591 neff=78131 sd=26.360 acc=1.000 cpu=17.0 therm=0.0 seed=485661
+GLUE coef=w1.9.txt box=4,4,4,4 td=0 s=0.971093 lam=1.00000 Y=-322.171433 err=0.133629 n=33119 neff=40359 sd=26.845 acc=1.000 cpu=6.1 therm=0.0 seed=879652
+GLUE coef=w1.9.txt box=4,4,4,4 td=0 s=0.998833 lam=1.00000 Y=-342.764372 err=0.438134 n=3290 neff=3981 sd=27.645 acc=1.000 cpu=0.6 therm=0.0 seed=693626

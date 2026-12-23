@@ -4,12 +4,12 @@
 
 Version 8 is kept as PAPER_v8.md (sha256 c03b340ced91). It was read as a whole by referee5 (internal AI), who found no error in the Main Theorem, its constants or the complete proofs. Version 9 applies that report and has not been read again. "Fn" is finding n of referee5/REPORT.md, "Tn" its place n for a first reader (section 4 there).
 
-**To add when the final package is checked:** the Lean theorem with the test at infinitely many periods R_j in place of every large one; the result of the one complete run of the final text from an empty folder. (Places: PAPER 6.2, L3; SUMMARY, "Machine-checked".)
+**Added after the final check of the Lean package (23 December, 09:47):** the Lean theorem with the test at infinitely many periods R_j in place of every large one; the result of the one complete run from an empty folder (43 files). Places: 6.2, L3; SUMMARY, "Machine-checked".
 
 *From referee5:*
 - **F1, Theorem 3.0:** the constant 0.01 at L = 17, 18, 19 has three programs. The item of version 8 that said "one program" is withdrawn; it undid a correction of referee4.
 - **F2, L1:** the theorem with 0.030 covers every shape, so the restriction for 1/46 is removed.
-- **F3, L3:** 40 of the 42 files passed the second check by the kernel; the other two only import them.
+- **F3, L3:** the number of files that passed the second check by the kernel was wrong (40 of 42 then; 41 of 43 in the final text); the other two only import them.
 - **F4, L2:** that the hypothesis is false for d > 0.2575 is relative to the text, and on paper.
 - **F5, section 8:** what the rounding bound assumes and what the two programs share.
 - **F6, 7.1:** why "passes" keeps 1/46: a box that passes still passes after doubling.

@@ -1,6 +1,6 @@
-clean                      word test on   exit 0  as-expected   RESULT OK: 7 files; all declarations use propext, Classical.choice, Quot.sound only
-recursive_function         word test on   exit 0  as-expected   RESULT OK: 7 files; all declarations use propext, Classical.choice, Quot.sound only
-no_print_line              word test on   exit 0  as-expected   RESULT OK: 7 files; all declarations use propext, Classical.choice, Quot.sound only
+clean                      word test on   exit 0  as-expected   RESULT OK: 8 files; all declarations use propext, Classical.choice, Quot.sound only
+recursive_function         word test on   exit 0  as-expected   RESULT OK: 8 files; all declarations use propext, Classical.choice, Quot.sound only
+no_print_line              word test on   exit 0  as-expected   RESULT OK: 8 files; all declarations use propext, Classical.choice, Quot.sound only
 no_print_line_no_proof     word test on   exit 1  as-expected   RESULT FAIL: forbidden word: LatticeGap/Main.lean:12:set_option warn.sorry false in theorem QV.LatticeGauge.gap_SU2 : 1 
 no_print_line_no_proof     word test off  exit 1  as-expected   RESULT FAIL: axiom check
 wrong_proof_imported       word test on   exit 1  as-expected   RESULT FAIL: lake build (see check.log)
@@ -39,12 +39,13 @@ second_root_not_empty      word test on   exit 1  as-expected   RESULT FAIL: Con
 readme_changed             word test on   exit 1  as-expected   RESULT FAIL: README.md does not show Construction as it is in ContinuumGap/Join.lean
 readme_field_missing       word test on   exit 1  as-expected   RESULT FAIL: README.md does not show Construction as it is in ContinuumGap/Join.lean
 readme_theorem_changed     word test on   exit 1  as-expected   RESULT FAIL: README.md does not show mass_gap_of_test_058 as it is in ContinuumGap/Gap58.lean
+readme_last_theorem_changed word test on   exit 1  as-expected   RESULT FAIL: README.md does not show mass_gap_of_frequent_test_058 as it is in ContinuumGap/Frequent.lean
 readme_block_missing       word test on   exit 1  as-expected   RESULT FAIL: README.md does not show BoxTest058
 planted_accepted           word test on   exit 1  as-expected   RESULT FAIL: test/Planted.lean: errors in planted_rate, should be in planted_rate,planted_size
-planted_accepted_last_file word test on   exit 1  as-expected   RESULT FAIL: test/PlantedGap58.lean: errors in planted_rate_058, should be in planted_rate_058,planted_units
-planted_application        word test on   exit 0  as-expected   RESULT OK: 7 files; all declarations use propext, Classical.choice, Quot.sound only
+planted_accepted_last_file word test on   exit 1  as-expected   RESULT FAIL: test/PlantedFrequent.lean compiles
+planted_application        word test on   exit 0  as-expected   RESULT OK: 8 files; all declarations use propext, Classical.choice, Quot.sound only
 planted_lost               word test on   exit 1  as-expected   RESULT FAIL: test/PlantedLimit.lean has the planted variants planted_rate and should have planted_kappa,planted_rate
 planted_error_in_control   word test on   exit 1  as-expected   RESULT FAIL: test/PlantedSlab.lean: errors in other,planted_order,planted_time, should be in planted_order,planted_time
 planted_misspelt           word test on   exit 1  as-expected   RESULT FAIL: planted variants, wrong kind of error: test/Planted.lean:3:32: error(lean.unknownIdentifier): Unknown ident
 planted_bad_syntax         word test on   exit 1  as-expected   RESULT FAIL: planted variants, wrong kind of error: test/Planted.lean:5:0: error: unexpected end of input
-RESULT OK: 49 runs, all as expected
+RESULT OK: 50 runs, all as expected

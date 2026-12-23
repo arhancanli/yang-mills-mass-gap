@@ -11,8 +11,8 @@ The conditional theorem of `YMLadder.lean` with `0.058` in place of `1/46`.  The
 at least `256`, because `P(T) ≤ 0.058` implies `P(2T) ≤ 0.058` is proved here for `T ≥ 256` only.  In
 return the threshold is 2.7 times larger and the conclusion holds for transverse boxes of every
 shape.  The transport statement is a hypothesis; it is not proved for any rate `κ > 0`.  As with the
-threshold `1/46` (`YMLadder.lean`), it is false for some groups and some `κ`, and there the theorem
-says nothing.
+threshold `1/46` (see `YMLadder.lean`), it is false for some groups and some `κ` (not proved here),
+and there the theorem says nothing.
 -/
 
 namespace QV.LatticeGauge

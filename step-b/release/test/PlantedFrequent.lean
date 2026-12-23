@@ -5,8 +5,8 @@ import ContinuumGap.Frequent
 
 The control repeats the statement of `mass_gap_of_frequent_test_058` with its proof and must pass.
 In the planted theorem the test is assumed at one period only; the rest is the same.  `check.sh`
-requires an error there and none elsewhere.  The error shows that the proof needs infinitely many
-periods.  It does not show that the statement is false.
+requires an error there and none elsewhere.  The errors show that the proof uses infinitely many
+periods.  They do not show that the statement is false.
 -/
 
 namespace QV.Continuum.Wilson

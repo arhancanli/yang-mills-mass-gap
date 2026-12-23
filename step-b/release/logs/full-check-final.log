@@ -1,0 +1,1438 @@
+2026-12-23 08:24 +0400  Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+ok   words    43 source files (15 s)
+ok   readme   the assumptions, the test and the final theorems are shown as in the source files (1 s)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 8690 file(s)
+ok   cache    compiled Mathlib, try 1 (18 s)
+✔ [8706/8707] Built LatticeGap.YMThreshold (191s)
+✔ [8707/8707] Built LatticeGap.YMWeakBox (198s)
+Build completed successfully (8707 jobs).
+✔ [8707/8708] Built LatticeGap.YMBox (159s)
+✔ [8708/8708] Built LatticeGap.Shapes (161s)
+Build completed successfully (8708 jobs).
+⚠ [8706/8707] Built LatticeGap.SUN (91s)
+warning: LatticeGap/SUN.lean:47:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [8707/8707] Built LatticeGap.Reorder (91s)
+Build completed successfully (8707 jobs).
+✔ [8707/8708] Built LatticeGap.Ladder (278s)
+⚠ [8708/8708] Built LatticeGap.Purity (282s)
+warning: LatticeGap/Purity.lean:123:51: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LatticeGap/Purity.lean:169:58: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (8708 jobs).
+⚠ [8707/8709] Replayed LatticeGap.Purity
+warning: LatticeGap/Purity.lean:123:51: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LatticeGap/Purity.lean:169:58: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8708/8709] Built LatticeGap.Fock (191s)
+warning: LatticeGap/Fock.lean:52:0: automatically included section variable(s) unused in theorem `QV.YangMills.Transfer.coeff_mul`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8709/8709] Built LatticeGap.Growth (198s)
+Build completed successfully (8709 jobs).
+⚠ [8706/8708] Replayed LatticeGap.Fock
+warning: LatticeGap/Fock.lean:52:0: automatically included section variable(s) unused in theorem `QV.YangMills.Transfer.coeff_mul`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8707/8708] Built LatticeGap.Trace (86s)
+✔ [8708/8708] Built LatticeGap.Lattice (83s)
+Build completed successfully (8708 jobs).
+✔ [8707/8708] Built ContinuumGap.Torus (56s)
+✔ [8708/8708] Built ContinuumGap.SlabOp (141s)
+Build completed successfully (8708 jobs).
+⚠ [8707/8710] Replayed LatticeGap.Fock
+warning: LatticeGap/Fock.lean:52:0: automatically included section variable(s) unused in theorem `QV.YangMills.Transfer.coeff_mul`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8709/8710] Built ContinuumGap.Limit (34s)
+✔ [8710/8710] Built ContinuumGap.SlabFeature (99s)
+Build completed successfully (8710 jobs).
+⚠ [8708/8712] Replayed LatticeGap.Fock
+warning: LatticeGap/Fock.lean:52:0: automatically included section variable(s) unused in theorem `QV.YangMills.Transfer.coeff_mul`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8711/8712] Built ContinuumGap.Hilbert (22s)
+warning: ContinuumGap/Hilbert.lean:105:24: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8712/8712] Built LatticeGap.Wilson (68s)
+Build completed successfully (8712 jobs).
+⚠ [8707/8711] Replayed LatticeGap.Purity
+warning: LatticeGap/Purity.lean:123:51: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LatticeGap/Purity.lean:169:58: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8710/8711] Built LatticeGap.Rows (50s)
+warning: LatticeGap/Rows.lean:78:5: Variable name `h4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8711/8711] Built LatticeGap.LadderBox (50s)
+Build completed successfully (8711 jobs).
+⚠ [8707/8718] Replayed LatticeGap.Fock
+warning: LatticeGap/Fock.lean:52:0: automatically included section variable(s) unused in theorem `QV.YangMills.Transfer.coeff_mul`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8715/8718] Replayed LatticeGap.SUN
+warning: LatticeGap/SUN.lean:47:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [8717/8718] Built ContinuumGap.SlabSpec (73s)
+✔ [8718/8718] Built LatticeGap.YMFinal (74s)
+Build completed successfully (8718 jobs).
+⚠ [3055/3072] Replayed ContinuumGap.Hilbert
+warning: ContinuumGap/Hilbert.lean:105:24: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8709/8721] Replayed LatticeGap.Fock
+warning: LatticeGap/Fock.lean:52:0: automatically included section variable(s) unused in theorem `QV.YangMills.Transfer.coeff_mul`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8717/8721] Replayed LatticeGap.SUN
+warning: LatticeGap/SUN.lean:47:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [8720/8721] Built ContinuumGap.Model (31s)
+⚠ [8721/8721] Built ContinuumGap.Box (56s)
+warning: ContinuumGap/Box.lean:139:0: automatically included section variable(s) unused in theorem `QV.Continuum.moveLinks_continuous`:
+  [Group G]
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Box.lean:211:0: automatically included section variable(s) unused in theorem `QV.Continuum.expect_move`:
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Box.lean:248:0: automatically included section variable(s) unused in theorem `QV.Continuum.SlabPicture.exists_top`:
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Build completed successfully (8721 jobs).
+⚠ [8707/8723] Replayed LatticeGap.Fock
+warning: LatticeGap/Fock.lean:52:0: automatically included section variable(s) unused in theorem `QV.YangMills.Transfer.coeff_mul`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8715/8723] Replayed LatticeGap.SUN
+warning: LatticeGap/SUN.lean:47:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [8719/8723] Replayed LatticeGap.Purity
+warning: LatticeGap/Purity.lean:123:51: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LatticeGap/Purity.lean:169:58: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8721/8723] Replayed LatticeGap.Rows
+warning: LatticeGap/Rows.lean:78:5: Variable name `h4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8722/8723] Built LatticeGap.YMLadder (78s)
+✔ [8723/8723] Built LatticeGap.RowsData (81s)
+Build completed successfully (8723 jobs).
+⚠ [8707/8725] Replayed LatticeGap.Purity
+warning: LatticeGap/Purity.lean:123:51: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LatticeGap/Purity.lean:169:58: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8709/8725] Replayed LatticeGap.Rows
+warning: LatticeGap/Rows.lean:78:5: Variable name `h4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8712/8725] Replayed LatticeGap.Fock
+warning: LatticeGap/Fock.lean:52:0: automatically included section variable(s) unused in theorem `QV.YangMills.Transfer.coeff_mul`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8719/8725] Replayed LatticeGap.SUN
+warning: LatticeGap/SUN.lean:47:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [8724/8725] Built LatticeGap.LadderRemarks (104s)
+✔ [8725/8725] Built LatticeGap.OneBox (164s)
+Build completed successfully (8725 jobs).
+⚠ [8708/8721] Replayed LatticeGap.Fock
+warning: LatticeGap/Fock.lean:52:0: automatically included section variable(s) unused in theorem `QV.YangMills.Transfer.coeff_mul`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8716/8721] Replayed LatticeGap.SUN
+warning: LatticeGap/SUN.lean:47:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [8718/8721] Replayed ContinuumGap.Box
+warning: ContinuumGap/Box.lean:139:0: automatically included section variable(s) unused in theorem `QV.Continuum.moveLinks_continuous`:
+  [Group G]
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Box.lean:211:0: automatically included section variable(s) unused in theorem `QV.Continuum.expect_move`:
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Box.lean:248:0: automatically included section variable(s) unused in theorem `QV.Continuum.SlabPicture.exists_top`:
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8720/8721] Built ContinuumGap.SlabGeom (99s)
+✔ [8721/8721] Built LatticeGap.Consequences (107s)
+Build completed successfully (8721 jobs).
+⚠ [8707/8727] Replayed ContinuumGap.Hilbert
+warning: ContinuumGap/Hilbert.lean:105:24: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8710/8727] Replayed LatticeGap.Fock
+warning: LatticeGap/Fock.lean:52:0: automatically included section variable(s) unused in theorem `QV.YangMills.Transfer.coeff_mul`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8718/8727] Replayed LatticeGap.SUN
+warning: LatticeGap/SUN.lean:47:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [8720/8727] Replayed ContinuumGap.Box
+warning: ContinuumGap/Box.lean:139:0: automatically included section variable(s) unused in theorem `QV.Continuum.moveLinks_continuous`:
+  [Group G]
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Box.lean:211:0: automatically included section variable(s) unused in theorem `QV.Continuum.expect_move`:
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Box.lean:248:0: automatically included section variable(s) unused in theorem `QV.Continuum.SlabPicture.exists_top`:
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8721/8727] Replayed LatticeGap.Purity
+warning: LatticeGap/Purity.lean:123:51: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LatticeGap/Purity.lean:169:58: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8723/8727] Replayed LatticeGap.Rows
+warning: LatticeGap/Rows.lean:78:5: Variable name `h4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8726/8727] Built LatticeGap.Wilson58 (162s)
+⚠ [8727/8727] Built ContinuumGap.Join (172s)
+warning: ContinuumGap/Join.lean:102:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.dvd`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:107:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.times_dense`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:128:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.lim`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:144:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.box_large`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+  [IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup
+  G] [CompactSpace
+  G] [SecondCountableTopology G] [BorelSpace G] [IsProbabilityMeasure dU] [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:156:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ContinuumGap/Join.lean:240:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.κ_tendsto`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+  [IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup
+  G] [CompactSpace
+  G] [SecondCountableTopology G] [BorelSpace G] [IsProbabilityMeasure dU] [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Build completed successfully (8727 jobs).
+⚠ [8707/8727] Replayed LatticeGap.Fock
+warning: LatticeGap/Fock.lean:52:0: automatically included section variable(s) unused in theorem `QV.YangMills.Transfer.coeff_mul`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8715/8727] Replayed LatticeGap.SUN
+warning: LatticeGap/SUN.lean:47:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [8720/8727] Replayed LatticeGap.Purity
+warning: LatticeGap/Purity.lean:123:51: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LatticeGap/Purity.lean:169:58: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8722/8727] Replayed LatticeGap.Rows
+warning: LatticeGap/Rows.lean:78:5: Variable name `h4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8726/8727] Built LatticeGap.Ladder58 (53s)
+✔ [8727/8727] Built LatticeGap.LargeBox (53s)
+Build completed successfully (8727 jobs).
+⚠ [8707/8725] Replayed LatticeGap.Fock
+warning: LatticeGap/Fock.lean:52:0: automatically included section variable(s) unused in theorem `QV.YangMills.Transfer.coeff_mul`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8715/8725] Replayed LatticeGap.SUN
+warning: LatticeGap/SUN.lean:47:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [8718/8725] Replayed ContinuumGap.Box
+warning: ContinuumGap/Box.lean:139:0: automatically included section variable(s) unused in theorem `QV.Continuum.moveLinks_continuous`:
+  [Group G]
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Box.lean:211:0: automatically included section variable(s) unused in theorem `QV.Continuum.expect_move`:
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Box.lean:248:0: automatically included section variable(s) unused in theorem `QV.Continuum.SlabPicture.exists_top`:
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8720/8725] Replayed ContinuumGap.Hilbert
+warning: ContinuumGap/Hilbert.lean:105:24: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8721/8725] Replayed ContinuumGap.Join
+warning: ContinuumGap/Join.lean:102:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.dvd`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:107:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.times_dense`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:128:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.lim`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:144:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.box_large`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+  [IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup
+  G] [CompactSpace
+  G] [SecondCountableTopology G] [BorelSpace G] [IsProbabilityMeasure dU] [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:156:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ContinuumGap/Join.lean:240:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.κ_tendsto`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+  [IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup
+  G] [CompactSpace
+  G] [SecondCountableTopology G] [BorelSpace G] [IsProbabilityMeasure dU] [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8724/8725] Built ContinuumGap.Trivial (30s)
+warning: ContinuumGap/Trivial.lean:55:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [8725/8725] Built ContinuumGap.SlabKer (34s)
+Build completed successfully (8725 jobs).
+⚠ [8708/8739] Replayed LatticeGap.Fock
+warning: LatticeGap/Fock.lean:52:0: automatically included section variable(s) unused in theorem `QV.YangMills.Transfer.coeff_mul`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8716/8739] Replayed LatticeGap.SUN
+warning: LatticeGap/SUN.lean:47:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [8719/8739] Replayed LatticeGap.Purity
+warning: LatticeGap/Purity.lean:123:51: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LatticeGap/Purity.lean:169:58: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8724/8739] Replayed LatticeGap.Rows
+warning: LatticeGap/Rows.lean:78:5: Variable name `h4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8734/8739] Replayed ContinuumGap.Box
+warning: ContinuumGap/Box.lean:139:0: automatically included section variable(s) unused in theorem `QV.Continuum.moveLinks_continuous`:
+  [Group G]
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Box.lean:211:0: automatically included section variable(s) unused in theorem `QV.Continuum.expect_move`:
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Box.lean:248:0: automatically included section variable(s) unused in theorem `QV.Continuum.SlabPicture.exists_top`:
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8737/8739] Built LatticeGap (23s)
+✔ [8739/8739] Built ContinuumGap.SlabWilson (33s)
+Build completed successfully (8739 jobs).
+⚠ [8707/8736] Replayed LatticeGap.Fock
+warning: LatticeGap/Fock.lean:52:0: automatically included section variable(s) unused in theorem `QV.YangMills.Transfer.coeff_mul`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8715/8736] Replayed LatticeGap.SUN
+warning: LatticeGap/SUN.lean:47:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [8718/8736] Replayed ContinuumGap.Box
+warning: ContinuumGap/Box.lean:139:0: automatically included section variable(s) unused in theorem `QV.Continuum.moveLinks_continuous`:
+  [Group G]
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Box.lean:211:0: automatically included section variable(s) unused in theorem `QV.Continuum.expect_move`:
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Box.lean:248:0: automatically included section variable(s) unused in theorem `QV.Continuum.SlabPicture.exists_top`:
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8720/8736] Replayed ContinuumGap.Hilbert
+warning: ContinuumGap/Hilbert.lean:105:24: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8721/8736] Replayed ContinuumGap.Join
+warning: ContinuumGap/Join.lean:102:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.dvd`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:107:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.times_dense`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:128:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.lim`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:144:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.box_large`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+  [IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup
+  G] [CompactSpace
+  G] [SecondCountableTopology G] [BorelSpace G] [IsProbabilityMeasure dU] [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:156:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ContinuumGap/Join.lean:240:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.κ_tendsto`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+  [IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup
+  G] [CompactSpace
+  G] [SecondCountableTopology G] [BorelSpace G] [IsProbabilityMeasure dU] [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8728/8736] Replayed LatticeGap.Purity
+warning: LatticeGap/Purity.lean:123:51: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LatticeGap/Purity.lean:169:58: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8730/8736] Replayed LatticeGap.Rows
+warning: LatticeGap/Rows.lean:78:5: Variable name `h4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8735/8736] Built ContinuumGap.SlabGap (110s)
+⚠ [8736/8736] Built ContinuumGap.Gap58 (69s)
+warning: ContinuumGap/Gap58.lean:42:0: automatically included section variable(s) unused in theorem `QV.Continuum.BoxTest.to_058`:
+  [TopologicalSpace G]
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace
+  G] [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Gap58.lean:236:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.weight_tendsto`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Build completed successfully (8736 jobs).
+⚠ [8707/8738] Replayed ContinuumGap.Hilbert
+warning: ContinuumGap/Hilbert.lean:105:24: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8710/8738] Replayed LatticeGap.Purity
+warning: LatticeGap/Purity.lean:123:51: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LatticeGap/Purity.lean:169:58: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8712/8738] Replayed LatticeGap.Rows
+warning: LatticeGap/Rows.lean:78:5: Variable name `h4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8715/8738] Replayed LatticeGap.SUN
+warning: LatticeGap/SUN.lean:47:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [8717/8738] Replayed LatticeGap.Fock
+warning: LatticeGap/Fock.lean:52:0: automatically included section variable(s) unused in theorem `QV.YangMills.Transfer.coeff_mul`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8727/8738] Replayed ContinuumGap.Box
+warning: ContinuumGap/Box.lean:139:0: automatically included section variable(s) unused in theorem `QV.Continuum.moveLinks_continuous`:
+  [Group G]
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Box.lean:211:0: automatically included section variable(s) unused in theorem `QV.Continuum.expect_move`:
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Box.lean:248:0: automatically included section variable(s) unused in theorem `QV.Continuum.SlabPicture.exists_top`:
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8728/8738] Replayed ContinuumGap.Join
+warning: ContinuumGap/Join.lean:102:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.dvd`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:107:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.times_dense`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:128:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.lim`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:144:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.box_large`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+  [IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup
+  G] [CompactSpace
+  G] [SecondCountableTopology G] [BorelSpace G] [IsProbabilityMeasure dU] [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:156:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ContinuumGap/Join.lean:240:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.κ_tendsto`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+  [IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup
+  G] [CompactSpace
+  G] [SecondCountableTopology G] [BorelSpace G] [IsProbabilityMeasure dU] [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8736/8738] Replayed ContinuumGap.Gap58
+warning: ContinuumGap/Gap58.lean:42:0: automatically included section variable(s) unused in theorem `QV.Continuum.BoxTest.to_058`:
+  [TopologicalSpace G]
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace
+  G] [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Gap58.lean:236:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.weight_tendsto`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8737/8738] Built ContinuumGap.Frequent (41s)
+⚠ [8738/8738] Built ContinuumGap.AnyGroup (41s)
+warning: ContinuumGap/AnyGroup.lean:81:0: automatically included section variable(s) unused in theorem `QV.Continuum.AnyGroup.zero_test`:
+  [TopologicalSpace G]
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace
+  G] [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Build completed successfully (8738 jobs).
+⚠ [8708/8742] Replayed LatticeGap.Fock
+warning: LatticeGap/Fock.lean:52:0: automatically included section variable(s) unused in theorem `QV.YangMills.Transfer.coeff_mul`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8716/8742] Replayed LatticeGap.SUN
+warning: LatticeGap/SUN.lean:47:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [8718/8742] Replayed ContinuumGap.Box
+warning: ContinuumGap/Box.lean:139:0: automatically included section variable(s) unused in theorem `QV.Continuum.moveLinks_continuous`:
+  [Group G]
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Box.lean:211:0: automatically included section variable(s) unused in theorem `QV.Continuum.expect_move`:
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Box.lean:248:0: automatically included section variable(s) unused in theorem `QV.Continuum.SlabPicture.exists_top`:
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8720/8742] Replayed ContinuumGap.Hilbert
+warning: ContinuumGap/Hilbert.lean:105:24: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8721/8742] Replayed ContinuumGap.Join
+warning: ContinuumGap/Join.lean:102:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.dvd`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:107:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.times_dense`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:128:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.lim`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:144:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.box_large`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+  [IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup
+  G] [CompactSpace
+  G] [SecondCountableTopology G] [BorelSpace G] [IsProbabilityMeasure dU] [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:156:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ContinuumGap/Join.lean:240:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.κ_tendsto`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+  [IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup
+  G] [CompactSpace
+  G] [SecondCountableTopology G] [BorelSpace G] [IsProbabilityMeasure dU] [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8729/8742] Replayed LatticeGap.Purity
+warning: LatticeGap/Purity.lean:123:51: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LatticeGap/Purity.lean:169:58: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8731/8742] Replayed LatticeGap.Rows
+warning: LatticeGap/Rows.lean:78:5: Variable name `h4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8736/8742] Replayed ContinuumGap.Gap58
+warning: ContinuumGap/Gap58.lean:42:0: automatically included section variable(s) unused in theorem `QV.Continuum.BoxTest.to_058`:
+  [TopologicalSpace G]
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace
+  G] [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Gap58.lean:236:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.weight_tendsto`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8737/8742] Replayed ContinuumGap.AnyGroup
+warning: ContinuumGap/AnyGroup.lean:81:0: automatically included section variable(s) unused in theorem `QV.Continuum.AnyGroup.zero_test`:
+  [TopologicalSpace G]
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace
+  G] [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8740/8742] Replayed ContinuumGap.Trivial
+warning: ContinuumGap/Trivial.lean:55:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [8741/8742] Built ContinuumGap (55s)
+Build completed successfully (8742 jobs).
+⚠ [8707/8750] Replayed ContinuumGap.Hilbert
+warning: ContinuumGap/Hilbert.lean:105:24: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8711/8750] Replayed LatticeGap.Fock
+warning: LatticeGap/Fock.lean:52:0: automatically included section variable(s) unused in theorem `QV.YangMills.Transfer.coeff_mul`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8719/8750] Replayed LatticeGap.SUN
+warning: LatticeGap/SUN.lean:47:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [8722/8750] Replayed LatticeGap.Purity
+warning: LatticeGap/Purity.lean:123:51: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LatticeGap/Purity.lean:169:58: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8727/8750] Replayed LatticeGap.Rows
+warning: LatticeGap/Rows.lean:78:5: Variable name `h4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8736/8750] Replayed ContinuumGap.Box
+warning: ContinuumGap/Box.lean:139:0: automatically included section variable(s) unused in theorem `QV.Continuum.moveLinks_continuous`:
+  [Group G]
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Box.lean:211:0: automatically included section variable(s) unused in theorem `QV.Continuum.expect_move`:
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Box.lean:248:0: automatically included section variable(s) unused in theorem `QV.Continuum.SlabPicture.exists_top`:
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8737/8750] Replayed ContinuumGap.Join
+warning: ContinuumGap/Join.lean:102:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.dvd`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:107:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.times_dense`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:128:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.lim`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:144:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.box_large`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+  [IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup
+  G] [CompactSpace
+  G] [SecondCountableTopology G] [BorelSpace G] [IsProbabilityMeasure dU] [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Join.lean:156:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ContinuumGap/Join.lean:240:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.κ_tendsto`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+  [IsProbabilityMeasure dU]
+  [dU.IsMulLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup
+  G] [CompactSpace
+  G] [SecondCountableTopology G] [BorelSpace G] [IsProbabilityMeasure dU] [dU.IsMulLeftInvariant] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8745/8750] Replayed ContinuumGap.Gap58
+warning: ContinuumGap/Gap58.lean:42:0: automatically included section variable(s) unused in theorem `QV.Continuum.BoxTest.to_058`:
+  [TopologicalSpace G]
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace
+  G] [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ContinuumGap/Gap58.lean:236:0: automatically included section variable(s) unused in theorem `QV.Continuum.Construction.weight_tendsto`:
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8746/8750] Replayed ContinuumGap.AnyGroup
+warning: ContinuumGap/AnyGroup.lean:81:0: automatically included section variable(s) unused in theorem `QV.Continuum.AnyGroup.zero_test`:
+  [TopologicalSpace G]
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [SecondCountableTopology G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace
+  G] [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8748/8750] Replayed ContinuumGap.Trivial
+warning: ContinuumGap/Trivial.lean:55:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Build completed successfully (8750 jobs).
+ok   build    lake build (2923 s)
+2080 declarations in 43 modules; 47853 constants reachable; axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.weights_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.weights_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_of_one_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.tail_of_one_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_all_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.tail_all_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_of_two_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_of_weak_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.small_beta_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_SU' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_SU2' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.test_of_two_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.small_beta_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.tail_of_weak_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.weak_test_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.boxNumber_eq_wilsonZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.boxNumber_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.boxNumber_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.boxNumber_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.transport_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_of_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.tail_of_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_on_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_of_orbit_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.orbit_transport_iff_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.window_too_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_of_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.chain_iff_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.SU2Transport_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.SU2_gap_of_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.rangeTransport_of_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.passes_boxSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.boxSize_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.passes_on_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.passes_of_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.orbitTransport_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.passes_of_orbitTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.passes_of_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.chain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.pass_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.run_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.run_rangeTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.run_not_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.run_not_rangeTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.point_base_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.Referee.range_vacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.Referee.range_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.Referee.range_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.Referee.rate_lt_of_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.Referee.not_range_of_no_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.Referee.orbit_of_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.Referee.orbit_of_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Ladder.Referee.conclusion_without_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.Referee.range_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.Referee.variant_of_form3' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_of_one_box_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_of_one_box_058_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.tail_of_one_box_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_of_one_box_055' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_of_one_box_052' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_of_one_box_049' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_of_box_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_of_one_box_030' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.test_double_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_SU_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_SU2_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_SU2_box_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_SU2_030' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_of_transport_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.SU2_gap_of_transport_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Growth.start_070_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Growth.start_one_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.gap_of_large_box_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.LatticeGauge.tail_of_large_box_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Wilson.mass_gap_of_frequent_test_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Wilson.mass_gap_SU_frequent_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Wilson.mass_gap_SU2_frequent_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Wilson.decay_of_frequent_test_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Wilson.mass_gap_of_test_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Wilson.mass_gap_SU_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Wilson.mass_gap_SU2_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Wilson.decay_of_test_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Construction.gapAt_of_test_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Construction.decay_of_gapAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Construction.mass_gap_of_gapAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Wilson.osState' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Wilson.mass_gap_of_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Wilson.mass_gap_SU' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Wilson.mass_gap_SU2' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Levels.lemmaA' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Levels.lemmaB' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.TimeOrdered.decay_of_torus_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.TimeOrdered.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.TimeOrdered.vacuum_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.TimeOrdered.spectrum_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.TimeOrdered.energy_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.TimeOrdered.E_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Construction.osState' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Construction.decay_of_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Construction.mass_gap_of_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Model.model_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Model.model_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Model.model_excited' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Model.two_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Trivial.hypotheses_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.AnyGroup.any_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.AnyGroup.any_group_058' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.AnyGroup.constants_vacuum_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Slab.slabPicture_wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Slab.slabFormula_wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Slab.slabFormula_SU2' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Slab.exists_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Slab.kr_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Slab.kr_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Continuum.Slab.kr_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.YangMills.Transfer.exists_feature' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.YangMills.Transfer.wilson_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Threshold.BoxFamily.threshold_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.Threshold.constant_four_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok  'QV.WeakBox.BoxFamily.weak_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+AXIOMS OK: 121 main theorems, 2080 declarations
+ok   axioms   43 compiled files (291 s)
+ok   kernel   leanchecker on 41 compiled files (1489 s)
+test/Planted.lean:33:2: error: linarith failed to find a contradiction
+P : ℕ → ℝ → ℝ
+κ b0 b : ℝ
+T0 : ℕ
+hT0 : 1 ≤ T0
+hκ : 0 < κ
+h0 : 0 ≤ b0
+free : FreeDoubling P
+base : ∀ b ∈ Icc 0 b0, P T0 b ≤ 1 / 46
+H : RangeTransport P κ b0 T0
+hb : 0 ≤ b
+hl : 0 < κ * log 2
+h : b ≤ ↑⌈b / (κ * log 2)⌉₊ * (κ * log 2)
+a✝ : b0 + ↑⌈b / (κ * log 2)⌉₊ * (κ * log 2) < b + κ * log 2
+⊢ False
+failed
+test/Planted.lean:39:8: error: Type mismatch: After simplification, term
+  LT.lt.le (Nat.ceil_lt_add_one (div_nonneg hb (LT.lt.le hl)))
+ has type
+  ↑⌈b / (κ * log 2)⌉₊ ≤ b / (κ * log 2) + 1
+but is expected to have type
+  ↑?m.47 ≤ b / (κ * log 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+test/Planted.lean:43:13: error: unsolved goals
+κ b : ℝ
+T0 : ℕ
+hκ : 0 < κ
+hb : 0 ≤ b
+hl : 0 < κ * log 2
+h : 2 ^ sorry ≤ 2 ^ 0 * rexp (b / κ)
+⊢ rexp (b * κ⁻¹) * ↑T0 = ?m.121
+test/Planted058.lean:38:31: error: unsolved goals
+F : BoxFamily
+L : ℕ
+hL : 256 ≤ L
+h : F.P L ≤ 7e-2
+⊢ False
+test/Planted058.lean:44:36: error: unsolved goals
+F : BoxFamily
+L : ℕ
+hL : 1 ≤ L
+h : F.P L ≤ 58e-3
+⊢ False
+test/Planted058.lean:49:76: error: Tactic `decide` failed for proposition
+  subOK 17 (q 2990000) (q 66170921) (q 3190643)
+because its `Decidable` instance
+  instDecidableSubOK 17 (q 2990000) (q 66170921) (q 3190643)
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match Rat.blt 0 (q 2990000), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+test/PlantedLimit.lean:47:55: error: Application type mismatch: The argument
+  tendsto_const_nhds
+has type
+  Tendsto (fun x => ?m.166) ?m.167 (𝓝 ?m.166)
+but is expected to have type
+  Tendsto (fun t => 1) atTop (𝓝 0)
+in the application
+  squeeze_zero h0 hκ tendsto_const_nhds
+test/PlantedLimit.lean:63:13: error: Application type mismatch: The argument
+  bound
+has type
+  ∀ F ∈ T.pos,
+    ∀ H ∈ T.pos,
+      ∀ t ∈ D,
+        0 ≤ t →
+          ∃ d,
+            ∀ᶠ (j : ℕ) (N : ℕ) in atTop,
+              N ∈ good j →
+                T.TorusBound (ω j N) (κ j) (Real.exp (-(m * t))) F H ((T.τ d) ((T.prod F) ((T.τ t) H)))
+                  ((T.τ d) ((T.prod F) F)) ((T.τ d) ((T.prod H) H))
+but is expected to have type
+  ∀ F ∈ T.pos,
+    ∀ H ∈ T.pos,
+      ∀ t ∈ D,
+        0 ≤ t →
+          ∃ d,
+            ∀ᶠ (j : ℕ) (N : ℕ) in atTop,
+              N ∈ good j →
+                T.TorusBound (ω j N) (κ j) (Real.exp (-(2 * m * t))) F H ((T.τ d) ((T.prod F) ((T.τ t) H)))
+                  ((T.τ d) ((T.prod F) F)) ((T.τ d) ((T.prod H) H))
+in the application
+  decay_of_torus_bounds T hS c1 c2 (squeeze_zero h0 hκ tendsto_one_div_add_atTop_nhds_zero_nat) hgood hD bound
+test/PlantedSlab.lean:27:2: error: Type mismatch
+  kr_comp dU hk hk' hM Φ Ψ hΦ hΨ
+has type
+  kr dU (k + k') (Φ * Ψ.comp (mv k)) = comp (mS dU M) (kr dU k Φ) (kr dU k' Ψ)
+but is expected to have type
+  kr dU (k + k') (Φ * Ψ.comp (mv k)) = comp (mS dU M) (kr dU k' Ψ) (kr dU k Φ)
+test/PlantedSlab.lean:34:2: error: Type mismatch
+  P.pair k s F H hk hM hF hH sF sH
+has type
+  (P.X (2 * k + s) fun U => osPair F s H (moveLinks k U)) = refl P.l (P.X k F) s (P.X k H)
+but is expected to have type
+  (P.X (2 * k + s) fun U => osPair F s H (moveLinks k U)) = refl P.l (P.X k F) (s + 1) (P.X k H)
+test/PlantedGap58.lean:34:79: error: unsolved goals
+F : BoxFamily
+L : ℕ
+hL : 1000000 ≤ L
+h : F.P L ≤ 58e-3
+⊢ False
+test/PlantedGap58.lean:59:2: error: Type mismatch
+  decay_of_test_058 C hρ hR₀ test
+has type
+  T.Decay C.S (7e-2 / ↑R₀)
+but is expected to have type
+  T.Decay C.S 7e-2
+test/PlantedFrequent.lean:52:54: error: Application type mismatch: The argument
+  test
+has type
+  ∃ j, ∃ᶠ (N : ℕ) in atTop, BoxTest058 ρ dU (C.β N (C.R j)) (R₀ * C.n N)
+but is expected to have type
+  ∃ᶠ (n : ℕ) in atTop, ?m.305 n
+in the application
+  extraction_of_frequently_atTop test
+test/PlantedFrequent.lean:53:88: error: Application type mismatch: The argument
+  h
+has type
+  ∀ (n : ℕ), ?m.305 (φ n)
+but is expected to have type
+  ∀ (x : ℕ), ∃ᶠ (N : ℕ) in atTop, BoxTest058 ρ dU ((C.subseq φ ⋯).β N ((C.subseq φ ⋯).R x)) (R₀ * (C.subseq φ ⋯).n N)
+in the application
+  Eventually.of_forall h
+ok   planted  all 12 planted variants rejected, everything else in the test files accepted (279 s)
+RESULT OK: 43 files; all declarations use propext, Classical.choice, Quot.sound only
